@@ -1250,9 +1250,10 @@
      "at": "w9",
      "on": "noob",
      "size": "wide",
-     "az": 35,
+     "az": -75,
      "height": "ground",
-     "follow": true
+     "follow": true,
+     "world_az": true
     },
     {
      "at": "w15",
@@ -1260,10 +1261,11 @@
       "noob",
       "prop:pizza"
      ],
-     "size": "wide",
-     "az": 60,
+     "size": "medium",
+     "az": -90,
      "height": "ground",
-     "kick": "w16"
+     "kick": "w16",
+     "world_az": true
     }
    ]
   },

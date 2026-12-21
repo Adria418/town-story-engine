@@ -54,6 +54,11 @@ class Mesh:
         self.v, self.n, self.uv, self.f = [], [], [], []
 
     def tri(self, a, b, c, na, nb, nc, s):
+        u = [b[i] - a[i] for i in range(3)]
+        w = [c[i] - a[i] for i in range(3)]
+        g = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]]
+        if sum(g[i] * (na[i] + nb[i] + nc[i]) for i in range(3)) < 0:   # wind it to face along its normals
+            b, c, nb, nc = c, b, nc, nb                                  # (flat shading needs outward faces)
         k = len(self.v)
         self.v += [a, b, c]
         self.n += [na, nb, nc]

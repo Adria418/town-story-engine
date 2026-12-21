@@ -407,11 +407,14 @@ for name, rig in rigs.items():
 face_imgs = {}
 
 
-def face_image(fname):
-    if fname not in face_imgs:
-        p = os.path.join(FACES, fname + ".png")
-        face_imgs[fname] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
-    return face_imgs[fname]
+def face_image(fname, avatar=None):
+    """An avatar's own faces/<expression>.png wins (the noob keeps his own style), else the shared set."""
+    key = (avatar, fname)
+    if key not in face_imgs:
+        own = os.path.join(ROOT, "assets", "avatars_classic", avatar or "", "faces", fname + ".png")
+        p = own if avatar and os.path.exists(own) else os.path.join(FACES, fname + ".png")
+        face_imgs[key] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
+    return face_imgs[key]
 
 
 # ------------------------------------------------------------------ compositor: bloom + grade
@@ -597,7 +600,7 @@ def _apply_frame(scn, *_):
         fn = st.get("face")
         if name in face_nodes:
             node, orig = face_nodes[name]
-            node.image = (face_image(fn) if fn else None) or orig   # None = the avatar's own face
+            node.image = (face_image(fn, data["actors"].get(name)) if fn else None) or orig   # None = the avatar's own face
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot

@@ -5,6 +5,8 @@
 <dst>/beats_<lang>.json = {"source": "<src clip name>", "lang": "es", "signs": {"3 DAYS": "3 DÍAS", ...},
                            "beats": ["one translated line per source beat", ...]}
 <dst>/audio/vo_raw.(mp3|wav) = the translated narration (same voice as the source).
+   or: add "voice": "em_alex" (a Kokoro voice for that language) and dub.py makes the narration itself, one beat
+   at a time, so the word timings need no download. "say": {"Shloop": "Shlup"} respells words for the voice only.
 
 Writes into <dst>:
   audio/vo.wav       tightened voice (same tidy/speed rules as vo_prep.py)
@@ -65,10 +67,42 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w)
 
 
+# ---------------------------------------------------------------- 0. (optional) Kokoro narration, beat by beat
+spans_path = os.path.join(A, "beat_spans.json")
+
+
+def kokoro_beats():
+    import soundfile as sf
+    from kokoro_onnx import Kokoro
+    kd = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
+    tts = Kokoro(os.path.join(kd, "kokoro-v1.0.onnx"), os.path.join(kd, "voices-v1.0.bin"))
+    gap = np.zeros(int(0.14 * SR), np.float32)
+    parts, spans, t = [], [], 0.0
+    for line in cfg["beats"]:
+        said = line
+        for w, r in cfg.get("say", {}).items():
+            said = re.sub(r"\b%s\b" % re.escape(w), r, said)
+        smp, sr = tts.create(said, voice=cfg["voice"], speed=float(cfg.get("speed", 1.0)), lang=cfg.get("tts_lang", lang))
+        tmp = os.path.join(A, "_beat.wav")
+        sf.write(tmp, np.asarray(smp, np.float32), sr)
+        b = N.tidy(read(tmp, SR), SR, maxp)
+        spans.append([round(t, 3), round(t + len(b) / SR, 3)])
+        parts += [b, gap]
+        t += (len(b) + len(gap)) / SR
+    write(os.path.join(A, "vo_raw.wav"), np.concatenate(parts[:-1]), SR)
+    json.dump(spans, open(spans_path, "w"))
+    print("narration made beat by beat with Kokoro (%s): %.1fs" % (cfg["voice"], t))
+
+
+os.makedirs(A, exist_ok=True)
+if cfg.get("voice") and not glob.glob(os.path.join(A, "vo_raw.*")):
+    kokoro_beats()
+
 # ---------------------------------------------------------------- 1. voice: tidy pauses, keep the natural pace
 src_tm = json.load(open(os.path.join(src, "timings.json")))
 raw = glob.glob(os.path.join(A, "vo_raw.*"))[0]
-a = N.tidy(read(raw, SR), SR, maxp)
+spans = json.load(open(spans_path)) if os.path.exists(spans_path) else None
+a = read(raw, SR) if spans else N.tidy(read(raw, SR), SR, maxp)   # beat-made voice is already tidy
 d0 = len(a) / SR
 target = float(os.environ.get("DUB_TARGET", src_tm["duration"]))
 speed = min(1.25, max(1.0, d0 / target))
@@ -81,21 +115,32 @@ dur = len(read(vo, SR)) / SR
 print("voice %.1fs raw-tidied -> %.1fs (speed %.3f)" % (d0, dur, speed))
 
 # ---------------------------------------------------------------- 2. align the spoken words (faster-whisper)
-from faster_whisper import WhisperModel  # noqa: E402
-
-pcm = read(vo, 16000)
-model = WhisperModel("small", device="cpu", compute_type="int8")
-segs, _ = model.transcribe(pcm, language=lang, word_timestamps=True, beam_size=5,
-                           initial_prompt=" ".join(cfg["beats"])[:800])
-heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
 toks = " ".join(cfg["beats"]).split()
-T = [None] * len(toks)
-sm = difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(h[0]) for h in heard], autojunk=False)
-for i, j, n in sm.get_matching_blocks():
-    for k in range(n):
-        T[i + k] = [heard[j + k][1], heard[j + k][2]]
-miss = sum(1 for x in T if x is None)
-T = N.fill(T, toks, dur)
+if spans:          # beat-made voice: beats are known exactly, words share each beat by length
+    T = []
+    for (b0, b1), line in zip(spans, cfg["beats"]):
+        ws = line.split()
+        wt = [len(norm(w)) + 2 + (3 if w[-1] in ".,?!" else 0) for w in ws]
+        b0, b1, c = b0 / speed, b1 / speed, 0
+        for w in wt:
+            s0 = b0 + (b1 - b0) * c / sum(wt); c += w
+            T.append([s0, b0 + (b1 - b0) * c / sum(wt)])
+    miss = len(toks)
+else:
+    from faster_whisper import WhisperModel  # noqa: E402
+
+    pcm = read(vo, 16000)
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    segs, _ = model.transcribe(pcm, language=lang, word_timestamps=True, beam_size=5,
+                               initial_prompt=" ".join(cfg["beats"])[:800])
+    heard = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
+    T = [None] * len(toks)
+    sm = difflib.SequenceMatcher(None, [norm(t) for t in toks], [norm(h[0]) for h in heard], autojunk=False)
+    for i, j, n in sm.get_matching_blocks():
+        for k in range(n):
+            T[i + k] = [heard[j + k][1], heard[j + k][2]]
+    miss = sum(1 for x in T if x is None)
+    T = N.fill(T, toks, dur)
 json.dump(dict(words=toks, times=[[round(s, 3), round(e, 3)] for s, e in T], duration=round(dur, 3)),
           open(os.path.join(dst, "captions.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
 print("aligned %d/%d spoken words (%d filled by weight)" % (len(toks) - miss, len(toks), miss))
@@ -138,6 +183,10 @@ for b in beats:
 json.dump(plan, open(os.path.join(dst, "plan.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
 shutil.copy(os.path.join(src, "story.py"), os.path.join(dst, "story.py"))
 music = os.path.join(src, "audio", "music.wav")
+if not os.path.exists(music):
+    print("no music in", cfg["source"], "(the render adds its usual bed)")
+    print("ready:", dst)
+    sys.exit(0)
 mlen = wave.open(music).getnframes() / wave.open(music).getframerate()
 if mlen >= dur + 1.0:
     shutil.copy(music, os.path.join(A, "music.wav"))

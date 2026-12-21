@@ -34,6 +34,7 @@ SOME_VOICES = {
     "elevenlabs": ["TX3LPaxmHKxFdv7VOQHJ (Liam, default)", "pNInz6obpgDQGcFmaJgB (Adam)",
                    "ErXwobaYiN019PkySvjV (Antoni)", "...or paste any voice id from elevenlabs.io/app/voice-library"],
 }
+KOKORO_LANG = dict(a="en-us", b="en-gb", e="es", f="fr-fr", h="hi", i="it", p="pt-br", j="ja", z="cmn")
 KOKORO_DIR = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")
 KOKORO_FILES = {
     "kokoro-v1.0.onnx": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
@@ -71,7 +72,7 @@ def kokoro(text, voice, speed, out_dir):
     from kokoro_onnx import Kokoro
     kokoro_download()
     tts = Kokoro(os.path.join(KOKORO_DIR, "kokoro-v1.0.onnx"), os.path.join(KOKORO_DIR, "voices-v1.0.bin"))
-    samples, sr = tts.create(text, voice=voice, speed=float(speed), lang="en-us")
+    samples, sr = tts.create(text, voice=voice, speed=float(speed), lang=KOKORO_LANG.get(voice[0], "en-us"))
     path = os.path.join(out_dir, "vo_raw.wav")
     sf.write(path, np.asarray(samples, dtype=np.float32), sr)
     return path

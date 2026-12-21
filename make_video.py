@@ -93,7 +93,7 @@ def cmd_dub(a):
     c = json.load(open(cfg[0], encoding="utf8"))
     open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(" ".join(c["beats"]))
     os.makedirs(os.path.join(d, "audio"), exist_ok=True)
-    if not glob.glob(os.path.join(d, "audio", "vo_raw.*")):
+    if not glob.glob(os.path.join(d, "audio", "vo_raw.*")) and not c.get("voice"):
         make_voice(d)   # tip: pick a voice that speaks the language in settings.json first
     subprocess.run([sys.executable, os.path.join(B, "tools", "dub.py"), d], check=True)
 

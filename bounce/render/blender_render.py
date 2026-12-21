@@ -396,6 +396,82 @@ def _ground_z(x, y):
     GROUND[key] = best
     return best
 
+# statues (baked "stone" 0..1, plan_story stone/unstone): each material of the actor gets its own copy whose base
+# colour mixes into carved grey stone (keeps the face and clothes as darker carving; "moss" = green-grey, old)
+STONE = {}
+
+
+def _lin_hex(h):
+    h = h.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255.0 for i in (0, 2, 4)]
+    return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c) + (1.0,)
+
+
+def _stone_kit(aname, rig, moss):
+    ga, gb = ("#7f8a6c", "#5d7a3c") if moss else ("#8e8b85", "#b9b5ad")
+    cache, facs = {}, []
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None or not m.use_nodes:
+                continue
+            if m.name not in cache:
+                mc = m.copy()
+                nt = mc.node_tree
+                bsdf = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+                if bsdf is None:
+                    cache[m.name] = (m, None)
+                    continue
+                bc = bsdf.inputs["Base Color"]
+                if bc.is_linked:
+                    src = bc.links[0].from_socket
+                else:
+                    rgb = nt.nodes.new("ShaderNodeRGB")
+                    rgb.outputs[0].default_value = tuple(bc.default_value)
+                    src = rgb.outputs[0]
+                bw = nt.nodes.new("ShaderNodeRGBToBW")
+                nt.links.new(src, bw.inputs[0])
+                ma = nt.nodes.new("ShaderNodeMath")
+                ma.operation = "MULTIPLY_ADD"
+                ma.inputs[1].default_value = 0.9
+                ma.inputs[2].default_value = 0.32
+                ma.use_clamp = True
+                nt.links.new(bw.outputs[0], ma.inputs[0])
+                noise = nt.nodes.new("ShaderNodeTexNoise")
+                noise.inputs["Scale"].default_value = 3.5
+                noise.inputs["Detail"].default_value = 6.0
+                tone = nt.nodes.new("ShaderNodeMix")
+                tone.data_type = "RGBA"
+                tone.inputs[6].default_value = _lin_hex(ga)
+                tone.inputs[7].default_value = _lin_hex(gb)
+                nt.links.new(noise.outputs["Fac"], tone.inputs[0])
+                mul = nt.nodes.new("ShaderNodeMix")
+                mul.data_type = "RGBA"
+                mul.blend_type = "MULTIPLY"
+                mul.inputs[0].default_value = 1.0
+                nt.links.new(tone.outputs[2], mul.inputs[6])
+                nt.links.new(ma.outputs[0], mul.inputs[7])
+                fin = nt.nodes.new("ShaderNodeMix")
+                fin.data_type = "RGBA"
+                fin.inputs[0].default_value = 0.0
+                nt.links.new(src, fin.inputs[6])
+                nt.links.new(mul.outputs[2], fin.inputs[7])
+                nt.links.new(fin.outputs[2], bc)
+                cache[m.name] = (mc, fin)
+            mc, fin = cache[m.name]
+            slot.link = "OBJECT"
+            slot.material = mc
+            if fin is not None and fin not in facs:
+                facs.append(fin)
+    STONE[aname] = facs
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("stone", 0) > 0 for fr in frames):
+        _stone_kit(aname, rig, any(fr["actors"].get(aname, {}).get("moss") for fr in frames))
+
 # face swaps: one image node per head material, swapped by a frame handler
 face_nodes = {}
 for name, rig in rigs.items():
@@ -593,6 +669,9 @@ def _apply_frame(scn, *_):
                 root.scale = (rad, rad, 1.0)
         if name in BUGS:
             _bug_update(name, st, vis, t_now)
+        if name in STONE:
+            for n in STONE[name]:
+                n.inputs[0].default_value = st.get("stone", 0.0)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

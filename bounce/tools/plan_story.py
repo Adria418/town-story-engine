@@ -432,6 +432,27 @@ def sink_to(a, t, depth, dur=0.35):
         girth_to(a, t, depth / GIRTH_AT, dur)            # heavier = bigger belly (and back when lifted)
 
 
+def stone_to(a, t, v, dur=0.8):
+    """Statue: a.stone_keys [(t, 0..1, dur)] -> baked "stone" (blender_render greys the body to carved stone)."""
+    if not hasattr(a, "stone_keys"):
+        a.stone_keys = [(0.0, 0.0, 0.0)]
+    a.stone_keys.append((t, max(0.0, min(1.0, v)), dur))
+
+
+def _stone_windows(a, dur):
+    """-> [(t0, t1)] when the actor is (turning to) stone, so it is frozen (no breathing, no drift)."""
+    out, on = [], None
+    for (t0, v, d) in sorted(getattr(a, "stone_keys", [])):
+        if v >= 0.9 and on is None:
+            on = t0
+        elif v < 0.9 and on is not None:
+            out.append((on, t0))
+            on = None
+    if on is not None:
+        out.append((on, dur))
+    return out
+
+
 def hold_item(a, item, t0, t1):
     if not hasattr(a, "held"):
         a.held = []
@@ -478,6 +499,11 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, st in (b.get("stone") or {}).items():     # "stone": {"milo": 1, "tobias": "moss"} = starts as a statue
+        if name in actors:
+            stone_to(actors[name], 0.0, 1.0, 0.0)
+            if st == "moss":
+                actors[name].moss = True
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
@@ -693,18 +719,43 @@ def build_beat(plan, i):
             S.effect(t, "sparkle", pos=(px, py, 3.0), n=6, area=1.6)
             S.effect(t, "sfx", name="sparkle", gain=0.7)
             reactions.append((t, a))
-        elif verb == "hug":                          # {"to": "mom", "until"}: both turn in and wrap their arms
-            tg = actors[d["to"]]
+        elif verb == "stone":                        # {"dur": 0.8, "moss": false}: grey stone creeps over, then frozen
+            stone_to(a, t, d.get("to", 1.0), d.get("dur", 0.8))   # "to": 0.45 = half-way (grey creeping in)
+            if d.get("moss"):
+                a.moss = True
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t, "sfx", name="thud", gain=0.6)
+            S.effect(t + d.get("dur", 0.8), "dust", pos=(px, py, 0.0), n=6, spread=1.6)
+            reactions.append((t, a))
+        elif verb == "unstone":                      # cracks free: the stone flakes off with dust and a sparkle
+            stone_to(a, t, 0.0, d.get("dur", 0.3))
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t, "dust", pos=(px, py, 2.5), n=10, spread=2.4)
+            S.effect(t, "sparkle", pos=(px, py, 4.0), n=6, area=1.8)
+            S.effect(t, "sfx", name="thud", gain=0.7)
+            S.effect(t + 0.05, "sfx", name="sparkle", gain=0.7)
+            reactions.append((t, a))
+        elif verb in ("hug", "kiss"):                # {"to": "mom", "until"}: both turn in and wrap their arms
+            tg = actors[d["to"]]                     # kiss: a short hug with love faces and a heart-pink sparkle
             busy.add(d["to"])
-            t_end = at(d["until"]) if "until" in d else min(dur, t + 1.6)
+            kiss = verb == "kiss"
+            t_end = at(d["until"]) if "until" in d else min(dur, t + (1.2 if kiss else 1.6))
             hug = {"arms.swing": (88, 88), "arms.raise": (-30, -30), "arms.twist": (0, 0), "head.tilt": 8}
             _contact(S, a, tg, t - 0.4, t_end + 0.4)
+            stoned = any(t0 - 0.05 <= t < t1 for t0, t1 in _stone_windows(tg, dur))
             for p_, q_ in ((a, tg), (tg, a)):
-                W.face(p_, t - 0.2, q_.value("root.x", t), q_.value("root.y", t) + CHEAT, scene=S)
-                A.pose(p_, t, hug, face=d.get("face", "happy"))
+                if p_ is tg and stoned:              # a statue can't hug back
+                    continue
+                W.face(p_, t - 0.2, q_.value("root.x", t), q_.value("root.y", t) + (0.6 if stoned else CHEAT), scene=S)
+                A.pose(p_, t, hug, face=d.get("face", "love" if kiss else "happy"))
                 if t_end < dur - 0.2:
                     A.pose(p_, t_end, "neutral")
             S.effect(t + 0.1, "sfx", name="hit_soft_light", gain=0.35)
+            if kiss:
+                mx = (a.value("root.x", t) + tg.value("root.x", t)) / 2
+                my = (a.value("root.y", t) + tg.value("root.y", t)) / 2
+                S.effect(t + 0.15, "sparkle", pos=(mx, my, 5.6), n=4, area=0.9)
+                S.effect(t + 0.15, "sfx", name="sparkle", gain=0.6)
             reactions.append((t, a))
         elif verb == "high_five":                    # {"to": "red"}: hands meet overhead with a slap
             tg = actors[d["to"]]
@@ -768,6 +819,22 @@ def build_beat(plan, i):
                 if tk["id"] == d.get("id"):
                     tk.setdefault("hide", d.get("at", 0.0))
     for name, a in actors.items():
+        wins = _stone_windows(a, dur)                # statues: frozen solid while stone, alive around it
+        if wins:
+            free, t_ = [], 0.0
+            for w0, w1 in wins:
+                SI.hold(a, w0, w1, kind="dead")
+                if w0 > t_ + 0.05:
+                    free.append((t_, w0))
+                t_ = w1
+            if t_ < dur - 0.05:
+                free.append((t_, dur))
+            for f0, f1 in free:
+                if name not in busy:
+                    SI.hold(a, f0, f1, kind="alive")
+                else:
+                    U.alive_layer(a, f0, f1)
+            continue
         if name not in busy:
             SI.hold(a, 0.0, dur, kind="alive")
         else:

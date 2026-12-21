@@ -1,0 +1,2347 @@
+{
+ "cast": {
+  "milo": "noob",
+  "remy": "remy",
+  "ben": "ben",
+  "kai": "kai",
+  "ivy": "ivy",
+  "mom": "mom",
+  "romina": "zoe",
+  "jax": "jax",
+  "gela": "mia",
+  "tobias": "theo",
+  "amalia": "grandma"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "Imagine living in a town where if you go one whole year without finding love, you turn into a statue.",
+   "set": "park",
+   "place": {
+    "ben": [
+     9,
+     1.5,
+     90
+    ],
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "run",
+     "at": "w0",
+     "to": [
+      1,
+      1.5
+     ]
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w0",
+     "face": "happy"
+    },
+    {
+     "who": "ben",
+     "do": "turn",
+     "at": "w12",
+     "yaw": 0
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w14",
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "stone",
+     "at": "w16",
+     "dur": 0.6
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "signs": [
+    {
+     "text": "DAY 365",
+     "over": "ben",
+     "show": "w9",
+     "hide": "w16",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "ben",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true,
+     "punch": "w0+0.1"
+    },
+    {
+     "at": "w9",
+     "on": "ben",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w15",
+     "on": "ben",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "punch": "w16"
+    }
+   ]
+  },
+  {
+   "text": "Sounds ridiculous, right?",
+   "set": "park",
+   "place": {
+    "ben": [
+     1,
+     1.5,
+     0
+    ],
+    "kai": [
+     5.5,
+     2.5,
+     40
+    ],
+    "ivy": [
+     -3.8,
+     2.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "kai",
+     "do": "point",
+     "at": "w0",
+     "xy": [
+      1,
+      1.5
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": "w1"
+    }
+   ],
+   "stone": {
+    "ben": 1
+   },
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ben",
+      "kai",
+      "ivy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Well, that's exactly what happened to me.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "ground"
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "My name is Milo, and I've been standing in this town as a stone statue for TWO YEARS.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w14",
+     "face": "sad"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "signs": [
+    {
+     "text": "2 YEARS",
+     "over": "milo",
+     "show": "w14",
+     "z": 8.2,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "high"
+    },
+    {
+     "at": "w14",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I even have a pigeon named Garbanzo living on my head.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "sus"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35,
+     "z_keys": [
+      [
+       0,
+       12
+      ],
+      [
+       "w4",
+       6.35
+      ]
+     ],
+     "pecks": [
+      "w8",
+      "w10"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "When I first moved here, I tried everything.",
+   "set": "driveway",
+   "place": {
+    "milo": [
+     -5,
+     4,
+     -60
+    ],
+    "mom": [
+     -8.5,
+     7.5,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "carry",
+     "at": "w0",
+     "to": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      -4.5,
+      6
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w0",
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "grin"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "pose_t": "w6"
+    }
+   ]
+  },
+  {
+   "text": "Dating fairs, love letters,",
+   "set": "park",
+   "place": {
+    "milo": [
+     2,
+     1,
+     35
+    ],
+    "ivy": [
+     -2.4,
+     1,
+     -35
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": "w0",
+     "item": "homework"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": "w3",
+     "face": "sus"
+    }
+   ],
+   "life": [
+    3,
+    3
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "ivy"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "radio shows...",
+   "set": "bedroom",
+   "place": {
+    "milo": [
+     0,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "wave",
+     "at": 0
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "name": "microphone",
+     "pos": [
+      -1.4,
+      0.8,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I even dated a girl named Romina for three days.",
+   "set": "park",
+   "place": {
+    "milo": [
+     1.6,
+     1,
+     20
+    ],
+    "romina": [
+     -1.6,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "love"
+    },
+    {
+     "who": "romina",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w2"
+    }
+   ],
+   "contacts": [
+    [
+     "milo",
+     "romina",
+     0,
+     "end"
+    ]
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "signs": [
+    {
+     "text": "3 DAYS",
+     "pos": [
+      0,
+      1,
+      7.2
+     ],
+     "show": "w7",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "romina"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "But she left me for another guy.",
+   "set": "park",
+   "place": {
+    "milo": [
+     2,
+     1,
+     0
+    ],
+    "romina": [
+     -1.5,
+     1,
+     -20
+    ],
+    "jax": [
+     -7.2,
+     3.8,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "romina",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      -4.1,
+      3.2
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "cry"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "romina",
+      "jax"
+     ],
+     "size": "medium",
+     "az": 20,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "And when my 365 days ran out, I turned to stone.",
+   "set": "park",
+   "place": {
+    "milo": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "stone",
+     "at": "w8",
+     "dur": 0.8
+    }
+   ],
+   "not_shown": {
+    "ran": "his days ran out (not running)"
+   },
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "DAY 365",
+     "over": "milo",
+     "show": "w2",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "punch": "w8"
+    }
+   ]
+  },
+  {
+   "text": "The weirdest part? I could still think, hear, and see everything.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "neutral"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": "xclose",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Every evening, a girl wearing a yellow jacket would visit the statues and talk about her problems.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     7,
+     1.5,
+     100
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "walk",
+     "at": "w0",
+     "to": [
+      0,
+      0.3
+     ]
+    },
+    {
+     "who": "gela",
+     "do": "turn",
+     "at": "w6",
+     "yaw": 0
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w12",
+     "face": "sad"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w14",
+     "face": "talk"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gela",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "gela",
+      "milo",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w13",
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "One day, she kissed the statue next to me, and he suddenly came back to life!",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     5.0,
+     -1.6,
+     80
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "kiss",
+     "at": "w3",
+     "to": "remy"
+    },
+    {
+     "who": "remy",
+     "do": "unstone",
+     "at": "w11"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    },
+    {
+     "who": "remy",
+     "do": "hop",
+     "at": "w13"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "remy",
+      "gela"
+     ],
+     "size": "medium",
+     "az": 45,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "remy",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "That's when I discovered something: statues could actually communicate with people whenever they touched us.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "point",
+     "at": "w10",
+     "xy": [
+      -2.2,
+      -2.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "talk"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w6",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Years passed, and a girl named Gela started visiting me every morning to clean the statues.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "loop",
+     "at": "w4",
+     "kind": "scrub"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "blushing"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "YEARS LATER",
+     "pos": [
+      -2.2,
+      -2.0,
+      8.5
+     ],
+     "show": 0,
+     "hide": "w4",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "wide",
+     "az": -30,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "gela",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w11",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Eventually, we became friends.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      -2.2,
+      -2.0
+     ]
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w1",
+     0.5
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Together, we managed to free an old statue named Tobias, who had been frozen for SIXTY YEARS, reuniting him with the woman who had loved him all along.",
+   "set": "park",
+   "place": {
+    "tobias": [
+     -9,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -6.0,
+     -5.6,
+     40
+    ],
+    "amalia": [
+     -16,
+     -1.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "amalia",
+     "do": "walk",
+     "at": "w2",
+     "to": [
+      -12.4,
+      -1.6
+     ]
+    },
+    {
+     "who": "gela",
+     "do": "point",
+     "at": "w9",
+     "xy": [
+      -9,
+      -2.0
+     ]
+    },
+    {
+     "who": "amalia",
+     "do": "kiss",
+     "at": "w17",
+     "to": "tobias"
+    },
+    {
+     "who": "tobias",
+     "do": "unstone",
+     "at": "w18"
+    },
+    {
+     "who": "tobias",
+     "do": "face",
+     "at": "w19",
+     "face": "joy"
+    },
+    {
+     "who": "amalia",
+     "do": "hug",
+     "at": "w23",
+     "to": "tobias",
+     "face": "joy"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w19",
+     "face": "joy"
+    }
+   ],
+   "stone": {
+    "tobias": "moss"
+   },
+   "props": [
+    {
+     "pos": [
+      -9,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      3,
+      3,
+      0.8
+     ],
+     "color": "#cfc8b9"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "signs": [
+    {
+     "text": "60 YEARS",
+     "over": "tobias",
+     "show": "w15",
+     "hide": "w18",
+     "z": 8.2,
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "tobias",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "tobias",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w11",
+     "on": [
+      "tobias",
+      "amalia"
+     ],
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w17",
+     "on": [
+      "tobias",
+      "amalia"
+     ],
+     "size": "medium",
+     "az": -45,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w23",
+     "on": [
+      "tobias",
+      "amalia"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "But then something terrible happened.",
+   "set": "park",
+   "place": {
+    "gela": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gela",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Gela's own 365 days were almost over.",
+   "set": "park",
+   "place": {
+    "gela": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "DAY 365",
+     "over": "gela",
+     "show": "w1",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gela",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "She was about to become a statue herself.",
+   "set": "park",
+   "place": {
+    "gela": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "stone",
+     "at": "w2",
+     "to": 0.55,
+     "dur": 1.0
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w2",
+     "face": "terror"
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gela",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "And as she touched me one last time, I spoke directly into her mind.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "stone",
+     "at": 0,
+     "to": 0.55,
+     "dur": 0.01
+    },
+    {
+     "who": "gela",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      -2.2,
+      -2.0
+     ]
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "talk"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w9",
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": "gela",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "She kissed me.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "stone",
+     "at": 0,
+     "to": 0.55,
+     "dur": 0.01
+    },
+    {
+     "who": "gela",
+     "do": "kiss",
+     "at": "w1",
+     "to": "milo"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "And suddenly, I was human again.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "stone",
+     "at": 0,
+     "to": 0.55,
+     "dur": 0.01
+    },
+    {
+     "who": "milo",
+     "do": "unstone",
+     "at": "w1"
+    },
+    {
+     "who": "gela",
+     "do": "unstone",
+     "at": "w1"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "stone": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "punch": "w1"
+    }
+   ]
+  },
+  {
+   "text": "But here's the crazy part...",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     -5.300000000000001,
+     -1.6,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "The girl who had been visiting the statues all along wasn't just helping strangers find love.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "remy": [
+     2.2,
+     -2.0,
+     0,
+     -0.8
+    ],
+    "gela": [
+     0,
+     0.3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "gela",
+     "do": "face",
+     "at": "w8",
+     "face": "sad"
+    }
+   ],
+   "stone": {
+    "milo": 1,
+    "remy": 1
+   },
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.1,
+      0
+     ],
+     "z": 6.35
+    }
+   ],
+   "look": "dusk",
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gela",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": [
+      "gela",
+      "milo",
+      "remy"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "She had unknowingly saved the very person who would eventually save her.",
+   "set": "park",
+   "place": {
+    "milo": [
+     -0.6000000000000001,
+     1.2,
+     -20
+    ],
+    "gela": [
+     -3.8000000000000003,
+     1.2,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "gela",
+     "do": "hug",
+     "at": "w6",
+     "to": "milo",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "pos": [
+      0,
+      -2.0,
+      0.4
+     ],
+     "size": [
+      8,
+      3,
+      0.8
+     ],
+     "color": "#d9d3c7"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "garbanzo",
+     "style": "pigeon",
+     "scale": 0.35,
+     "at": [
+      -2.2,
+      -2.0,
+      0
+     ],
+     "z": 0.8500000000000001,
+     "pecks": [
+      "w3",
+      "w9"
+     ]
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": [
+      "milo",
+      "gela"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "high",
+     "world_az": true
+    }
+   ]
+  }
+ ]
+}

@@ -951,9 +951,12 @@
   },
   {
    "words": [
-    "statue"
+    "statue",
+    "statues",
+    "stone"
    ],
    "need": [
+    "verb:stone",
     "prop:statue_broken"
    ]
   },

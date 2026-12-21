@@ -64,6 +64,8 @@ def _evidence(b):
             ev.update({"bug:spots"} | ({"bug:antennae"} if st >= 2 else set()) | ({"bug:wings"} if st >= 3 else set()))
     if b.get("flying"):
         ev.add("verb:fly")
+    if b.get("stone"):                                   # someone starts the beat as a statue
+        ev.add("verb:stone")
     if b.get("signs"):
         ev.add("sign")
     for tk in b.get("turkeys", []):

@@ -676,6 +676,19 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "stone_keys", None):                    # statue 0..1 (plan_story stone/unstone)
+                    g = 0.0
+                    for (t0, val, dur) in sorted(a.stone_keys):
+                        if t >= t0 + dur:
+                            g = val
+                        elif t > t0:
+                            g = g + (val - g) * (t - t0) / dur
+                            break
+                        else:
+                            break
+                    fr["actors"][a.name]["stone"] = round(g, 4)
+                    if getattr(a, "moss", False):
+                        fr["actors"][a.name]["moss"] = 1
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}

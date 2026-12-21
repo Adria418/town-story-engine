@@ -1,0 +1,1833 @@
+{
+ "cast": {
+  "noob": "noob",
+  "lily": "lily",
+  "mom": "mom",
+  "dad": "dad",
+  "grandma": "grandma",
+  "mayor": "mayor",
+  "teacher": "teacher",
+  "jax": "jax",
+  "mia": "mia"
+ },
+ "belly": false,
+ "beats": [
+  {
+   "text": "In this town, if you say bored, you sink into the floor. Shloop!",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -2.5,
+     0.5,
+     -20
+    ],
+    "mia": [
+     3,
+     0.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "sink",
+     "at": "w0",
+     "to": 2.2,
+     "slam": true
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w2",
+     "face": "talk"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "mia",
+     "do": "sink",
+     "at": "w8",
+     "to": 2.6,
+     "slam": true
+    },
+    {
+     "who": "jax",
+     "do": "sink",
+     "at": "w12",
+     "to": 3.6,
+     "slam": true
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "signs": [
+    {
+     "text": "BORED",
+     "over": "mia",
+     "show": "w6",
+     "hide": "w9",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "punch": "w0+0.1"
+    },
+    {
+     "at": "w6",
+     "on": "mia",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w11",
+     "on": "jax",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "kick": "w12"
+    }
+   ]
+  },
+  {
+   "text": "Grandma said it at dinner. Shloop! Up to her knees.",
+   "set": "dining_room",
+   "place": {
+    "grandma": [
+     0,
+     -4,
+     0
+    ],
+    "mom": [
+     -8,
+     -10,
+     0
+    ],
+    "dad": [
+     8,
+     -10,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "sit",
+     "at": 0,
+     "on": "chair1"
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "at": 0,
+     "on": "chair5"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w1",
+     "face": "talk"
+    },
+    {
+     "who": "grandma",
+     "do": "sink",
+     "at": "w5",
+     "to": 1.2,
+     "slam": true
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "grandma",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "kick": "w5"
+    }
+   ]
+  },
+  {
+   "text": "The mayor said it in the middle of his own speech. Shloop! Now he's just a talking head.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w0",
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      0,
+      8
+     ]
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w6",
+     "face": "blank"
+    },
+    {
+     "who": "mayor",
+     "do": "sink",
+     "at": "w10",
+     "to": 4.2,
+     "slam": true
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w10",
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w13",
+     "face": "talk"
+    }
+   ],
+   "props": [
+    {
+     "prop": "microphone",
+     "name": "microphone",
+     "pos": [
+      2.2,
+      0.5,
+      0
+     ],
+     "yaw": 0
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "mayor",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w10",
+     "on": "mayor",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "kick": "w10"
+    },
+    {
+     "at": "w12",
+     "on": "mayor",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "My teacher says it every Monday. She just teaches from the hole now.",
+   "set": "school_hall",
+   "place": {
+    "teacher": [
+     0,
+     -2,
+     0,
+     2.6
+    ],
+    "jax": [
+     -5,
+     0.5,
+     -45
+    ],
+    "mia": [
+     5,
+     0.5,
+     45
+    ]
+   },
+   "do": [
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "teacher",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      -5,
+      0.5
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "teacher",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "teacher",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w9",
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "The only way back up? Somebody has to make you laugh. Really laugh.",
+   "set": "school_front",
+   "place": {
+    "jax": [
+     -2.5,
+     0.5,
+     -25,
+     3.6
+    ],
+    "mia": [
+     3,
+     0.5,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w5",
+     "face": "derp"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w8"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w10",
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pop",
+     "at": "w11"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "mia",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w9",
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": [
+      "jax",
+      "mia"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Easy, right? Not for me. I'm the noob.",
+   "set": "school_front",
+   "place": {
+    "noob": [
+     -6,
+     1,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0,
+      1
+     ]
+    },
+    {
+     "who": "noob",
+     "do": "turn",
+     "at": "w2",
+     "yaw": 0
+    },
+    {
+     "who": "noob",
+     "do": "hop",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I have never laughed. Not once. My face just doesn't do that.",
+   "set": "park",
+   "place": {
+    "noob": [
+     0,
+     0,
+     0
+    ],
+    "jax": [
+     -4.8,
+     0,
+     -30
+    ],
+    "mia": [
+     4.8,
+     0,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "jax",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w5",
+     "face": "blank"
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w7",
+     "face": "neutral"
+    }
+   ],
+   "life": [
+    3,
+    1
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "noob",
+      "jax",
+      "mia"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w4",
+     "on": "jax",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": "noob",
+     "size": "xclose",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Everyone says I'm the most boring kid in town. But I never say the word. Never.",
+   "set": "school_hall",
+   "place": {
+    "noob": [
+     0,
+     -1,
+     0
+    ],
+    "jax": [
+     -4.8,
+     1,
+     -30
+    ],
+    "mia": [
+     4.8,
+     1,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "at": "w2",
+     "xy": [
+      0,
+      -1
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w1",
+     "face": "smug"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "at": "w2",
+     "face": "smug"
+    },
+    {
+     "who": "noob",
+     "do": "look",
+     "at": "w10",
+     "turn": 25
+    },
+    {
+     "who": "noob",
+     "do": "nod",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "noob",
+      "jax",
+      "mia"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w9",
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w15",
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Then came the longest Saturday ever. My little sister Lily sat on her bed and whispered it.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -3,
+     0,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "sit",
+     "at": 0,
+     "on": "bed"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w13",
+     "face": "talk"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "pose_t": 0.8
+    },
+    {
+     "at": "w4",
+     "on": "lily",
+     "size": "wide",
+     "az": 20,
+     "height": "chest",
+     "pose_t": 1.0
+    },
+    {
+     "at": "w9",
+     "on": "lily",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "pose_t": 1.5
+    }
+   ]
+  },
+  {
+   "text": "Bored. Shloop! Down to her waist. And she kept going.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -1.5,
+     0,
+     -15
+    ],
+    "noob": [
+     3,
+     1,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "sink",
+     "at": "w1",
+     "to": 2.0,
+     "slam": true
+    },
+    {
+     "who": "noob",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "sink",
+     "at": "w7",
+     "to": 2.8,
+     "dur": 1.2
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "BORED",
+     "over": "lily",
+     "show": 0,
+     "hide": "w1+0.3",
+     "color": "#facc15"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "kick": "w1"
+    },
+    {
+     "at": "w2",
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w8",
+     "on": "lily",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I told her my best joke. She sank deeper.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -1.5,
+     0,
+     -30,
+     2.8
+    ],
+    "noob": [
+     2.5,
+     1,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "noob",
+     "do": "wave",
+     "at": "w2"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "sink",
+     "at": "w7",
+     "to": 3.2,
+     "slam": true
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w7",
+     "face": "neutral"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I made my funniest face. It looked exactly like my normal face.",
+   "set": "bedroom",
+   "place": {
+    "noob": [
+     2,
+     1,
+     15
+    ],
+    "lily": [
+     -3,
+     -1,
+     -30,
+     3.2
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w1",
+     "face": "derp"
+    },
+    {
+     "who": "noob",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w5",
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "close",
+     "height": "shoulder",
+     "az": 0
+    },
+    {
+     "at": "w5",
+     "on": "noob",
+     "size": "xclose",
+     "height": "shoulder",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "Dad tried his silly dance. Mom tried her silly voice. Nothing.",
+   "set": "bedroom",
+   "place": {
+    "dad": [
+     -3.5,
+     1,
+     -30
+    ],
+    "mom": [
+     3.5,
+     1,
+     30
+    ],
+    "lily": [
+     0,
+     -1.5,
+     0,
+     3.2
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "derp"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "dad",
+     "do": "loop",
+     "at": "w2",
+     "kind": "scrub",
+     "until": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w5",
+     "face": "talk"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": "w6"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "sink",
+     "at": "w10",
+     "to": 3.5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w10",
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Lily was down to her chin.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -0.5,
+     -1,
+     0,
+     3.5
+    ],
+    "noob": [
+     3.5,
+     1,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "sink",
+     "at": "w2",
+     "to": 4.0,
+     "dur": 0.8
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "I ran to grab her, tripped over my own feet, flew across the room and landed face first in a pizza.",
+   "set": "bedroom",
+   "place": {
+    "noob": [
+     -5,
+     3,
+     -90
+    ],
+    "lily": [
+     -0.5,
+     -3,
+     0,
+     4.0
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "run",
+     "at": "w1",
+     "to": [
+      -2,
+      3
+     ]
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "noob",
+     "do": "jump",
+     "at": "w9",
+     "dx": 4,
+     "height": 2.5
+    },
+    {
+     "who": "noob",
+     "do": "fall",
+     "at": "w16",
+     "face": "shock"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "props": [
+    {
+     "prop": "pizza_box",
+     "name": "pizza",
+     "pos": [
+      5,
+      3,
+      0.1
+     ],
+     "yaw": 0
+    }
+   ],
+   "not_shown": {
+    "flew": "the jump across the room is the flight"
+   },
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w5",
+     "on": "noob",
+     "size": "medium",
+     "az": 60,
+     "height": "chest"
+    },
+    {
+     "at": "w9",
+     "on": "noob",
+     "size": "wide",
+     "az": 35,
+     "height": "ground",
+     "follow": true
+    },
+    {
+     "at": "w15",
+     "on": [
+      "noob",
+      "prop:pizza"
+     ],
+     "size": "wide",
+     "az": 60,
+     "height": "ground",
+     "kick": "w16"
+    }
+   ]
+  },
+  {
+   "text": "Silence. Then Lily snorted. Then she giggled.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -0.5,
+     -1,
+     0,
+     4.0
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w3",
+     "face": "grin"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w6",
+     "face": "joy"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w3",
+     "on": "lily",
+     "size": "close",
+     "az": 20,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "xclose",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Then she laughed so hard she shot out of the floor like a rocket.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -0.5,
+     -1,
+     0,
+     4.0
+    ],
+    "noob": [
+     3.5,
+     1.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "lily",
+     "do": "pop",
+     "at": "w6"
+    },
+    {
+     "who": "lily",
+     "do": "jump",
+     "at": "w8",
+     "height": 4
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w6",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w6",
+     "on": "lily",
+     "size": "wide",
+     "az": 0,
+     "height": "ground"
+    },
+    {
+     "at": "w9",
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Mom laughed. Dad laughed.",
+   "set": "bedroom",
+   "place": {
+    "mom": [
+     -2.5,
+     1,
+     -20
+    ],
+    "dad": [
+     2.5,
+     1,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "hop",
+     "at": "w0"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "dad",
+     "do": "hop",
+     "at": "w2"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w2",
+     "on": "dad",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Even the mayor laughed his way back up.",
+   "set": "school_front",
+   "place": {
+    "mayor": [
+     0,
+     0.5,
+     0,
+     4.2
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "pop",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "mayor",
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "That's when I realized. I don't need to be funny. I just need to be a noob.",
+   "set": "driveway",
+   "place": {
+    "noob": [
+     -1,
+     0,
+     15
+    ],
+    "lily": [
+     3,
+     0,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w4",
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "hug",
+     "at": "w9",
+     "to": "noob"
+    },
+    {
+     "who": "noob",
+     "do": "hop",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    2,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w5",
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w9",
+     "on": [
+      "noob",
+      "lily"
+     ],
+     "size": "medium",
+     "az": 60,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Now the whole town calls me. Every time someone sinks, I fall on something.",
+   "set": "park",
+   "place": {
+    "noob": [
+     -9,
+     0,
+     -90
+    ],
+    "grandma": [
+     4,
+     0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "noob",
+     "do": "run",
+     "at": "w1",
+     "to": [
+      -3.5,
+      0
+     ]
+    },
+    {
+     "who": "grandma",
+     "do": "sink",
+     "at": "w9",
+     "to": 2.2,
+     "slam": true
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w9",
+     "face": "sad"
+    },
+    {
+     "who": "noob",
+     "do": "fall",
+     "at": "w11",
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w12",
+     "face": "joy"
+    },
+    {
+     "who": "grandma",
+     "do": "pop",
+     "at": "w13"
+    }
+   ],
+   "life": [
+    2,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": "grandma",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w10",
+     "on": "grandma",
+     "size": "wide",
+     "az": 0,
+     "height": "ground",
+     "kick": "w11"
+    },
+    {
+     "at": "w12",
+     "on": "grandma",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Best job ever.",
+   "set": "park",
+   "place": {
+    "noob": [
+     0,
+     0,
+     0
+    ],
+    "grandma": [
+     -4.8,
+     0,
+     -25
+    ],
+    "mayor": [
+     4.8,
+     0,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mayor",
+     "do": "wave",
+     "at": 0
+    },
+    {
+     "who": "noob",
+     "do": "hop",
+     "at": "w1"
+    }
+   ],
+   "life": [
+    4,
+    2
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "noob",
+      "grandma",
+      "mayor"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest"
+    }
+   ]
+  },
+  {
+   "text": "Today Lily asked me, want to play? Nah, I said. I'm kind of bored.",
+   "set": "bedroom",
+   "place": {
+    "lily": [
+     -2.5,
+     0.5,
+     -30
+    ],
+    "noob": [
+     2,
+     0.5,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "hold",
+     "at": "w0",
+     "item": "controller"
+    },
+    {
+     "who": "noob",
+     "do": "face",
+     "at": "w7",
+     "face": "blank"
+    },
+    {
+     "who": "noob",
+     "do": "look",
+     "at": "w8",
+     "turn": 20
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w12",
+     "face": "shock"
+    },
+    {
+     "who": "noob",
+     "do": "sink",
+     "at": "w13",
+     "to": 2.4,
+     "slam": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w7",
+     "on": "noob",
+     "size": "close",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w11",
+     "on": "lily",
+     "size": "medium",
+     "az": 0,
+     "height": "chest"
+    },
+    {
+     "at": "w12",
+     "on": "noob",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "kick": "w13"
+    }
+   ]
+  }
+ ]
+}

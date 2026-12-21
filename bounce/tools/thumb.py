@@ -37,6 +37,7 @@ OUT = os.path.join(B, "out", "thumbs")
 
 # name: avatar, pose, face, body yaw toward camera (deg, + = turns to its left), camera azimuth (deg)
 CHARS = {
+    "noob": dict(avatar="noob", face=None, pose="neutral", yaw=0),     # channel profile picture (own face)
     "smug": dict(avatar="red", face="smug",
                  pose={"arms.swing": (72, 80), "arms.twist": (62, 58), "head.tilt": -9, "head.nod": -6,
                        "torso.roll": -4}, yaw=-12),

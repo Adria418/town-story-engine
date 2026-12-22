@@ -1,0 +1,18 @@
+{
+  "name": "robot",
+  "role": "robot kid",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#B8C0CA",
+    "torso": "#B8C0CA",
+    "left_arm": "#B8C0CA",
+    "right_arm": "#B8C0CA",
+    "left_leg": "#B8C0CA",
+    "right_leg": "#B8C0CA"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

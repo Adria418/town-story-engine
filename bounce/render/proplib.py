@@ -655,7 +655,7 @@ def big_screen(k):
     v = [(-8, 0, 2), (8, 0, 2), (8, 0, 11), (-8, 0, 11)]
     me.from_pydata(v, [], [(0, 1, 2, 3)])
     me.uv_layers.new(name="UVMap")
-    for li, uv in zip(me.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+    for li, uv in zip(me.loops, ((1, 0), (0, 0), (0, 1), (1, 1))):
         me.uv_layers[0].data[li.index].uv = uv
     m = bpy.data.materials.new("screen_img")
     m.use_nodes = True

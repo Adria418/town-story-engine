@@ -664,7 +664,7 @@ def big_screen(k):
         nt.nodes.remove(n)
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 1.6
+    em.inputs["Strength"].default_value = 0.9
     tx = nt.nodes.new("ShaderNodeTexImage")
     here = os.path.dirname(os.path.abspath(__file__))
     tx.image = bpy.data.images.load(os.path.join(here, "..", "..", "assets", "textures", "mayor_screen.png"),

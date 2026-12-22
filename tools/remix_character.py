@@ -582,6 +582,34 @@ OUTFITS.update({
 })
 
 
+# ---------------------------------------------------------------- Mila: Milo's partner, the girl noob
+def mila_bow():
+    """A big red bow on top of a teal headband, two blocky brown pigtails with yellow ties (her propeller cap)."""
+    cols = ["#E8392B", "#B91C1C", "#14B8A6", "#7A4A24", "#F5CD30"]
+    m = HatMesh(len(cols))
+    m.box([0, .6, 0], [1.3, .12, .42], 2)                       # headband over the top
+    for sx in (1, -1):
+        m.box([sx * .63, .3, 0], [.1, .62, .42], 2)              # headband down the sides
+    for sx in (1, -1):                                           # the two big loops
+        m.box([sx * .36, .86, -.02], [.6, .42, .28], 0, rot_y=0, rot_x=0)
+        m.box([sx * .62, .86, -.02], [.14, .5, .3], 1)           # loop ends (darker)
+        m.box([sx * .22, .62, -.05], [.16, .36, .14], 0, rot_x=.3)   # ribbon tails hanging down
+    m.box([0, .86, -.02], [.24, .3, .32], 1)                      # the knot
+    for sx in (1, -1):                                           # pigtails
+        m.box([sx * .82, -.05, .18], [.32, .7, .34], 3)
+        m.box([sx * .78, .33, .18], [.36, .14, .38], 4)           # yellow hair tie
+    m.box([0, .38, .3], [1.25, .5, .7], 3)                        # hair at the back of the head
+    return m, cols
+
+
+OUTFITS.update({
+    "mila": dict(like="noob", role="Mila, Milo's best friend (the girl noob: big red bow, pink and teal)", height=1.0,
+                 skin="yellow", own_face=True,
+                 paint=lambda s: outfit("#EC4899", "#14B8A6", s, sleeves="none"),
+                 hat=mila_bow),
+})
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)
@@ -597,8 +625,9 @@ def build(name, spec):
     else:                                                    # keep the base character's own clothes
         base.save(os.path.join(dst, "body.png"))
         data["parts"]["Head"]["color"] = json.load(open(os.path.join(src, "avatar.json")))["parts"]["Head"]["color"]
-    shutil.copy(os.path.join(src, "face.png"), os.path.join(dst, "face.png"))
-    if os.path.isdir(os.path.join(src, "faces")):            # the noob's own expression set
+    if not spec.get("own_face"):                             # own_face: keeps faces made by tools/<name>_faces.py
+        shutil.copy(os.path.join(src, "face.png"), os.path.join(dst, "face.png"))
+    if not spec.get("own_face") and os.path.isdir(os.path.join(src, "faces")):            # the noob's own expression set
         shutil.copytree(os.path.join(src, "faces"), os.path.join(dst, "faces"), dirs_exist_ok=True)
     accs = []
     if not spec.get("bald") and (spec.get("keep_hair") or "hat" not in spec):

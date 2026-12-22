@@ -294,6 +294,225 @@ OUTFITS = {
 }
 
 
+# ---------------------------------------------------------------- batch 2
+def hat_pirate():
+    cols = ["#1A1A1A", "#FFFFFF", "#E8C547"]
+    m = HatMesh(len(cols))
+    m.cyl([0, .45, 0], .66, .32, 0, seg=32)                   # crown
+    m.box([0, .52, 0], [1.9, .1, 1.1], 0)                      # wide brim
+    m.box([0, .72, -.5], [1.7, .45, .1], 0, rot_x=-.2)         # front flap up
+    m.box([0, .76, -.57], [.24, .24, .04], 1)                  # white skull
+    m.box([0, .53, -.56], [1.72, .05, .04], 2)                 # gold trim
+    return m, cols
+
+
+def eyepatch():
+    cols = ["#111111"]
+    m = HatMesh(1)
+    m.box([.2, .08, -.62], [.3, .28, .05], 0)                  # the patch
+    m.box([0, .2, -.61], [1.25, .05, .03], 0, rot_x=0)         # strap
+    return m, cols
+
+
+def shades():
+    cols = ["#111111", "#E8C547"]
+    m = HatMesh(len(cols))
+    for x in (-.22, .22):
+        m.box([x, .08, -.62], [.34, .2, .05], 0)
+    m.box([0, .14, -.62], [.9, .05, .05], 1)
+    return m, cols
+
+
+def crown():
+    cols = ["#E8C547", "#E8392B", "#2F6FE4"]
+    m = HatMesh(len(cols))
+    m.cyl([0, .48, 0], .6, .22, 0, seg=24)
+    import math
+    for i in range(8):
+        a = 2 * math.pi * i / 8
+        m.box([.55 * math.sin(a), .8, -.55 * math.cos(a)], [.16, .26, .16], 0)
+    m.box([0, .59, -.6], [.16, .14, .05], 1)
+    m.box([.35, .59, -.48], [.12, .12, .05], 2)
+    m.box([-.35, .59, -.48], [.12, .12, .05], 2)
+    return m, cols
+
+
+def cowboy_hat():
+    cols = ["#8B5A2B", "#3B2A1A"]
+    m = HatMesh(len(cols))
+    m.cyl([0, .38, 0], 1.05, .07, 0, seg=32)                    # wide brim
+    m.cyl([0, .44, 0], .6, .45, 0, seg=32)                      # crown
+    m.cyl([0, .44, 0], .615, .1, 1, seg=32)                     # band
+    return m, cols
+
+
+def ninja_hood():
+    cols = ["#1A1A1A", "#C8231B"]
+    m = HatMesh(len(cols))
+    m.dome([0, .42, 0], .66, .6, seg=32, rings=8, panel=lambda a: 0)   # top of the hood
+    m.box([0, -.29, 0], [1.28, .5, 1.25], 0)                   # mask over mouth and chin
+    m.box([0, .5, 0], [1.3, .12, 1.27], 1)                      # red headband
+    m.box([.15, .5, .72], [.12, .4, .06], 1, rot_x=.4)           # band tails at the back
+    m.box([-.1, .48, .74], [.12, .4, .06], 1, rot_x=.6)
+    return m, cols
+
+
+def antennas():
+    cols = ["#7CE04A", "#F5CD30"]
+    m = HatMesh(len(cols))
+    for x in (-.3, .3):
+        m.box([x * 1.3, .78, 0], [.07, .5, .07], 0, rot_y=0)
+        m.dome([x * 1.6, 1.05, 0], .14, 1.0, seg=12, rings=4, panel=lambda a: 1)
+        m.dome([x * 1.6, 1.05, 0], .14, -1.0, seg=12, rings=4, panel=lambda a: 1)
+    return m, cols
+
+
+def cape(color):
+    def fn():
+        m = HatMesh(1)
+        m.box([0, -.25, .6], [1.9, 2.4, .06], 0, rot_x=.12)
+        m.box([0, .95, .45], [1.9, .12, .3], 0)
+        return m, [color]
+    return fn
+
+
+def pirate_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .3) & (pos[:, 1] > 1 - np.abs(pos[:, 0]) * 2 - .5), fill(n, "#E8392B"), col)
+        col = where((pos[:, 1] < -.55) & (pos[:, 1] > -.8), fill(n, "#3B2A1A"), col)              # belt
+        col = where(f & (pos[:, 1] < -.55) & (pos[:, 1] > -.8) & (np.abs(pos[:, 0]) < .15), fill(n, "#E8C547"), col)
+    elif "Arm" in part:
+        col = where(((pos[:, 1] * 4).astype(int) % 2 == 0), fill(n, "#FFFFFF"), fill(n, "#E8392B"))  # striped sleeves
+        col = where(pos[:, 1] < -.75, fill(n, SKIN["tan"]), col)
+    return col
+
+
+def zombie_extra(part, pos, nrm, col):
+    n = len(pos)
+    rag = np.sin(pos[:, 0] * 23 + pos[:, 2] * 17) * .12
+    if part == "Torso":
+        col = where(pos[:, 1] < -.7 + rag, fill(n, "#7FA36A"), col)                         # torn hem shows skin
+        col = where(FRONT(nrm) & (np.hypot(pos[:, 0] - .35, pos[:, 1] - .2) < .14), fill(n, "#7FA36A"), col)  # hole
+        col = where(FRONT(nrm) & (np.hypot(pos[:, 0] + .3, pos[:, 1] + .2) < .1), fill(n, "#5B3A29"), col)   # stain
+    elif "Arm" in part:
+        col = where(pos[:, 1] < .1 + rag, fill(n, "#7FA36A"), col)
+    else:
+        col = where(pos[:, 1] < -.35 + rag, fill(n, "#7FA36A"), col)                       # ripped shorts
+    return col
+
+
+def rich_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .3), fill(n, "#111111"), col)                 # black shirt
+        col = where(f & (np.abs(pos[:, 0]) < .3) & (np.abs(pos[:, 0]) > .22), fill(n, "#B8932F"), col)
+        chain = f & (np.abs(np.hypot(pos[:, 0], pos[:, 1] - 1.0) - .6) < .05) & (pos[:, 1] < .9)
+        col = where(chain, fill(n, "#FFD84D"), col)                                        # gold chain
+        col = where(f & (np.hypot(pos[:, 0], pos[:, 1] - .35) < .14), fill(n, "#FFD84D"), col)
+    return col
+
+
+def ninja_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        col = where((pos[:, 1] < -.5) & (pos[:, 1] > -.75), fill(n, "#C8231B"), col)       # red sash
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0] + pos[:, 1] * .5) < .06), fill(n, "#333333"), col)
+    elif "Leg" in part:
+        col = where(pos[:, 1] < -.5, fill(n, "#333333"), col)                              # wraps
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.5, fill(n, "#333333"), col)
+    return col
+
+
+def hero_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        x, y = pos[:, 0], pos[:, 1] - .2
+        disc = f & (np.hypot(x, y) < .45)
+        col = where(disc, fill(n, "#F5CD30"), col)
+        bolt = disc & (((np.abs(x + y * .35 - .02) < .09) & (y > 0)) | ((np.abs(x + y * .35 + .02) < .09) & (y <= 0))
+                       | (np.abs(y) < .05) & (np.abs(x) < .14))
+        col = where(bolt, fill(n, "#E8392B"), col)
+        col = where((pos[:, 1] < -.6) & (pos[:, 1] > -.8), fill(n, "#F5CD30"), col)        # belt
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.5, fill(n, "#E8392B"), col)                              # gloves
+    else:
+        col = where(pos[:, 1] < -.4, fill(n, "#E8392B"), col)                              # boots
+    return col
+
+
+def alien_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(np.abs(pos[:, 1] - .55) < .07, fill(n, "#7CE04A"), col)
+        col = where(f & (np.hypot(pos[:, 0], pos[:, 1] + .1) < .3), fill(n, "#7C3AED"), col)
+        col = where(f & (np.hypot(pos[:, 0], pos[:, 1] + .1) < .14), fill(n, "#C4B5FD"), col)
+    elif "Leg" in part:
+        col = where(np.abs(pos[:, 1] + .2) < .06, fill(n, "#7CE04A"), col)
+    return col
+
+
+def king_extra(part, pos, nrm, col):
+    n = len(pos)
+    spots = (np.sin(pos[:, 0] * 30) * np.sin(pos[:, 1] * 30 + pos[:, 2] * 30) > .85)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .35), fill(n, "#F2EFE6"), col)               # fur front
+        col = where(f & (np.abs(pos[:, 0]) < .35) & spots, fill(n, "#111111"), col)
+        col = where(pos[:, 1] > .75, fill(n, "#F2EFE6"), col)                              # fur collar
+        col = where((pos[:, 1] > .75) & spots, fill(n, "#111111"), col)
+        col = where(f & (np.abs(pos[:, 0]) < .35) & (np.abs(pos[:, 1] + .55) < .07), fill(n, "#E8C547"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.7, fill(n, "#F2EFE6"), col)                              # fur cuffs
+    return col
+
+
+def cowboy_extra(part, pos, nrm, col):
+    n = len(pos)
+    plaid = ((np.floor(pos[:, 0] * 4) + np.floor(pos[:, 1] * 4) + np.floor(pos[:, 2] * 4)) % 2 == 0)
+    if part == "Torso" or "Arm" in part:
+        col = where(plaid, fill(n, "#B3261E"), fill(n, "#E35D4F"))                         # red plaid
+    if part == "Torso":
+        f = FRONT(nrm)
+        vest = (~f) | (np.abs(pos[:, 0]) > .3)
+        col = where(vest, fill(n, "#8B5A2B"), col)                                         # brown vest
+        col = where(f & (np.abs(pos[:, 0] - .55) < .12) & (np.abs(pos[:, 1] - .35) < .12), fill(n, "#E8C547"), col)  # star
+        col = where((pos[:, 1] < -.6) & (pos[:, 1] > -.8), fill(n, "#3B2A1A"), col)
+        col = where(f & (pos[:, 1] < -.6) & (pos[:, 1] > -.8) & (np.abs(pos[:, 0]) < .15), fill(n, "#C9CED6"), col)
+    return col
+
+
+OUTFITS.update({
+    "pirate": dict(like="dad", role="pirate captain", height=1.15, skin="tan", keep_hair=True,
+                   paint=lambda s: outfit("#F2EFE6", "#2B2B2B", s, shoes="#3B2A1A", extra=pirate_extra),
+                   hat=hat_pirate, accs=[("Head", eyepatch)]),
+    "zombie": dict(like="ben", role="zombie kid (friendly)", height=1.0, skin="#7FA36A", keep_hair=True,
+                   paint=lambda s: outfit("#5B7FA3", "#5A4A3A", s, extra=zombie_extra)),
+    "richkid": dict(like="jax", role="rich kid in a gold suit", height=1.0, skin="fair", keep_hair=True,
+                    paint=lambda s: outfit("#D4A82F", "#D4A82F", s, shoes="#FFFFFF", extra=rich_extra),
+                    accs=[("Head", shades)]),
+    "ninja": dict(like="ben", role="ninja", height=1.05, skin="tan",
+                  paint=lambda s: outfit("#1A1A1A", "#1A1A1A", s, extra=ninja_extra), hat=ninja_hood),
+    "hero": dict(like="dad", role="superhero (lightning bolt)", height=1.15, skin="fair", keep_hair=True,
+                 paint=lambda s: outfit("#2F6FE4", "#2F6FE4", s, extra=hero_extra),
+                 accs=[("Torso", cape("#E8392B"))]),
+    "alien": dict(like="ben", role="friendly alien", height=1.0, skin="#7CE04A",
+                  paint=lambda s: outfit("#C9CED6", "#C9CED6", s, shoes="#7C3AED", extra=alien_extra),
+                  hat=antennas),
+    "king": dict(like="gary", role="the king", height=1.15, skin="light", keep_hair=True, grey_hair=True,
+                 paint=lambda s: outfit("#9B1B30", "#5A1424", s, shoes="#111111", extra=king_extra),
+                 hat=crown, accs=[("Torso", cape("#9B1B30"))]),
+    "cowboy": dict(like="dad", role="cowboy sheriff", height=1.15, skin="brown",
+                   paint=lambda s: outfit("#B3261E", "#3B5B8C", s, shoes="#5A3A1A", extra=cowboy_extra),
+                   hat=cowboy_hat),
+})
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)
@@ -317,10 +536,12 @@ def build(name, spec):
                 g[..., :3] = 150 + lum * .45            # silver-grey, keeps the strands' shading
                 Image.fromarray(g.clip(0, 255).astype(np.uint8)).save(os.path.join(dst, a["texture"]))
             accs.append(a)
-    if "hat" in spec:
-        m, cols = spec["hat"]()
-        swatches(cols).save(os.path.join(dst, "acc_hat.png"))
-        accs.append(dict(id=0, name=name + " hat", part="Head", texture="acc_hat.png", tint=[1.0, 1.0, 1.0],
+    extra = ([("Head", spec["hat"])] if "hat" in spec else []) + list(spec.get("accs", []))
+    for i, (part, fn) in enumerate(extra):
+        m, cols = fn()
+        tex = "acc_hat.png" if i == 0 else "acc_extra%d.png" % i
+        swatches(cols).save(os.path.join(dst, tex))
+        accs.append(dict(id=i, name="%s extra %d" % (name, i), part=part, texture=tex, tint=[1.0, 1.0, 1.0],
                          verts=m.v, normals=m.n, uvs=m.uv, faces=m.f))
     data["accessories"] = accs
     json.dump(data, open(os.path.join(dst, "avatar.json"), "w"))

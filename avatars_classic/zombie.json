@@ -1,0 +1,18 @@
+{
+  "name": "zombie",
+  "role": "zombie kid (friendly)",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#7FA36A",
+    "torso": "#7FA36A",
+    "left_arm": "#7FA36A",
+    "right_arm": "#7FA36A",
+    "left_leg": "#7FA36A",
+    "right_leg": "#7FA36A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

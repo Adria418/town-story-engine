@@ -1,0 +1,18 @@
+{
+  "name": "alien",
+  "role": "friendly alien",
+  "height": 1.0,
+  "body_colors": {
+    "head": "#7CE04A",
+    "torso": "#7CE04A",
+    "left_arm": "#7CE04A",
+    "right_arm": "#7CE04A",
+    "left_leg": "#7CE04A",
+    "right_leg": "#7CE04A"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

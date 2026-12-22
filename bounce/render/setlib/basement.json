@@ -1,0 +1,9 @@
+{
+  "use": "a secret basement / cellar: brick walls, pipes, a bare bulb, stairs down, crates (sneaking in, discovering secrets)",
+  "look": "hall_night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-9, -7, 9, 8],
+  "lanes": [],
+  "spots": []
+}

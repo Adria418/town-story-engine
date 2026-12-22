@@ -38,6 +38,7 @@ OUT = os.path.join(B, "out", "thumbs")
 # name: avatar, pose, face, body yaw toward camera (deg, + = turns to its left), camera azimuth (deg)
 CHARS = {
     "noob": dict(avatar="noob", face=None, pose="neutral", yaw=0),     # channel profile picture (own face)
+    "tophat_film": dict(avatar="tophat", face="happy", pose={"rarm.swing": 120, "rarm.raise": -10}, yaw=0),  # the grey town: old film
     "mayor_screen": dict(avatar="mayor", face="smug", pose={"rarm.swing": 120, "rarm.raise": -10}, yaw=0),  # the blink: the mayor on screen
     "smug": dict(avatar="red", face="smug",
                  pose={"arms.swing": (72, 80), "arms.twist": (62, 58), "head.tilt": -9, "head.nod": -6,

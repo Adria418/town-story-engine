@@ -596,11 +596,26 @@ def shake(t0, dur=0.3, amp=0.25, freq=22.0, roll=1.5):
 
 # ------------------------------------------------------------------ scene + bake
 
+def _key_interp(keys, t):
+    """[(t0, value, dur)] -> value at t (linear ramps of dur seconds)."""
+    g = 0.0
+    for (t0, val, dur) in sorted(keys):
+        if t >= t0 + dur:
+            g = val
+        elif t > t0:
+            g = g + (val - g) * (t - t0) / max(1e-6, dur)
+            break
+        else:
+            break
+    return g
+
+
 class Scene:
     def __init__(self, name="scene", duration=4.0, set_name="baseplate"):
         self.name = name
         self.duration = duration
         self.set = set_name
+        self.world_grey = None   # [(t, 0..1, dur)]: set/props/extras desaturated (plan_story "world_grey")
         self.look = None     # optional look preset override for the renderer ("day" | "night" | "interior")
         self.actors = []
         self.cam = Camera()
@@ -687,6 +702,8 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["fade"] = round(g, 4)
+                if getattr(a, "grey_keys", None):                     # colour drained 0..1 (plan_story grey)
+                    fr["actors"][a.name]["grey"] = round(_key_interp(a.grey_keys, t), 4)
                 if getattr(a, "stone_keys", None):                    # statue 0..1 (plan_story stone/unstone)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.stone_keys):
@@ -700,9 +717,13 @@ class Scene:
                     fr["actors"][a.name]["stone"] = round(g, 4)
                     if getattr(a, "moss", False):
                         fr["actors"][a.name]["moss"] = 1
+            if self.world_grey:
+                fr["world_grey"] = round(_key_interp(self.world_grey, t), 4)
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}
+        if self.world_grey:
+            extra["extras"] = [a.name for a in self.actors if getattr(a, "extra", False)]
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),

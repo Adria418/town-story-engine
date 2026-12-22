@@ -1,0 +1,9 @@
+{
+  "use": "the mayor's office: big window over the town, wooden desk with MAYOR nameplate, flags, bookshelves (watching the town, plotting)",
+  "look": "room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-9, -7, 9, 8],
+  "lanes": [],
+  "spots": []
+}

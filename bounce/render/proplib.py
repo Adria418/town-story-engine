@@ -645,37 +645,106 @@ def water_fountain(k):
     k.cyl(0.08, 0.2, (0.45, -0.2, 3.92), "#38bdf8", r2=0.03, sides=10, bevel=0.0)
 
 
-def big_screen(k):
-    """Cinema screen (16 x 9 studs) showing assets/textures/mayor_screen.png, on two legs, glowing."""
+def _image_plane(k, tex, x0, x1, z0, z1, y=0.0, strength=0.9, name="screen_img"):
+    """A glowing picture (assets/textures/<tex>) facing +y, the right way round from the front."""
     import os
-    k.box((16.8, 0.5, 9.8), (0, -0.3, 6.4), "#111827", rough=0.6, bevel=0.1)
-    for x in (-6.0, 6.0):
-        k.box((0.6, 0.6, 1.6), (x, -0.3, 0.8), "#1f2937", bevel=0.05)
-    me = bpy.data.meshes.new("screen_img")
-    v = [(-8, 0, 2), (8, 0, 2), (8, 0, 11), (-8, 0, 11)]
-    me.from_pydata(v, [], [(0, 1, 2, 3)])
+    me = bpy.data.meshes.new(name)
+    me.from_pydata([(x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1)], [], [(0, 1, 2, 3)])
     me.uv_layers.new(name="UVMap")
     for li, uv in zip(me.loops, ((1, 0), (0, 0), (0, 1), (1, 1))):
         me.uv_layers[0].data[li.index].uv = uv
-    m = bpy.data.materials.new("screen_img")
+    m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
     for n in list(nt.nodes):
         nt.nodes.remove(n)
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     em = nt.nodes.new("ShaderNodeEmission")
-    em.inputs["Strength"].default_value = 0.9
+    em.inputs["Strength"].default_value = strength
     tx = nt.nodes.new("ShaderNodeTexImage")
     here = os.path.dirname(os.path.abspath(__file__))
-    tx.image = bpy.data.images.load(os.path.join(here, "..", "..", "assets", "textures", "mayor_screen.png"),
-                                    check_existing=True)
+    tx.image = bpy.data.images.load(os.path.join(here, "..", "..", "assets", "textures", tex), check_existing=True)
     nt.links.new(tx.outputs["Color"], em.inputs["Color"])
     nt.links.new(em.outputs[0], out.inputs[0])
     me.materials.append(m)
-    ob = bpy.data.objects.new("screen_img", me)
+    ob = bpy.data.objects.new(name, me)
     bpy.context.scene.collection.objects.link(ob)
     ob.parent = k.root
-    ob.location = (0, 0.0, 0)
+
+
+def big_screen(k):
+    """Cinema screen (16 x 9 studs) showing assets/textures/mayor_screen.png, on two legs, glowing."""
+    k.box((16.8, 0.5, 9.8), (0, -0.3, 6.4), "#111827", rough=0.6, bevel=0.1)
+    for x in (-6.0, 6.0):
+        k.box((0.6, 0.6, 1.6), (x, -0.3, 0.8), "#1f2937", bevel=0.05)
+    _image_plane(k, "mayor_screen.png", -8, 8, 2, 11)
+
+
+def old_film(k):
+    """Pull-down projector screen on a tripod (8 x 4.5) showing the old film: assets/textures/old_film.png."""
+    k.box((8.5, 0.25, 5.0), (0, -0.15, 5.0), "#e5e7eb", rough=0.7, bevel=0.05)
+    k.cyl(0.18, 9.0, (0, -0.2, 7.65), "#374151", rot=(0, 90, 0), sides=10, bevel=0.0)       # roller case
+    k.cyl(0.08, 7.6, (0, -0.3, 3.8), "#4b5563", sides=8, bevel=0.0)                        # pole
+    for a in (0, 120, 240):
+        k.box((0.12, 2.4, 0.12), (0.9 * math.sin(math.radians(a)), -0.3 - 0.9 * math.cos(math.radians(a)), 0.45),
+              "#4b5563", rot=(25, 0, a), bevel=0.0)
+    _image_plane(k, "old_film.png", -4.0, 4.0, 2.75, 7.25, y=0.0, strength=1.0, name="film_img")
+
+
+def jar_dust(k):
+    """A glass jar full of grey dust, cork lid and a paper label."""
+    k.cyl(0.42, 1.0, (0, 0, 0.5), "#9ca3af", sides=16, rough=0.9, bevel=0.03)            # the dust
+    k.cyl(0.46, 0.25, (0, 0, 1.12), "#d1d5db", sides=16, rough=0.1, bevel=0.03)          # glass shoulder
+    k.cyl(0.34, 0.22, (0, 0, 1.33), "#92400e", sides=14, rough=0.8, bevel=0.03)          # cork
+    k.box((0.5, 0.04, 0.32), (0, -0.44, 0.55), "#fef3c7", bevel=0.0)                     # label
+
+
+def jar_shelf(k):
+    """Wooden shelf unit (7 wide, 7 tall) packed with jars of grey dust."""
+    wood, dark = "#6b4423", "#4a2e17"
+    for x in (-3.4, 3.4):
+        k.box((0.25, 1.3, 7.0), (x, 0, 3.5), dark, bevel=0.03)
+    k.box((7.0, 0.15, 7.0), (0, 0.6, 3.5), dark, bevel=0.0)
+    rng = __import__("random").Random(5)
+    for z in (0.15, 2.45, 4.75):
+        k.box((6.8, 1.3, 0.22), (0, 0, z), wood, bevel=0.03)
+        for i in range(6):
+            x = -2.75 + i * 1.1
+            g = rng.choice(("#9ca3af", "#6b7280", "#a8a29e", "#78716c"))
+            h = rng.uniform(0.9, 1.4)
+            k.cyl(0.4, h, (x, -0.05, z + 0.11 + h / 2), g, sides=14, rough=0.9, bevel=0.03)
+            k.cyl(0.43, 0.2, (x, -0.05, z + 0.11 + h + 0.1), "#d1d5db", sides=14, rough=0.1, bevel=0.02)
+            k.cyl(0.3, 0.2, (x, -0.05, z + 0.11 + h + 0.3), "#92400e", sides=12, rough=0.8, bevel=0.02)
+            k.box((0.45, 0.04, 0.3), (x, -0.46, z + 0.11 + h * 0.45), "#fef3c7", bevel=0.0)
+
+
+def film_reels(k):
+    """Old metal film reels: a stack of three and one standing up, with a loose strip of film."""
+    for i in range(3):
+        z = 0.12 + i * 0.26
+        k.cyl(1.0, 0.22, (0, 0, z), "#9ca3af", sides=24, rough=0.3, bevel=0.03)
+        k.cyl(0.62, 0.24, (0, 0, z), "#3f3f46", sides=24, rough=0.6, bevel=0.0)          # wound film
+        k.cyl(0.18, 0.26, (0, 0, z), "#d4d4d8", sides=10, bevel=0.0)
+    k.cyl(1.0, 0.22, (1.9, 0.3, 1.0), "#a1a1aa", rot=(90, 0, 0), sides=24, rough=0.3, bevel=0.03)
+    k.cyl(0.6, 0.24, (1.9, 0.3, 1.0), "#27272a", rot=(90, 0, 0), sides=24, rough=0.6, bevel=0.0)
+    for j in range(5):
+        k.box((0.45, 0.02 + 0.01 * j, 0.34), (1.0 + 0.48 * j, -0.9 - 0.12 * j, 0.03), "#1c1917", rot=(0, 0, 8 * j),
+              bevel=0.0)
+
+
+def drawings(k):
+    """100 crayon drawings pinned on a big board (10 x 10), every one a different colour."""
+    import colorsys
+    k.box((10.6, 0.3, 7.2), (0, 0.2, 4.6), "#b45309", rough=0.8, bevel=0.06)             # cork board
+    for x in (-4.5, 4.5):
+        k.box((0.35, 0.35, 1.2), (x, 0.2, 0.6), "#78350f", bevel=0.04)
+    for r in range(10):
+        for c in range(10):
+            i = r * 10 + c
+            col = "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hsv_to_rgb(i / 100.0, 0.85, 0.95))
+            x, z = -4.5 + c * 1.0, 7.8 - r * 0.66
+            k.box((0.88, 0.04, 0.56), (x, 0.0, z), "#ffffff", rough=0.9, bevel=0.0)
+            k.box((0.5, 0.03, 0.3), (x - 0.08 * ((i % 3) - 1), -0.03, z), col, rough=0.8, bevel=0.0)
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
@@ -683,7 +752,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings").split()}
 
 
 def build(name, parent=None):

@@ -518,6 +518,88 @@ for aname, rig in rigs.items():
         _fade_kit(aname, rig)
 
 
+# colour drained (baked "grey" per actor, "world_grey" per frame; plan_story grey/color, world_grey): a Hue/Saturation
+# node in front of every Base Color; saturation = 1 - grey. The world kit covers the set, props, extras and the sky.
+GREY, WORLD_GREY = {}, []
+
+
+def _desat_material(nt):
+    got = []
+    for b in [n for n in nt.nodes if n.type in ("BSDF_PRINCIPLED", "EMISSION", "BACKGROUND", "BSDF_DIFFUSE")]:
+        sock = b.inputs.get("Base Color") or b.inputs.get("Color")
+        if sock is None:
+            continue
+        hs = nt.nodes.new("ShaderNodeHueSaturation")
+        if sock.is_linked:
+            nt.links.new(sock.links[0].from_socket, hs.inputs["Color"])
+        else:
+            hs.inputs["Color"].default_value = tuple(sock.default_value)
+        nt.links.new(hs.outputs[0], sock)
+        got.append(hs.inputs["Saturation"])
+    return got
+
+
+def _grey_kit(aname, rig):
+    cache, ins = {}, []
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None or not m.use_nodes:
+                continue
+            if m.name not in cache:
+                mc = m if slot.link == "OBJECT" else m.copy()
+                cache[m.name] = (mc, _desat_material(mc.node_tree))
+            mc, got = cache[m.name]
+            slot.link = "OBJECT"
+            slot.material = mc
+            ins.extend(x for x in got if x not in ins)
+    GREY[aname] = ins
+
+
+for aname, rig in rigs.items():
+    if any("grey" in fr["actors"].get(aname, {}) for fr in frames):
+        _grey_kit(aname, rig)
+
+if any(fr.get("world_grey", 0) > 0 for fr in frames):
+    _extras = set(data.get("extras", []))
+    _cast_objs = set()
+    for _n, _r in rigs.items():
+        if _n not in _extras:
+            _cast_objs.update(o.name for o in _r["collection"].objects)
+    for _n in list(HELD):
+        for _objs, _t0, _t1 in HELD[_n]:
+            _cast_objs.update(o.name for o in _objs)
+    _done = set()
+    _keep = tuple(data.get("keep_color", ["prop_drawings", "film_img"]))   # props that never lose their colour
+
+    def _kept(o):
+        while o is not None:
+            if o.name.startswith(_keep):
+                return True
+            o = o.parent
+        return False
+    for ob in bpy.data.objects:
+        if ob.type in ("MESH", "CURVE", "FONT") and _kept(ob):
+            _cast_objs.add(ob.name)
+            for slot in ob.material_slots:
+                if slot.material is not None:
+                    mk = slot.material.copy()
+                    slot.link = "OBJECT"
+                    slot.material = mk
+    for ob in bpy.data.objects:
+        if ob.name in _cast_objs or ob.type not in ("MESH", "CURVE", "FONT"):
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None or not m.use_nodes or m.name in _done:
+                continue
+            _done.add(m.name)
+            WORLD_GREY.extend(_desat_material(m.node_tree))
+    if scene.world and scene.world.use_nodes:
+        WORLD_GREY.extend(_desat_material(scene.world.node_tree))
+
 # face swaps: one image node per head material, swapped by a frame handler
 face_nodes = {}
 for name, rig in rigs.items():
@@ -721,6 +803,9 @@ def _apply_frame(scn, *_):
         if name in FADE:
             for sock in FADE[name]:
                 sock.default_value = 1.0 - st.get("fade", 0.0)
+        if name in GREY:
+            for sock in GREY[name]:
+                sock.default_value = 1.0 - st.get("grey", 0.0)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03
@@ -729,6 +814,9 @@ def _apply_frame(scn, *_):
         if name in face_nodes:
             node, orig = face_nodes[name]
             node.image = (face_image(fn, data["actors"].get(name)) if fn else None) or orig   # None = the avatar's own face
+    if WORLD_GREY:
+        for sock in WORLD_GREY:
+            sock.default_value = 1.0 - fr.get("world_grey", 0.0)
     bsets.update_effects(scn.frame_current, data, fr)
     bsets.update_cutaways(fr["cam"]["pos"], fr["cam"].get("target"))
     bsets.apply_shot_hides(fr.get("cut", 0), (scn.frame_current - 1) / data["fps"])   # per shot, never mid-shot

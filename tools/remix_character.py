@@ -513,6 +513,41 @@ OUTFITS.update({
 })
 
 
+# ---------------------------------------------------------------- the grey town
+def scarf():
+    m = HatMesh(2)
+    m.box([0, .98, 0], [2.15, .36, 1.18], 0)                    # wrapped round the neck
+    m.box([.45, .35, -.57], [.42, 1.05, .1], 0, rot_x=-.05)      # the hanging end
+    m.box([.45, -.15, -.6], [.42, .08, .1], 1)                   # fringe
+    return m, ["#FACC15", "#EAB308"]
+
+
+def pacifier():
+    m = HatMesh(1)
+    m.box([0, -.2, -.63], [.44, .26, .06], 0)                   # shield
+    m.box([0, -.2, -.69], [.12, .12, .08], 0)                   # knob
+    m.box([0, -.2, -.76], [.3, .3, .05], 0)                      # ring
+    return m, ["#3B82F6"]
+
+
+def top_hat_red():
+    m = HatMesh(2)
+    m.cyl([0, .42, 0], .9, .07, 0, seg=32)                      # brim
+    m.cyl([0, .45, 0], .52, .85, 0, seg=32)                     # tall crown
+    m.cyl([0, .5, 0], .535, .16, 1, seg=32)                     # black band
+    return m, ["#DC2626", "#111111"]
+
+
+OUTFITS.update({
+    "mom_scarf": dict(like="mom", role="mom with a yellow scarf (the grey town)", height=1.15, skin="light",
+                      keep_hair=True, accs=[("Torso", scarf)]),
+    "baby_paci": dict(like="baby", role="little brother with a blue pacifier", height=.8, skin="fair",
+                      accs=[("Head", pacifier)]),
+    "tophat": dict(like="ben", role="the boy in the red top hat (50 years ago)", height=1.0, skin="light",
+                   hat=top_hat_red),
+})
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)
@@ -523,7 +558,11 @@ def build(name, spec):
     skin = SKIN.get(spec["skin"], spec["skin"])
     data["parts"]["Head"]["color"] = list(rgb(skin) / 255)
     base = Image.open(os.path.join(src, "body.png"))
-    paint_body(data, spec["paint"](skin), base).save(os.path.join(dst, "body.png"))
+    if spec.get("paint"):
+        paint_body(data, spec["paint"](skin), base).save(os.path.join(dst, "body.png"))
+    else:                                                    # keep the base character's own clothes
+        base.save(os.path.join(dst, "body.png"))
+        data["parts"]["Head"]["color"] = json.load(open(os.path.join(src, "avatar.json")))["parts"]["Head"]["color"]
     shutil.copy(os.path.join(src, "face.png"), os.path.join(dst, "face.png"))
     accs = []
     if not spec.get("bald") and (spec.get("keep_hair") or "hat" not in spec):

@@ -1116,6 +1116,297 @@ TEENS = ["jock", "nerd", "gamer", "skater", "cheer", "goth", "bully", "newkid", 
          "influencer", "bandkid", "scientist", "dj", "prankster", "bookworm", "monitor", "punk"]
 
 
+# ---------------------------------------------------------------- medieval (the shadow story)
+def hood(c, c2):
+    """A deep blocky hood: top, sides and back, with a peak that shades the forehead."""
+    def fn():
+        m = HatMesh(2)
+        m.box([0, .7, .02], [1.5, .16, 1.46], 0)
+        for x in (-.74, .74):
+            m.box([x, .12, .02], [.14, 1.3, 1.46], 0)
+        m.box([0, .12, .74], [1.5, 1.3, .14], 0)
+        m.box([0, .66, -.7], [1.5, .22, .14], 1)                     # peak over the forehead
+        m.box([0, -.62, .3], [1.6, .14, 1.0], 0)                     # drape on the shoulders
+        return m, [c, c2]
+    return fn
+
+
+def cloak(c):
+    def fn():
+        m = HatMesh(1)
+        m.box([0, -.55, .62], [2.1, 3.0, .08], 0, rot_x=.1)          # long, to the knees
+        for i, x in enumerate((-.85, -.45, -.05, .35, .75)):          # torn hem
+            m.box([x, -2.12 - (i % 2) * .12, .78], [.3, .3, .08], 0, rot_x=.1)
+        m.box([0, .95, .45], [2.1, .14, .3], 0)
+        return m, [c]
+    return fn
+
+
+def belt_candle():
+    m = HatMesh(3)
+    m.box([.7, -.65, -.62], [.14, .45, .14], 0)                       # unlit candle on his belt
+    m.box([.7, -.38, -.62], [.03, .1, .03], 2)                        # wick
+    m.box([.42, -.75, -.6], [.24, .16, .1], 1)                        # matchbox
+    return m, ["#F5F0E1", "#B91C1C", "#111111"]
+
+
+def judge_cap():
+    m = HatMesh(2)
+    m.cyl([0, .5, 0], .66, .26, 0, seg=28)
+    m.box([0, .82, 0], [1.4, .1, 1.4], 0)                             # square top board
+    m.box([.55, .62, -.55], [.05, .35, .05], 1)                       # tassel
+    return m, ["#1F1B24", "#E8C547"]
+
+
+def chain_of_office():
+    m = HatMesh(1)
+    for i in range(9):
+        a = -1.1 + i * .275
+        import math
+        m.box([math.sin(a) * .62, .86 - (1 - math.cos(a)) * 1.1, -.53], [.14, .14, .06], 0)
+    m.box([0, .1, -.56], [.34, .34, .06], 0)
+    return m, ["#E8C547"]
+
+
+def baker_cap():
+    m = HatMesh(2)
+    m.cyl([0, .42, 0], .66, .2, 1, seg=28)
+    m.dome([.12, .62, .05], .72, .55, seg=24, rings=6, panel=lambda a: 0)    # floppy cloth cap
+    return m, ["#F8F5EE", "#E7E1D3"]
+
+
+def straw_hat():
+    m = HatMesh(2)
+    m.cyl([0, .44, 0], 1.15, .06, 0, seg=32)
+    m.cyl([0, .46, 0], .62, .42, 0, seg=24)
+    m.cyl([0, .5, 0], .63, .1, 1, seg=24)
+    return m, ["#E6C766", "#8B5A2B"]
+
+
+def veil_circlet():
+    m = HatMesh(2)
+    m.cyl([0, .5, 0], .665, .08, 1, seg=32)                           # gold circlet
+    m.box([0, .1, .72], [1.3, 1.5, .08], 0)                          # veil down the back
+    m.box([0, .64, .05], [1.35, .1, 1.3], 0)
+    return m, ["#FDF2F8", "#E8C547"]
+
+
+def kettle_helm():
+    m = HatMesh(2)
+    m.dome([0, .32, 0], .7, .7, seg=28, rings=7, panel=lambda a: 0)
+    m.cyl([0, .3, 0], 1.0, .07, 1, seg=28)                            # wide iron brim
+    return m, ["#9CA3AF", "#6B7280"]
+
+
+def headscarf(c):
+    def fn():
+        m = HatMesh(1)
+        m.dome([0, .25, .03], .7, .62, seg=28, rings=6, panel=lambda a: 0)
+        m.box([0, -.5, -.42], [.3, .3, .08], 0)                      # knot under the chin
+        return m, [c]
+    return fn
+
+
+def shawl(c):
+    def fn():
+        m = HatMesh(1)
+        m.box([0, .92, 0], [2.15, .24, 1.15], 0)
+        m.box([0, .5, .57], [2.1, .9, .08], 0)
+        m.box([0, .58, -.57], [1.1, .7, .08], 0, rot_x=-.05)
+        return m, [c]
+    return fn
+
+
+def satchel():
+    m = HatMesh(2)
+    m.box([-.75, -.7, -.3], [.55, .5, .4], 0)                         # bag at the hip
+    m.box([-.75, -.5, -.5], [.56, .2, .06], 1)                        # flap
+    for t in range(10):                                               # strap across the chest and back
+        y = .9 - t * .17
+        x = .8 - t * .16
+        m.box([x, y, -.53], [.22, .2, .05], 1)
+        m.box([x, y, .53], [.22, .2, .05], 1)
+    return m, ["#8B5A2B", "#5A3A1A"]
+
+
+def chin_strap():
+    m = HatMesh(1)
+    for x in (-.63, .63):
+        m.box([x, -.02, -.12], [.05, .9, .1], 0)
+    m.box([0, -.48, -.12], [1.31, .06, .1], 0)
+    m.box([.45, .55, -.52], [.24, .2, .06], 0)                        # patch sewn on the cap
+    return m, ["#6B4226"]
+
+
+def stranger_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(np.abs(pos[:, 1] + .7) < .12, fill(n, "#1A1410"), col)            # belt
+        for xx in (-.6, -.25, .15):
+            col = where(f & (np.abs(pos[:, 0] - xx) < .12) & (np.abs(pos[:, 1] + .85) < .13), fill(n, "#4A3420"), col)  # pouches
+        stud = (((pos[:, 0] + 3) * 5 % 1) < .22) & (((pos[:, 1] + 3) * 5 % 1) < .22) & (pos[:, 1] > -.5)
+        col = where(stud, fill(n, "#9CA3AF"), col)
+    elif "Arm" in part:
+        band = ((pos[:, 1] + pos[:, 0] * .4 + pos[:, 2] * .4 + 3) * 5 % 1) < .25
+        col = where(pos[:, 1] < .3, where(band, fill(n, "#6B6B6B"), fill(n, "#8A8578")), col)   # bandages
+        col = where(pos[:, 1] < -.8, fill(n, "#9CA3AF"), col)
+    elif "Leg" in part:
+        col = where(pos[:, 1] < -.05, fill(n, "#111111"), col)                         # tall boots
+        col = where(np.abs(pos[:, 1] + .3) < .05, fill(n, "#9CA3AF"), col)             # buckle strap
+    return col
+
+
+def judge_extra(part, pos, nrm, col):
+    n = len(pos)
+    soot = np.sin(pos[:, 0] * 17 + pos[:, 1] * 9) * np.sin(pos[:, 1] * 13 - pos[:, 2] * 7) > .7
+    col = where(soot, fill(n, "#141116"), col)
+    if part == "Torso":
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .06), fill(n, "#7F1D1D"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.7, fill(n, "#7F1D1D"), col)                           # red cuffs
+    elif "Leg" in part:
+        col = where(pos[:, 1] < -.82, fill(n, "#111111"), col)
+    return col
+
+
+def apron(c, top=.35):
+    def ex(part, pos, nrm, col):
+        n = len(pos)
+        if part == "Torso":
+            col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .65) & (pos[:, 1] < top), fill(n, c), col)
+            col = where(np.abs(pos[:, 1] + .3) < .06, fill(n, c), col)                 # apron ties
+            col = where(FRONT(nrm) & (np.abs(np.abs(pos[:, 0]) - .5) < .07) & (pos[:, 1] > top), fill(n, c), col)
+        elif "Leg" in part:
+            col = where(FRONT(nrm) & (pos[:, 1] > -.2), fill(n, c), col)
+        return col
+    return ex
+
+
+def baker_extra(part, pos, nrm, col):
+    col = apron("#F8F5EE")(part, pos, nrm, col)
+    n = len(pos)
+    flour = np.sin(pos[:, 0] * 21 + pos[:, 1] * 15 + pos[:, 2] * 3) * np.sin(pos[:, 1] * 19) > .8
+    if "Arm" in part:
+        col = where(flour | (pos[:, 1] < -.6), fill(n, "#F3EEE2"), col)
+    return col
+
+
+def farmer_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        col = where(np.abs(pos[:, 1] + .55) < .07, fill(n, "#C8A86B"), col)            # rope belt
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .05) & (pos[:, 1] > .5), fill(n, "#C8A86B"), col)
+    elif "Leg" in part:
+        col = where(FRONT(nrm) & (np.hypot(pos[:, 0], pos[:, 1] - .05) < .2), fill(n, "#6B4F2A"), col)   # knee patch
+        col = where(pos[:, 1] < -.75, fill(n, "#4A3420"), col)
+    return col
+
+
+def smith_extra(part, pos, nrm, col):
+    col = apron("#5A3A1A", top=.75)(part, pos, nrm, col)
+    n = len(pos)
+    soot = np.sin(pos[:, 0] * 15 + pos[:, 1] * 11) * np.sin(pos[:, 1] * 17 + pos[:, 2] * 5) > .88
+    if part == "Torso":
+        col = where(soot, fill(n, "#2A2A2A"), col)
+    if "Arm" in part:
+        col = where(pos[:, 1] < -.55, fill(n, "#3B2A1A"), col)                         # thick gloves
+    return col
+
+
+def lady_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < (pos[:, 1] + 1) * .25) & (pos[:, 1] > -.2), fill(n, "#FDE68A"), col)   # laced bodice
+        lace = f & (np.abs(pos[:, 0]) < .03 + 0 * pos[:, 1]) & (pos[:, 1] > -.2)
+        col = where(lace, fill(n, "#7C2D12"), col)
+        col = where(np.abs(pos[:, 1] + .62) < .07, fill(n, "#E8C547"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.55, fill(n, "#FDF2F8"), col)                          # lace cuffs
+    elif "Leg" in part:
+        col = where(np.abs(pos[:, 1] + .7) < .06, fill(n, "#E8C547"), col)             # trim at the hem
+    return col
+
+
+def guard_extra(part, pos, nrm, col):
+    n = len(pos)
+    mail = (((pos[:, 0] + pos[:, 2] + 3) * 8 % 1) < .5) ^ (((pos[:, 1] + 3) * 8 % 1) < .5)
+    if part == "Torso":
+        tab = (np.abs(pos[:, 0]) < .62)
+        col = where(mail, fill(n, "#9CA3AF"), fill(n, "#6B7280"))
+        col = where(tab & (FRONT(nrm) | BACK(nrm)), fill(n, "#B91C1C"), col)               # red tabard
+        cross = (FRONT(nrm) | BACK(nrm)) & ((np.abs(pos[:, 0]) < .1) | (np.abs(pos[:, 1] - .25) < .1)) & tab
+        col = where(cross, fill(n, "#FACC15"), col)
+        col = where(np.abs(pos[:, 1] + .72) < .08, fill(n, "#3B2A1A"), col)
+    elif "Arm" in part:
+        col = where(mail, fill(n, "#9CA3AF"), fill(n, "#6B7280"))
+        col = where(pos[:, 1] < -.65, fill(n, "#3B2A1A"), col)
+    elif "Leg" in part:
+        col = where(pos[:, 1] < -.2, fill(n, "#3B2A1A"), col)
+    return col
+
+
+def oldwoman_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .55) & (pos[:, 1] < .1), fill(n, "#D6CBB5"), col)   # apron
+    elif "Leg" in part:
+        col = where(FRONT(nrm) & (pos[:, 1] > -.6), fill(n, "#D6CBB5"), col)
+        col = where(pos[:, 1] < -.85, fill(n, "#2A1F17"), col)
+    return col
+
+
+def milo_tunic(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        col = where(np.abs(pos[:, 1] + .62) < .08, fill(n, "#C8A86B"), col)            # rope belt
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0] + .2) < .04) & (pos[:, 1] > -.5), fill(n, "#C8A86B"), col)  # rope end
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .2) & (pos[:, 1] > .7), fill(n, "#B91C1C"), col)       # neck laces
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .03) & (pos[:, 1] > .4), fill(n, "#7F1D1D"), col)
+        col = where(pos[:, 1] < -.82, fill(n, "#C81E1E"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] > .15, fill(n, "#E8392B"), fill(n, SKIN["yellow"]))     # rolled-up sleeves
+        col = where(np.abs(pos[:, 1] - .2) < .08, fill(n, "#B91C1C"), col)
+        col = where((pos[:, 1] > .3) & (pos[:, 1] < .62) & BACK(nrm), fill(n, "#8B5A2B"), col)   # elbow patch
+    elif "Leg" in part:
+        col = where(pos[:, 1] < -.35, fill(n, "#6B4226"), col)                         # short leather boots
+        col = where(np.abs(pos[:, 1] + .38) < .05, fill(n, "#3B2A1A"), col)
+    return col
+
+
+OUTFITS.update({
+    "stranger": dict(like="dad", role="the Stranger (shadow story): hooded, scarred, glowing eyes, ragged cloak", height=1.42,
+                     skin="#9CA3AF", own_face=True,
+                     paint=lambda s: outfit("#3A3A40", "#4A3420", s, extra=stranger_extra),
+                     hat=hood("#16161A", "#0C0C0F"), accs=[("Torso", cloak("#16161A")), ("Torso", belt_candle)]),
+    "judge": dict(like="gary", role="the Judge / magistrate (soot-stained robe, gold chain)", height=1.18, skin="light",
+                  keep_hair=True, grey_hair=True,
+                  paint=lambda s: outfit("#2B2530", "#2B2530", s, extra=judge_extra),
+                  hat=judge_cap, accs=[("Torso", chain_of_office)]),
+    "baker": dict(like="dad", role="medieval baker (apron, flour)", height=1.15, skin="fair",
+                  paint=lambda s: outfit("#B5835A", "#6B4F2A", s, sleeves="short", shoes="#3B2A1A", extra=baker_extra),
+                  hat=baker_cap),
+    "farmer": dict(like="ben", role="medieval farmer (straw hat, green tunic)", height=1.12, skin="tan",
+                   paint=lambda s: outfit("#4D7C0F", "#8B6B3E", s, sleeves="short", extra=farmer_extra), hat=straw_hat),
+    "blacksmith": dict(like="dad", role="medieval blacksmith (leather apron, soot)", height=1.22, skin="brown",
+                       keep_hair=True, paint=lambda s: outfit("#4B5563", "#3F3F46", s, sleeves="none", shoes="#1F1F1F",
+                                                             extra=smith_extra)),
+    "lady": dict(like="mom", role="medieval lady (long blue dress, veil, circlet)", height=1.14, skin="light",
+                 paint=lambda s: outfit("#1D4ED8", "#1D4ED8", s, extra=lady_extra), hat=veil_circlet),
+    "guard": dict(like="dad", role="town guard (chainmail, red tabard, iron helmet)", height=1.2, skin="tan",
+                  paint=lambda s: outfit("#9CA3AF", "#4B5563", s, extra=guard_extra), hat=kettle_helm),
+    "oldwoman": dict(like="grandma", role="old village woman (headscarf, shawl)", height=1.05, skin="light",
+                     paint=lambda s: outfit("#6B4F3A", "#6B4F3A", s, shoes="#2A1F17", extra=oldwoman_extra),
+                     hat=headscarf("#9A3412"), accs=[("Torso", shawl("#57534E"))]),
+    "milo_medieval": dict(like="noob", role="Milo in medieval clothes (red tunic, rope belt, satchel, propeller cap)",
+                          height=1.0, skin="yellow", keep_hair=True,
+                          paint=lambda s: outfit("#E8392B", "#3A5BB8", s, extra=milo_tunic),
+                          accs=[("Head", chin_strap), ("Torso", satchel)]),
+})
+MEDIEVAL = ["stranger", "judge", "baker", "farmer", "blacksmith", "lady", "guard", "oldwoman", "milo_medieval"]
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)

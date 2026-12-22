@@ -151,7 +151,7 @@ def _shot_problems(S, t, cam, subj, others):
         return out
     if frac < 0.12 and not lying:
         out.append("TINY: %s fills %d%% of the frame height" % (subj.name, round(frac * 100)))
-    if not lying:
+    if not lying and not getattr(subj, "shadow", False):     # living shadows are faceless silhouettes
         yaw = subj.world(t)["yaw"]
         f = [-math.sin(yaw), math.cos(yaw)]
         v = _norm([p[0] - head[0], p[1] - head[1], 0.0])

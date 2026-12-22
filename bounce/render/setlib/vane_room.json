@@ -1,0 +1,9 @@
+{
+  "use": "medieval cottage room at night (Vane): plain plaster wall for shadows, plank door with a bolt, moonlit window, straw bed, chest, little table; locked in at home",
+  "look": "vane_room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-8, -4, 8, 8],
+  "lanes": [],
+  "spots": [[-11, 6, 120], [10.5, 9, 200]]
+}

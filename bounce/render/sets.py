@@ -98,6 +98,32 @@ LOOKS["vane_dusk"] = dict(     # medieval dusk: deep purple sky, last orange glo
     ambient=dict(color="#7066c0", strength=0.5),
     sky=[(0.0, "#ff9a5a"), (0.04, "#c2547a"), (0.18, "#6a3f8f"), (0.5, "#2f2766"), (1.0, "#14123a")],
     clouds=[(0.5, "#5b3f7a"), (0.75, "#a06080")])
+LOOKS["vane_night"] = dict(    # Vane after dark: deep blue night, thick cold fog, warm lantern pools
+    exposure=0.15, sat=1.1, contrast=0.08, lift=(0.0, 0.0, 0.015),
+    bloom=0.7, bloom_threshold=0.75, bloom_size=0.65,
+    haze=dict(color="#2c2c52", start=12.0, scale=32.0, max=0.92),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=0.35, elev=35.0, az=-40.0, color="#9fb4ff", angle=3.0),
+    ambient=dict(color="#4a52a0", strength=0.75),
+    sky=[(0.0, "#2c2c52"), (0.1, "#1c1c40"), (0.4, "#10102a"), (1.0, "#07071a")], lights=1.0, night=True)
+LOOKS["vane_fog"] = dict(LOOKS["vane_dusk"],     # the square as night falls: the fog rolls in
+    haze=dict(color="#3e3a66", start=10.0, scale=30.0, max=0.9),
+    sun=dict(energy=0.6, elev=4.0, az=-60.0, color="#c27a8a", angle=3.0))
+LOOKS["vane_room"] = dict(     # Milo's room at night: moonlight, dark corners, the lantern does the rest
+    exposure=0.35, sat=1.08, contrast=0.06, lift=(0.0, 0.0, 0.012),
+    bloom=0.7, bloom_threshold=0.75, bloom_size=0.6, haze=None,
+    dof=((16.0, 0.0), (10.0, 3.0), (5.5, 5.5)),
+    sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#9fb8ff", angle=4.0, shadow=False),
+    ambient=dict(color="#5a64a8", strength=0.55), lights=1.0, night=True)
+LOOKS["vane_dawn"] = dict(     # sunrise over Vane: gold and pink, long soft shadows, fog lifting
+    exposure=0.1, sat=1.15, contrast=0.06, lift=(0.01, 0.0, 0.0),
+    bloom=0.55, bloom_threshold=0.85, bloom_size=0.6,
+    haze=dict(color="#f2b9a0", start=30.0, scale=80.0, max=0.6),
+    dof=((18.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+    sun=dict(energy=3.2, elev=9.0, az=-70.0, color="#ffc27a", angle=3.0),
+    ambient=dict(color="#e0a6b8", strength=0.6),
+    sky=[(0.0, "#ffcf80"), (0.06, "#ff9f8a"), (0.25, "#c58fc0"), (0.6, "#7f8fd8"), (1.0, "#4f6fc8")],
+    clouds=[(0.5, "#ffb8a0"), (0.75, "#ffe0c0")])
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

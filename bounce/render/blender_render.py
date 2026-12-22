@@ -192,8 +192,12 @@ def _bug_kit(aname, rig):
     import random as _r
     from mathutils import Vector as _V
     rng = _r.Random(sum(map(ord, aname)) * 7919)
-    spot_m = bsets.mat("cootie_spot", "#5fd13f", 0.45)
-    dark_m = bsets.mat("cootie_spot_dk", "#3c9a2a", 0.5)
+    if aname in data.get("ink", []):                                # shadow-ink marks instead of green cooties
+        spot_m = bsets.mat("ink_spot", "#0b0b12", 0.3)
+        dark_m = bsets.mat("ink_spot_dk", "#1d1430", 0.35)
+    else:
+        spot_m = bsets.mat("cootie_spot", "#5fd13f", 0.45)
+        dark_m = bsets.mat("cootie_spot_dk", "#3c9a2a", 0.5)
     me = bpy.data.meshes.new("cootie_spot")                         # one shared flattened-sphere mesh
     bm = bmesh.new()
     bmesh.ops.create_uvsphere(bm, u_segments=10, v_segments=6, radius=1.0)
@@ -520,6 +524,75 @@ for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("fade", 0) > 0 for fr in frames):
         _fade_kit(aname, rig)
 
+# living shadows (data["shadow"]): every material on the rig becomes one flat near-black silhouette material
+def _shadow_kit(aname, rig):
+    m = bpy.data.materials.get("living_shadow")
+    if m is None:
+        m = bpy.data.materials.new("living_shadow")
+        m.use_nodes = True
+        nt = m.node_tree
+        for n in list(nt.nodes):
+            nt.nodes.remove(n)
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = (0.006, 0.004, 0.012, 1.0)
+        em.inputs["Strength"].default_value = 1.0
+        nt.links.new(em.outputs[0], out.inputs[0])
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            slot.link = "OBJECT"
+            slot.material = m
+        ob.visible_shadow = False
+
+
+for aname, rig in rigs.items():
+    if aname in data.get("shadow", []):
+        _shadow_kit(aname, rig)
+
+
+# legs fading away (baked "legfade" 0..1): only the leg parts get their own see-through copy of the material
+LEGFADE = {}
+
+
+def _legfade_kit(aname, rig):
+    ins = []
+    for part in ("Left Leg", "Right Leg"):
+        ob = rig["parts"].get(part)
+        if ob is None or ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None or not m.use_nodes:
+                continue
+            mc = m.copy()
+            nt = mc.node_tree
+            for bn in [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"]:
+                al = bn.inputs["Alpha"]
+                mul = nt.nodes.new("ShaderNodeMath")
+                mul.operation = "MULTIPLY"
+                mul.use_clamp = True
+                if al.is_linked:
+                    nt.links.new(al.links[0].from_socket, mul.inputs[0])
+                else:
+                    mul.inputs[0].default_value = al.default_value
+                mul.inputs[1].default_value = 1.0
+                nt.links.new(mul.outputs[0], al)
+                ins.append(mul.inputs[1])
+            try:
+                mc.surface_render_method = "BLENDED"
+            except Exception:
+                pass
+            slot.link = "OBJECT"
+            slot.material = mc
+    LEGFADE[aname] = ins
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("legfade", 0) > 0 for fr in frames):
+        _legfade_kit(aname, rig)
+
 
 # colour drained (baked "grey" per actor, "world_grey" per frame; plan_story grey/color, world_grey): a Hue/Saturation
 # node in front of every Base Color; saturation = 1 - grey. The world kit covers the set, props, extras and the sky.
@@ -806,6 +879,9 @@ def _apply_frame(scn, *_):
         if name in FADE:
             for sock in FADE[name]:
                 sock.default_value = 1.0 - st.get("fade", 0.0)
+        if name in LEGFADE:
+            for sock in LEGFADE[name]:
+                sock.default_value = 1.0 - 0.85 * st.get("legfade", 0.0)      # a faint ghost of the legs stays
         if name in GREY:
             for sock in GREY[name]:
                 sock.default_value = 1.0 - st.get("grey", 0.0)

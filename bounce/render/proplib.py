@@ -838,12 +838,92 @@ def balloons(k):
         k.sphere(0.6, (x, y, z), c, scale=(1, 1, 1.2), rough=0.25)
 
 
+def _prop_light(k, loc, energy, color, radius=0.25):
+    """A point light that moves with the prop (held lanterns and candles light the room)."""
+    li = bpy.data.lights.new(k.name + "_light", "POINT")
+    li.energy = energy
+    li.color = S.hexcol(color)[:3] if hasattr(S, "hexcol") else (1.0, 0.75, 0.4)
+    li.shadow_soft_size = radius
+    ob = bpy.data.objects.new(k.name + "_light", li)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+    ob.location = loc
+    return ob
+
+
+def _glow_mat(name, color, strength, alpha):
+    """See-through glowing material (a light beam)."""
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = tuple(S.hexcol(color)[:3]) + (1.0,)
+    em.inputs["Strength"].default_value = strength
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs[0].default_value = alpha
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    return m
+
+
+def lantern(k, bright=False):
+    """Medieval iron lantern with a warm glowing glass (a light moves with it)."""
+    iron = "#1f1f24"
+    k.cyl(0.42, 0.18, (0, 0, 0.09), iron, sides=8, bevel=0.02)                              # base
+    k.box((0.62, 0.62, 0.8), (0, 0, 0.6), "#ffcf6b" if bright else "#ffb347", rough=0.2,
+          emit=14.0 if bright else 4.5, bevel=0.03)                                             # the glowing glass
+    for x in (-0.34, 0.34):
+        for y in (-0.34, 0.34):
+            k.box((0.1, 0.1, 0.86), (x, y, 0.6), iron, bevel=0.0)                              # frame posts
+    k.cyl(0.46, 0.35, (0, 0, 1.15), iron, r2=0.12, sides=8, bevel=0.02)                     # roof
+    k.torus(0.16, 0.04, (0, 0, 1.45), iron, rot=(90, 0, 0), seg=12, ring=6)                 # ring
+    _prop_light(k, (0, 0, 0.6), 900.0 if bright else 140.0, "#ffb860", 0.3)
+    if bright:                                                                                  # the beam, forward
+        me = bpy.data.meshes.new("lantern_beam")
+        bm = bmesh.new()
+        bmesh.ops.create_cone(bm, cap_ends=False, segments=20, radius1=0.4, radius2=2.6, depth=9.0)
+        bm.to_mesh(me)
+        bm.free()
+        me.materials.append(_glow_mat("lantern_beam", "#ffd27a", 2.5, 0.22))
+        ob = bpy.data.objects.new("lantern_beam", me)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = k.root
+        ob.location = (0, 4.9, 0.6)
+        ob.rotation_euler = (math.radians(-90), 0, 0)
+        ob.visible_shadow = False
+
+
+def lantern_bright(k):
+    """The lantern turned all the way up: blazing glass, a strong light and a beam of light forward (+y)."""
+    lantern(k, bright=True)
+
+
+def candle(k):
+    """A candle in a little iron dish, lit."""
+    k.cyl(0.36, 0.08, (0, 0, 0.04), "#2a2a2e", sides=14, bevel=0.0)
+    k.cyl(0.17, 0.95, (0, 0, 0.55), "#f3ead6", sides=12, rough=0.6, bevel=0.02)
+    k.sphere(0.12, (0, 0, 1.15), "#ffb347", scale=(1, 1, 1.8), emit=8.0)
+    _prop_light(k, (0, 0, 1.25), 60.0, "#ff9a3c", 0.15)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle").split()}
 
 
 def build(name, parent=None):

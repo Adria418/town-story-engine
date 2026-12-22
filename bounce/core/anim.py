@@ -702,6 +702,8 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["fade"] = round(g, 4)
+                if getattr(a, "legfade_keys", None):                  # legs (then the rest) see-through (fade_legs)
+                    fr["actors"][a.name]["legfade"] = round(_key_interp(a.legfade_keys, t), 4)
                 if getattr(a, "grey_keys", None):                     # colour drained 0..1 (plan_story grey)
                     fr["actors"][a.name]["grey"] = round(_key_interp(a.grey_keys, t), 4)
                 if getattr(a, "stone_keys", None):                    # statue 0..1 (plan_story stone/unstone)
@@ -726,6 +728,12 @@ class Scene:
         extra = {"look": self.look} if self.look else {}
         if self.world_grey:
             extra["extras"] = [a.name for a in self.actors if getattr(a, "extra", False)]
+        ink = [a.name for a in self.actors if getattr(a, "ink", False)]
+        if ink:
+            extra["ink"] = ink                                        # their bug spots are black ink marks
+        shadow = [a.name for a in self.actors if getattr(a, "shadow", False)]
+        if shadow:
+            extra["shadow"] = shadow                                  # drawn as black silhouettes
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),

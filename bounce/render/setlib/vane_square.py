@@ -128,7 +128,7 @@ def build(rng, lk):
         L.box((x, -2.0, 2.6), (0.3, 0.3, 2.6), beam)
     L.box((13.5, -2.0, 3.9), (3.6, 0.3, 0.3), beam)
     L.cone((13.5, -2.0, 4.0), 2.4, 0.0, 1.3, roofs[1], sides=4, rot=math.pi / 4)
-    for x, y in ((-9.0, -12.0), (-7.6, -12.8), (9.0, 8.0)):                            # barrels and crates
+    for x, y in ((-17.0, -11.0), (-18.4, -11.8), (9.0, 8.0)):                          # barrels and crates
         L.cone((x, y, 0.0), 0.7, 0.7, 1.6, beam, sides=10)
     L.box((-14.0, 7.5, 0.6), (1.4, 1.4, 1.2), mat("vn_crate", "#7a5230", 0.8))
     L.build()

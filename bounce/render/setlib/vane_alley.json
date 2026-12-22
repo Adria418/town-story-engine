@@ -1,0 +1,9 @@
+{
+  "use": "narrow foggy back alley of a medieval town at night (Vane): cobbles, tall timber houses, barrels, laundry line, tavern sign; the stranger lurks here",
+  "look": "vane_night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-4, -6, 4, 8],
+  "lanes": [[0, -60, 0, 12]],
+  "spots": [[-4.5, 6, 30], [4.5, -2, -30]]
+}

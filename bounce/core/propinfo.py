@@ -24,6 +24,9 @@ PROPS = {
     "homework":     dict(size=(1.3, 1.7, 0.12), hand=True),
     "phone":        dict(size=(0.55, 0.12, 0.95), hand=True),          # built in blender_render._hand_item
     "camera":       dict(size=(1.0, 0.6, 0.65), hand=True),
+    "lantern":      dict(size=(0.92, 0.92, 1.55), hand=True),          # medieval lantern, lit (carries a light)
+    "lantern_bright": dict(size=(0.92, 0.92, 1.55), hand=True),        # turned all the way up: a beam forward
+    "candle":       dict(size=(0.72, 0.72, 1.35), hand=True),
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
     "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),

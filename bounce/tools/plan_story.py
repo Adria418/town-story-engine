@@ -10,6 +10,7 @@ A clip folder with plan.json gets this story.py (make_video.py writes it):
 plan.json
 {
   "cast": {"leo": "red", "mia": "mia"},                 role -> avatar (assets/avatars_classic/<avatar> preferred)
+  "shadows": ["sh_leo"],     optional: these roles are drawn as pure black silhouettes (living shadows)
   "beats": [
     {"text": "In this world, when you fall for someone, you literally fall.",   exact script words, in order
      "set": "school_front",                                                     render/sets.py, sets_school, setlib
@@ -34,7 +35,8 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), drive (riders, to, until, name: a car with everyone seated;
+lie, sleep (on: bed), eat (item, until), fade/unfade, fade_legs (to, dur), ink/unink (to, dur: black marks
+crawl up from the hand), ride (to, until), drive (riders, to, until, name: a car with everyone seated;
 no "to" = parked), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -512,6 +514,17 @@ def build_beat(plan, i):
             _sink_layer(actors[name])
             if BELLY:
                 girth_to(actors[name], 0.0, pl[3] / GIRTH_AT, 0.0)
+    for name in plan.p.get("shadows", []):              # "shadows": ["sh_milo"] = drawn as a pure black silhouette
+        if name in actors:
+            actors[name].shadow = True
+    for name, v in (b.get("inked") or {}).items():      # "inked": {"milo": 0.6} = starts with ink marks
+        if name in actors:
+            actors[name].ink = True
+            actors[name].bug_start = float(v)
+            bug_to(actors[name], 0.0, float(v), 0.0)
+    for name, v in (b.get("legs_faded") or {}).items():  # "legs_faded": {"milo": 1} = starts with faded legs
+        if name in actors:
+            actors[name].legfade_keys = [(0.0, float(v), 0.0)]
     for name, st in (b.get("bugs") or {}).items():      # "bugs": {"lily": 2} = starts the beat at that bug stage
         if name in actors:
             actors[name].bug_start = float(st)
@@ -774,6 +787,16 @@ def build_beat(plan, i):
             px, py = a.value("root.x", t), a.value("root.y", t)
             S.effect(t + 0.1, "sparkle", pos=(px, py, 3.0), n=6, area=1.6)
             S.effect(t, "sfx", name=d.get("sfx", "sparkle"), gain=0.5)
+        elif verb == "fade_legs":                    # {"to": 1, "dur": 1.5}: feet then legs turn see-through
+            if not hasattr(a, "legfade_keys"):
+                a.legfade_keys = [(0.0, 0.0, 0.0)]
+            a.legfade_keys.append((t, max(0.0, min(1.0, d.get("to", 1.0))), d.get("dur", 1.5)))
+            S.effect(t, "sfx", name=d.get("sfx", "whoosh"), gain=0.3)
+        elif verb == "ink":                          # {"to": 0.6, "dur": 1.5}: black ink marks crawl up from the hand
+            a.ink = True
+            bug_to(a, t, min(1.0, d.get("to", 0.6)), d.get("dur", 1.5))
+        elif verb == "unink":                        # the marks fade away
+            bug_to(a, t, 0.0, d.get("dur", 0.6))
         elif verb == "unfade":                       # solid again
             fade_to(a, t, 0.0, d.get("dur", 0.4))
             px, py = a.value("root.x", t), a.value("root.y", t)
@@ -986,6 +1009,8 @@ def build_beat(plan, i):
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
                 px.visible = [(0.0, False)]
                 px.extra = False
+                if on.get("z"):                          # a spot up high (a bell in its tower): "z" studs up
+                    px.ch["root.z"].default = float(on["z"])
                 SI.hold(px, 0.0, dur, kind="dead")
                 subj = px
                 # a spot is usually a small creature: frame it wide from chest height (never inside it)

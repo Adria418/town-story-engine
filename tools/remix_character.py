@@ -610,6 +610,526 @@ OUTFITS.update({
 })
 
 
+# ---------------------------------------------------------------- teens / students (20)
+def specs(col, frame="#111111", y=.1, w=.3, round_=False):
+    """Plain glasses in any colour (round_: little round lenses)."""
+    def fn():
+        m = HatMesh(2)
+        for x in (-w, w):
+            if round_:
+                m.cyl([x, y - .13, -.63], .17, .26, 0, seg=14)
+            else:
+                m.box([x, y, -.63], [.4, .26, .05], 0)
+            m.box([x, y, -.66], [.28, .16, .02], 1)
+        m.box([0, y + .04, -.63], [.2, .05, .05], 0)
+        for x in (-.62, .62):
+            m.box([x, y + .04, -.3], [.05, .05, .65], 0)
+        return m, [frame, col]
+    return fn
+
+
+def headset():
+    m = HatMesh(3)
+    m.box([0, .8, 0], [1.4, .12, .22], 0)                         # band over the hair
+    for x in (-.66, .66):
+        m.box([x, .4, 0], [.1, .8, .22], 0)
+        m.box([x * 1.03, .02, 0], [.22, .5, .5], 1)               # ear cups
+    m.box([-.5, -.25, -.4], [.06, .06, .55], 0, rot_y=.5)           # mic boom
+    m.box([-.28, -.3, -.66], [.14, .12, .12], 2)
+    return m, ["#1F2937", "#7C3AED", "#22D3EE"]
+
+
+def big_headphones(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        m.box([0, .82, 0], [1.45, .16, .3], 0)
+        for x in (-.7, .7):
+            m.box([x, .45, 0], [.12, .75, .3], 0)
+            m.cyl([x * 1.02, -.25, 0], .34, .55, 1, seg=16) if False else m.box([x * 1.04, .05, 0], [.3, .62, .62], 1)
+        return m, [c1, c2]
+    return fn
+
+
+def beanie(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        m.dome([0, .22, 0], .7, .72, seg=32, rings=8, panel=lambda a: 0)
+        m.cyl([0, .12, 0], .72, .26, 1, seg=32)                    # folded cuff
+        m.dome([0, .74, 0], .14, 1.0, seg=10, rings=4, panel=lambda a: 1)   # pom-pom
+        return m, [c1, c2]
+    return fn
+
+
+def cap_back(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        m.dome([0, .27, 0], .675, .62, seg=32, rings=8, panel=lambda a: 0)
+        m.box([0, .29, .74], [.92, .07, .56], 1, rot_x=.1)         # brim at the back
+        return m, [c1, c2]
+    return fn
+
+
+def backpack(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        m.box([0, .05, .78], [1.3, 1.5, .55], 0)
+        m.box([0, -.3, 1.08], [.9, .6, .12], 1)                    # front pocket
+        for x in (-.55, .55):
+            m.box([x, .55, -.02], [.2, .9, 1.06], 1)               # straps over the shoulders
+        return m, [c1, c2]
+    return fn
+
+
+def beret(c):
+    def fn():
+        m = HatMesh(1)
+        m.cyl([.1, .58, 0], .72, .16, 0, seg=28)
+        m.dome([.1, .7, 0], .7, .25, seg=28, rings=5, panel=lambda a: 0)
+        m.box([.1, .98, 0], [.06, .14, .06], 0)
+        return m, [c]
+    return fn
+
+
+def headband(c, y=.42):
+    def fn():
+        m = HatMesh(1)
+        m.cyl([0, y, 0], .66, .16, 0, seg=32)
+        return m, [c]
+    return fn
+
+
+def bow_band(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        m.box([0, .66, 0], [1.3, .1, .3], 0)
+        for x in (-.62, .62):
+            m.box([x, .35, 0], [.08, .6, .3], 0)
+        for x in (-.2, .2):
+            m.box([x + .3, .8, -.1], [.32, .26, .16], 1)
+        m.box([.3, .8, -.1], [.12, .16, .18], 0)
+        return m, [c1, c2]
+    return fn
+
+
+def shades_up(c1, c2):
+    def fn():
+        m = HatMesh(2)
+        for x in (-.24, .24):
+            m.box([x, .62, -.38], [.36, .1, .26], 1, rot_x=-.6)
+        m.box([0, .64, -.42], [.9, .06, .06], 0)
+        return m, [c1, c2]
+    return fn
+
+
+def shako():
+    m = HatMesh(3)
+    m.cyl([0, .45, 0], .64, .8, 0, seg=28)
+    m.cyl([0, .45, 0], .66, .1, 2, seg=28)
+    m.box([0, .5, -.75], [.9, .07, .4], 0, rot_x=-.15)          # visor
+    m.box([0, 1.35, -.45], [.16, .55, .16], 1)                   # plume
+    m.box([0, .85, -.66], [.3, .3, .05], 2)                      # gold badge
+    return m, ["#1E3A8A", "#FFFFFF", "#E8C547"]
+
+
+def goggles_up():
+    m = HatMesh(3)
+    m.cyl([0, .38, 0], .665, .14, 0, seg=32)
+    for x in (-.24, .24):
+        m.box([x, .45, -.66], [.38, .26, .1], 1)
+        m.box([x, .45, -.72], [.28, .17, .03], 2)
+    return m, ["#1F2937", "#F97316", "#7DD3FC"]
+
+
+def bandana(c):
+    def fn():
+        m = HatMesh(1)
+        m.dome([0, .3, 0], .67, .5, seg=32, rings=6, panel=lambda a: 0)
+        m.box([0, .3, .72], [.22, .22, .14], 0)                    # knot
+        m.box([.08, .05, .8], [.16, .4, .06], 0, rot_x=.3)        # tails
+        return m, [c]
+    return fn
+
+
+def mohawk(c):
+    def fn():
+        m = HatMesh(2)
+        for i, z in enumerate((-.45, -.2, .05, .3, .52)):
+            h = .5 - abs(i - 2) * .06
+            m.box([0, .6 + h / 2, z], [.22, h, .2], 0)
+        m.dome([0, .33, 0], .63, .5, seg=24, rings=5, panel=lambda a: 1)   # shaved sides
+        return m, [c, "#3B2A1A"]
+    return fn
+
+
+def tiara():
+    m = HatMesh(2)
+    m.cyl([0, .62, 0], .6, .07, 0, seg=28)
+    for i in range(5):
+        x = -.36 + i * .18
+        h = .22 if i == 2 else .14
+        m.box([x, .7 + h / 2, -.5 + abs(x) * .3], [.07, h, .05], 0)
+    m.box([0, .95, -.5], [.1, .1, .07], 1)
+    return m, ["#F5D76E", "#EC4899"]
+
+
+SEG = {"0": "abcdef", "1": "bc", "2": "abged", "3": "abgcd", "4": "fgbc", "5": "afgcd", "6": "afgedc", "7": "abc",
+       "8": "abcdefg", "9": "abcdfg"}
+
+
+def digits(pos, text, x0, y0, w=.32, h=.6, t=.08):
+    """Mask of 7-segment digits drawn on (x, y) of the front of a part: x0 = left edge, y0 = top."""
+    x, y = pos[:, 0], pos[:, 1]
+    m = np.zeros(len(pos), bool)
+    for i, ch in enumerate(text):
+        L = x0 + i * (w + .12)
+        R, T, Bo, M = L + w, y0, y0 - h, y0 - h / 2
+        box = lambda a, b, c, d: (x >= a) & (x <= b) & (y >= c) & (y <= d)  # noqa: E731
+        seg = dict(a=box(L, R, T - t, T), d=box(L, R, Bo, Bo + t), g=box(L, R, M - t / 2, M + t / 2),
+                   f=box(L, L + t, M, T), b=box(R - t, R, M, T), e=box(L, L + t, Bo, M), c=box(R - t, R, Bo, M))
+        for k in SEG[ch]:
+            m |= seg[k]
+    return m
+
+
+def mirror_x(part, pos):
+    """Digits read right on the front: the character faces -z, so its front x runs the other way."""
+    q = pos.copy()
+    q[:, 0] = -q[:, 0]
+    return q
+
+
+def T(part, nrm):
+    return (part == "Torso") & FRONT(nrm)
+
+
+def jock_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        col = where(pos[:, 1] < -.82, fill(n, "#FFFFFF"), col)                     # white waistband
+        col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .1), fill(n, "#FFFFFF"), col)  # zip
+        col = where(FRONT(nrm) & (np.hypot(pos[:, 0] - .5, pos[:, 1] - .4) < .26), fill(n, "#FACC15"), col)  # letter patch
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.78, fill(n, "#B91C1C"), fill(n, "#F3F4F6"))       # white sleeves, red cuffs
+    return col
+
+
+def nerd_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        v = f & (np.abs(pos[:, 0]) < (1 - pos[:, 1]) * .35) & (pos[:, 1] > .1)
+        col = where(v, fill(n, "#FFFFFF"), col)                                     # V neck shirt
+        col = where(f & (np.abs(pos[:, 0]) < .07) & (pos[:, 1] > .1) & (pos[:, 1] < .9), fill(n, "#B91C1C"), col)  # tie
+        col = where(f & (np.abs(pos[:, 0] + .55) < .14) & (np.abs(pos[:, 1] - .45) < .2), fill(n, "#FFFFFF"), col)
+        col = where(f & (np.abs(pos[:, 0] + .58) < .03) & (pos[:, 1] > .35) & (pos[:, 1] < .7), fill(n, "#2563EB"), col)  # pen
+    elif "Arm" in part:
+        col = fill(n, "#FFFFFF")
+    return col
+
+
+def gamer_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 1] + .55) < .22) & (np.abs(pos[:, 0]) < .55), fill(n, "#5B21B6"), col)  # pocket
+        pad = f & (np.abs(pos[:, 1] - .25) < .17) & (np.abs(pos[:, 0]) < .42)
+        col = where(pad, fill(n, "#22D3EE"), col)                                   # controller logo
+        col = where(pad & (np.hypot(pos[:, 0] - .22, pos[:, 1] - .25) < .07), fill(n, "#5B21B6"), col)
+        col = where(pad & (np.abs(pos[:, 0] + .22) < .1) & (np.abs(pos[:, 1] - .25) < .03), fill(n, "#5B21B6"), col)
+        col = where(f & (np.abs(pos[:, 0]) - .25 < .03) & (np.abs(pos[:, 0]) > .2) & (pos[:, 1] > .6), fill(n, "#E5E7EB"), col)  # strings
+    return col
+
+
+def skater_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso" or "Arm" in part:
+        gx = ((pos[:, 0] + pos[:, 2] + 3) * 3).astype(int) % 2
+        gy = ((pos[:, 1] + 3) * 3).astype(int) % 2
+        col = where((gx ^ gy) == 1, fill(n, "#7F1D1D"), col)                       # flannel checks
+        col = where(((pos[:, 1] * 9).astype(int) % 3 == 0) & (gy == 0), fill(n, "#111111"), col)
+        if part == "Torso":
+            col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .35), fill(n, "#F3F4F6"), col)   # white tee under it
+    elif "Leg" in part:
+        col = where(FRONT(nrm) & (np.abs(pos[:, 1] - .05) < .1) & (np.abs(pos[:, 0]) < .3), fill(n, "#D6E4F0"), col)  # ripped knee
+    return col
+
+
+def cheer_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(np.abs(pos[:, 1] + .35) < .1, fill(n, "#FFFFFF"), col)
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - (pos[:, 1] - .35) * .6) < .07) & (pos[:, 1] > .35), fill(n, "#FFFFFF"), col)  # V
+        col = where(pos[:, 1] < -.7, fill(n, "#DC2626"), col)
+    elif "Leg" in part:
+        pleat = ((pos[:, 0] + pos[:, 2] + 3) * 5).astype(int) % 2 == 0
+        col = where(pos[:, 1] > .15, where(pleat, fill(n, "#DC2626"), fill(n, "#FFFFFF")), col)   # pleated skirt
+    return col
+
+
+def goth_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        skull = f & (np.hypot(pos[:, 0], pos[:, 1] - .3) < .24)
+        col = where(skull, fill(n, "#E5E7EB"), col)
+        col = where(skull & ((np.hypot(pos[:, 0] - .09, pos[:, 1] - .33) < .06) | (np.hypot(pos[:, 0] + .09, pos[:, 1] - .33) < .06)),
+                    fill(n, "#111111"), col)
+        col = where(np.abs(pos[:, 1] + .75) < .06, fill(n, "#991B1B"), col)
+    elif "Arm" in part:
+        col = where(((pos[:, 1] + 3) * 4).astype(int) % 2 == 0, fill(n, "#111111"), fill(n, "#991B1B"))   # striped sleeves
+    elif "Leg" in part:
+        col = where(np.abs(pos[:, 1] - .4) < .05, fill(n, "#9CA3AF"), col)        # chain
+    return col
+
+
+def prez_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        v = f & (np.abs(pos[:, 0]) < (pos[:, 1] + .2) * .4) & (pos[:, 1] > -.2)
+        col = where(v, fill(n, "#FFFFFF"), col)
+        col = where(f & (np.abs(pos[:, 0]) < .07) & (pos[:, 1] > -.1) & (pos[:, 1] < .9), fill(n, "#DC2626"), col)
+        col = where(f & (np.hypot(pos[:, 0] + .55, pos[:, 1] - .45) < .15), fill(n, "#E8C547"), col)   # badge
+        col = where(f & (np.abs(pos[:, 0] - .55) < .2) & (np.abs(pos[:, 1] + .45) < .03), fill(n, "#0B1220"), col)
+    return col
+
+
+def bully_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .38), fill(n, "#E5E7EB"), col)        # white tee, open jacket
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - .42) < .05), fill(n, "#9CA3AF"), col)   # zips
+        col = where(pos[:, 1] < -.82, fill(n, "#111111"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] < -.8, fill(n, "#111111"), col)
+    return col
+
+
+def newkid_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 1] + .55) < .22) & (np.abs(pos[:, 0]) < .55), fill(n, "#6B7280"), col)
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - .22) < .03) & (pos[:, 1] > .55), fill(n, "#FFFFFF"), col)
+        col = where(f & (np.abs(pos[:, 0] + .5) < .22) & (np.abs(pos[:, 1] - .45) < .14), fill(n, "#FFFFFF"), col)   # HELLO tag
+        col = where(f & (np.abs(pos[:, 0] + .5) < .22) & (np.abs(pos[:, 1] - .54) < .05), fill(n, "#DC2626"), col)
+    return col
+
+
+def artist_extra(part, pos, nrm, col):
+    n = len(pos)
+    spl = np.sin(pos[:, 0] * 13.1 + pos[:, 1] * 7.7 + pos[:, 2] * 5) * np.sin(pos[:, 1] * 11.3 - pos[:, 0] * 3)
+    pal = [fill(n, c) for c in ("#EF4444", "#3B82F6", "#FACC15", "#22C55E")]
+    pick = ((pos[:, 0] * 5 + pos[:, 1] * 3 + 9).astype(int)) % 4
+    sp = np.choose(pick[:, None] * np.ones((1, 3), int), pal)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .55) & (pos[:, 1] < .35), fill(n, "#60A5FA"), col)     # overall bib
+        col = where(np.abs(np.abs(pos[:, 0]) - .4) < .08, fill(n, "#60A5FA"), col)             # straps
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - .4) < .06) & (np.abs(pos[:, 1] - .3) < .06), fill(n, "#FACC15"), col)
+    if part != "Head":
+        col = where(spl > .82, sp, col)                                            # paint splats
+    return col
+
+
+def hooper_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        q = mirror_x(part, pos)
+        f = FRONT(nrm) | BACK(nrm)
+        col = where(f & digits(q if FRONT(nrm).any() else pos, "23", -.38, .55), fill(n, "#FFFFFF"), col)
+        col = where(np.abs(np.abs(pos[:, 0]) - .78) < .06, fill(n, "#FFFFFF"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] > .55, fill(n, "#FFFFFF"), col)                      # sweatband shoulder line
+        col = where(np.abs(pos[:, 1] + .55) < .12, fill(n, "#FFFFFF"), col)        # wristband
+    elif "Leg" in part:
+        col = where(np.abs(np.abs(pos[:, 0]) - .44) < .05, fill(n, "#FFFFFF"), col)
+    return col
+
+
+def soccer_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso" or "Arm" in part:
+        if part == "Torso":
+            col = where(((pos[:, 0] + 3) * 3).astype(int) % 2 == 0, fill(n, "#16A34A"), col)   # stripes
+            q = pos.copy(); q[:, 0] = -q[:, 0]
+            col = where(FRONT(nrm) & digits(q, "9", -.16, .5, w=.32, h=.6), fill(n, "#FFFFFF"), col)
+    elif "Leg" in part:
+        col = where((pos[:, 1] < .2) & (pos[:, 1] > -.75), fill(n, "#FFFFFF"), col)   # long socks
+        col = where(FRONT(nrm) & (pos[:, 1] < .05) & (pos[:, 1] > -.55) & (np.abs(pos[:, 0]) < .32), fill(n, "#FACC15"), col)  # shin guards
+    return col
+
+
+def influencer_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(pos[:, 1] < -.45, fill(n, SKIN["light"]), col)                # crop top
+        heart = f & (np.hypot(np.abs(pos[:, 0]) - .1, pos[:, 1] - .3) < .13) | f & (np.abs(pos[:, 0]) < .23 - (.2 - pos[:, 1]) * .1) & (pos[:, 1] < .3) & (pos[:, 1] > .3 - .25 + np.abs(pos[:, 0]))
+        col = where(heart, fill(n, "#FFFFFF"), col)
+    elif "Leg" in part:
+        col = where(pos[:, 1] > .65, fill(n, "#FFFFFF"), col)                     # belt
+    return col
+
+
+def band_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        x = np.abs(np.abs(pos[:, 0]) - (1 - pos[:, 1]) * .45)
+        col = where(f & (x < .08), fill(n, "#FFFFFF"), col)                        # white cross straps
+        for yy in (.55, .1, -.35):
+            col = where(f & (np.hypot(np.abs(pos[:, 0]) - .3, pos[:, 1] - yy) < .07), fill(n, "#E8C547"), col)   # buttons
+        col = where(pos[:, 1] < -.8, fill(n, "#E8C547"), col)
+    elif "Arm" in part:
+        col = where(pos[:, 1] > .6, fill(n, "#E8C547"), col)                       # epaulettes
+        col = where(pos[:, 1] < -.85, fill(n, "#FFFFFF"), col)
+    elif "Leg" in part:
+        col = where(np.abs(np.abs(pos[:, 0]) - .44) < .07, fill(n, "#FFFFFF"), col)
+    return col
+
+
+def lab_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .22), fill(n, "#16A34A"), col)        # green tee under the open coat
+        col = where(f & (np.abs(pos[:, 0] + .58) < .15) & (np.abs(pos[:, 1] - .4) < .15), fill(n, "#D1D5DB"), col)
+        col = where(f & (np.abs(pos[:, 0] + .62) < .03) & (np.abs(pos[:, 1] - .55) < .12), fill(n, "#EF4444"), col)
+        col = where(f & (np.abs(pos[:, 0] + .52) < .03) & (np.abs(pos[:, 1] - .55) < .12), fill(n, "#2563EB"), col)
+    return col
+
+
+def dj_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        r = np.hypot(pos[:, 0], pos[:, 1] - .15)
+        col = where(f & (r < .45), fill(n, "#111111"), col)                        # record print
+        col = where(f & (np.abs(r - .3) < .02), fill(n, "#374151"), col)
+        col = where(f & (r < .14), fill(n, "#F97316"), col)
+    return col
+
+
+def prank_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        q = -pos[:, 0]
+        hook = f & (np.abs(np.hypot(q, pos[:, 1] - .45) - .25) < .07) & ~((q < 0) & (pos[:, 1] < .45))
+        stem = f & (np.abs(q) < .07) & (pos[:, 1] > -.05) & (pos[:, 1] < .22)
+        dot = f & (np.hypot(q, pos[:, 1] + .25) < .08)
+        col = where(hook | stem | dot, fill(n, "#FACC15"), col)                    # big "?" (they're up to something)
+        col = where(f & (np.abs(pos[:, 1] + .55) < .22) & (np.abs(pos[:, 0]) < .55), fill(n, "#15803D"), col)
+    return col
+
+
+def book_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .3), fill(n, "#FDF2F8"), col)         # blouse under the cardigan
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - .38) < .06) & ((pos[:, 1] * 5).astype(int) % 2 == 0), fill(n, "#E8C547"), col)
+    elif "Leg" in part:
+        col = where(((pos[:, 0] + pos[:, 2] + 3) * 4).astype(int) % 2 == 0, fill(n, "#4B5563"), col)   # plaid skirt-ish
+        col = where(pos[:, 1] < .1, fill(n, "#E5E7EB"), col)                     # tights
+        col = where(pos[:, 1] < -.75, fill(n, "#3B2A1A"), col)
+    return col
+
+
+def monitor_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        sash = np.abs(pos[:, 0] + pos[:, 1] * .9) < .22                           # orange safety sash
+        col = where(sash, fill(n, "#F97316"), col)
+        col = where(sash & (np.abs(pos[:, 0] + pos[:, 1] * .9) < .05), fill(n, "#E5E7EB"), col)
+        col = where(FRONT(nrm) & (np.abs(np.hypot(pos[:, 0] - .1, pos[:, 1] - 1.05) - .55) < .04) & (pos[:, 1] < .95), fill(n, "#DC2626"), col)  # lanyard
+        col = where(FRONT(nrm) & (np.hypot(pos[:, 0] - .1, pos[:, 1] - .45) < .1), fill(n, "#9CA3AF"), col)    # whistle
+    return col
+
+
+def punk_extra(part, pos, nrm, col):
+    n = len(pos)
+    if part == "Torso":
+        f = FRONT(nrm)
+        col = where(f & (np.abs(pos[:, 0]) < .4), fill(n, "#DC2626"), col)
+        star = f & (np.hypot(pos[:, 0], pos[:, 1] - .2) < .2)
+        col = where(star, fill(n, "#111111"), col)
+        for xx, yy in ((-.75, .7), (.75, .7), (-.75, .2), (.75, .2)):
+            col = where(f & (np.hypot(pos[:, 0] - xx, pos[:, 1] - yy) < .06), fill(n, "#D1D5DB"), col)   # studs
+    elif "Arm" in part:
+        col = where(np.abs(pos[:, 1] + .6) < .1, fill(n, "#111111"), col)
+        col = where((np.abs(pos[:, 1] + .6) < .1) & ((pos[:, 0] + pos[:, 2]) * 8 % 1 < .3), fill(n, "#D1D5DB"), col)
+    return col
+
+
+TEEN = 1.08
+OUTFITS.update({
+    "jock": dict(like="jax", role="teen jock in a letterman jacket", height=1.12, skin="fair", keep_hair=True,
+                 paint=lambda s: outfit("#B91C1C", "#1F2937", s, shoes="#FFFFFF", extra=jock_extra)),
+    "nerd": dict(like="theo", role="teen nerd (sweater vest, tie, glasses)", height=TEEN, skin="light", keep_hair=True,
+                 paint=lambda s: outfit("#9A3412", "#78716C", s, shoes="#3B2A1A", extra=nerd_extra),
+                 accs=[("Head", specs("#BFDBFE", "#111111"))]),
+    "gamer": dict(like="kai", role="teen gamer with a headset", height=TEEN, skin="tan", keep_hair=True,
+                  paint=lambda s: outfit("#7C3AED", "#111827", s, shoes="#22D3EE", extra=gamer_extra),
+                  accs=[("Head", headset)]),
+    "skater": dict(like="dex", role="skater teen (beanie, flannel)", height=TEEN, skin="fair",
+                   paint=lambda s: outfit("#DC2626", "#93C5FD", s, shoes="#111111", extra=skater_extra),
+                   hat=beanie("#111827", "#F97316")),
+    "cheer": dict(like="skye", role="cheerleader", height=TEEN, skin="light", keep_hair=True,
+                  paint=lambda s: outfit("#DC2626", s, s, sleeves="none", shoes="#FFFFFF", extra=cheer_extra),
+                  accs=[("Head", bow_band("#FFFFFF", "#DC2626"))]),
+    "goth": dict(like="nora", role="goth teen (black and red stripes)", height=TEEN, skin="light", keep_hair=True,
+                 paint=lambda s: outfit("#111111", "#1F2937", s, shoes="#111111", extra=goth_extra),
+                 accs=[("Head", specs("#111111", "#7F1D1D", round_=True))]),
+    "prez": dict(like="ivy", role="class president (blazer, badge)", height=TEEN, skin="brown", keep_hair=True,
+                 paint=lambda s: outfit("#1E3A8A", "#1E3A8A", s, shoes="#111111", extra=prez_extra)),
+    "bully": dict(like="ben", role="the school bully (leather jacket, backwards cap)", height=1.15, skin="fair",
+                  paint=lambda s: outfit("#1F1F1F", "#1E40AF", s, shoes="#111111", extra=bully_extra),
+                  hat=cap_back("#DC2626", "#111111")),
+    "newkid": dict(like="remy", role="the new kid (grey hoodie, backpack, HELLO sticker)", height=TEEN, skin="dark",
+                   keep_hair=True, paint=lambda s: outfit("#9CA3AF", "#1E3A8A", s, shoes="#FFFFFF", extra=newkid_extra),
+                   accs=[("Torso", backpack("#F97316", "#C2410C"))]),
+    "artist": dict(like="lily", role="art kid (paint-splattered overalls, beret)", height=TEEN, skin="tan", keep_hair=True,
+                   paint=lambda s: outfit("#FDE68A", "#60A5FA", s, sleeves="short", shoes="#FFFFFF", extra=artist_extra),
+                   accs=[("Head", beret("#DC2626"))]),
+    "hooper": dict(like="dex", role="basketball player (#23, headband)", height=1.15, skin="dark", keep_hair=True,
+                   paint=lambda s: outfit("#F97316", "#F97316", s, sleeves="none", shoes="#FFFFFF", extra=hooper_extra),
+                   accs=[("Head", headband("#FFFFFF", .42))]),
+    "soccer": dict(like="zoe", role="soccer girl (green stripes, #9)", height=TEEN, skin="brown", keep_hair=True,
+                   paint=lambda s: outfit("#FFFFFF", "#111827", s, sleeves="short", shoes="#111111", extra=soccer_extra),
+                   accs=[("Head", headband("#16A34A", .45))]),
+    "influencer": dict(like="mia", role="influencer teen (pink crop top, shades on her head)", height=TEEN, skin="light",
+                       keep_hair=True, paint=lambda s: outfit("#F472B6", "#E0E7FF", s, sleeves="none", shoes="#FFFFFF",
+                                                              extra=influencer_extra),
+                       accs=[("Head", shades_up("#F5D76E", "#111111"))]),
+    "bandkid": dict(like="ben", role="marching band kid (tall hat with plume)", height=TEEN, skin="fair",
+                    paint=lambda s: outfit("#1E3A8A", "#1E3A8A", s, shoes="#111111", extra=band_extra), hat=shako),
+    "scientist": dict(like="kai", role="science kid (lab coat, goggles)", height=TEEN, skin="light", keep_hair=True,
+                      paint=lambda s: outfit("#F9FAFB", "#374151", s, shoes="#111111", extra=lab_extra),
+                      accs=[("Head", goggles_up)]),
+    "dj": dict(like="remy", role="music teen (big headphones)", height=TEEN, skin="brown", keep_hair=True,
+               paint=lambda s: outfit("#FACC15", "#111827", s, sleeves="short", shoes="#F97316", extra=dj_extra),
+               accs=[("Head", big_headphones("#111827", "#F97316"))]),
+    "prankster": dict(like="red", role="the prankster (green hoodie with a ?, bandana)", height=TEEN, skin="fair",
+                      paint=lambda s: outfit("#22C55E", "#57534E", s, shoes="#DC2626", extra=prank_extra),
+                      hat=bandana("#DC2626")),
+    "bookworm": dict(like="tess", role="bookworm (cardigan, round glasses)", height=TEEN, skin="light", keep_hair=True,
+                     paint=lambda s: outfit("#BE185D", "#6B7280", s, extra=book_extra),
+                     accs=[("Head", specs("#E0F2FE", "#B45309", round_=True))]),
+    "monitor": dict(like="nora", role="hall monitor (orange sash, whistle)", height=TEEN, skin="tan", keep_hair=True,
+                    paint=lambda s: outfit("#FFFFFF", "#1E3A8A", s, sleeves="short", shoes="#111111", extra=monitor_extra),
+                    hat=lambda: hat_cap("#F97316", "#C2410C")),
+    "punk": dict(like="theo", role="punk teen (green mohawk, studs)", height=TEEN, skin="fair",
+                 paint=lambda s: outfit("#111111", "#7F1D1D", s, shoes="#111111", extra=punk_extra),
+                 hat=mohawk("#22C55E")),
+})
+TEENS = ["jock", "nerd", "gamer", "skater", "cheer", "goth", "prez", "bully", "newkid", "artist", "hooper", "soccer",
+         "influencer", "bandkid", "scientist", "dj", "prankster", "bookworm", "monitor", "punk"]
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)

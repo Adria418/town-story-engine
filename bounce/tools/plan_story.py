@@ -21,6 +21,7 @@ plan.json
      "life": [4, 2],            extras: walkers, idle groups (default from the set; [0, 0] = nobody)
      "bus": "w2",               a school bus passes behind (school_front)
      "sfx": [["sparkle", "w5", 0.5]],
+     "fx": [["dust", "w4", [0, 1, 4], {"n": 10, "spread": 2}]],   effects at a word (dust, sparkle)
      "look": "hall_night"}      optional look override
   ]
 }
@@ -439,6 +440,14 @@ def stone_to(a, t, v, dur=0.8):
     a.stone_keys.append((t, max(0.0, min(1.0, v)), dur))
 
 
+def fade_to(a, t, v, dur=0.6):
+    """Fading out of sight: a.fade_keys [(t, 0..1, dur)] -> baked "fade" (blender_render makes the body see-through;
+    1 = fully gone, 0.75 = a ghost)."""
+    if not hasattr(a, "fade_keys"):
+        a.fade_keys = [(0.0, 0.0, 0.0)]
+    a.fade_keys.append((t, max(0.0, min(1.0, v)), dur))
+
+
 def _stone_windows(a, dur):
     """-> [(t0, t1)] when the actor is (turning to) stone, so it is frozen (no breathing, no drift)."""
     out, on = [], None
@@ -499,6 +508,8 @@ def build_beat(plan, i):
         if name in actors:
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, v in (b.get("faded") or {}).items():    # "faded": {"mila": 0.75} = starts see-through
+        fade_to(actors[name], 0.0, float(v), 0.0)
     for name, st in (b.get("stone") or {}).items():     # "stone": {"milo": 1, "tobias": "moss"} = starts as a statue
         if name in actors:
             stone_to(actors[name], 0.0, 1.0, 0.0)
@@ -727,6 +738,13 @@ def build_beat(plan, i):
             S.effect(t, "sfx", name="thud", gain=0.6)
             S.effect(t + d.get("dur", 0.8), "dust", pos=(px, py, 0.0), n=6, spread=1.6)
             reactions.append((t, a))
+        elif verb == "fade":                         # {"to": 0.75, "dur": 0.8}: turns see-through (1 = gone)
+            fade_to(a, t, d.get("to", 0.75), d.get("dur", 0.8))
+            S.effect(t, "sfx", name=d.get("sfx", "whoosh"), gain=0.35)
+        elif verb == "unfade":                       # solid again
+            fade_to(a, t, 0.0, d.get("dur", 0.4))
+            px, py = a.value("root.x", t), a.value("root.y", t)
+            S.effect(t + d.get("dur", 0.4), "sparkle", pos=(px, py, 3.0), n=4, area=1.4)
         elif verb == "unstone":                      # cracks free: the stone flakes off with dust and a sparkle
             stone_to(a, t, 0.0, d.get("dur", 0.3))
             px, py = a.value("root.x", t), a.value("root.y", t)
@@ -869,6 +887,8 @@ def build_beat(plan, i):
         S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
                             size=sg.get("size", 1.0), name="sign"))
         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+    for e in b.get("fx", []):                        # "fx": [["dust", "w4", [x, y, z], {"n": 10, "spread": 2}]]
+        S.effect(at(e[1]), e[0], pos=tuple(e[2]), **(e[3] if len(e) > 3 else {}))
     for pr in b.get("props", []):
         if pr.get("prop"):                           # prop library: {"prop": "cookie_jar", "on": "dining_table", "x"}
             if pr.get("on"):

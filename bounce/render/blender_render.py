@@ -472,6 +472,52 @@ for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("stone", 0) > 0 for fr in frames):
         _stone_kit(aname, rig, any(fr["actors"].get(aname, {}).get("moss") for fr in frames))
 
+# fading (baked "fade" 0..1, plan_story fade/unfade): every material of the actor gets an alpha multiplier
+FADE = {}
+
+
+def _fade_kit(aname, rig):
+    cache, ins = {}, []
+    for ob in rig["collection"].objects:
+        if ob.type != "MESH":
+            continue
+        for slot in ob.material_slots:
+            m = slot.material
+            if m is None or not m.use_nodes:
+                continue
+            if m.name not in cache:
+                mc = m if slot.link == "OBJECT" else m.copy()      # statues already made a per-actor copy
+                nt = mc.node_tree
+                got = []
+                for b in [n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"]:
+                    al = b.inputs["Alpha"]
+                    mul = nt.nodes.new("ShaderNodeMath")
+                    mul.operation = "MULTIPLY"
+                    mul.use_clamp = True
+                    if al.is_linked:
+                        nt.links.new(al.links[0].from_socket, mul.inputs[0])
+                    else:
+                        mul.inputs[0].default_value = al.default_value
+                    mul.inputs[1].default_value = 1.0
+                    nt.links.new(mul.outputs[0], al)
+                    got.append(mul.inputs[1])
+                try:
+                    mc.surface_render_method = "BLENDED"
+                except Exception:
+                    pass
+                cache[m.name] = (mc, got)
+            mc, got = cache[m.name]
+            slot.link = "OBJECT"
+            slot.material = mc
+            ins.extend(x for x in got if x not in ins)
+    FADE[aname] = ins
+
+
+for aname, rig in rigs.items():
+    if any(fr["actors"].get(aname, {}).get("fade", 0) > 0 for fr in frames):
+        _fade_kit(aname, rig)
+
+
 # face swaps: one image node per head material, swapped by a frame handler
 face_nodes = {}
 for name, rig in rigs.items():
@@ -672,6 +718,9 @@ def _apply_frame(scn, *_):
         if name in STONE:
             for n in STONE[name]:
                 n.inputs[0].default_value = st.get("stone", 0.0)
+        if name in FADE:
+            for sock in FADE[name]:
+                sock.default_value = 1.0 - st.get("fade", 0.0)
         if name in BELLY:
             g = st.get("girth", 0.0)
             BELLY[name].hide_render = (not vis) or g < 0.03

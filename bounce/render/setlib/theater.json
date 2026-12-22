@@ -1,0 +1,9 @@
+{
+  "use": "movie theater, cinema, audience, giant screen (the Blink: missing people watching the mayor)",
+  "look": "hall_night",
+  "surface": "carpet",
+  "ambience": null,
+  "stage": [-9, -7, 9, 2],
+  "lanes": [],
+  "spots": [[-12, 6, 150], [12, 6, 210]]
+}

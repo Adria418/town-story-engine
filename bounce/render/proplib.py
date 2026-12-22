@@ -606,12 +606,84 @@ def finish_ribbon(k):
         k.box((0.45, 0.22, 0.45), (x * 1.1, 0.02, 4.3), "#111827" if x % 2 else "#ffffff", rough=0.6, bevel=0.0)
 
 
+# ------------------------------------------------------------------ the blink (2026-12-22)
+
+def onion(k):
+    k.sphere(0.55, (0, 0, 0.5), "#a855f7", scale=(1, 1, 0.92), rough=0.35)
+    k.cyl(0.12, 0.45, (0, 0, 1.1), "#d8b4fe", r2=0.03, sides=10, bevel=0.0)          # sprout tip
+    for a in (0, 60, 120):
+        k.box((0.04, 1.06, 0.9), (0, 0, 0.5), "#c084fc", rot=(0, 0, a), rough=0.4, bevel=0.0)
+
+
+def pepper_shaker(k):
+    k.cyl(0.32, 1.0, (0, 0, 0.5), "#1f2937", r2=0.26, sides=16, bevel=0.04)
+    k.sphere(0.27, (0, 0, 1.02), "#d1d5db", scale=(1, 1, 0.6), rough=0.25)
+    for (x, y) in ((0, 0), (0.1, 0.05), (-0.1, 0.05), (0, -0.1)):
+        k.cyl(0.03, 0.04, (x, y, 1.16), "#111827", sides=6, bevel=0.0)
+
+
+def flower_pot(k):
+    k.cyl(0.6, 0.9, (0, 0, 0.45), "#c2410c", r2=0.75, sides=18, bevel=0.04)
+    k.cyl(0.68, 0.06, (0, 0, 0.88), "#5b3a1e", sides=18, bevel=0.0)
+    for i, (x, y, h, c) in enumerate(((0, 0, 2.0, "#f43f5e"), (0.35, 0.1, 1.6, "#facc15"), (-0.3, 0.15, 1.75, "#a855f7"))):
+        k.cyl(0.05, h - 0.9, (x, y, 0.9 + (h - 0.9) / 2), "#16a34a", sides=6, bevel=0.0)
+        k.sphere(0.12, (x, y, h), "#fde68a")
+        for j in range(6):
+            a = j * math.pi / 3
+            k.sphere(0.16, (x + 0.2 * math.cos(a), y + 0.08, h + 0.2 * math.sin(a)), c, scale=(1, 0.4, 1))
+        k.box((0.35, 0.05, 0.18), (x + 0.15, y, 0.9 + (h - 0.9) * 0.4), "#22c55e", rot=(0, -30, 0), bevel=0.0)
+
+
+def water_fountain(k):
+    """Drinking fountain on a post: steel bowl, little blue arc of 'water' (here: eye drops)."""
+    k.box((0.7, 0.7, 3.0), (0, 0, 1.5), "#94a3b8", rough=0.3, bevel=0.06)
+    k.cyl(0.75, 0.35, (0, 0.1, 3.15), "#cbd5e1", r2=0.9, sides=20, rough=0.2, bevel=0.04)
+    k.cyl(0.55, 0.06, (0, 0.1, 3.3), "#38bdf8", sides=20, rough=0.05, emit=0.3, bevel=0.0)
+    k.cyl(0.07, 0.35, (0, -0.25, 3.45), "#64748b", sides=8, bevel=0.0)
+    k.torus(0.3, 0.05, (0, 0.05, 3.55), "#7dd3fc", rot=(0, 90, 0), seg=16, ring=6, rough=0.05)
+    k.cyl(0.18, 0.45, (0.45, -0.2, 3.6), "#f8fafc", r2=0.1, sides=12, bevel=0.02)        # eye-drop bottle
+    k.cyl(0.08, 0.2, (0.45, -0.2, 3.92), "#38bdf8", r2=0.03, sides=10, bevel=0.0)
+
+
+def big_screen(k):
+    """Cinema screen (16 x 9 studs) showing assets/textures/mayor_screen.png, on two legs, glowing."""
+    import os
+    k.box((16.8, 0.5, 9.8), (0, -0.3, 6.4), "#111827", rough=0.6, bevel=0.1)
+    for x in (-6.0, 6.0):
+        k.box((0.6, 0.6, 1.6), (x, -0.3, 0.8), "#1f2937", bevel=0.05)
+    me = bpy.data.meshes.new("screen_img")
+    v = [(-8, 0, 2), (8, 0, 2), (8, 0, 11), (-8, 0, 11)]
+    me.from_pydata(v, [], [(0, 1, 2, 3)])
+    me.uv_layers.new(name="UVMap")
+    for li, uv in zip(me.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        me.uv_layers[0].data[li.index].uv = uv
+    m = bpy.data.materials.new("screen_img")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Strength"].default_value = 1.6
+    tx = nt.nodes.new("ShaderNodeTexImage")
+    here = os.path.dirname(os.path.abspath(__file__))
+    tx.image = bpy.data.images.load(os.path.join(here, "..", "..", "assets", "textures", "mayor_screen.png"),
+                                    check_existing=True)
+    nt.links.new(tx.outputs["Color"], em.inputs["Color"])
+    nt.links.new(em.outputs[0], out.inputs[0])
+    me.materials.append(m)
+    ob = bpy.data.objects.new("screen_img", me)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+    ob.location = (0, 0.0, 0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen").split()}
 
 
 def build(name, parent=None):

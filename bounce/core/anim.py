@@ -676,6 +676,17 @@ class Scene:
                         else:
                             break
                     fr["actors"][a.name]["bug"] = round(g, 4)
+                if getattr(a, "fade_keys", None):                     # see-through 0..1 (plan_story fade)
+                    g = 0.0
+                    for (t0, val, dur) in sorted(a.fade_keys):
+                        if t >= t0 + dur:
+                            g = val
+                        elif t > t0:
+                            g = g + (val - g) * (t - t0) / max(1e-6, dur)
+                            break
+                        else:
+                            break
+                    fr["actors"][a.name]["fade"] = round(g, 4)
                 if getattr(a, "stone_keys", None):                    # statue 0..1 (plan_story stone/unstone)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.stone_keys):

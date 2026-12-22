@@ -49,6 +49,11 @@ PROPS = {
     "oven_mitt":    dict(size=(0.9, 0.7, 1.0), hand=True),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
+    "onion":        dict(size=(1.1, 1.1, 1.4)),
+    "pepper_shaker": dict(size=(0.7, 0.7, 1.3)),
+    "flower_pot":   dict(size=(1.6, 1.6, 2.4)),
+    "water_fountain": dict(size=(1.8, 1.8, 4.2)),
+    "big_screen":   dict(size=(16.8, 0.8, 11.3)),
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),
@@ -90,6 +95,9 @@ SEATS = {
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "theater": {"seat%d%d" % (r + 1, i + 1): (x, y, 0.0, 1.6 + rz)
+                for r, (y, rz) in enumerate(((-2.0, 0.0), (-6.0, 1.2)))
+                for i, x in enumerate((-7.5, -4.5, -1.5, 1.5, 4.5, 7.5))},
 }
 SWING_SEATS = ((-2.2, 0.0), (2.2, 0.0))       # seat offsets inside a swing_set prop; seat top 1.66
 

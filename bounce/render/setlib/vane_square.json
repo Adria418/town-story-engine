@@ -1,0 +1,9 @@
+{
+  "use": "medieval town square at dusk (Vane): cobblestones, the judge's stone stage, bell tower, timber houses, lanterns, well; kingdom, village, castle town, crowd gathers when the bell rings",
+  "look": "vane_dusk",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-10, -4, 10, 9],
+  "lanes": [[-60, 6.0, 60, 6.0], [-60, 11.0, 60, 11.0]],
+  "spots": [[-8, 2, 30], [8, 2, -30], [-6, 7, 15], [6, 7.5, -15]]
+}

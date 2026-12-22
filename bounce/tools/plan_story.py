@@ -34,7 +34,8 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), ride (to, until), give (to, item). See STORY_PIPELINE "Using the set".
+lie, sleep (on: bed), eat (item, until), ride (to, until), drive (riders, to, until, name: a car with everyone seated;
+no "to" = parked), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
 """
@@ -722,6 +723,13 @@ def build_beat(plan, i):
         elif verb == "ride":                         # {"to": [x, y], "until": "w9"}: pedal a bike there
             U.ride(S, a, t, at(d["until"]) if "until" in d else dur, d["to"][0], d["to"][1])
             walkers.append((t, a))
+        elif verb == "drive":                        # {"riders": ["milo"], "to": [x, y], "until": "w9", "name": "car"}
+            to = d.get("to")                         # no "to": the car stays parked with everyone seated in it
+            U.drive(S, a, [actors[r] for r in d.get("riders", [])], t, at(d["until"]) if "until" in d else dur,
+                    to[0] if to else None, to[1] if to else None, name=d.get("name", "car"), yaw=d.get("yaw"))
+            for r in d.get("riders", []):
+                busy.add(r)
+            walkers.append((t, a))
         elif verb == "give":                         # {"to": "mia", "item": "cookie"}
             U.give(a, actors[d["to"]], t, d.get("item", "cookie"),
                    hold_to=at(d["until"]) if "until" in d else dur)
@@ -909,8 +917,12 @@ def build_beat(plan, i):
         vis = [[0.0, show <= 0.0]] + ([[show, True]] if show > 0 else [])
         if "hide" in sg:
             vis.append([at(sg["hide"]), False])
-        S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
-                            size=sg.get("size", 1.0), name="sign"))
+        if sg.get("world"):                          # "world": true = the old 3D sign standing in the set
+            S.props.append(dict(kind="sign", text=sg["text"], pos=pos, vis=vis, show=show, color=sg.get("color", "#facc15"),
+                                size=sg.get("size", 1.0), name="sign"))
+        else:                                        # default: a flat title card, centred on screen (tools/post.py)
+            S.effect(show, "banner", text=sg["text"], color=sg.get("color", "#facc15"),
+                     hide=at(sg["hide"]) if "hide" in sg else None, size=sg.get("size", 1.0))
         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
     wg = b.get("world_grey")                         # 1 = set, props and extras all grey; or [["w3", 0, 1.5], ...]
     if wg is not None:

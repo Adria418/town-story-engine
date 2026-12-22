@@ -805,24 +805,28 @@ def photo_wall(k):
 
 
 def car(k):
-    """Family car, open top (a convertible) so the family shows; front = +y, side mirrors on both doors."""
+    """Family car, open top (a convertible) so the family shows; front = +y. Wide enough for two blocky
+    passengers side by side (moves/use.py drive seats them at x -1.15 / +1.15), side mirrors on both doors."""
     body, dark = "#2563eb", "#1e3a8a"
-    k.box((4.4, 9.0, 1.6), (0, 0, 1.4), body, rough=0.35, bevel=0.25)                    # body
-    k.box((4.0, 2.4, 0.5), (0, 3.3, 2.35), body, rough=0.35, bevel=0.2)                  # hood
-    k.box((4.0, 1.6, 0.4), (0, -3.6, 2.3), body, rough=0.35, bevel=0.2)                  # trunk
-    k.box((3.9, 0.2, 1.1), (0, 1.9, 2.9), "#bae6fd", rough=0.05, bevel=0.05, rot=(-20, 0, 0))   # windshield
+    W = 6.2
+    k.box((W, 9.0, 1.6), (0, 0, 1.4), body, rough=0.35, bevel=0.25)                      # body
+    k.box((W - 0.4, 2.4, 0.5), (0, 3.3, 2.35), body, rough=0.35, bevel=0.2)              # hood
+    k.box((W - 0.4, 1.6, 0.4), (0, -3.6, 2.3), body, rough=0.35, bevel=0.2)              # trunk
+    for sx in (-1, 1):                                                                    # door tops (sides)
+        k.box((0.35, 5.0, 0.45), (sx * (W / 2 - 0.18), -0.65, 2.4), body, rough=0.35, bevel=0.12)
+    k.box((W - 0.5, 0.2, 1.1), (0, 1.9, 2.9), "#bae6fd", rough=0.05, bevel=0.05, rot=(-20, 0, 0))   # windshield
     for sx in (-1, 1):
         for y in (2.9, -2.9):
-            k.cyl(0.85, 0.6, (sx * 2.1, y, 0.85), "#111827", rot=(0, 90, 0), sides=20, rough=0.8, bevel=0.05)
-            k.cyl(0.42, 0.64, (sx * 2.1, y, 0.85), "#cbd5e1", rot=(0, 90, 0), sides=14, rough=0.3, bevel=0.0)
-        k.box((0.5, 0.25, 0.35), (sx * 2.45, 1.7, 2.75), dark, bevel=0.06)                  # side mirror arm
-        k.box((0.06, 0.32, 0.28), (sx * 2.72, 1.7, 2.75), "#e0f2fe", rough=0.02, emit=0.15, bevel=0.0)   # mirror glass
-        k.box((0.6, 0.12, 0.35), (sx * 1.5, 4.52, 1.6), "#fef9c3", emit=1.5, bevel=0.03)     # headlights
-        k.box((0.6, 0.12, 0.3), (sx * 1.5, -4.52, 1.7), "#ef4444", emit=1.0, bevel=0.03)     # tail lights
+            k.cyl(0.85, 0.6, (sx * (W / 2 - 0.1), y, 0.85), "#111827", rot=(0, 90, 0), sides=20, rough=0.8, bevel=0.05)
+            k.cyl(0.42, 0.64, (sx * (W / 2 - 0.1), y, 0.85), "#cbd5e1", rot=(0, 90, 0), sides=14, rough=0.3, bevel=0.0)
+        k.box((0.5, 0.25, 0.35), (sx * (W / 2 + 0.25), 1.7, 2.75), dark, bevel=0.06)          # side mirror arm
+        k.box((0.06, 0.32, 0.28), (sx * (W / 2 + 0.52), 1.7, 2.75), "#e0f2fe", rough=0.02, emit=0.15, bevel=0.0)
+        k.box((0.8, 0.12, 0.35), (sx * 2.1, 4.52, 1.6), "#fef9c3", emit=1.5, bevel=0.03)     # headlights
+        k.box((0.8, 0.12, 0.3), (sx * 2.1, -4.52, 1.7), "#ef4444", emit=1.0, bevel=0.03)     # tail lights
     for y in (0.6, -1.9):                                                                 # seats inside
-        k.box((3.6, 1.2, 0.5), (0, y, 2.2), "#f5f5f4", bevel=0.1)
-        k.box((3.6, 0.35, 1.0), (0, y - 0.6, 2.8), "#e7e5e4", bevel=0.1)
-    k.cyl(0.45, 0.08, (-1.0, 1.4, 3.0), "#111827", rot=(70, 0, 0), sides=18, bevel=0.0)  # steering wheel
+        k.box((W - 0.8, 1.4, 0.5), (0, y, 1.8), "#f5f5f4", bevel=0.1)
+        k.box((W - 0.8, 0.35, 1.3), (0, y - 0.75, 2.5), "#e7e5e4", bevel=0.1)
+    k.cyl(0.5, 0.08, (-1.15, 2.0, 3.0), "#111827", rot=(70, 0, 0), sides=18, bevel=0.0)  # steering wheel
 
 
 def balloons(k):

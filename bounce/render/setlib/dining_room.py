@@ -51,10 +51,15 @@ def build(rng, lk):
     T = Batch("table")
     wood = mat("table_wood", "#6e3b1f", 0.5)
     T.box((0, -6.0, 2.8), (20.0, 5.0, 0.4), wood)
-    for x in (-9.3, 9.3):
-        for y in (-8.0, -4.0):
-            T.box((x, y, 1.3), (0.5, 0.5, 2.6), wood)
-    T.box((0, -6.0, 3.02), (20.4, 5.4, 0.06), mat("tablecloth", "#e98a2e", 0.8))
+    for x in (-9.3, -3.1, 3.1, 9.3):                                        # sturdy legs (6 on view, 8 in all)
+        for y in (-8.1, -3.9):
+            T.box((x, y, 1.3), (0.6, 0.6, 2.6), wood)
+    T.box((0, -3.75, 2.5), (19.4, 0.25, 0.5), wood)                          # apron rails between the legs
+    T.box((0, -8.25, 2.5), (19.4, 0.25, 0.5), wood)
+    cloth = mat("tablecloth", "#e98a2e", 0.8)
+    T.box((0, -6.0, 3.02), (20.4, 5.4, 0.06), cloth)
+    T.box((0, -3.28, 2.6), (20.4, 0.06, 0.9), cloth)                         # cloth hanging over the front edge
+    T.box((0, -8.72, 2.6), (20.4, 0.06, 0.9), cloth)
     T.box((0, -6.0, 3.06), (20.6, 1.4, 0.04), mat("runner", "#7a2e1d", 0.8))
     plate, gold = mat("plate", "#fbfbf8", 0.3), mat("gold", "#d4a017", 0.3)
     for x in range(-8, 9, 4):
@@ -72,6 +77,9 @@ def build(rng, lk):
     for x in range(-8, 9, 4):                                                # chairs on the far side
         T.box((x, -10.0, 1.4), (1.8, 1.8, 0.3), wood)
         T.box((x, -10.85, 2.8), (1.8, 0.3, 2.8), wood)
+        for lx in (-0.75, 0.75):                                             # four chair legs
+            for ly in (-10.75, -9.25):
+                T.box((x + lx, ly, 0.63), (0.22, 0.22, 1.26), wood)
     T.build()
     T = Batch("pumpkins")
     pumpkin = mat("pumpkin", "#ef7d1a", 0.6)

@@ -507,6 +507,45 @@ def _round_tree(B, x, y, s, leaf, trunk, rng):
         B.cone((x + ox, y + oy, z + 1.4 * s), r * 0.9, r * 0.35, 1.2 * s, leaf, 9, rng.uniform(0, 1))
 
 
+def park_bench_box(loc, yaw=0.0, length=7.0):
+    """A real park bench (built, not a catalogue model): 3 wood seat slats at sitting height, a 2-slat backrest on the
+    far side (-y at yaw 0, the sitter faces +y / the camera), black iron legs and armrests. 7 x 2.4 x 3.4 studs."""
+    x0, y0, z0 = loc
+    wood, iron = mat("bench_wood", "#a8662f", 0.6), mat("bench_iron", "#26262b", 0.45)
+    c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    B = Batch("bench")
+    P = lambda lx, ly, z: (x0 + lx * c - ly * s_, y0 + lx * s_ + ly * c, z0 + z)  # noqa: E731
+    for ly in (-0.55, 0.0, 0.55):                                             # seat slats (top at 1.75)
+        B.box(P(0, ly, 1.6), (length, 0.45, 0.3), wood, yaw=yaw)
+    for z in (2.35, 3.0):                                                     # backrest slats
+        B.box(P(0, -0.95, z), (length, 0.18, 0.45), wood, yaw=yaw)
+    for lx in (-length / 2 + 0.5, length / 2 - 0.5):
+        B.box(P(lx, 0.5, 0.72), (0.3, 0.3, 1.45), iron, yaw=yaw)               # front leg
+        B.box(P(lx, -0.95, 1.55), (0.3, 0.3, 3.1), iron, yaw=yaw)              # back leg up to the backrest
+        B.box(P(lx, -0.2, 2.3), (0.25, 1.6, 0.22), iron, yaw=yaw)              # armrest
+        B.box(P(lx, 0.5, 2.0), (0.25, 0.25, 0.6), iron, yaw=yaw)
+    B.build()
+
+
+def picnic_table_box(loc, yaw=0.0):
+    """Picnic table with its two benches, all on legs (A-frame), 7 x 6 x 2.9 studs."""
+    x0, y0, z0 = loc
+    wood = mat("picnic_wood", "#b07040", 0.65)
+    c, s_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    B = Batch("picnic")
+    P = lambda lx, ly, z: (x0 + lx * c - ly * s_, y0 + lx * s_ + ly * c, z0 + z)  # noqa: E731
+    B.box(P(0, 0, 2.75), (7.0, 2.6, 0.3), wood, yaw=yaw)                     # table top
+    for ly in (-2.3, 2.3):
+        B.box(P(0, ly, 1.55), (7.0, 1.0, 0.25), wood, yaw=yaw)                 # benches
+    for lx in (-2.8, 2.8):
+        for ly in (-0.9, 0.9):
+            B.box(P(lx, ly, 1.3), (0.3, 0.3, 2.6), wood, yaw=yaw)              # table legs
+        for ly in (-2.3, 2.3):
+            B.box(P(lx, ly, 0.72), (0.3, 0.3, 1.44), wood, yaw=yaw)            # bench legs
+        B.box(P(lx, 0, 1.0), (0.25, 5.4, 0.25), wood, yaw=yaw)                 # cross brace
+    B.build()
+
+
 def park(rng, lk):
     lawn = grass_mat("park_lawn")
     plane("park_lawn", -900, -900, 900, 900, 0.0, lawn)
@@ -526,11 +565,11 @@ def park(rng, lk):
     G.build()
     place("playground", (2.0, -40.0, 0.0), yaw=0, scale=0.42)
     for x in (-22.0, -6.0, 10.0, 34.0):
-        place("park_bench", (x, -4.6, 0.0), yaw=180, occ=True)
+        park_bench_box((x, -4.9, 0.0), yaw=0)
     for x in (-18.0, 18.0):
         place("bin", (x + 3.0, -4.5, 0.0), yaw=0, occ=True)
     for (x, y) in ((-16.0, 16.0), (14.0, 18.0), (40.0, 14.0)):
-        place("picnic", (x, y, 0.0), yaw=rng.uniform(-20, 20), occ=True)
+        picnic_table_box((x, y, 0.0), yaw=rng.uniform(-20, 20))
     for x in (-40.0, -8.0, 22.0, 52.0):
         place("lamp", (x, 4.2, 0.1), yaw=0, scale=0.9, occ=True)
         place("lamp", (x + 16, -4.2, 0.1), yaw=180, scale=0.9, occ=True)
@@ -574,7 +613,7 @@ def school_front(rng, lk):
     G = Batch("sf_ground")
     G.box((0, 0.25, 0.08), (900.0, 9.5, 0.16), concrete)                      # main sidewalk y -4.5 .. 5
     for k in range(-60, 61):
-        G.box((k * 6.0, 0.25, 0.165), (0.12, 9.5, 0.01), mat("joint", "#a9a5b0", 0.9))
+        G.box((k * 6.0, 0.25, 0.175), (0.12, 9.5, 0.01), mat("joint", "#a9a5b0", 0.9))       # sits clear of the top
     G.box((0, -4.7, 0.12), (900.0, 0.5, 0.24), mat("curb", "#e2dfe6", 0.8))
     G.box((0, -13.5, 0.03), (900.0, 17.0, 0.06), asphalt)                     # road y -22 .. -5
     G.box((0, -13.3, 0.07), (900.0, 0.25, 0.02), yellow)
@@ -597,25 +636,25 @@ def school_front(rng, lk):
     B.box((0, Y0 + 0.1, H + 0.6), (W + 1.0, 1.2, 1.2), trim)
     B.box((0, Y0 + 0.1, 11.8), (W, 0.6, 0.5), trim)
     for row, z in enumerate((6.0, 17.6)):
-        for k in range(-11, 12):
-            x = k * 6.4
-            if (row == 0 and abs(x) < 9) or (row == 1 and abs(x) < 18):
-                continue
+        for x in [sx * (13.0 + 10.0 * n) for sx in (-1, 1) for n in range(7)]:   # same columns on both floors,
+                                                 # 10 studs apart (a clear wall gap between windows), none by the door
             B.box((x, Y0 + 0.08, z), (4.4, 0.25, 4.6), frame)
             B.box((x, Y0 + 0.2, z), (3.8, 0.1, 4.0), glass)
             B.box((x, Y0 + 0.24, z), (0.18, 0.1, 4.0), frame)
             B.box((x, Y0 + 0.5, z - 2.5), (4.8, 1.0, 0.3), trim)
     # entrance: pillars, canopy, glass doors, steps
-    B.box((0, Y0 + 0.2, 4.8), (11.0, 0.4, 9.6), frame)
+    B.box((0, Y0 + 0.2, 4.8), (11.0, 0.4, 9.6), frame)                       # door frame: front face at Y0+0.4
     for k in (-1, 1):
-        B.box((k * 2.4, Y0 + 0.3, 4.3), (4.4, 0.2, 8.6), glass)
+        B.box((k * 2.4, Y0 + 0.5, 4.8), (4.3, 0.12, 8.4), glass)               # glass doors stand clear of the frame
+        B.box((k * 0.5, Y0 + 0.62, 4.6), (0.18, 0.1, 1.4), frame)              # door handles
         B.box((k * 6.6, Y0 + 5.0, 5.5), (1.2, 1.2, 11.0), trim)
+    B.box((0, Y0 + 0.58, 4.8), (0.3, 0.1, 8.4), frame)                         # middle post between the doors
     B.box((0, Y0 + 3.0, 11.2), (16.0, 7.0, 0.8), trim)
-    for k in range(3):
-        B.box((0, Y0 + 1.0 + k * 1.0, 0.25 + k * 0.4), (14.0 - k * 0.0, 2.0, 0.5 + k * 0.8), concrete)
-    B.box((0, Y0 + 0.3, 15.0), (30.0, 0.3, 4.0), mat("school_sign", "#1d4ed8", 0.5))
+    for k in range(3):                                                         # 3 steps, highest at the door
+        B.box((0, Y0 + 1.6 + k * 1.4, 0.36 - k * 0.1), (12.0 + k * 1.0, 1.4 + (2 - k) * 0.0, 0.72 - k * 0.2), concrete)
+    B.box((0, Y0 + 0.3, 15.6), (20.4, 0.3, 3.4), mat("school_sign", "#1d4ed8", 0.5))
     B.build()
-    text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.0), 2.2, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
+    text("MAPLE HILL SCHOOL", (0, Y0 + 0.5, 15.6), 1.75, "#ffffff", rot=(math.radians(90), 0, math.radians(180)))
     # grounds between the road and the school: hedges, flagpole, sign, trees, bike rack, bus
     flag = Batch("flag")
     flag.box((-22.0, -29.0, 9.0), (0.35, 0.35, 18.0), mat("pole", "#d9dde5", 0.3))
@@ -654,7 +693,7 @@ def school_front(rng, lk):
     bs.box((12.0, -3.8, 4.0), (0.2, 0.2, 8.0), mat("pole2", "#94a3b8", 0.3))
     bs.box((12.0, -3.8, 7.4), (1.6, 0.1, 1.2), mat("busstop", "#facc15", 0.5))
     bs.build()
-    place("park_bench", (30.0, 3.9, 0.16), yaw=180, occ=True)
+    park_bench_box((30.0, 3.9, 0.16), yaw=180)
     for x in (-40.0, 70.0):
         place("mailbox", (x, 4.2, 0.16), yaw=180, occ=True)
 

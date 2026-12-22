@@ -72,7 +72,7 @@ os.makedirs(fdir, exist_ok=True)
 for f in glob.glob(os.path.join(fdir, "*.png")):
     os.remove(f)
 import foley  # noqa: E402
-sfx, pairs, amb = [], [], []
+sfx, pairs, amb, banners = [], [], [], []
 prev_set = None
 for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
     f0, f1 = story.frames_of(t0, t1)
@@ -89,6 +89,11 @@ for i, (name, t0, t1, set_name, fn) in enumerate(story.SEGMENTS):
         amb.append(bed)
     prev_set = set_name
     for e in bake.get("effects", []):
+        if e["kind"] == "banner":      # flat title cards, burned in with the captions
+            seg_end = base + (f1 - f0) / FPS
+            banners.append(dict(t0=round(base + e["t"], 3),
+                                t1=round(min(seg_end, base + e["hide"]) if e.get("hide") is not None else seg_end, 3),
+                                text=e["text"], color=e.get("color", "#facc15"), size=e.get("size", 1.0)))
         if e["kind"] == "sfx":
             sfx.append([round(base + e["t"], 3), e["name"], e.get("gain", 1.0), e.get("dur")])
 if args.grade != "none":
@@ -115,7 +120,7 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])
-data = dict(fps=FPS, captions=caps, effects=[])
+data = dict(fps=FPS, captions=caps, effects=[], banners=banners)
 post.captions(fdir, data)
 
 # ------------------------------------------------------------------ 4. audio + encode

@@ -63,7 +63,7 @@ PROPS = {
     "ice_cream":    dict(size=(0.7, 0.7, 1.85)),
     "glasses":      dict(size=(1.1, 0.1, 0.4), hand=True),
     "photo_wall":   dict(size=(11.0, 0.6, 8.1)),
-    "car":          dict(size=(5.6, 9.2, 3.3)),
+    "car":          dict(size=(6.6, 9.2, 3.3)),
     "balloons":     dict(size=(2.4, 1.6, 7.6)),
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),

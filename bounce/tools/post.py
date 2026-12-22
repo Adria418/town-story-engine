@@ -179,22 +179,64 @@ def _flash_alpha(effects, t):
     return (a if a >= 0.02 else 0.0), col
 
 
+BANNER_FONT = os.path.join(ROOT, "assets", "fonts", "Montserrat-800.ttf")
+
+
+def _hex(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _draw_banner(img, b, t, slot=0):
+    """A title card (plan "signs"): white bold text on a dark rounded panel with a coloured rim, centred
+    horizontally in the upper part of the frame, always fully on screen; pops in over 0.22 s."""
+    from PIL import ImageDraw, ImageFont
+    W, H = img.size
+    k = t - b["t0"]
+    pop = 0.2 + 1.0 * min(1.0, k / 0.12) if k < 0.12 else (1.2 - 0.2 * min(1.0, (k - 0.12) / 0.1))
+    fs = int(H * 0.052 * b.get("size", 1.0))
+    text = str(b["text"])
+    while True:
+        font = ImageFont.truetype(BANNER_FONT, max(8, int(fs * pop)))
+        x0, y0, x1, y1 = font.getbbox(text)
+        tw, th = x1 - x0, y1 - y0
+        pad_x, pad_y = int(fs * 0.6 * pop), int(fs * 0.42 * pop)
+        if tw + 2 * pad_x <= W * 0.9 or fs < 10:
+            break
+        fs = int(fs * 0.92)
+    bw, bh = tw + 2 * pad_x, th + 2 * pad_y
+    cx, cy = W // 2, int(H * (0.17 + 0.095 * slot))           # a second card at once sits under the first
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    rim = max(3, int(fs * 0.12 * pop))
+    r = int(bh * 0.3)
+    d.rounded_rectangle([cx - bw // 2 - rim, cy - bh // 2 - rim, cx + bw // 2 + rim, cy + bh // 2 + rim], r + rim,
+                        fill=_hex(b.get("color", "#facc15")) + (255,))
+    d.rounded_rectangle([cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2], r, fill=(17, 24, 39, 240))
+    d.text((cx - tw // 2 - x0, cy - th // 2 - y0), text, font=font, fill=(255, 255, 255, 255))
+    img.alpha_composite(layer)
+
+
 def captions(fdir, data):
     """Burn flash effects and captions into the rendered frames (in place)."""
     caps = data.get("captions") or []
     flashes = [e for e in (data.get("effects") or []) if e.get("kind") == "flash"]
-    if not caps and not flashes:
+    banners = data.get("banners") or []
+    if not caps and not flashes and not banners:
         return
     fps = data["fps"]
     for f in sorted(glob.glob(os.path.join(fdir, "*.png"))):
         t = (int(os.path.basename(f)[:-4]) - 1) / fps
         live = [c for c in caps if c[0] <= t + 1e-6 < c[1]]
         fa, fcol = _flash_alpha(flashes, t)
-        if not live and fa <= 0:
+        bl = [b for b in banners if b["t0"] <= t + 1e-6 < b["t1"]]
+        if not live and fa <= 0 and not bl:
             continue
         img = Image.open(f).convert("RGBA")
         if fa > 0:
             img = Image.blend(img, Image.new("RGBA", img.size, fcol + (255,)), min(1.0, fa))
+        for i, b in enumerate(sorted(bl, key=lambda b: b["t0"])):
+            _draw_banner(img, b, t, i)
         if live:
             _draw_caps(img, live, t, fps)
         img.convert("RGB").save(f)

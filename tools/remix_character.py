@@ -883,18 +883,6 @@ def goth_extra(part, pos, nrm, col):
     return col
 
 
-def prez_extra(part, pos, nrm, col):
-    n = len(pos)
-    if part == "Torso":
-        f = FRONT(nrm)
-        v = f & (np.abs(pos[:, 0]) < (pos[:, 1] + .2) * .4) & (pos[:, 1] > -.2)
-        col = where(v, fill(n, "#FFFFFF"), col)
-        col = where(f & (np.abs(pos[:, 0]) < .07) & (pos[:, 1] > -.1) & (pos[:, 1] < .9), fill(n, "#DC2626"), col)
-        col = where(f & (np.hypot(pos[:, 0] + .55, pos[:, 1] - .45) < .15), fill(n, "#E8C547"), col)   # badge
-        col = where(f & (np.abs(pos[:, 0] - .55) < .2) & (np.abs(pos[:, 1] + .45) < .03), fill(n, "#0B1220"), col)
-    return col
-
-
 def bully_extra(part, pos, nrm, col):
     n = len(pos)
     if part == "Torso":
@@ -1084,8 +1072,6 @@ OUTFITS.update({
     "goth": dict(like="nora", role="goth teen (black and red stripes)", height=TEEN, skin="light", keep_hair=True,
                  paint=lambda s: outfit("#111111", "#1F2937", s, shoes="#111111", extra=goth_extra),
                  accs=[("Head", specs("#111111", "#7F1D1D", round_=True))]),
-    "prez": dict(like="ivy", role="class president (blazer, badge)", height=TEEN, skin="brown", keep_hair=True,
-                 paint=lambda s: outfit("#1E3A8A", "#1E3A8A", s, shoes="#111111", extra=prez_extra)),
     "bully": dict(like="ben", role="the school bully (leather jacket, backwards cap)", height=1.15, skin="fair",
                   paint=lambda s: outfit("#1F1F1F", "#1E40AF", s, shoes="#111111", extra=bully_extra),
                   hat=cap_back("#DC2626", "#111111")),
@@ -1126,7 +1112,7 @@ OUTFITS.update({
                  paint=lambda s: outfit("#111111", "#7F1D1D", s, shoes="#111111", extra=punk_extra),
                  hat=mohawk("#22C55E")),
 })
-TEENS = ["jock", "nerd", "gamer", "skater", "cheer", "goth", "prez", "bully", "newkid", "artist", "hooper", "soccer",
+TEENS = ["jock", "nerd", "gamer", "skater", "cheer", "goth", "bully", "newkid", "artist", "hooper", "soccer",
          "influencer", "bandkid", "scientist", "dj", "prankster", "bookworm", "monitor", "punk"]
 
 

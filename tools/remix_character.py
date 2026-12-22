@@ -548,6 +548,40 @@ OUTFITS.update({
 })
 
 
+# ---------------------------------------------------------------- the yellow glasses story
+def yellow_glasses(y=.12, w=.3):
+    def fn():
+        m = HatMesh(2)
+        for x in (-w, w):
+            m.box([x, y, -.63], [.42, .3, .05], 0)                 # frame
+            m.box([x, y, -.655], [.3, .19, .02], 1)                # dark lens
+        m.box([0, y + .05, -.63], [.2, .06, .05], 0)                # bridge
+        for x in (-.62, .62):
+            m.box([x, y + .05, -.3], [.05, .06, .65], 0)            # arms back to the ears
+        return m, ["#FACC15", "#334155"]
+    return fn
+
+
+def mustache():
+    m = HatMesh(1)
+    m.box([0, -.08, -.625], [.5, .12, .06], 0)
+    for x in (-.28, .28):
+        m.box([x, -.12, -.62], [.16, .14, .06], 0, rot_y=0)
+    return m, ["#3B2A1A"]
+
+
+OUTFITS.update({
+    "noob_glasses": dict(like="noob", role="Milo in his yellow glasses (the freezing eyes story)", height=1.0,
+                         skin="yellow", keep_hair=True, accs=[("Head", yellow_glasses(.08, .33))]),
+    "mom_glasses": dict(like="mom", role="mom in yellow glasses (she has the freezing eyes too)", height=1.16,
+                        skin="light", keep_hair=True, accs=[("Head", yellow_glasses())]),
+    "noob_baby": dict(like="noob", role="baby Milo at his first birthday (no glasses)", height=.72, skin="yellow",
+                      keep_hair=True),
+    "dad_stache": dict(like="dad", role="dad with a mustache (followed them for 11 years with the cake)", height=1.2,
+                       skin="light", keep_hair=True, accs=[("Head", mustache)]),
+})
+
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)
@@ -564,6 +598,8 @@ def build(name, spec):
         base.save(os.path.join(dst, "body.png"))
         data["parts"]["Head"]["color"] = json.load(open(os.path.join(src, "avatar.json")))["parts"]["Head"]["color"]
     shutil.copy(os.path.join(src, "face.png"), os.path.join(dst, "face.png"))
+    if os.path.isdir(os.path.join(src, "faces")):            # the noob's own expression set
+        shutil.copytree(os.path.join(src, "faces"), os.path.join(dst, "faces"), dirs_exist_ok=True)
     accs = []
     if not spec.get("bald") and (spec.get("keep_hair") or "hat" not in spec):
         for a in data["accessories"]:

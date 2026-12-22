@@ -407,8 +407,10 @@ def _lin_hex(h):
     return tuple((x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4) for x in c) + (1.0,)
 
 
-def _stone_kit(aname, rig, moss):
+def _stone_kit(aname, rig, moss, ice=False):
     ga, gb = ("#7f8a6c", "#5d7a3c") if moss else ("#8e8b85", "#b9b5ad")
+    if ice:                                          # frozen in ice: pale blue, frosty
+        ga, gb = ("#9fd3f5", "#e6f6ff")
     cache, facs = {}, []
     for ob in rig["collection"].objects:
         if ob.type != "MESH":
@@ -470,7 +472,8 @@ def _stone_kit(aname, rig, moss):
 
 for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("stone", 0) > 0 for fr in frames):
-        _stone_kit(aname, rig, any(fr["actors"].get(aname, {}).get("moss") for fr in frames))
+        _stone_kit(aname, rig, any(fr["actors"].get(aname, {}).get("moss") for fr in frames),
+                   any(fr["actors"].get(aname, {}).get("ice") for fr in frames))
 
 # fading (baked "fade" 0..1, plan_story fade/unfade): every material of the actor gets an alpha multiplier
 FADE = {}

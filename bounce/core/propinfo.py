@@ -59,6 +59,12 @@ PROPS = {
     "jar_shelf":    dict(size=(7.0, 1.4, 7.0)),
     "film_reels":   dict(size=(4.0, 2.4, 2.0)),
     "drawings":     dict(size=(10.6, 0.6, 8.2)),
+    "cake":         dict(size=(1.9, 1.9, 1.4), hand=True),          # held flat, like a tray
+    "ice_cream":    dict(size=(0.7, 0.7, 1.85)),
+    "glasses":      dict(size=(1.1, 0.1, 0.4), hand=True),
+    "photo_wall":   dict(size=(11.0, 0.6, 8.1)),
+    "car":          dict(size=(5.6, 9.2, 3.3)),
+    "balloons":     dict(size=(2.4, 1.6, 7.6)),
     "soccer_ball":  dict(size=(1.3, 1.3, 1.3)),
     "cereal_bowl":  dict(size=(1.6, 1.6, 0.7)),
     "wedding_arch": dict(size=(8.0, 1.0, 7.8)),

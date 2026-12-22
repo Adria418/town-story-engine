@@ -747,12 +747,99 @@ def drawings(k):
             k.box((0.5, 0.03, 0.3), (x - 0.08 * ((i % 3) - 1), -0.03, z), col, rough=0.8, bevel=0.0)
 
 
+def cake(k):
+    """Birthday cake with one candle (held like a tray, or on a table)."""
+    k.cyl(0.95, 0.08, (0, 0, 0.04), "#e5e7eb", sides=24, rough=0.3, bevel=0.0)           # plate
+    k.cyl(0.75, 0.55, (0, 0, 0.36), "#f9a8d4", sides=24, rough=0.6, bevel=0.06)          # pink frosting
+    k.cyl(0.77, 0.1, (0, 0, 0.62), "#ffffff", sides=24, rough=0.5, bevel=0.03)           # white rim
+    for i in range(8):
+        a = i * math.pi / 4
+        k.sphere(0.08, (0.6 * math.cos(a), 0.6 * math.sin(a), 0.7), ("#ef4444", "#3b82f6", "#facc15", "#22c55e")[i % 4])
+    k.cyl(0.07, 0.5, (0, 0, 0.92), "#60a5fa", sides=8, bevel=0.0)                        # one candle
+    k.sphere(0.1, (0, 0, 1.24), "#fbbf24", scale=(1, 1, 1.6), emit=3.0)                  # flame
+
+
+def ice_cream(k):
+    """Ice cream cone, standing in a little holder (Cubito's treat)."""
+    k.cyl(0.32, 0.2, (0, 0, 0.1), "#94a3b8", sides=14, bevel=0.02)
+    k.cyl(0.05, 0.9, (0, 0, 0.6), "#d97706", r2=0.3, sides=14, bevel=0.0)                # cone
+    k.sphere(0.33, (0, 0, 1.15), "#fbcfe8", rough=0.6)                                    # strawberry scoop
+    k.sphere(0.28, (0.05, 0, 1.45), "#fef3c7", rough=0.6)                                 # vanilla scoop
+    k.sphere(0.07, (0.05, 0, 1.75), "#dc2626")                                            # cherry
+
+
+def glasses(k):
+    """Milo's yellow glasses (held in the hand when he takes them off)."""
+    for x in (-0.3, 0.3):
+        k.box((0.46, 0.06, 0.34), (x, 0, 0.2), "#facc15", rough=0.3, bevel=0.03)
+        k.box((0.34, 0.07, 0.22), (x, 0, 0.2), "#1e293b", rough=0.1, bevel=0.0)
+    k.box((0.16, 0.06, 0.06), (0, 0, 0.28), "#facc15", bevel=0.0)
+
+
+def photo_wall(k):
+    """47 photos pinned on a wall board: a different town in each, the same mustached man in the back of every one."""
+    import colorsys
+    k.box((11.0, 0.3, 7.4), (0, 0.2, 4.4), "#7c5a3a", rough=0.8, bevel=0.06)
+    rng = random.Random(47)
+    n = 0
+    for r in range(6):
+        for c in range(8):
+            if n == 47:
+                break
+            n += 1
+            x, z = -4.6 + c * 1.31 + rng.uniform(-0.08, 0.08), 7.4 - r * 1.12 + rng.uniform(-0.06, 0.06)
+            sky = "#%02x%02x%02x" % tuple(int(v * 255) for v in colorsys.hsv_to_rgb(rng.uniform(0.5, 0.65), 0.35, 0.98))
+            gnd = rng.choice(("#86efac", "#fcd34d", "#d6d3d1", "#a7f3d0", "#fde68a"))
+            k.box((1.15, 0.04, 0.95), (x, 0.0, z), "#ffffff", rough=0.9, bevel=0.0)       # photo border
+            k.box((1.0, 0.03, 0.5), (x, -0.02, z + 0.17), sky, rough=0.9, bevel=0.0)
+            k.box((1.0, 0.03, 0.3), (x, -0.02, z - 0.23), gnd, rough=0.9, bevel=0.0)
+            hx = x + rng.choice((-0.3, 0.3))
+            k.box((0.16, 0.03, 0.16), (hx, -0.04, z + 0.02), "#f5cdb0", bevel=0.0)          # the man: head
+            k.box((0.14, 0.03, 0.04), (hx, -0.05, z - 0.02), "#111111", bevel=0.0)          # mustache
+            k.box((0.2, 0.03, 0.22), (hx, -0.04, z - 0.17), "#334155", bevel=0.0)           # body
+            k.box((0.18, 0.03, 0.08), (hx + 0.17, -0.05, z - 0.13), "#f9a8d4", bevel=0.0)   # the cake
+            k.box((0.06, 0.03, 0.06), (x, -0.05, z + 0.4), "#ef4444", bevel=0.0)            # pin
+    # a red string between some of them
+    for i in range(6):
+        k.box((2.4, 0.02, 0.03), (-3.5 + i * 1.4, -0.07, 6.2 - i * 0.9), "#dc2626", rot=(0, rng.uniform(-30, 30), 0), bevel=0.0)
+
+
+def car(k):
+    """Family car, open top (a convertible) so the family shows; front = +y, side mirrors on both doors."""
+    body, dark = "#2563eb", "#1e3a8a"
+    k.box((4.4, 9.0, 1.6), (0, 0, 1.4), body, rough=0.35, bevel=0.25)                    # body
+    k.box((4.0, 2.4, 0.5), (0, 3.3, 2.35), body, rough=0.35, bevel=0.2)                  # hood
+    k.box((4.0, 1.6, 0.4), (0, -3.6, 2.3), body, rough=0.35, bevel=0.2)                  # trunk
+    k.box((3.9, 0.2, 1.1), (0, 1.9, 2.9), "#bae6fd", rough=0.05, bevel=0.05, rot=(-20, 0, 0))   # windshield
+    for sx in (-1, 1):
+        for y in (2.9, -2.9):
+            k.cyl(0.85, 0.6, (sx * 2.1, y, 0.85), "#111827", rot=(0, 90, 0), sides=20, rough=0.8, bevel=0.05)
+            k.cyl(0.42, 0.64, (sx * 2.1, y, 0.85), "#cbd5e1", rot=(0, 90, 0), sides=14, rough=0.3, bevel=0.0)
+        k.box((0.5, 0.25, 0.35), (sx * 2.45, 1.7, 2.75), dark, bevel=0.06)                  # side mirror arm
+        k.box((0.06, 0.32, 0.28), (sx * 2.72, 1.7, 2.75), "#e0f2fe", rough=0.02, emit=0.15, bevel=0.0)   # mirror glass
+        k.box((0.6, 0.12, 0.35), (sx * 1.5, 4.52, 1.6), "#fef9c3", emit=1.5, bevel=0.03)     # headlights
+        k.box((0.6, 0.12, 0.3), (sx * 1.5, -4.52, 1.7), "#ef4444", emit=1.0, bevel=0.03)     # tail lights
+    for y in (0.6, -1.9):                                                                 # seats inside
+        k.box((3.6, 1.2, 0.5), (0, y, 2.2), "#f5f5f4", bevel=0.1)
+        k.box((3.6, 0.35, 1.0), (0, y - 0.6, 2.8), "#e7e5e4", bevel=0.1)
+    k.cyl(0.45, 0.08, (-1.0, 1.4, 3.0), "#111827", rot=(70, 0, 0), sides=18, bevel=0.0)  # steering wheel
+
+
+def balloons(k):
+    """A bunch of party balloons on strings, tied to a weight."""
+    k.box((0.5, 0.5, 0.35), (0, 0, 0.18), "#6b7280", bevel=0.05)
+    for i, (x, y, z, c) in enumerate(((0, 0, 6.2, "#ef4444"), (0.8, 0.2, 5.6, "#3b82f6"), (-0.8, -0.1, 5.7, "#facc15"),
+                                      (0.4, -0.6, 6.8, "#22c55e"), (-0.5, 0.5, 6.7, "#a855f7"))):
+        k.box((0.03, 0.03, z - 0.8), (x / 2, y / 2, (z - 0.8) / 2 + 0.3), "#f8fafc", rot=(0, math.degrees(math.atan2(x, z)) * 0.5, 0), bevel=0.0)
+        k.sphere(0.6, (x, y, z), c, scale=(1, 1, 1.2), rough=0.25)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons").split()}
 
 
 def build(name, parent=None):

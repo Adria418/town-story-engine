@@ -528,6 +528,8 @@ def build_beat(plan, i):
             stone_to(actors[name], 0.0, 1.0, 0.0)
             if st == "moss":
                 actors[name].moss = True
+            if st == "ice":                              # "ice": frozen solid in pale blue ice (the freeze stories)
+                actors[name].ice = True
     at = lambda v: _at(b, v, T0)  # noqa: E731
     dur = S.duration
     busy, falls, walkers, reactions = set(), [], [], []
@@ -747,6 +749,8 @@ def build_beat(plan, i):
             stone_to(a, t, d.get("to", 1.0), d.get("dur", 0.8))   # "to": 0.45 = half-way (grey creeping in)
             if d.get("moss"):
                 a.moss = True
+            if d.get("ice"):                         # {"ice": true}: freezes into pale blue ice instead of stone
+                a.ice = True
             px, py = a.value("root.x", t), a.value("root.y", t)
             S.effect(t, "sfx", name="thud", gain=0.6)
             S.effect(t + d.get("dur", 0.8), "dust", pos=(px, py, 0.0), n=6, spread=1.6)

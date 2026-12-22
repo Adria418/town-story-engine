@@ -717,6 +717,8 @@ class Scene:
                     fr["actors"][a.name]["stone"] = round(g, 4)
                     if getattr(a, "moss", False):
                         fr["actors"][a.name]["moss"] = 1
+                    if getattr(a, "ice", False):
+                        fr["actors"][a.name]["ice"] = 1
             if self.world_grey:
                 fr["world_grey"] = round(_key_interp(self.world_grey, t), 4)
             frames.append(fr)

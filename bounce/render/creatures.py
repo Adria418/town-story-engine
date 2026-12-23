@@ -272,77 +272,77 @@ def hush(k, pose="down"):
     for z in (8.7, 8.0, 7.3, 6.6):
         up.append(k.cyl(0.1, 0.08, (0.0, 0.53, z), brass2, rot=(90, 0, 0), rough=0.4))         # tarnished buttons
     # ---- long thin neck and the head on its own pivot (tilted)
-    up.append(k.cyl(0.24, 1.2, (0, 0, 10.1), porc2, rough=0.3))
-    for z in (9.8, 10.2, 10.55):
-        up.append(k.cyl(0.26, 0.06, (0, 0, z), crack, rough=0.9))                               # neck seams
+    up.append(k.cyl(0.14, 1.3, (0, -0.05, 10.15), "#26272b", rough=0.4))                       # metal neck rod
+    for z in (9.7, 10.05, 10.4, 10.7):
+        up.append(k.cyl(0.24, 0.12, (0, -0.05, z), "#4a4c52", rough=0.35))                     # spine rings
+    for j, (x, y, c) in enumerate(((-0.18, 0.12, "#d23b2b"), (0.18, 0.1, "#2f6fd1"), (0.05, 0.2, "#e8c33a"),
+                                   (-0.1, -0.2, "#e07a1f"), (0.15, -0.18, "#3aa65a"))):
+        up.append(k.cyl(0.03, 1.6, (x, y, 10.0), c, rot=(4 * (j % 2 * 2 - 1), 0, 0), sides=8, bevel=0.0))  # neck wires
     head = pivot("hush_head", (0, 0, 4.6), waist)
     hz = 1.05                                                                                   # head centre above pivot
     hp = []
-    hp.append(k.sphere(1.0, (0, 0, hz), "#ddd5c6", scale=(0.74, 0.78, 1.45), rough=0.3))
+    # ---- head: a smooth white mask over the top of the face with two huge round hollow eyes (dark rims, a tiny
+    # cold light in each pupil). No nose. Below the mask the face is gone: a jaw of big human teeth on pink-red gums,
+    # held by a black metal frame, with coloured wires dangling out of it.
+    mask, metal, metal2 = "#e9e6df", "#26272b", "#4a4c52"
+    gum, tooth, tooth2, void = "#b8505a", "#efe8d6", "#ddd2b8", "#050405"
+    mc = hz + 0.3                                                                               # mask centre
+    hp.append(k.sphere(1.0, (0, 0, mc), mask, scale=(0.82, 0.8, 1.02), rough=0.22))
 
     def surf(x, z):                                                                            # front of the mask
-        q = 1 - (x / 0.74) ** 2 - ((z - hz) / 1.45) ** 2
-        return 0.78 * math.sqrt(max(q, 0.0)) + 0.015
+        q = 1 - (x / 0.82) ** 2 - ((z - mc) / 1.02) ** 2
+        return 0.8 * math.sqrt(max(q, 0.0)) + 0.012
 
-    # ---- face: a broken porcelain doll. Its right half (x < 0) is still a doll's face: one big glassy staring eye
-    # with painted lashes, a thin painted brow, a faded pink cheek and tiny painted lips. The left half (x > 0) has
-    # shattered away: a black hole with jagged shards on its rim and one cold eye glowing deep inside. Cracks run out
-    # from the hole across the whole face.
-    void = "#040304"
-    ex, ez = -0.3, hz + 0.3
-    hp.append(k.sphere(0.21, (ex, surf(ex, ez) - 0.07, ez), "#f2efe7", scale=(1.15, 0.45, 0.9), rough=0.15))     # eye white
-    hp.append(k.sphere(0.085, (ex + 0.03, surf(ex, ez) + 0.0, ez - 0.01), "#2b333b", scale=(1, 0.45, 1), rough=0.1))  # small iris: a fixed stare
-    hp.append(k.sphere(0.03, (ex + 0.03, surf(ex, ez) + 0.03, ez - 0.01), void, scale=(1, 0.5, 1), rough=0.05))       # pinpoint pupil
-    hp.append(k.sphere(0.022, (ex + 0.06, surf(ex, ez) + 0.06, ez + 0.05), "#ffffff", emit=6.0))                       # glint
-    for j in range(5):                                                                         # painted lashes
-        t = (j - 2) / 2.0
-        x = ex + t * 0.17
-        hp.append(k.box((0.025, 0.03, 0.12), (x, surf(x, ez + 0.2) + 0.002, ez + 0.23 + 0.02 * (1 - t * t)), "#141013",
-                        rot=(0, -t * 30, 0), bevel=0.0))
-    hp.append(k.box((0.3, 0.03, 0.03), (ex, surf(ex, ez + 0.46) + 0.002, ez + 0.46), "#4a3226", rot=(0, 8, 0),
-                    bevel=0.0))                                                               # painted brow
-    for j in range(7):                                                                         # a too-small painted smile
-        t = (j - 3) / 3.0
-        x, z = -0.06 + t * 0.15, hz - 0.66 + 0.06 * t * t
-        hp.append(k.box((0.055, 0.03, 0.04), (x, surf(x, z) + 0.002, z), "#7d2a2f", rot=(0, -t * 25, 0), rough=0.4,
-                        bevel=0.0))
-    # the broken half: a black hole (flat dark ovals hugging the surface), one cold eye glowing inside it
-    for (x, z, r) in ((0.3, hz + 0.3, 0.27), (0.34, hz - 0.06, 0.23), (0.2, hz + 0.62, 0.17), (0.16, hz + 0.05, 0.15)):
-        hp.append(k.sphere(r, (x, surf(x, z) - r * 0.12, z), void, scale=(1, 0.2, 1.15), rough=0.98))
-    gx, gz = 0.3, hz + 0.26
-    hp.append(k.sphere(0.075, (gx, surf(gx, gz) + 0.03, gz), "#e9f7ff", emit=50.0))                     # cold eye
-    hp.append(k.sphere(0.12, (gx, surf(gx, gz) + 0.01, gz), "#4d7da0", emit=2.5, scale=(1, 0.3, 1)))      # faint halo
-    for (x, z, ang) in ((0.06, hz + 0.72, 20), (0.44, hz + 0.56, -40), (0.5, hz + 0.1, 70), (0.12, hz - 0.22, -15),
-                        (0.4, hz - 0.3, 35)):                                                  # a few jagged shards
-        hp.append(k.box((0.1, 0.03, 0.14), (x, surf(x, z) + 0.01, z), "#e9e3d7", rot=(0, ang, 0), rough=0.3, bevel=0.0))
-    for (x0, z0, ang, n) in ((0.05, hz + 0.75, 150, 4), (0.02, hz + 0.1, 175, 5), (0.15, hz - 0.3, 215, 5),
-                             (0.3, hz - 0.35, 255, 3)):           # cracks running out
-        x, z = x0, z0
-        for _k in range(n):                                                                    # short flush segments
-            ang += (_k % 2 * 2 - 1) * 18
-            dx, dz = math.cos(math.radians(ang)) * 0.1, math.sin(math.radians(ang)) * 0.1
-            hp.append(k.box((0.12, 0.02, 0.022), (x + dx / 2, surf(x + dx / 2, z + dz / 2) + 0.001, z + dz / 2), crack,
-                            rot=(0, -ang, 0), bevel=0.0))
-            x, z = x + dx, z + dz
-    for (x, n) in ((0.3, 6), (0.38, 4)):                                                       # black drips
-        for j in range(n):
-            z = hz - 0.3 - j * 0.08
-            hp.append(k.box((0.04 - j * 0.003, 0.02, 0.1), (x, surf(x, z) + 0.001, z), void, bevel=0.0))
+    hp.append(k.box((1.2, 0.7, 0.14), (0, -0.25, mc - 0.86), metal, rough=0.5, bevel=0.03))      # frame behind the gums
+    for sx in (-1, 1):                                                                          # huge round eyes
+        ex, ez = sx * 0.34, mc + 0.12
+        y = surf(ex, ez)
+        hp.append(k.sphere(0.33, (ex, y - 0.1, ez), "#5a564e", scale=(1, 0.28, 1), rough=0.8))          # socket shade
+        hp.append(k.torus(0.25, 0.085, (ex, y - 0.03, ez), "#0d0d0f", rot=(90, 0, 0), rough=0.7))       # dark rim
+        hp.append(k.cyl(0.21, 0.04, (ex, y - 0.07, ez), "#3d3a35", rot=(90, 0, 0), rough=0.8, bevel=0.0))   # dull eye
+        hp.append(k.cyl(0.06, 0.05, (ex + sx * -0.02, y - 0.05, ez - 0.02), void, rot=(90, 0, 0), bevel=0.0))  # pupil
+        hp.append(k.sphere(0.018, (ex + sx * -0.02, y - 0.02, ez - 0.02), "#e9f7ff", emit=60.0))      # cold pinpoint
+    for sx in (-1, 1):                                                                          # dark tear stains
+        for j in range(4):
+            z = mc - 0.2 - j * 0.09
+            x = sx * 0.36
+            hp.append(k.box((0.04 - j * 0.006, 0.02, 0.1), (x, surf(x, z) + 0.001, z), "#3b3530", bevel=0.0))
+    for (x, z) in ((-0.7, mc + 0.1), (0.7, mc + 0.1)):                                         # temple bolts
+        hp.append(k.cyl(0.07, 0.1, (x, surf(x, z) - 0.05, z), metal2, rot=(90, 0, 0), rough=0.3))
+    # mouth cavity and the black jaw frame
+    jz = mc - 1.25                                                                              # jaw centre
+    hp.append(k.sphere(0.62, (0, 0.05, jz + 0.05), void, scale=(1.0, 0.75, 0.62), rough=1.0))
+    hp.append(k.box((1.2, 0.85, 0.16), (0, 0.05, jz - 0.38), metal, rough=0.45, bevel=0.05))    # lower jaw plate
+    for sx in (-1, 1):
+        hp.append(k.box((0.12, 0.14, 0.85), (sx * 0.6, 0.15, jz + 0.05), metal, rot=(0, sx * -8, 0), bevel=0.02))  # struts
+        hp.append(k.cyl(0.09, 0.14, (sx * 0.62, 0.15, jz + 0.42), metal2, rot=(0, 90, 0), rough=0.3))   # hinges
+        hp.append(k.cyl(0.09, 0.14, (sx * 0.58, 0.15, jz - 0.32), metal2, rot=(0, 90, 0), rough=0.3))
+    # gums and big teeth along two arcs
+    for row, (gz, tz, th) in enumerate(((jz + 0.4, jz + 0.2, 0.27), (jz - 0.28, jz - 0.1, 0.24))):
+        for i in range(-5, 6):
+            an = math.radians(i * 13.0)
+            r = 0.52
+            x, y = r * math.sin(an), r * math.cos(an) * 0.9 + 0.02
+            hp.append(k.box((0.15, 0.14, 0.16), (x, y - 0.04, gz), gum, rot=(0, 0, -math.degrees(an)), rough=0.4,
+                            bevel=0.04))                                                        # gum
+            w = 0.13 if abs(i) < 2 else (0.12 if abs(i) < 4 else 0.11)
+            hp.append(k.box((w, 0.08, th * (1.0 if abs(i) < 3 else 0.85)), (x, y, tz), (tooth, tooth2, "#cfc29d")[(i * 7 + row) % 3],
+                            rot=(0, 0, -math.degrees(an)), rough=0.25, bevel=0.025))           # tooth
+    # wires hanging out of the jaw and the back of the head
+    wcols = ("#d23b2b", "#e07a1f", "#e8c33a", "#2f6fd1", "#3aa65a", "#c9c9c9")
+    for j, (x, y, z, ln, tilt) in enumerate(((-0.45, 0.25, jz - 0.35, 1.3, 8), (-0.3, 0.3, jz - 0.4, 0.9, -6),
+                                             (0.35, 0.3, jz - 0.4, 1.5, -10), (0.5, 0.2, jz - 0.35, 1.0, 12),
+                                             (0.1, 0.35, jz - 0.45, 0.7, 4), (-0.6, -0.3, mc - 0.6, 1.8, 15),
+                                             (0.6, -0.35, mc - 0.5, 2.0, -12), (0.2, -0.6, mc + 0.3, 2.2, -6),
+                                             (-0.25, -0.62, mc + 0.5, 2.5, 8))):
+        hp.append(k.cyl(0.028, ln, (x + math.sin(math.radians(tilt)) * ln / 2, y, z - ln / 2), wcols[j % len(wcols)],
+                        rot=(0, tilt, 0), rough=0.4, sides=8, bevel=0.0))
+        hp.append(k.box((0.06, 0.06, 0.1), (x + math.sin(math.radians(tilt)) * ln, y, z - ln), metal2, bevel=0.0))  # plug
+    hp.append(k.box((0.9, 0.3, 0.6), (0, -0.72, mc + 0.1), metal, rough=0.5, bevel=0.05))         # box on the back
+    for i in range(3):
+        hp.append(k.sphere(0.035, (-0.25 + i * 0.25, -0.88, mc + 0.25), ("#ff3b2b", "#3bff6a", "#ff3b2b")[i], emit=8.0))
     hats = []
     hat = None
-    for i in range(15):                                                                         # long black hair:
-        an = math.radians(-180 + i * 24.0)                                                      # thin locks hanging
-        if abs(math.degrees(an)) < 80:                                                          # behind the mask
-            continue
-        x, y = math.sin(an) * 0.7, math.cos(an) * 0.66 - 0.05
-        ln = 2.4 + 1.2 * ((i * 7) % 5) / 4
-        hp.append(k.box((0.36, 0.1, ln), (x, y, hz + 1.0 - ln / 2), "#09070a",
-                        rot=(0, 0, -math.degrees(an)), rough=0.85, bevel=0.04))
-        hp.append(k.box((0.16, 0.09, 0.5), (x + 0.06, y, hz + 1.0 - ln - 0.2), "#09070a",
-                        rot=(0, 10, -math.degrees(an)), rough=0.85, bevel=0.03))                 # ragged tip
-    for (x, ln, r) in ():                                                                    # (no locks over the face)
-        hp.append(k.box((0.12, 0.07, ln), (x, surf(x, hz + 0.3) + 0.07, hz + 1.2 - ln / 2), "#09070a",
-                        rot=(0, r, 0), rough=0.85, bevel=0.02))
     # ---- wind-up key in its back
     key = pivot("hush_key", (0, -0.5, 2.0), waist)
     kp = [k.cyl(0.15, 1.3, (0, -0.65, 0), brass2, rot=(90, 0, 0), rough=0.35),
@@ -366,6 +366,10 @@ def hush(k, pose="down"):
               k.sphere(0.3, (0, 0, -3.7), porc, rough=0.2),                                     # elbow joint
               k.box((0.32, 0.32, 3.2), (0, 0, -5.4), porc2, rough=0.28, bevel=0.05),             # bare forearm
               k.box((0.035, 0.34, 1.1), (sx * 0.17, 0, -5.2), crack, bevel=0.0),
+              k.box((0.36, 0.1, 0.7), (0, 0.2, -4.6), "#1f5a34", bevel=0.01),                     # forearm board
+              k.sphere(0.035, (0.1, 0.26, -4.4), "#3bff6a", emit=8.0),
+              k.cyl(0.025, 3.0, (sx * 0.2, 0.12, -5.5), "#d23b2b", rot=(0, sx * 3, 0), sides=8, bevel=0.0),
+              k.cyl(0.025, 3.0, (sx * -0.2, 0.1, -5.5), "#2f6fd1", rot=(0, sx * -3, 0), sides=8, bevel=0.0),
               k.box((0.58, 0.4, 0.62), (0, 0.04, -7.25), porc, rough=0.22, bevel=0.1)]          # palm
         for f in range(4):
             fx = -0.21 + f * 0.14
@@ -402,14 +406,21 @@ def hush(k, pose="down"):
                             brass2, rot=(0, -math.degrees(an), 0), rough=0.35, bevel=0.0))
         up.append(k.cyl(r * 0.3, 0.14, (gx, 0.56, gz), "#3a2a10", rot=(90, 0, 0)))
     up.append(k.box((0.9, 0.05, 1.1), (0.28, 0.4, 7.75), "#ff7a1a", emit=3.0, bevel=0.0))      # ember glow behind
+    up.append(k.box((0.8, 0.08, 0.9), (-0.45, 0.55, 8.4), "#1f5a34", rough=0.5, bevel=0.01))    # circuit board
+    for (x, z, w) in ((-0.6, 8.6, 0.2), (-0.32, 8.55, 0.14), (-0.5, 8.2, 0.26), (-0.25, 8.15, 0.1)):
+        up.append(k.box((w, 0.06, 0.14), (x, 0.6, z), "#111114", bevel=0.0))                    # chips
+    up.append(k.sphere(0.04, (-0.75, 0.62, 8.75), "#ff3b2b", emit=10.0))                         # blinking LED
+    for j, (x0, c) in enumerate(((-0.6, "#d23b2b"), (-0.4, "#e8c33a"), (-0.2, "#2f6fd1"), (0.0, "#e07a1f"))):
+        up.append(k.cyl(0.03, 1.4, (x0 + 0.05, 0.56, 9.2), c, rot=(0, 6 * (j - 1.5), 0), sides=8, bevel=0.0))  # to the neck
     for (x, z, rr) in ((-0.2, 8.3, 20), (0.78, 7.2, -30), (0.7, 8.35, 60), (-0.15, 7.2, -50)):
         up.append(k.box((0.3, 0.12, 0.12), (x, 0.55, z), suit2, rot=(0, rr, 0), bevel=0.0))      # ripped edges
-    L = bpy.data.lights.new("hush_eye", "POINT")                                               # cold glow
-    L.energy, L.color, L.shadow_soft_size = 4.0, (0.7, 0.88, 1.0), 0.05
-    lo = bpy.data.objects.new("hush_eye_light", L)
-    bpy.context.scene.collection.objects.link(lo)
-    lo.parent = head
-    lo.location = (0.3, 0.9, hz + 0.26)
+    for sx in (-1, 1):                                                                          # cold eye glow
+        L = bpy.data.lights.new("hush_eye", "POINT")
+        L.energy, L.color, L.shadow_soft_size = 3.0, (0.7, 0.88, 1.0), 0.05
+        lo = bpy.data.objects.new("hush_eye_light", L)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.parent = head
+        lo.location = (sx * 0.34, 0.95, hz + 0.42)
     # the music box hangs from its belt on a chain
     mb = [k.box((0.75, 0.55, 0.55), (-0.95, 0.35, 5.25), "#5a2e1e", rough=0.6, bevel=0.06),
           k.box((0.8, 0.6, 0.12), (-0.95, 0.35, 5.56), "#3a1c12", rough=0.6, bevel=0.03),

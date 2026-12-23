@@ -837,7 +837,7 @@ for i, fr in enumerate(frames):
         if name in data.get("on_wall", []):                         # a shadow ON a wall: paper-thin, lifted off the floor
             r.location = (st["loc"][0], st["loc"][1], st["loc"][2] + 1.4)
             r.scale = (1.0, 0.06, 1.0)
-        r.rotation_euler = (0, 0, st["yaw"])
+        r.rotation_euler = (0, 0, 0.0 if name in data.get("on_wall", []) else st["yaw"])   # wall shadows stay flat
         for _sock in LEGFADE.get(name, []):                         # keyed too: handler-only changes can be missed
             _sock.default_value = max(0.0, 1.0 - 0.95 * st.get("legfade", 0.0) ** 0.7)
             _sock.keyframe_insert("default_value", frame=f)

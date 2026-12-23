@@ -878,6 +878,22 @@ def _glow_mat(name, color, strength, alpha):
     return m
 
 
+def brass_key(k):
+    """A tiny brass wind-up key (two round loops, a shaft) with a smiley face punched into the loop's middle."""
+    br, br2 = "#c9a23a", "#8a6a1e"
+    for sx in (-1, 1):
+        k.torus(0.2, 0.06, (sx * 0.2, 0, 1.05), br, rot=(90, 0, 0), seg=16, ring=6, rough=0.25)
+    k.cyl(0.13, 0.12, (0, 0, 1.05), br, rot=(90, 0, 0), rough=0.25)
+    for sx in (-1, 1):
+        k.sphere(0.022, (sx * 0.045, 0.07, 1.09), "#1a1206")                                # smiley eyes
+    for i in range(5):
+        t = (i - 2) / 2.0
+        k.box((0.025, 0.02, 0.02), (t * 0.06, 0.07, 1.01 + 0.02 * t * t), "#1a1206", bevel=0.0)   # smile
+    k.cyl(0.05, 0.75, (0, 0, 0.55), br2, rough=0.3)                                         # shaft
+    k.box((0.16, 0.06, 0.14), (0.06, 0, 0.22), br2, bevel=0.01)                            # bit
+    k.box((0.12, 0.06, 0.1), (0.05, 0, 0.36), br2, bevel=0.01)
+
+
 def lantern(k, bright=False):
     """Medieval iron lantern with a warm glowing glass (a light moves with it)."""
     iron = "#1f1f24"
@@ -923,7 +939,7 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key").split()}
 
 
 def build(name, parent=None):

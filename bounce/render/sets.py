@@ -140,6 +140,9 @@ def look_for(set_name, override=None):
         base = json.load(open(jp, encoding="utf8")).get("look", base)
     if isinstance(override, str):
         base, override = override, None
+    elif isinstance(override, dict) and override.get("base"):          # {"base": "dusk", "doors": "moving"}
+        override = dict(override)
+        base = override.pop("base")
     lk = {k: (dict(v) if isinstance(v, dict) else v) for k, v in LOOKS[base].items()}
     lk["name"] = base
     for k, v in (override or {}).items():
@@ -1392,6 +1395,24 @@ def prop(p, fps=24):
                     w.rotation_euler = (0, math.radians(-sx * (30 + 25 * math.sin(i / fps * 2 * math.pi * rate))),
                                         math.radians(sx * 10))           # V-shaped, beating around 30 deg up
                     w.keyframe_insert("rotation_euler", frame=i + 1)
+        keyp = [o for o in _all_children(r) if o.name.startswith("hush_key")]
+        if keyp and p.get("path"):            # the Hush's wind-up key turns; key_spin [[t, deg/s], ...] (0 = stopped)
+            ks = p.get("key_spin") or [[0.0, 140.0]]
+            t_end = p["path"][-1][0]
+            ang = math.radians(40)
+
+            def _rate(t):
+                if t <= ks[0][0]:
+                    return ks[0][1]
+                for (ta, va), (tb, vb) in zip(ks, ks[1:]):
+                    if ta <= t <= tb:
+                        return va + (vb - va) * (t - ta) / max(1e-6, tb - ta)
+                return ks[-1][1]
+            for i in range(int(t_end * fps) + 2):
+                ang += math.radians(_rate(i / fps)) / fps
+                for o in keyp:
+                    o.rotation_euler = (0, ang, 0)
+                    o.keyframe_insert("rotation_euler", frame=i + 1)
         if p.get("kind") == "turkey" and p.get("path"):
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)

@@ -108,7 +108,7 @@ def build(rng, lk):
         W.box(((x0 + x1) / 2, (BY0 + BY1) / 2, (M.H + 6) / 2), (x1 - x0, 5.0, M.H + 6), m["stone"])
         W.box(((x0 + x1) / 2, (BY0 + BY1) / 2, M.H + 6.4), (x1 - x0 + 1, 6.0, 0.8), m["cap"])
     W.box((0, (BY0 + BY1) / 2, M.H + 2.5), (2 * GX + 1, 5.0, 5.0), m["stone"])
-    for sx in (-1, 1):                                                                 # door slabs pulled aside
+    for sx in ((-1, 1) if lk.get("doors") != "moving" else ()):                       # door slabs pulled aside
         W.box((sx * (GX + 9.0), BY1 + 1.6, M.H / 2 - 1), (10.0, 2.2, M.H - 2), m["stone"])
         W.box((sx * (GX + 9.0), BY1 + 2.75, M.H / 2 - 1), (8.6, 0.12, M.H - 5), m["groove"])
         for zz in (8.0, 20.0):                                                         # iron bands
@@ -129,7 +129,7 @@ def build(rng, lk):
             while u < b - 3:
                 M.scratches(O, m, rng, F, u, rng.uniform(4, 12), size=rng.uniform(0.8, 1.3))
                 u += rng.uniform(10, 22)
-    for sx in (-1, 1):                                                                 # the gate: covered in marks
+    for sx in ((-1, 1) if lk.get("doors") != "moving" else ()):                       # the gate: covered in marks
         Fd = (0.0, BY1 + 2.83, 1.0, 0.0, 0.0, 1.0)
         for (u, z, sz) in ((sx * (GX + 6.5), 18, 1.5), (sx * (GX + 11), 11, 1.3), (sx * (GX + 8), 6, 1.1),
                            (sx * (GX + 12.5), 24, 1.2)):

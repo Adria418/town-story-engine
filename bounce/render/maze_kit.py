@@ -20,14 +20,140 @@ H = 36.0
 T = 3.0
 
 
+def _rich_stone(name, c1, c2, mortar, scale=0.17):
+    """Weathered maze stone: big blocks with per-block tone variation, chipped rough surface (bump), dark water
+    streaks running down, lighter sun-bleached patches, and green-grey damp creeping up from the ground."""
+    import bpy
+    from sets import hexcol
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    b = N["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.92
+    tc = N.new("ShaderNodeTexCoord")
+    sep = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Object"], sep.inputs[0])
+    add = N.new("ShaderNodeMath"); add.operation = "ADD"
+    L.new(sep.outputs["X"], add.inputs[0]); L.new(sep.outputs["Y"], add.inputs[1])
+    comb = N.new("ShaderNodeCombineXYZ")
+    L.new(add.outputs[0], comb.inputs["X"]); L.new(sep.outputs["Z"], comb.inputs["Y"])
+    mp = N.new("ShaderNodeMapping"); mp.inputs["Scale"].default_value = (scale, scale, scale)
+    L.new(comb.outputs[0], mp.inputs["Vector"])
+    br = N.new("ShaderNodeTexBrick")
+    br.inputs["Color1"].default_value = hexcol(c1)
+    br.inputs["Color2"].default_value = hexcol(c2)
+    br.inputs["Mortar"].default_value = hexcol(mortar)
+    br.inputs["Scale"].default_value = 1.0
+    br.inputs["Mortar Size"].default_value = 0.04
+    br.inputs["Mortar Smooth"].default_value = 0.3
+    br.inputs["Bias"].default_value = 0.0
+    br.inputs["Brick Width"].default_value = 1.1
+    br.inputs["Row Height"].default_value = 0.42
+    br.offset, br.squash = 0.5, 1.0
+    L.new(mp.outputs["Vector"], br.inputs["Vector"])
+    # fine grain (rough chiselled surface) and big weathering blotches
+    fine = N.new("ShaderNodeTexNoise"); fine.inputs["Scale"].default_value = 3.5; fine.inputs["Detail"].default_value = 8.0
+    L.new(tc.outputs["Object"], fine.inputs["Vector"])
+    big = N.new("ShaderNodeTexNoise"); big.inputs["Scale"].default_value = 0.08; big.inputs["Detail"].default_value = 3.0
+    L.new(tc.outputs["Object"], big.inputs["Vector"])
+    # vertical water streaks: noise stretched along z
+    smp = N.new("ShaderNodeMapping"); smp.inputs["Scale"].default_value = (1.6, 1.6, 0.06)
+    L.new(tc.outputs["Object"], smp.inputs["Vector"])
+    stk = N.new("ShaderNodeTexNoise"); stk.inputs["Scale"].default_value = 1.0; stk.inputs["Detail"].default_value = 2.0
+    L.new(smp.outputs["Vector"], stk.inputs["Vector"])
+    sr = N.new("ShaderNodeValToRGB")
+    sr.color_ramp.elements[0].position, sr.color_ramp.elements[0].color = 0.55, (1, 1, 1, 1)
+    sr.color_ramp.elements[1].position, sr.color_ramp.elements[1].color = 0.75, hexcol("#5d6063")
+    L.new(stk.outputs["Fac"], sr.inputs[0])
+    br2 = N.new("ShaderNodeValToRGB")                                     # bleached / darker blotches
+    br2.color_ramp.elements[0].position, br2.color_ramp.elements[0].color = 0.35, hexcol("#8d9093")
+    br2.color_ramp.elements[1].position, br2.color_ramp.elements[1].color = 0.68, (1, 1, 1, 1)
+    L.new(big.outputs["Fac"], br2.inputs[0])
+    m1 = N.new("ShaderNodeMix"); m1.data_type = "RGBA"; m1.blend_type = "MULTIPLY"; m1.inputs[0].default_value = 1.0
+    L.new(br.outputs["Color"], m1.inputs[6]); L.new(br2.outputs["Color"], m1.inputs[7])
+    m2 = N.new("ShaderNodeMix"); m2.data_type = "RGBA"; m2.blend_type = "MULTIPLY"; m2.inputs[0].default_value = 0.8
+    L.new(m1.outputs[2], m2.inputs[6]); L.new(sr.outputs["Color"], m2.inputs[7])
+    fr = N.new("ShaderNodeValToRGB")                                       # grain speckle
+    fr.color_ramp.elements[0].position, fr.color_ramp.elements[0].color = 0.3, hexcol("#9fa2a4")
+    fr.color_ramp.elements[1].position, fr.color_ramp.elements[1].color = 0.7, (1, 1, 1, 1)
+    L.new(fine.outputs["Fac"], fr.inputs[0])
+    m3 = N.new("ShaderNodeMix"); m3.data_type = "RGBA"; m3.blend_type = "MULTIPLY"; m3.inputs[0].default_value = 1.0
+    L.new(m2.outputs[2], m3.inputs[6]); L.new(fr.outputs["Color"], m3.inputs[7])
+    # damp green-grey creeping up from the ground (z 0..5), broken up by the blotch noise
+    gz = N.new("ShaderNodeMapRange"); gz.inputs[1].default_value = 0.0; gz.inputs[2].default_value = 6.0
+    gz.inputs[3].default_value = 0.75; gz.inputs[4].default_value = 0.0
+    L.new(sep.outputs["Z"], gz.inputs[0])
+    gm = N.new("ShaderNodeMath"); gm.operation = "MULTIPLY"
+    L.new(gz.outputs[0], gm.inputs[0]); L.new(big.outputs["Fac"], gm.inputs[1])
+    m4 = N.new("ShaderNodeMix"); m4.data_type = "RGBA"; m4.blend_type = "MIX"
+    L.new(gm.outputs[0], m4.inputs[0]); L.new(m3.outputs[2], m4.inputs[6])
+    m4.inputs[7].default_value = hexcol("#4f6648")
+    L.new(m4.outputs[2], b.inputs["Base Color"])
+    # bump: mortar lines + chiselled grain
+    hb = N.new("ShaderNodeMath"); hb.operation = "MULTIPLY_ADD"
+    L.new(fine.outputs["Fac"], hb.inputs[0]); hb.inputs[1].default_value = 0.35
+    L.new(br.outputs["Fac"], hb.inputs[2])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = 0.55; bp.inputs["Distance"].default_value = 0.05
+    L.new(hb.outputs[0], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def _rich_ground(name, cols, scale=1.0, bump=0.3, rough=0.92):
+    """Ground with three layers of noise (big patches, mid clumps, fine speckles) and bump: grass or dirt."""
+    import bpy
+    from sets import hexcol
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    N, L = nt.nodes, nt.links
+    b = N["Principled BSDF"]
+    b.inputs["Roughness"].default_value = rough
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.2
+    except KeyError:
+        pass
+    tc = N.new("ShaderNodeTexCoord")
+    prev = None
+    for k, (sc, ca, cb, lo, hi) in enumerate(cols):
+        nz = N.new("ShaderNodeTexNoise"); nz.inputs["Scale"].default_value = sc * scale
+        nz.inputs["Detail"].default_value = 6.0
+        L.new(tc.outputs["Object"], nz.inputs["Vector"])
+        r = N.new("ShaderNodeValToRGB")
+        r.color_ramp.elements[0].position, r.color_ramp.elements[0].color = lo, hexcol(ca)
+        r.color_ramp.elements[1].position, r.color_ramp.elements[1].color = hi, hexcol(cb)
+        L.new(nz.outputs["Fac"], r.inputs[0])
+        if prev is None:
+            prev = r.outputs["Color"]
+            first = nz
+        else:
+            mx = N.new("ShaderNodeMix"); mx.data_type = "RGBA"; mx.blend_type = "MULTIPLY" if k == 2 else "OVERLAY"
+            mx.inputs[0].default_value = 0.65 if k == 1 else 1.0
+            L.new(prev, mx.inputs[6]); L.new(r.outputs["Color"], mx.inputs[7])
+            prev = mx.outputs[2]
+            last = nz
+    L.new(prev, b.inputs["Base Color"])
+    bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = 0.05
+    L.new(last.outputs["Fac"], bp.inputs["Height"]); L.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 def materials(lk):
     night = lk.get("name") == "night" or bool(lk.get("night"))
     try:
-        stone = _brick_mat("mz_stone", "#7f8489", "#979a9c", "#4f5357", scale=0.17)        # ~6 x 2.5 stud blocks
-        dirt = _noise_mat("mz_dirt", "#9a7b55", "#b08f63", scale=14.0, rough=0.95, bump=0.2)
-        grass = _noise_mat("mz_grass", "#58a83c", "#6dbf48", scale=18.0, rough=0.9, bump=0.15)
+        stone = _rich_stone("mz_stone", "#7f8489", "#9a9d9f", "#4a4e52", scale=0.17)        # ~6 x 2.5 stud blocks
+        dirt = _rich_ground("mz_dirt", [(0.05, "#8c6d48", "#b08f63", 0.3, 0.7), (0.6, "#7a5e3e", "#c2a074", 0.3, 0.7),
+                                        (6.0, "#8a8480", "#ffffff", 0.25, 0.55)], bump=0.35)
+        grass = _rich_ground("mz_grass", [(0.03, "#4c9a34", "#78c24e", 0.3, 0.7), (0.5, "#3f8a2c", "#8fcf5a", 0.3, 0.7),
+                                          (5.0, "#7d9a5a", "#ffffff", 0.2, 0.55)], bump=0.4)
+        rock1 = _rich_ground("mz_rock1", [(0.4, "#6f7377", "#9a9da0", 0.3, 0.7), (3.0, "#7d8084", "#b0b3b5", 0.3, 0.7),
+                                          (14.0, "#8a8d90", "#ffffff", 0.25, 0.6)], bump=0.6)
+        rock2 = _rich_ground("mz_rock2", [(0.4, "#5f6266", "#868a8d", 0.3, 0.7), (3.0, "#6d6f70", "#9a9c9e", 0.3, 0.7),
+                                          (14.0, "#8a8d90", "#ffffff", 0.25, 0.6)], bump=0.6)
+        rock3 = _rich_ground("mz_rock3", [(0.4, "#7d756a", "#a39a8c", 0.3, 0.7), (3.0, "#6f6a62", "#b3aa9b", 0.3, 0.7),
+                                          (14.0, "#8a8d90", "#ffffff", 0.25, 0.6)], bump=0.6)
     except Exception:
         stone, dirt, grass = mat("mz_stone", "#9a9c9f", 0.9), mat("mz_dirt", "#a3845a", 0.95), mat("mz_grass", "#5fb043", 0.9)
+        rock1 = rock2 = rock3 = mat("mz_rock", "#7d8084", 0.9)
     return dict(
         stone=stone, dirt=dirt, grass=grass, night=night,
         groove=mat("mz_groove", "#5d6066", 0.95),
@@ -46,6 +172,7 @@ def materials(lk):
         chip=mat("mz_chip", "#a3a6a8", 0.9), mosspatch=mat("mz_mosspatch", "#35662c", 0.98),
         fl_w=mat("mz_fl_w", "#f3f1e4", 0.7), fl_y=mat("mz_fl_y", "#f2c94c", 0.7),
         fl_p=mat("mz_fl_p", "#a979d6", 0.7), puddle=mat("mz_puddle", "#1d2a33", 0.05),
+        rock1=rock1, rock2=rock2, rock3=rock3,
     )
 
 
@@ -182,6 +309,50 @@ def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0, patches=True):
     for _ in range(int(A / 220 * dense) + 1 if patches else 0):          # puddles
         B.box((rng.uniform(x0 + 2, x1 - 2), rng.uniform(y0, y1), 0.075), (rng.uniform(1.5, 3.5), rng.uniform(2, 4), 0.02),
               m["puddle"], yaw=rng.uniform(0, 90))
+
+
+def meadow(B, m, rng, x0, x1, y0, y1, avoid=(), dense=1.0):
+    """Lush ground cover: tall grass clumps of mixed greens and heights, clover patches, dandelions, scattered
+    rocks with chips around them and a few mossy boulders. avoid: rects (x0, y0, x1, y1) kept clear (paths)."""
+    leaves = (m["leaf1"], m["leaf2"], m["leaf3"])
+    A = abs((x1 - x0) * (y1 - y0))
+
+    def free(x, y):
+        return not any(a0 <= x <= a1 and b0 <= y <= b1 for (a0, b0, a1, b1) in avoid)
+    for _ in range(int(A / 6 * dense)):                                 # grass clumps
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if not free(x, y):
+            continue
+        h0 = rng.uniform(0.5, 1.6)
+        for _k in range(rng.randint(4, 8)):
+            bl = h0 * rng.uniform(0.6, 1.3)
+            B.box((x + rng.uniform(-0.45, 0.45), y + rng.uniform(-0.45, 0.45), bl / 2), (0.13, 0.1, bl),
+                  rng.choice(leaves), yaw=rng.uniform(0, 180))
+    for _ in range(int(A / 160 * dense)):                               # clover / low leafy patches
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if not free(x, y):
+            continue
+        for _k in range(rng.randint(8, 16)):
+            B.box((x + rng.uniform(-1.6, 1.6), y + rng.uniform(-1.6, 1.6), 0.12), (0.4, 0.4, 0.14), m["leaf1"],
+                  yaw=rng.uniform(0, 90))
+        for _k in range(rng.randint(1, 4)):
+            px, py = x + rng.uniform(-1.4, 1.4), y + rng.uniform(-1.4, 1.4)
+            B.box((px, py, 0.35), (0.08, 0.08, 0.6), m["leaf2"])
+            B.box((px, py, 0.68), (0.3, 0.3, 0.12), rng.choice((m["fl_w"], m["fl_y"])))
+    for _ in range(int(A / 70 * dense)):                                # rocks of all sizes
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if not free(x, y):
+            continue
+        sz = rng.uniform(0.3, 1.2) if rng.random() < 0.85 else rng.uniform(1.8, 3.2)
+        mt = rng.choice((m["rock1"], m["rock2"], m["rock3"]))
+        B.box((x, y, sz * 0.32), (sz, sz * rng.uniform(0.7, 1.2), sz * 0.65), mt, yaw=rng.uniform(0, 90))
+        B.box((x + sz * 0.15, y - sz * 0.1, sz * 0.6), (sz * 0.6, sz * 0.55, sz * 0.4), mt, yaw=rng.uniform(0, 90))
+        if sz > 1.5:                                                     # big ones get moss caps and grass at the foot
+            B.box((x, y, sz * 0.66), (sz * 0.7, sz * 0.6, 0.18), m["mosspatch"], yaw=rng.uniform(0, 90))
+            for _k in range(5):
+                bl = rng.uniform(0.6, 1.4)
+                B.box((x + rng.uniform(-sz, sz) * 0.6, y + rng.uniform(-sz, sz) * 0.6, bl / 2), (0.13, 0.1, bl),
+                      rng.choice(leaves), yaw=rng.uniform(0, 180))
 
 
 def ivy(B, m, rng, x0, x1, y, z1, face, n=None):
@@ -373,6 +544,8 @@ def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True
     side(1, gaps_right)
     Fl = Batch("mz_floor_litter")
     floor_litter(Fl, m, rng, -half + 0.5, half - 0.5, max(y0, -90.0), min(y1, 90.0), dense=overgrowth)
+    meadow(Fl, m, rng, -half + 0.5, half - 0.5, max(y0, -90.0), min(y1, 90.0), avoid=[(-half * 0.3, -999, half * 0.3, 999)],
+           dense=0.5 * overgrowth)
     Fl.build(shadows=False)
     gy0, gy1 = grid_y or (y0, y1)
     outer = half + T + 16.0                              # parallel halls are 16 wide

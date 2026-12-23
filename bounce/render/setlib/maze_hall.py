@@ -28,6 +28,7 @@ def build(rng, lk):
     B.build()
     M.lanterns(lant, night, energy=240.0)
     import sets as S
-    S.ground_fog("mh_fog", lk, "#30455a" if night else "#cfd8dc", strength=0.8)
+    S.ground_fog("mh_fog", lk, "#6a87a3" if night else "#cfd8dc", strength=1.6,
+                 layers=((0.4, 0.3, 0.06), (1.3, 0.26, 0.045), (2.6, 0.2, 0.035), (4.2, 0.12, 0.03)))
     if night:
         M.fill_lights([(-6, 12, 9, 520), (6, 12, 9, 520), (0, 3, 11, 260), (0, -8, 8, 260)])

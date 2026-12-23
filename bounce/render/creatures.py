@@ -229,9 +229,9 @@ def _reparent(objs, piv):
 
 def hush(k, pose="down"):
     """The Hush (2026-12-23, "never let the music stop"): a wind-up monster that only moves while its music box plays.
-    Very tall and thin (about 14.5 studs at scale 1 with its hat; scale 2 = 29, the maze walls are 36). A cracked
-    porcelain mask with two deep, uneven eye holes (a cold light deep inside each), a stitched grin that runs up its
-    cheeks, stringy black hair, a crushed top hat; a filthy, patched striped suit that is too short for it; doll
+    Very tall and thin (about 14.5 studs at scale 1 with its hat; scale 2 = 29, the maze walls are 36). A broken
+    porcelain doll face (one half a staring glass-eyed doll, the other half shattered into a black hole with one cold
+    eye glowing inside), long black hair; a filthy, patched striped suit and long coat; doll
     ball-joints at the knees and elbows; arms so long its claw fingers drag on the ground; a big brass wind-up key in
     its back. Pivots: hush_key (spin about local y while it moves), hush_head (tilt), hush_arm_L/R, hush_waist.
     pose: down (arms hanging), reach (one arm stretched at you), wide (arms out wall to wall), hunch (bent forward,
@@ -265,24 +265,12 @@ def hush(k, pose="down"):
     up.append(k.box((1.8, 1.0, 3.4), (0, 0, 7.7), suit, rough=0.85, bevel=0.1))
     for x in (-0.55, -0.18, 0.18, 0.55):
         up.append(k.box((0.08, 1.03, 3.3), (x, 0, 7.75), stripe, rough=0.9, bevel=0.0))       # dull red pinstripes
-    for i, (x, h) in enumerate(((-0.75, 1.3), (-0.38, 0.8), (0.0, 1.5), (0.4, 0.9), (0.75, 1.6))):
-        up.append(k.box((0.38, 0.9, h), (x, -0.12, 6.0 - h / 2 + 0.05), suit2, rot=(0, (i - 2) * 7, 0),
-                        rough=0.9, bevel=0.03))                                                # torn coat tails
     for (cx, cz, w, h, c) in ((-0.42, 8.5, 0.65, 0.6, "#5a4a3a"), (0.48, 7.0, 0.55, 0.5, "#3f4a35")):
         up.append(k.box((w, 0.08, h), (cx, 0.52, cz), c, rough=0.95, bevel=0.0))              # patches
         for dx in (-0.2, 0.0, 0.2):
             up.append(k.box((0.05, 0.1, 0.24), (cx + dx, 0.57, cz + h / 2), "#d8cfb6", rot=(0, 35, 0), bevel=0.0))
     for z in (8.7, 8.0, 7.3, 6.6):
         up.append(k.cyl(0.1, 0.08, (0.0, 0.53, z), brass2, rot=(90, 0, 0), rough=0.4))         # tarnished buttons
-    for sx in (-1, 1):
-        up.append(k.box((0.75, 1.05, 0.5), (sx * 0.95, 0, 9.35), suit, rot=(0, sx * -18, 0), rough=0.85, bevel=0.1))  # raised shoulders
-    # ---- high stiff coat collar and a torn black cravat
-    for sx in (-1, 1):
-        up.append(k.box((0.75, 0.18, 1.2), (sx * 0.5, -0.35, 9.95), suit, rot=(-15, 0, sx * 25), rough=0.85, bevel=0.04))
-        up.append(k.box((0.5, 0.15, 0.95), (sx * 0.55, 0.35, 9.55), suit2, rot=(20, 0, sx * -30), rough=0.85, bevel=0.04))
-    up.append(k.box((0.5, 0.15, 0.3), (0, 0.52, 9.3), "#0d0b0e", rough=0.6, bevel=0.04))
-    for sx in (-1, 1):
-        up.append(k.box((0.22, 0.1, 0.8), (sx * 0.12, 0.54, 8.85), "#0d0b0e", rot=(0, sx * 12, 0), rough=0.6, bevel=0.02))
     # ---- long thin neck and the head on its own pivot (tilted)
     up.append(k.cyl(0.24, 1.2, (0, 0, 10.1), porc2, rough=0.3))
     for z in (9.8, 10.2, 10.55):
@@ -290,53 +278,69 @@ def hush(k, pose="down"):
     head = pivot("hush_head", (0, 0, 4.6), waist)
     hz = 1.05                                                                                   # head centre above pivot
     hp = []
-    hp.append(k.sphere(1.0, (0, 0, hz), "#b9af9b", scale=(0.74, 0.78, 1.45), rough=0.55))
+    hp.append(k.sphere(1.0, (0, 0, hz), "#ddd5c6", scale=(0.74, 0.78, 1.45), rough=0.3))
 
     def surf(x, z):                                                                            # front of the mask
         q = 1 - (x / 0.74) ** 2 - ((z - hz) / 1.45) ** 2
         return 0.78 * math.sqrt(max(q, 0.0)) + 0.015
 
-    for sx, r, dz in ((-1, 0.3, 0.3), (1, 0.25, 0.4)):                                       # uneven eye holes
-        x = sx * 0.31
-        hp.append(k.sphere(r, (x, surf(x, hz + dz) - 0.12, hz + dz - (0.05 if sx < 0 else 0)), black,
-                           scale=(0.85, 0.5, 1.45), rough=0.95))
-        hp.append(k.sphere(0.065, (x * 0.95, surf(x, hz + dz) - 0.03, hz + dz - 0.08), "#f2fbff", emit=40.0))
-        for j in range(3):                                                                      # black drips
-            dx = x + (j - 1) * 0.08
-            ln = 0.55 + 0.45 * ((j + (sx > 0)) % 2)
-            hp.append(k.box((0.06, 0.05, ln), (dx, surf(dx, hz + dz - 0.4 - ln / 2) + 0.005, hz + dz - 0.42 - ln / 2),
-                            crack, bevel=0.0))
-    for i in range(13):                                                                         # grin up the cheeks
-        t = (i - 6) / 6.0
-        x, z = t * 0.62, hz - 0.7 + 0.62 * t * t
-        hp.append(k.box((0.13, 0.06, 0.05), (x, surf(x, z), z), crack, rot=(0, -math.degrees(math.atan(1.47 * t)), 0),
+    # ---- face: a broken porcelain doll. Its right half (x < 0) is still a doll's face: one big glassy staring eye
+    # with painted lashes, a thin painted brow, a faded pink cheek and tiny painted lips. The left half (x > 0) has
+    # shattered away: a black hole with jagged shards on its rim and one cold eye glowing deep inside. Cracks run out
+    # from the hole across the whole face.
+    void = "#040304"
+    ex, ez = -0.3, hz + 0.3
+    hp.append(k.sphere(0.21, (ex, surf(ex, ez) - 0.07, ez), "#f2efe7", scale=(1.15, 0.45, 0.9), rough=0.15))     # eye white
+    hp.append(k.sphere(0.085, (ex + 0.03, surf(ex, ez) + 0.0, ez - 0.01), "#2b333b", scale=(1, 0.45, 1), rough=0.1))  # small iris: a fixed stare
+    hp.append(k.sphere(0.03, (ex + 0.03, surf(ex, ez) + 0.03, ez - 0.01), void, scale=(1, 0.5, 1), rough=0.05))       # pinpoint pupil
+    hp.append(k.sphere(0.022, (ex + 0.06, surf(ex, ez) + 0.06, ez + 0.05), "#ffffff", emit=6.0))                       # glint
+    for j in range(5):                                                                         # painted lashes
+        t = (j - 2) / 2.0
+        x = ex + t * 0.17
+        hp.append(k.box((0.025, 0.03, 0.12), (x, surf(x, ez + 0.2) + 0.002, ez + 0.23 + 0.02 * (1 - t * t)), "#141013",
+                        rot=(0, -t * 30, 0), bevel=0.0))
+    hp.append(k.box((0.3, 0.03, 0.03), (ex, surf(ex, ez + 0.46) + 0.002, ez + 0.46), "#4a3226", rot=(0, 8, 0),
+                    bevel=0.0))                                                               # painted brow
+    for j in range(7):                                                                         # a too-small painted smile
+        t = (j - 3) / 3.0
+        x, z = -0.06 + t * 0.15, hz - 0.66 + 0.06 * t * t
+        hp.append(k.box((0.055, 0.03, 0.04), (x, surf(x, z) + 0.002, z), "#7d2a2f", rot=(0, -t * 25, 0), rough=0.4,
                         bevel=0.0))
-        if i % 3 == 0:
-            hp.append(k.box((0.025, 0.07, 0.3), (x, surf(x, z) + 0.005, z), "#2a1a14",
-                            rot=(0, -math.degrees(math.atan(1.47 * t)) + 15, 0), bevel=0.0))    # thread stitches
-    for (x, z, ln, r) in ((0.18, hz + 0.95, 0.8, 20), (0.32, hz + 0.6, 0.45, -35), (-0.55, hz - 0.15, 0.6, 65),
-                          (-0.1, hz + 0.8, 0.5, -12), (0.5, hz - 0.35, 0.4, 30)):
-        hp.append(k.box((0.035, 0.05, ln), (x, surf(x, z), z), crack, rot=(0, r, 0), bevel=0.0))   # cracks
-    hp.append(k.sphere(0.2, (0.5, surf(0.5, hz + 0.85) - 0.1, hz + 0.85), "#2a2128", scale=(1, 0.45, 0.8), rough=0.9))
-    for i in range(14):                                                                         # stringy black hair
-        an = math.radians(-120 + i * 17.0)
-        x, y = math.sin(an) * 0.8, -abs(math.cos(an)) * 0.72 if abs(math.degrees(an)) > 60 else math.cos(an) * -0.2 - 0.55
-        ln = 1.1 + 0.6 * ((i * 7) % 3) / 2
-        hp.append(k.box((0.09, 0.09, ln), (x, y, hz + 1.0 - ln / 2), "#121014", rot=(0, math.sin(an) * 12, 0),
-                        rough=0.6, bevel=0.02))
+    # the broken half: a black hole (flat dark ovals hugging the surface), one cold eye glowing inside it
+    for (x, z, r) in ((0.3, hz + 0.3, 0.27), (0.34, hz - 0.06, 0.23), (0.2, hz + 0.62, 0.17), (0.16, hz + 0.05, 0.15)):
+        hp.append(k.sphere(r, (x, surf(x, z) - r * 0.12, z), void, scale=(1, 0.2, 1.15), rough=0.98))
+    gx, gz = 0.3, hz + 0.26
+    hp.append(k.sphere(0.075, (gx, surf(gx, gz) + 0.03, gz), "#e9f7ff", emit=50.0))                     # cold eye
+    hp.append(k.sphere(0.12, (gx, surf(gx, gz) + 0.01, gz), "#4d7da0", emit=2.5, scale=(1, 0.3, 1)))      # faint halo
+    for (x, z, ang) in ((0.06, hz + 0.72, 20), (0.44, hz + 0.56, -40), (0.5, hz + 0.1, 70), (0.12, hz - 0.22, -15),
+                        (0.4, hz - 0.3, 35)):                                                  # a few jagged shards
+        hp.append(k.box((0.1, 0.03, 0.14), (x, surf(x, z) + 0.01, z), "#e9e3d7", rot=(0, ang, 0), rough=0.3, bevel=0.0))
+    for (x0, z0, ang, n) in ((0.05, hz + 0.75, 150, 4), (0.02, hz + 0.1, 175, 5), (0.15, hz - 0.3, 215, 5),
+                             (0.3, hz - 0.35, 255, 3)):           # cracks running out
+        x, z = x0, z0
+        for _k in range(n):                                                                    # short flush segments
+            ang += (_k % 2 * 2 - 1) * 18
+            dx, dz = math.cos(math.radians(ang)) * 0.1, math.sin(math.radians(ang)) * 0.1
+            hp.append(k.box((0.12, 0.02, 0.022), (x + dx / 2, surf(x + dx / 2, z + dz / 2) + 0.001, z + dz / 2), crack,
+                            rot=(0, -ang, 0), bevel=0.0))
+            x, z = x + dx, z + dz
+    for (x, n) in ((0.3, 6), (0.38, 4)):                                                       # black drips
+        for j in range(n):
+            z = hz - 0.3 - j * 0.08
+            hp.append(k.box((0.04 - j * 0.003, 0.02, 0.1), (x, surf(x, z) + 0.001, z), void, bevel=0.0))
     hats = []
     hat = None
-    for i in range(11):                                                                         # long black hair:
-        an = math.radians(-160 + i * 32.0)                                                      # flat locks hanging
-        if abs(math.degrees(an)) < 40:                                                          # from the scalp, not
-            continue                                                                            # over the mask
-        x, y = math.sin(an) * 0.72, math.cos(an) * 0.72 - 0.08
-        ln = 2.6 + 1.3 * ((i * 7) % 5) / 4
-        hp.append(k.box((0.5, 0.14, ln), (x, y, hz + 1.05 - ln / 2), "#09070a",
+    for i in range(15):                                                                         # long black hair:
+        an = math.radians(-180 + i * 24.0)                                                      # thin locks hanging
+        if abs(math.degrees(an)) < 80:                                                          # behind the mask
+            continue
+        x, y = math.sin(an) * 0.7, math.cos(an) * 0.66 - 0.05
+        ln = 2.4 + 1.2 * ((i * 7) % 5) / 4
+        hp.append(k.box((0.36, 0.1, ln), (x, y, hz + 1.0 - ln / 2), "#09070a",
                         rot=(0, 0, -math.degrees(an)), rough=0.85, bevel=0.04))
-        hp.append(k.box((0.22, 0.12, 0.6), (x + 0.1, y, hz + 1.05 - ln - 0.25), "#09070a",
+        hp.append(k.box((0.16, 0.09, 0.5), (x + 0.06, y, hz + 1.0 - ln - 0.2), "#09070a",
                         rot=(0, 10, -math.degrees(an)), rough=0.85, bevel=0.03))                 # ragged tip
-    for (x, ln, r) in ((-0.5, 2.7, 5), (-0.36, 2.0, -3)):                                     # locks over one eye
+    for (x, ln, r) in ():                                                                    # (no locks over the face)
         hp.append(k.box((0.12, 0.07, ln), (x, surf(x, hz + 0.3) + 0.07, hz + 1.2 - ln / 2), "#09070a",
                         rot=(0, r, 0), rough=0.85, bevel=0.02))
     # ---- wind-up key in its back
@@ -366,9 +370,11 @@ def hush(k, pose="down"):
         for f in range(4):
             fx = -0.21 + f * 0.14
             ln = 1.8 + (0.45 if f in (1, 2) else 0.0)
-            ap.append(k.box((0.1, 0.1, ln), (fx, 0.1, -7.55 - ln / 2), porc2, rot=(-10, 0, 0), rough=0.3, bevel=0.03))
-            ap.append(k.box((0.1, 0.12, 0.55), (fx, 0.3, -7.7 - ln), black, rot=(-35, 0, 0), bevel=0.02))   # claws
-        ap.append(k.box((0.1, 0.1, 1.0), (sx * 0.32, 0.1, -7.6), porc2, rot=(0, sx * 16, 0), bevel=0.03))   # thumb
+            ap.append(k.box((0.1, 0.1, ln), (fx, 0.08, -7.5 - ln / 2), porc2, rough=0.3, bevel=0.03))
+            ap.append(k.sphere(0.07, (fx, 0.08, -7.5 - ln * 0.5), porc, rough=0.25))              # knuckle
+            ap.append(k.cyl(0.06, 0.5, (fx, 0.12, -7.5 - ln - 0.22), black, r2=0.0, sides=6, rot=(180 + 12, 0, 0),
+                            bevel=0.0))                                                           # claws
+        ap.append(k.box((0.1, 0.1, 0.9), (sx * 0.3, 0.1, -7.55), porc2, bevel=0.03))   # thumb
         _reparent(ap, piv)
         if pose == "reach" and sx == 1:
             piv.rotation_euler = (math.radians(82), 0, math.radians(-6))
@@ -379,17 +385,14 @@ def hush(k, pose="down"):
         else:
             piv.rotation_euler = (math.radians(6), math.radians(sx * 4), 0)
     # ---- scarier details: long ragged coat to the knees, gears in a torn chest, teeth, music box, eye glow
-    for sx in (-1, 1):                                                                          # coat skirt
-        for j in range(4):
-            x = sx * (0.35 + j * 0.2)
-            h = 2.4 + 0.5 * ((j * 3 + (sx > 0)) % 3) / 2
-            up.append(k.box((0.24, 1.08, h), (x, -0.02, 6.1 - h / 2), suit2, rot=(0, sx * (4 + j * 3), 0),
-                            rough=0.95, bevel=0.02))
-            up.append(k.box((0.2, 0.1, 0.35), (x + sx * 0.05, 0.5, 6.1 - h + 0.1), suit2,
-                            rot=(0, sx * 30, 0), bevel=0.0))                                    # torn tips
-        up.append(k.box((0.75, 1.1, 0.35), (sx * 1.25, 0, 9.7), suit, rot=(0, sx * -32, 0), rough=0.85,
-                        bevel=0.06))                                                            # pointed shoulders
-        up.append(k.box((0.12, 0.6, 0.55), (sx * 1.55, 0, 9.95), suit2, rot=(0, sx * -40, 0), bevel=0.02))
+    up.append(k.box((1.95, 1.1, 2.7), (0, -0.02, 4.75), suit2, rough=0.92, bevel=0.06))           # long coat skirt
+    up.append(k.box((0.1, 1.14, 2.6), (0, 0.0, 4.75), "#0b090c", rough=0.95, bevel=0.0))           # front split
+    for x, dz in ((-0.75, 0.25), (-0.3, -0.1), (0.35, 0.2), (0.78, -0.15)):                     # ragged hem
+        up.append(k.box((0.36, 1.08, 0.5), (x, -0.02, 3.35 + dz), suit2, rot=(0, 25 if x > 0 else -25, 0),
+                        rough=0.92, bevel=0.03))
+    for sx in (-1, 1):
+        up.append(k.box((0.7, 1.08, 0.32), (sx * 1.15, 0, 9.65), suit, rot=(0, sx * -22, 0), rough=0.85,
+                        bevel=0.08))                                                            # sharp shoulders
     up.append(k.box((0.95, 0.25, 1.15), (0.28, 0.42, 7.75), "#09070a", rough=1.0, bevel=0.0))   # torn chest hole
     for (gx, gz, r) in ((0.15, 7.95, 0.34), (0.48, 7.45, 0.26), (0.22, 7.3, 0.18)):          # clockwork inside
         up.append(k.cyl(r, 0.1, (gx, 0.53, gz), brass2, rot=(90, 0, 0), rough=0.35, sides=16))
@@ -401,26 +404,12 @@ def hush(k, pose="down"):
     up.append(k.box((0.9, 0.05, 1.1), (0.28, 0.4, 7.75), "#ff7a1a", emit=3.0, bevel=0.0))      # ember glow behind
     for (x, z, rr) in ((-0.2, 8.3, 20), (0.78, 7.2, -30), (0.7, 8.35, 60), (-0.15, 7.2, -50)):
         up.append(k.box((0.3, 0.12, 0.12), (x, 0.55, z), suit2, rot=(0, rr, 0), bevel=0.0))      # ripped edges
-    # mouth: a black gap behind the stitches with little crooked teeth
-    for i in range(11):
-        t = (i - 5) / 5.0
-        x, z = t * 0.56, hz - 0.7 + 0.62 * (t * 0.92) ** 2
-        hp.append(k.box((0.14, 0.04, 0.2), (x, surf(x, z) - 0.015, z), "#060406",
-                        rot=(0, -math.degrees(math.atan(1.3 * t)), 0), bevel=0.0))
-        if abs(t) < 0.95:                                                                       # sharp teeth
-            hp.append(k.cyl(0.04, 0.17, (x - 0.02, surf(x, z) - 0.005, z + 0.05), "#d8ccab", r2=0.0, sides=4,
-                            rot=(180, 0, 0), bevel=0.0))
-            hp.append(k.cyl(0.035, 0.14, (x + 0.035, surf(x, z) - 0.005, z - 0.05), "#c4b895", r2=0.0, sides=4,
-                            bevel=0.0))
-    for (x, z, sc) in ((-0.3, hz + 0.05, 0.22), (0.55, hz + 0.2, 0.18), (0.1, hz - 0.95, 0.2)):   # grime stains
-        hp.append(k.sphere(sc, (x, surf(x, z) - sc * 0.55, z), "#8d826e", scale=(1, 0.4, 1.3), rough=0.95))
-    for sx in (-1, 1):                                                                          # cold light in the eyes
-        L = bpy.data.lights.new("hush_eye", "POINT")
-        L.energy, L.color, L.shadow_soft_size = 3.0, (0.7, 0.88, 1.0), 0.05
-        lo = bpy.data.objects.new("hush_eye_light", L)
-        bpy.context.scene.collection.objects.link(lo)
-        lo.parent = head
-        lo.location = (sx * 0.31, 0.95, hz + 0.32)
+    L = bpy.data.lights.new("hush_eye", "POINT")                                               # cold glow
+    L.energy, L.color, L.shadow_soft_size = 4.0, (0.7, 0.88, 1.0), 0.05
+    lo = bpy.data.objects.new("hush_eye_light", L)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.parent = head
+    lo.location = (0.3, 0.9, hz + 0.26)
     # the music box hangs from its belt on a chain
     mb = [k.box((0.75, 0.55, 0.55), (-0.95, 0.35, 5.25), "#5a2e1e", rough=0.6, bevel=0.06),
           k.box((0.8, 0.6, 0.12), (-0.95, 0.35, 5.56), "#3a1c12", rough=0.6, bevel=0.03),

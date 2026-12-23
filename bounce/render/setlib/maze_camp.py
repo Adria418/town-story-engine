@@ -89,6 +89,8 @@ def build(rng, lk):
             G.box((px, py, 0.4), (0.1, 0.1, 0.8), m["leaf2"])
             G.box((px, py, 0.85), (0.38, 0.38, 0.22), fl)
     M.floor_litter(G, m, rng, -55, 55, -38, 75, dense=0.5, patches=False)
+    M.meadow(G, m, rng, -56, 56, -38, 76, avoid=[(-6, -40, 6, 0), (-58, -1.5, 58, 5.5), (-3.5, 2, 3.5, 78),
+                                                 (-11, -9, 11, 13)], dense=1.0)
     G.build(shadows=False)
 
     # ---------------------------------------------------------------- the walls, gates, overgrowth and claw marks
@@ -242,6 +244,66 @@ def build(rng, lk):
     for (x, y) in torch_pts:
         C.box((x, y, 2.5), (0.3, 0.3, 5.0), m["log2"])
         C.cone((x, y, 5.0), 0.35, 0.5, 0.6, m["iron"], sides=6)
+    # ---- more life so no corner of the camp is empty
+    canvas, canvas2 = mat("mc_canvas", "#d8cba8", 0.9), mat("mc_canvas2", "#8f9a6e", 0.9)
+    for (x, y, yaw, cm) in ((-48, 30, 90, canvas), (-48, 44, 90, canvas2), (-46, 58, 80, canvas), (-36, 66, 0, canvas2),
+                            (48, 62, -90, canvas), (12, 66, 0, canvas2)):
+        C.cone((x, y, 0), 3.6, 0.15, 4.2, cm, sides=4, rot=math.radians(yaw + 45))      # canvas tents
+        C.box((x + 2.2 * math.cos(math.radians(yaw)), y + 2.2 * math.sin(math.radians(yaw)), 0.9), (0.2, 0.2, 1.8), m["wood"])
+        C.box((x, y, 0.25), (2.0, 0.9, 0.4), m["cloth2"], yaw=yaw)                        # bedroll
+    # animal pen with hay
+    px, py = -26.0, 52.0
+    for k in range(9):
+        for (ax, ay, bx, by) in ((px - 8, py - 6, px + 8, py - 6), (px - 8, py + 6, px + 8, py + 6),
+                                 (px - 8, py - 6, px - 8, py + 6), (px + 8, py - 6, px + 8, py + 6)):
+            t = k / 8
+            C.box((ax + (bx - ax) * t, ay + (by - ay) * t, 0.9), (0.3, 0.3, 1.8), m["log2"])
+    for (ax, ay, sx_, sy_) in ((px, py - 6, 16.3, 0.2), (px, py + 6, 16.3, 0.2), (px - 8, py, 0.2, 12.3), (px + 8, py, 0.2, 12.3)):
+        for z in (0.8, 1.5):
+            C.box((ax, ay, z), (sx_, sy_, 0.2), m["wood"])
+    hay = mat("mc_hay", "#d9b65c", 0.95)
+    for (x, y) in ((px - 4, py - 2), (px - 2, py - 2.5), (px + 3, py + 3), (-13, 40), (-12.5, 42.3), (-12.8, 41.2)):
+        C.box((x, y, 0.7 if (x, y) != (-12.8, 41.2) else 2.1), (2.0, 1.4, 1.4), hay, yaw=10)
+    C.box((px + 4, py - 3, 0.5), (3.0, 1.0, 0.9), m["log1"])                             # trough
+    C.box((px + 4, py - 3, 0.95), (2.6, 0.7, 0.1), m["puddle"])
+    # workshop: sawhorses, plank stacks, a half-built wall of planks
+    wx, wy = 20.0, 32.0
+    C.box((wx, wy - 3, 3.0), (8, 6, 0.3), m["thatch2"])                                 # lean-to roof
+    for (dx, dy) in ((-3.8, -5.8), (3.8, -5.8), (-3.8, -0.2), (3.8, -0.2)):
+        C.box((wx + dx, wy + dy, 1.5 if dy > -1 else 1.6), (0.35, 0.35, 3.0), m["log2"])
+    for k in range(6):
+        C.box((wx - 1.5, wy - 3.5, 0.2 + k * 0.32), (5.0, 1.2, 0.28), m["wood" if k % 2 else "log1"], yaw=4 * (k % 3))
+    for dx in (1.5, 4.0):
+        C.box((wx + dx, wy + 2.5, 1.0), (0.25, 2.2, 0.25), m["log2"])
+    C.box((wx + 2.75, wy + 2.5, 1.2), (3.2, 0.3, 0.3), m["log1"])
+    # a handcart, a well, water barrels, a weapon-less tool rack, benches
+    cx_, cy_ = 44.0, 38.0
+    C.box((cx_, cy_, 1.3), (4.0, 2.4, 0.3), m["wood"])
+    for e in (-1.2, 1.2):
+        C.box((cx_, cy_ + e, 1.8), (4.0, 0.2, 0.8), m["log1"])
+    for e in (-1.4, 1.4):
+        C.cone((cx_ - 0.8, cy_ + e, 0.0), 0.9, 0.9, 0.2, m["log2"], sides=10)
+    C.box((cx_ + 3.2, cy_, 1.3), (2.8, 0.2, 0.2), m["wood"], yaw=8)
+    wlx, wly = 46.0, -28.0
+    C.cone((wlx, wly, 0), 2.0, 2.0, 1.6, m["rock1"], sides=10)
+    C.cone((wlx, wly, 1.6), 1.6, 1.6, 0.05, m["puddle"], sides=10)
+    for e in (-1.8, 1.8):
+        C.box((wlx + e, wly, 3.0), (0.3, 0.3, 3.0), m["log2"])
+    C.box((wlx, wly, 4.6), (4.2, 0.3, 0.3), m["log1"])
+    C.cone((wlx, wly, 3.6), 0.4, 0.4, 0.6, m["log1"], sides=8)
+    for (x, y) in ((-20, 30), (14, 18), (-16, -22), (24, -10)):
+        C.box((x, y, 0.55), (4.5, 1.0, 1.0), m["log1"], yaw=rng.uniform(0, 90))         # log seats
+    for (x, y, s_) in ((-54, 70, 2.2), (54, 72, 2.0), (-54, 14, 1.4), (54, 16, 1.3), (-28, 72, 1.5), (30, 74, 1.6),
+                       (-54, -34, 1.5), (0, 72, 1.4), (-38, 20, 1.2), (38, -36, 1.3)):
+        K._round_tree(C, x, y, s_, mat("mc_oak", "#3f8f36", 0.85), mat("mc_oak_trunk", "#6b4426", 0.85), rng)
+    for _ in range(40):                                                                # bushes everywhere along edges
+        x, y = rng.uniform(-55, 55), rng.uniform(-36, 75)
+        if abs(x) < 50 and -36 < y < 70 and rng.random() < 0.7:
+            continue
+        for _k in range(rng.randint(3, 5)):
+            sz = rng.uniform(1.0, 2.0)
+            C.box((x + rng.uniform(-1, 1), y + rng.uniform(-1, 1), sz * 0.45), (sz, sz, sz * 0.9),
+                  rng.choice((m["leaf1"], m["leaf2"], m["leaf3"])), yaw=rng.uniform(0, 45))
     # big oaks
     leaf, trunk = mat("mc_oak", "#3f8f36", 0.85), mat("mc_oak_trunk", "#6b4426", 0.85)
     for (x, y, s) in ((-46, 60, 2.6), (47, 58, 2.4), (-20, 50, 1.6), (24, 46, 1.7), (50, -32, 1.8)):
@@ -275,5 +337,5 @@ def build(rng, lk):
     M.lanterns(pts, night or dusk, energy=300.0)
     if night:
         M.fill_lights([(-8, 16, 9, 380), (8, 16, 9, 380), (0, 6, 10, 200)])
-    if night or dusk:
-        S.ground_fog("mc_fog", lk, "#30455a" if night else "#c9a98f", strength=0.6)
+    S.ground_fog("mc_fog", lk, "#30455a" if night else ("#c9a98f" if dusk else "#e3ecee"),
+                 strength=0.9 if (night or dusk) else 0.45)

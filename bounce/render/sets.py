@@ -748,7 +748,7 @@ def apply_haze(lk):
 
 
 def ground_fog(prefix, lk, color, strength=1.0, half=160.0,
-               layers=((0.35, 0.26, 0.06), (1.3, 0.2, 0.045), (2.6, 0.13, 0.035))):
+               layers=((0.3, 0.26, 0.06), (0.9, 0.2, 0.045), (1.7, 0.14, 0.035))):
     """Low drifting fog: a few see-through noise layers near the ground (z, opacity, noise scale), sliding slowly
     forever. Shadows and silhouettes read against it. Skipped for looks without haze."""
     if not lk.get("haze"):

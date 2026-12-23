@@ -162,13 +162,13 @@ def build(rng, lk):
     plane("vn_ground", -400, -400, 400, 400, -0.02, _noise_mat("vn_dirt", "#4a3b2c", "#5c4a38", scale=18.0, rough=0.95,
                                                                 bump=0.25))
     G = Batch("vn_square")
-    G.box((0, -2, 0.02), (44.0, 40.0, 0.04), mat("vn_mortar", "#3a332d", 0.95))
+    G.box((0, 2, 0.02), (44.0, 48.0, 0.04), mat("vn_mortar", "#3a332d", 0.95))
     shades = [mat("vn_cob%d" % i, c, 0.85) for i, c in enumerate(("#7a7168", "#6b635b", "#857c72", "#5f5850",
                                                                    "#8f877c"))]
     y, row = -21.5, 0
-    while y < 17.8:
-        x = -21.5 + (0.55 if row % 2 else 0.0)
-        while x < 21.6:
+    while y < 47.8:
+        x = (-21.5 if y < 25.8 else -12.6) + (0.55 if row % 2 else 0.0)
+        while x < (21.6 if y < 25.8 else 12.6):
             if abs(y - 8.5) > 2.9:                                                   # the road is packed dirt
                 r = rng.uniform(0.44, 0.54)
                 G.cone((x + rng.uniform(-0.08, 0.08), y + rng.uniform(-0.08, 0.08), 0.03), r, r * 0.8,
@@ -218,7 +218,7 @@ def build(rng, lk):
     shutters = [mat("vn_shut%d" % i, c, 0.8) for i, c in enumerate(("#2f5d50", "#7a2e2e", "#3b4f7a", "#6b5a2e"))]
     flowers = [mat("vn_fl%d" % i, c, 0.8) for i, c in enumerate(("#e84a5f", "#f7b32b", "#e8e8f0", "#c86bd1"))]
     leaf = mat("vn_leaf", "#3f6b35", 0.9)
-    puff = emit_mat("vn_smoke", "#8c8a96" if night else "#b9b2b0", 0.2 if night else 0.45, alpha=0.18)
+    puff = emit_mat("vn_smoke", "#8c8a96" if night else "#b9b2b0", 0.2 if night else 0.45, alpha=0.12)
 
     # ---- the Judge's stage
     D = Batch("vn_dais")
@@ -236,7 +236,9 @@ def build(rng, lk):
     for x in (-4.8, 4.8):
         B = Batch("vn_fire%d" % int(x))
         B.cone((x, -6.5, 4.5), 0.45, 0.0, 1.0, emit_mat("vn_flame", "#ff8a1f", 4.0), sides=6)
-        B.build(shadows=False)
+        fl = _pivot("vn_flame_pv", (x, -6.5, 4.5), B.build(shadows=False))
+        _cyclic(fl, "scale", [(0, (1.0, 1.0, 1.0)), (5, (1.1, 0.95, 1.25)), (9, (0.92, 1.05, 0.9)),
+                              (14, (1.05, 1.0, 1.15)), (18, (1.0, 1.0, 1.0))])
         S.point((x, -6.5, 5.2), "#ff9a3c", 380.0, 0.6)
 
     # ---- the bell tower: plinth, corner stones, door, arrow-slit windows, round clock, open belfry, hanging bell
@@ -601,6 +603,68 @@ def build(rng, lk):
         e = _pivot("vn_bunting_pv", (0, y0, z0), Bu.build(shadows=False))
         _cyclic(e, "rotation_euler", [(0, (math.radians(-3), 0, 0)), (60, (math.radians(3), 0, 0)),
                                        (120, (math.radians(-3), 0, 0))])
+
+    # ---- the front of the square (what wide shots from the +y side see first): hay, barrels, planters, a bench
+    Fr = Batch("vn_front")
+    for (x, y, yaw) in ((-9.0, 20.0, 10), (-10.6, 21.2, -15), (12.5, 22.5, 5)):
+        Fr.box((x, y, 0.6), (1.9, 1.3, 1.2), hay, yaw=yaw)                              # hay bales
+        Fr.box((x, y, 0.62), (1.95, 0.08, 1.22), mat("vn_twine", "#8a6a3a", 0.9), yaw=yaw)
+    Fr.box((-9.8, 20.6, 1.8), (1.8, 1.2, 1.1), hay, yaw=0)
+    for (x, y) in ((8.0, 19.5), (9.4, 19.9), (8.7, 21.0), (-14.5, 24.0)):
+        Fr.cone((x, y, 0.0), 0.7, 0.75, 0.8, wood, sides=12)                          # barrels
+        Fr.cone((x, y, 0.8), 0.75, 0.7, 0.8, wood, sides=12)
+        Fr.cone((x, y, 0.35), 0.76, 0.76, 0.1, iron, sides=12)
+        Fr.cone((x, y, 1.25), 0.76, 0.76, 0.1, iron, sides=12)
+    Fr.cone((8.7, 21.0, 1.6), 0.25, 0.3, 0.5, mat("vn_pot", "#9a5b34", 0.6), sides=10)   # a jug left on a barrel
+    for (x, y) in ((-6.0, 17.0), (6.0, 17.0)):                                         # stone planters of flowers
+        Fr.box((x, y, 0.45), (2.6, 1.2, 0.9), stone_lt)
+        Fr.box((x, y, 1.0), (2.3, 0.9, 0.25), leaf)
+        for j in range(7):
+            Fr.box((x - 0.95 + j * 0.32, y + rng.uniform(-0.25, 0.25), 1.2 + rng.uniform(0, 0.12)), (0.24, 0.24, 0.22),
+                   flowers[j % len(flowers)])
+    Fr.box((15.5, 18.0, 0.9), (3.6, 1.0, 0.2), wood)                                    # a bench
+    for dx in (-1.5, 1.5):
+        Fr.box((15.5 + dx, 18.0, 0.45), (0.25, 0.8, 0.9), wood)
+    Fr.box((15.5, 18.45, 1.5), (3.6, 0.15, 0.9), wood)
+    for (x, y, h) in ((-18.0, 22.0, 1.3), (18.5, 24.5, 1.1)):                          # low wooden fences by the road
+        for j in range(5):
+            Fr.box((x + j * 0.9 - 1.8, y, h / 2), (0.18, 0.18, h), wood)
+        Fr.box((x, y, h * 0.7), (4.0, 0.12, 0.16), wood)
+    Fr.box((0, 37.0, 0.02), (26.0, 22.0, 0.04), mat("vn_mortar2", "#3a332d", 0.95))  # the street toward the camera
+    for (x, y) in ((-8.5, 30.0), (8.5, 30.0), (-8.5, 40.0), (8.5, 40.0)):              # more planters along it
+        Fr.box((x, y, 0.45), (1.4, 2.6, 0.9), stone_lt)
+        Fr.box((x, y, 1.0), (1.1, 2.3, 0.25), leaf)
+        for j in range(7):
+            Fr.box((x + rng.uniform(-0.3, 0.3), y - 0.95 + j * 0.32, 1.2 + rng.uniform(0, 0.12)), (0.24, 0.24, 0.22),
+                   flowers[(j + int(y)) % len(flowers)])
+    for (x, y) in ((-10.5, 34.5), (10.5, 35.5)):                                       # lamp-lit crates and a sack
+        Fr.box((x, y, 0.6), (1.2, 1.2, 1.2), crate, yaw=15)
+        Fr.cone((x + 1.0, y + 0.8, 0.0), 0.55, 0.3, 1.0, sack, sides=8)
+    for (px, py, pr) in ((-3.0, 33.0, 1.2), (4.0, 41.0, 0.9)):
+        Fr.cone((px, py, 0.13), pr, pr * 0.95, 0.01, pud, sides=14)
+    Fr.build()
+
+    # ---- crows circling the bell tower (a slow loop, a few flaps)
+    crow = mat("vn_crow", "#121216", 0.8)
+    for i in range(5):
+        Cw = Batch("vn_crow%d" % i)
+        Cw.box((0, 0, 0), (0.5, 0.25, 0.22), crow)
+        Cw.box((-0.35, 0, 0.02), (0.25, 0.22, 0.2), crow)                              # head
+        Cw.box((0.05, 0.55, 0.0), (0.35, 0.9, 0.04), crow)                              # wings
+        Cw.box((0.05, -0.55, 0.0), (0.35, 0.9, 0.04), crow)
+        obs = Cw.build(shadows=False)
+        e = _pivot("vn_crow_pv", (0, 0, 0), obs)
+        r = rng.uniform(9, 16)
+        zc = rng.uniform(30, 38)
+        per = int(rng.uniform(220, 300))
+        ph = rng.uniform(0, 2 * math.pi)
+        keys = []
+        for j in range(9):
+            a = ph + 2 * math.pi * j / 8
+            keys.append((int(per * j / 8), (math.cos(a) * r, -25.0 + math.sin(a) * r, zc + 1.2 * math.sin(a * 2))))
+        _cyclic(e, "location", keys)
+        rk = [(int(per * j / 8), (0, math.radians(8 * math.sin(j)), ph + 2 * math.pi * j / 8 - math.pi / 2)) for j in range(9)]
+        _cyclic(e, "rotation_euler", rk)
 
     # ---- chimney smoke
     for (x, y, z) in smoke_at:

@@ -435,6 +435,7 @@ def grid(B, m, rng, x0, y0, x1, y1, cell=16.0, h=H, clear=(), seed=5, outer=True
     if outer:
         segs += [(x0 - T / 2, y0 - T / 2, x1 + T / 2, y0 + T / 2), (x0 - T / 2, y1 - T / 2, x1 + T / 2, y1 + T / 2),
                  (x0 - T / 2, y0 - T / 2, x0 + T / 2, y1 + T / 2), (x1 - T / 2, y0 - T / 2, x1 + T / 2, y1 + T / 2)]
+    grid_ground(m, x0, y0, nx, ny, cell, clear, seed)
     for (a0, b0, a1, b1) in segs:
         if _hits(a0, b0, a1, b1, clear):
             continue
@@ -519,6 +520,52 @@ def houses(B, m, rng, spots, night=False):
         B.box((dx, dy, 1.8 * s), (0.3 if fx else 1.8 * s, 1.8 * s if fx else 0.3, 3.6 * s), m["wood"])
 
 
+def grid_ground(m, x0, y0, nx, ny, cell, clear=(), seed=5):
+    """Greenery for every maze path, so aerial shots never show bare dirt: mossy strips along the wall feet,
+    grass clumps, clover and a few rocks in each cell. Its own random stream (the rest of the set is unchanged)
+    and its own mesh without shadows (cheap)."""
+    r = random.Random(seed * 7919 + 13)
+    G = Batch("mz_grid_green_%d" % seed)
+    leaves = (m["leaf1"], m["leaf2"], m["leaf3"])
+    rocks = (m["rock1"], m["rock2"], m["rock3"])
+    for i in range(nx):
+        for j in range(ny):
+            cx0, cy0 = x0 + i * cell, y0 + j * cell
+            if _hits(cx0, cy0, cx0 + cell, cy0 + cell, clear):
+                continue
+            for _ in range(r.randint(1, 3)):                     # moss strip hugging one wall foot
+                side = r.randrange(4)
+                L, w = r.uniform(4, 11), r.uniform(1.8, 3.4)
+                t = r.uniform(cell * 0.2, cell * 0.8)
+                if side < 2:
+                    x, y, sx, sy = cx0 + t, cy0 + (2.2 if side == 0 else cell - 2.2), L, w
+                else:
+                    x, y, sx, sy = cx0 + (2.2 if side == 2 else cell - 2.2), cy0 + t, w, L
+                G.box((x, y, 0.06), (sx, sy, 0.06), m["grass"])
+                for _k in range(r.randint(2, 5)):                # grass poking out of it
+                    bl = r.uniform(0.6, 1.5)
+                    G.box((x + r.uniform(-sx, sx) * 0.45, y + r.uniform(-sy, sy) * 0.45, bl / 2), (0.3, 0.3, bl),
+                          r.choice(leaves), yaw=r.uniform(0, 90))
+            for _ in range(r.randint(1, 3)):                     # grass clumps out in the path
+                x, y = cx0 + r.uniform(2.5, cell - 2.5), cy0 + r.uniform(2.5, cell - 2.5)
+                for _k in range(r.randint(3, 6)):
+                    bl = r.uniform(0.6, 1.6)
+                    G.box((x + r.uniform(-0.7, 0.7), y + r.uniform(-0.7, 0.7), bl / 2), (0.3, 0.25, bl),
+                          r.choice(leaves), yaw=r.uniform(0, 180))
+            if r.random() < 0.6:                                 # grassy patch out in the path
+                x, y = cx0 + r.uniform(4, cell - 4), cy0 + r.uniform(4, cell - 4)
+                G.box((x, y, 0.08), (r.uniform(2.5, 5.5), r.uniform(2.5, 5.5), 0.08), m["grass"], yaw=r.uniform(0, 90))
+                if r.random() < 0.5:
+                    G.box((x, y, 0.3), (0.35, 0.35, 0.14), r.choice((m["fl_w"], m["fl_y"])))
+            for _ in range(r.randint(1, 3)):                     # rocks
+                sz = r.uniform(0.6, 1.6) if r.random() < 0.85 else r.uniform(1.9, 3.0)
+                x, y = cx0 + r.uniform(2.2, cell - 2.2), cy0 + r.uniform(2.2, cell - 2.2)
+                G.box((x, y, sz * 0.3), (sz, sz * r.uniform(0.7, 1.2), sz * 0.6), r.choice(rocks), yaw=r.uniform(0, 90))
+                if sz > 1.5:
+                    G.box((x, y, sz * 0.62), (sz * 0.7, sz * 0.6, 0.16), m["mosspatch"], yaw=r.uniform(0, 90))
+    G.build(shadows=False)
+
+
 def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True, seed=21, grid_y=None,
              overgrowth=1.0):
     """A straight hall along y through the origin (x -half..half), 3-stud walls with openings (y ranges), a
@@ -566,6 +613,9 @@ def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True
             if abs(y) > 14:
                 wall(B, m, a, y - T / 2, b, y + T / 2)
             y += r.uniform(26, 60)
+    for sx in (-1, 1):                                   # greenery in the parallel halls too
+        a, b = sorted((sx * (half + T), sx * outer))
+        grid_ground(m, a, gy0, 1, max(1, int((gy1 - gy0) / 16)), 16.0, (), seed + 90 + sx)
     grid(B, m, rng, outer, gy0, outer + 16 * 13, gy1, 16.0, seed=seed + 1)
     grid(B, m, rng, -outer - 16 * 13, gy0, -outer, gy1, 16.0, seed=seed + 2)
     lant = [(sx * half, y, 8.0, -sx, 0) for sx in (-1, 1) for y in range(int(y0) + 12, int(y1) - 6, 22)

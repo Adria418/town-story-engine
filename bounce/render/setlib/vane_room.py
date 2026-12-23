@@ -11,7 +11,7 @@ from sets import Batch, mat, emit_mat, _noise_mat, plane, cutaway
 
 
 def build(rng, lk):
-    X0, X1, Y0, Y1, H = -15.0, 15.0, -8.0, 14.0, 11.0
+    X0, X1, Y0, Y1, H = -15.0, 15.0, -8.0, 14.0, 16.0
     planks = _noise_mat("vr_planks", "#5a3a22", "#4a2f1b", scale=6.0, rough=0.8, bump=0.15, detail=2)
     plane("vr_floor", X0 - 30, Y0 - 30, X1 + 30, Y1 + 30, 0.0, planks)
     stone = _noise_mat("vr_stone", "#7d756b", "#958c80", scale=5.0, rough=0.9, bump=0.3)
@@ -92,10 +92,11 @@ def build(rng, lk):
     F.build()
 
     C = Batch("vr_ceiling")
-    C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), mat("vr_ceil", "#3a2a1e", 0.9))
+    C.box((0, 0, H + 0.2), (X1 - X0 + 60, Y1 - Y0 + 60, 0.4), emit_mat("vr_ceil", "#4a3628", 0.5))
     for y in (-4.0, 2.0, 8.0):
         C.box((0, y, H - 0.4), (X1 - X0, 0.6, 0.6), beam)
     cutaway(C.build(shadows=False), (0, 0, H), (0, 0, -1))
     # moonlight from the window, and a faint cool fill so the room reads at night
     K.area_light((X0 + 1.0, -1.0, 6.8), (3.0, 3.0), 260.0, "#9fb8ff", shadow=True, rot=(0, math.radians(90), 0))
-    K.area_light((0, 2.0, H - 0.5), (16.0, 12.0), 140.0, "#6f7fc0", shadow=False, square=True)
+    K.area_light((0, 2.0, H - 0.5), (16.0, 12.0), 420.0, "#7f8fd0", shadow=False, square=True)
+    K.area_light((0, 6.0, 7.0), (14.0, 6.0), 380.0, "#ffcf9a", shadow=False, rot=(math.radians(-90), 0, 0))  # warm wash on the wall

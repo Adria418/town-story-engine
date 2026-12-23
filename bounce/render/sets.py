@@ -110,11 +110,11 @@ LOOKS["vane_fog"] = dict(LOOKS["vane_dusk"],     # the square as night falls: th
     haze=dict(color="#3e3a66", start=10.0, scale=30.0, max=0.9),
     sun=dict(energy=0.6, elev=4.0, az=-60.0, color="#c27a8a", angle=3.0))
 LOOKS["vane_room"] = dict(     # Milo's room at night: moonlight, dark corners, the lantern does the rest
-    exposure=0.35, sat=1.08, contrast=0.06, lift=(0.0, 0.0, 0.012),
+    exposure=0.75, sat=1.08, contrast=0.06, lift=(0.0, 0.0, 0.012),
     bloom=0.7, bloom_threshold=0.75, bloom_size=0.6, haze=None,
     dof=((16.0, 0.0), (10.0, 3.0), (5.5, 5.5)),
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#9fb8ff", angle=4.0, shadow=False),
-    ambient=dict(color="#5a64a8", strength=0.55), lights=1.0, night=True)
+    ambient=dict(color="#6a74b8", strength=0.8), lights=1.0, night=True)
 LOOKS["vane_dawn"] = dict(     # sunrise over Vane: gold and pink, long soft shadows, fog lifting
     exposure=0.1, sat=1.15, contrast=0.06, lift=(0.01, 0.0, 0.0),
     bloom=0.55, bloom_threshold=0.85, bloom_size=0.6,

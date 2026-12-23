@@ -889,18 +889,18 @@ def lantern(k, bright=False):
             k.box((0.1, 0.1, 0.86), (x, y, 0.6), iron, bevel=0.0)                              # frame posts
     k.cyl(0.46, 0.35, (0, 0, 1.15), iron, r2=0.12, sides=8, bevel=0.02)                     # roof
     k.torus(0.16, 0.04, (0, 0, 1.45), iron, rot=(90, 0, 0), seg=12, ring=6)                 # ring
-    _prop_light(k, (0, 0, 0.6), 900.0 if bright else 140.0, "#ffb860", 0.3)
+    _prop_light(k, (0, 0, 0.6), 2200.0 if bright else 450.0, "#ffb860", 0.3)
     if bright:                                                                                  # the beam, forward
         me = bpy.data.meshes.new("lantern_beam")
         bm = bmesh.new()
-        bmesh.ops.create_cone(bm, cap_ends=False, segments=20, radius1=0.4, radius2=2.6, depth=9.0)
+        bmesh.ops.create_cone(bm, cap_ends=False, segments=20, radius1=0.35, radius2=1.5, depth=7.0)
         bm.to_mesh(me)
         bm.free()
-        me.materials.append(_glow_mat("lantern_beam", "#ffd27a", 2.5, 0.22))
+        me.materials.append(_glow_mat("lantern_beam", "#ffd27a", 1.6, 0.09))
         ob = bpy.data.objects.new("lantern_beam", me)
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = k.root
-        ob.location = (0, 4.9, 0.6)
+        ob.location = (0, 3.9, 0.6)
         ob.rotation_euler = (math.radians(-90), 0, 0)
         ob.visible_shadow = False
 

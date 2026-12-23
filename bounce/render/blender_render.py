@@ -834,7 +834,16 @@ for i, fr in enumerate(frames):
         rig = rigs[name]
         r = rig["root"]
         r.location = st["loc"]
+        if name in data.get("on_wall", []):                         # a shadow ON a wall: paper-thin, lifted off the floor
+            r.location = (st["loc"][0], st["loc"][1], st["loc"][2] + 1.4)
+            r.scale = (1.0, 0.06, 1.0)
         r.rotation_euler = (0, 0, st["yaw"])
+        for _sock in LEGFADE.get(name, []):                         # keyed too: handler-only changes can be missed
+            _sock.default_value = max(0.0, 1.0 - 0.95 * st.get("legfade", 0.0) ** 0.7)
+            _sock.keyframe_insert("default_value", frame=f)
+        for _sock in FADE.get(name, []):
+            _sock.default_value = 1.0 - st.get("fade", 0.0)
+            _sock.keyframe_insert("default_value", frame=f)
         r.keyframe_insert("location", frame=f)
         r.keyframe_insert("rotation_euler", frame=f)
         r.hide_render = not st.get("vis", True)
@@ -881,7 +890,7 @@ def _apply_frame(scn, *_):
                 sock.default_value = 1.0 - st.get("fade", 0.0)
         if name in LEGFADE:
             for sock in LEGFADE[name]:
-                sock.default_value = 1.0 - 0.85 * st.get("legfade", 0.0)      # a faint ghost of the legs stays
+                sock.default_value = max(0.0, 1.0 - 0.95 * st.get("legfade", 0.0) ** 0.7)   # only a faint ghost stays
         if name in GREY:
             for sock in GREY[name]:
                 sock.default_value = 1.0 - st.get("grey", 0.0)

@@ -734,6 +734,9 @@ class Scene:
         shadow = [a.name for a in self.actors if getattr(a, "shadow", False)]
         if shadow:
             extra["shadow"] = shadow                                  # drawn as black silhouettes
+        wall = [a.name for a in self.actors if getattr(a, "on_wall", False)]
+        if wall:
+            extra["on_wall"] = wall                                   # flattened onto the wall behind them
         return dict(name=self.name, fps=fps, set=self.set, frames=frames, **extra, joint_order=JOINT_ORDER,
                     actors={a.name: a.avatar for a in self.actors},
                     captions=self.captions, effects=self.effects, props=self.props, events=self.events(),

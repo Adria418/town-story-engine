@@ -517,6 +517,9 @@ def build_beat(plan, i):
     for name in plan.p.get("shadows", []):              # "shadows": ["sh_milo"] = drawn as a pure black silhouette
         if name in actors:
             actors[name].shadow = True
+    for name in b.get("on_wall", []):                   # "on_wall": ["sh_leo"] = a shadow flat on the wall behind it
+        if name in actors:
+            actors[name].on_wall = True
     for name, v in (b.get("inked") or {}).items():      # "inked": {"milo": 0.6} = starts with ink marks
         if name in actors:
             actors[name].ink = True
@@ -657,7 +660,9 @@ def build_beat(plan, i):
             hold_item(a, item, t, t_end)
             if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
                 A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))
-                if t_end < dur - 0.2:
+                swap = any(e.get("do") == "hold" and e.get("who") == d.get("who") and e is not d and
+                           abs(at(e.get("at", 0.0)) - t_end) < 0.35 for e in b.get("do", []))
+                if t_end < dur - 0.2 and not swap:            # (swapping to another item: the arm stays up)
                     A.pose(a, t_end, {"rarm.swing": 0, "rarm.raise": 0})
         elif verb == "selfie":                       # arm up, flash, click, sinks a notch
             A.pose(a, t - 0.25, {"rarm.swing": 150, "rarm.raise": -12, "head.nod": -12, "larm.swing": 0},

@@ -1406,6 +1406,136 @@ OUTFITS.update({
 MEDIEVAL = ["stranger", "judge", "baker", "farmer", "blacksmith", "lady", "guard", "oldwoman", "milo_medieval"]
 
 
+
+# ---------------------------------------------------------------- the maze kids (2026-12-23, "never let the music stop")
+def _noise(pos, k=1.0):
+    v = np.sin(pos[:, 0] * 12.9898 * k + pos[:, 1] * 78.233 * k + pos[:, 2] * 37.719 * k) * 43758.5453
+    return v - np.floor(v)
+
+
+def _blob(pos, k):
+    """Smooth blotches (dirt, stains): 0..1 low-frequency pattern from a few sines."""
+    x, y, z = pos[:, 0] * k, pos[:, 1] * k, pos[:, 2] * k
+    return (np.sin(x * 3.1 + y * 1.7) + np.sin(y * 2.3 - z * 2.9 + 1.3) + np.sin(z * 3.7 + x * 1.1 + 2.1)) / 6 + .5
+
+
+def maze_wear(top, skin, dirt="#6B5A45", torn=True, sleeve_y=.2, belt=None, wrap=None, knee=None, plaid=None,
+              straps=None, apron=None, watch=False):
+    """Camp clothes for the maze kids: worn and dirty (blotchy dirt and grass stains), ragged torn sleeve ends,
+    optional belt with a pouch, cloth wrap on the right forearm, torn knee patch, plaid shirt, overall straps,
+    apron, wristwatch."""
+    def extra(part, pos, nrm, col):
+        n = len(pos)
+        if plaid and part in ("Torso", "Left Arm", "Right Arm"):
+            a = (np.floor(pos[:, 0] * 4 + pos[:, 2] * 4) % 2 == 0) | (np.floor(pos[:, 1] * 4) % 2 == 0)
+            col = where(a & (pos[:, 1] > -1.1), fill(n, plaid), col)
+        if straps and part == "Torso":
+            col = where((np.abs(np.abs(pos[:, 0]) - .5) < .12) & (pos[:, 1] > -.2), fill(n, straps), col)
+            col = where(FRONT(nrm) & (pos[:, 1] < -.1) & (np.abs(pos[:, 0]) < .62), fill(n, straps), col)
+        if apron and part == "Torso":
+            col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .62) & (pos[:, 1] < .55), fill(n, apron), col)
+            col = where(FRONT(nrm) & (np.abs(pos[:, 0]) < .3) & (np.abs(pos[:, 1] + .35) < .18), fill(n, "#3F3A2E"), col)
+        if belt and part == "Torso":
+            col = where(np.abs(pos[:, 1] + .8) < .1, fill(n, belt), col)
+            col = where(FRONT(nrm) & (np.abs(pos[:, 1] + .8) < .1) & (np.abs(pos[:, 0]) < .1), fill(n, "#C9A227"), col)
+            col = where(FRONT(nrm) & (np.abs(pos[:, 0] - .6) < .2) & (np.abs(pos[:, 1] + .62) < .2), fill(n, belt), col)
+        if "Arm" in part and torn:                                         # ragged sleeve ends
+            jag = sleeve_y + .07 * np.sin(pos[:, 0] * 23 + pos[:, 2] * 31) + .05 * np.sin(pos[:, 0] * 51)
+            col = where(pos[:, 1] < jag, fill(n, skin), col)
+        if wrap and part == "Right Arm":
+            col = where((pos[:, 1] > -.75) & (pos[:, 1] < -.25), fill(n, wrap), col)
+            col = where((np.abs(((pos[:, 1] + 1) * 10) % 1.0) < .18) & (pos[:, 1] > -.75) & (pos[:, 1] < -.25),
+                        fill(n, "#A8A29E"), col)
+        if watch and part == "Left Arm":
+            col = where(np.abs(pos[:, 1] + .62) < .07, fill(n, "#1F2937"), col)
+            col = where(FRONT(nrm) & (np.abs(pos[:, 1] + .62) < .09) & (np.abs(pos[:, 0]) < .16), fill(n, "#E5E7EB"), col)
+        if knee and "Leg" in part:
+            col = where(FRONT(nrm) & (np.abs(pos[:, 1] + .2) < .17) & (np.abs(pos[:, 0]) < .28), fill(n, knee), col)
+        cloth = np.abs(col - rgb(skin)).sum(1) > 40                        # no dirt on bare skin
+        if part != "Head":                                                  # dirt and grass stains
+            d = np.where(cloth, 1.0, 0.0) * 0 + _blob(pos, 1.7) * (1.4 if "Leg" in part else 1.0) + _noise(pos) * .15
+            col = where(cloth & (d > .8), col * .62 + rgb(dirt) * .38, col)
+            g = _blob(pos + 3.1, 2.3)
+            if "Leg" in part:
+                col = where(cloth & (g > .8) & (pos[:, 1] < -.2), col * .6 + rgb("#4D7C3A") * .4, col)
+            col = where(cloth & (_noise(pos, 3.7) > .985), col * .6, col)    # tiny specks
+        return col
+    return extra
+
+
+def runner_pack():
+    """Milo's runner pack: a small worn bag, a water flask on the side, a coiled rope at the bottom."""
+    def fn():
+        m = HatMesh(3)
+        m.box([0, .1, .74], [1.2, 1.3, .48], 0)
+        m.box([0, -.32, 1.0], [.85, .45, .1], 1)                     # pocket
+        m.box([0, .78, .74], [1.24, .14, .52], 1)                    # flap
+        for x in (-.52, .52):
+            m.box([x, .55, -.02], [.18, .9, 1.06], 1)                # straps
+        m.cyl([.72, .05, .74], .2, .7, 2, seg=12)                    # flask
+        m.cyl([0, -.62, .78], .36, .22, 2, seg=14)                   # coiled rope
+        return m, ["#5B4636", "#3B2C22", "#A89F91"]
+    return fn
+
+
+OUTFITS.update({
+    "milo_maze": dict(like="noob", role="Milo in the maze: torn red tee, dirty jeans, belt pouch, arm wrap, runner pack, propeller cap",
+                      height=1.0, skin="yellow", keep_hair=True,
+                      paint=lambda s: outfit("#E8392B", "#3A5BB8", s, shoes="#5B3A24",
+                                             extra=maze_wear("#E8392B", s, belt="#5B3A24", wrap="#E7E5E4",
+                                                             knee="#2E4A8F", sleeve_y=.45)),
+                      accs=[("Torso", runner_pack())]),
+    "rex": dict(like="jax", role="Rex, the oldest maze kid and leader (olive tank, leather vest straps, cargo pants, wrist wraps, watch)",
+                height=1.18, skin="tan", keep_hair=True,
+                paint=lambda s: outfit("#4D5A3A", "#8A7F5E", s, sleeves="none", shoes="#3B2A1A",
+                                       extra=maze_wear("#4D5A3A", s, torn=False, belt="#4A3322", straps="#5C4030",
+                                                       wrap="#D6D3D1", knee="#6F6648", watch=True))),
+    "mz_bean": dict(like="ben", role="maze kid: the littlest (oversized brown hoodie, beanie)", height=.88, skin="light",
+                    paint=lambda s: outfit("#7A5A3A", "#5A5F66", s, shoes="#2F2A25",
+                                           extra=maze_wear("#7A5A3A", s, torn=False, knee="#4B5059")),
+                    hat=beanie("#9A3412", "#E7E5E4")),
+    "mz_tank": dict(like="theo", role="maze kid: the big builder (green tee, blue overalls)", height=1.12, skin="dark",
+                    keep_hair=True,
+                    paint=lambda s: outfit("#5F7A44", "#3E5F8A", s, sleeves="short", shoes="#3B2A1A",
+                                           extra=maze_wear("#5F7A44", s, straps="#3E5F8A", sleeve_y=.3))),
+    "mz_sage": dict(like="lily", role="maze kid: the gardener (cream shirt, green apron)", height=1.0, skin="tan",
+                    keep_hair=True,
+                    paint=lambda s: outfit("#E9DFC5", "#6B5A45", s, shoes="#3B2A1A",
+                                           extra=maze_wear("#E9DFC5", s, apron="#4D7C3A", sleeve_y=.1))),
+    "mz_finn": dict(like="kai", role="maze kid: the fast one (rust tee, red bandana)", height=1.02, skin="fair",
+                    paint=lambda s: outfit("#C2562B", "#6B7078", s, sleeves="short", shoes="#2F2A25",
+                                           extra=maze_wear("#C2562B", s, sleeve_y=.3, knee="#585C63")),
+                    hat=bandana("#B91C1C")),
+    "mz_juno": dict(like="zoe", role="maze kid: the map maker (navy hoodie, khaki pants)", height=1.02, skin="brown",
+                    keep_hair=True,
+                    paint=lambda s: outfit("#2F3E5C", "#9C8F6B", s, shoes="#3B2A1A",
+                                           extra=maze_wear("#2F3E5C", s, torn=False, belt="#5B3A24"))),
+    "mz_ollie": dict(like="remy", role="maze kid: the worrier (grey tee, backpack)", height=.98, skin="light",
+                     keep_hair=True,
+                     paint=lambda s: outfit("#8D9298", "#6B4F3A", s, sleeves="short", shoes="#2F2A25",
+                                            extra=maze_wear("#8D9298", s, sleeve_y=.32)),
+                     accs=[("Torso", backpack("#4B5563", "#374151"))]),
+    "mz_kit": dict(like="skye", role="maze kid: the climber (teal shirt, suspenders, rope)", height=1.0, skin="fair",
+                   keep_hair=True,
+                   paint=lambda s: outfit("#3F8F8A", "#6B5A45", s, shoes="#3B2A1A",
+                                          extra=maze_wear("#3F8F8A", s, straps="#3B2A1A", wrap="#C8B68E"))),
+    "mz_moss": dict(like="kai", role="maze kid: the quiet one (mossy green hoodie)", height=1.05, skin="tan",
+                    keep_hair=True,
+                    paint=lambda s: outfit("#4E6B3A", "#3A3F47", s, shoes="#2F2A25",
+                                           extra=maze_wear("#4E6B3A", s, torn=False, knee="#2B3036"))),
+    "mz_nova": dict(like="nora", role="maze kid: the tough girl (red and black flannel)", height=1.04, skin="light",
+                    keep_hair=True,
+                    paint=lambda s: outfit("#9F1D1D", "#2E3A55", s, shoes="#1F1A17",
+                                           extra=maze_wear("#9F1D1D", s, plaid="#1F1A1D", sleeve_y=.05))),
+    "mz_wes": dict(like="ben", role="maze kid: the cook (mustard tee, headband)", height=1.06, skin="dark",
+                   keep_hair=True,
+                   paint=lambda s: outfit("#C9A13B", "#6B7078", s, sleeves="short", shoes="#3B2A1A",
+                                          extra=maze_wear("#C9A13B", s, belt="#5B3A24", sleeve_y=.3)),
+                   accs=[("Head", headband("#E7E5E4", .45))]),
+})
+MAZE = ["milo_maze", "rex", "mz_bean", "mz_tank", "mz_sage", "mz_finn", "mz_juno", "mz_ollie", "mz_kit", "mz_moss",
+        "mz_nova", "mz_wes"]
+
 def build(name, spec):
     src = os.path.join(AV, spec["like"])
     dst = os.path.join(AV, name)

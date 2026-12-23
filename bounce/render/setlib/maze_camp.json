@@ -1,0 +1,58 @@
+{
+  "use": "the camp in the middle of the maze where the twelve kids live: campfire with log benches, log huts, garden, lookout tower, map board, the great gate with its huge scratched doors; overgrown walls all around (look day / dusk / night)",
+  "look": "day",
+  "surface": "grass",
+  "ambience": null,
+  "stage": [
+    -14,
+    -10,
+    14,
+    14
+  ],
+  "regions": [
+    [
+      [
+        -6,
+        -40,
+        6,
+        0
+      ],
+      "dirt"
+    ]
+  ],
+  "lanes": [
+    [
+      -40,
+      2,
+      40,
+      2
+    ]
+  ],
+  "spots": [
+    [
+      0,
+      9.5,
+      180
+    ],
+    [
+      -6.5,
+      6,
+      225
+    ],
+    [
+      6.5,
+      6,
+      135
+    ],
+    [
+      -7.5,
+      -1,
+      270
+    ],
+    [
+      7.5,
+      -1,
+      90
+    ]
+  ]
+}

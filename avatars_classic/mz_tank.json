@@ -1,0 +1,18 @@
+{
+  "name": "mz_tank",
+  "role": "maze kid: the big builder (green tee, blue overalls)",
+  "height": 1.12,
+  "body_colors": {
+    "head": "#6B4226",
+    "torso": "#6B4226",
+    "left_arm": "#6B4226",
+    "right_arm": "#6B4226",
+    "left_leg": "#6B4226",
+    "right_leg": "#6B4226"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

@@ -43,7 +43,7 @@ def materials(lk):
         leaf1=mat("mz_leaf1", "#2c7430", 0.85), leaf2=mat("mz_leaf2", "#4a9638", 0.85),
         leaf3=mat("mz_leaf3", "#6aae45", 0.85), vine=mat("mz_vine", "#3a5a28", 0.9),
         root=mat("mz_root", "#5b4330", 0.9), gouge=mat("mz_gouge", "#26282c", 0.98),
-        chip=mat("mz_chip", "#c9cbcc", 0.9), mosspatch=mat("mz_mosspatch", "#35662c", 0.98),
+        chip=mat("mz_chip", "#a3a6a8", 0.9), mosspatch=mat("mz_mosspatch", "#35662c", 0.98),
         fl_w=mat("mz_fl_w", "#f3f1e4", 0.7), fl_y=mat("mz_fl_y", "#f2c94c", 0.7),
         fl_p=mat("mz_fl_p", "#a979d6", 0.7), puddle=mat("mz_puddle", "#1d2a33", 0.05),
     )
@@ -156,7 +156,7 @@ def scratches(B, m, rng, F, u, z, size=1.0):
         fbox(B, F, u + rng.uniform(-2, 2), rng.uniform(0.5, 2.0), c / 2, c, c, c, m["chip"], ang=rng.uniform(0, 45))
 
 
-def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0):
+def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0, patches=True):
     """The hall floor: worn path in the middle, grass tufts and weeds, scattered stones, fallen leaves, dark damp
     patches and puddles."""
     leaves = (m["leaf1"], m["leaf2"], m["leaf3"])
@@ -176,10 +176,10 @@ def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0):
     for _ in range(int(A / 10 * dense)):                                # fallen leaves
         B.box((rng.uniform(x0, x1), rng.uniform(y0, y1), 0.08), (0.45, 0.3, 0.04),
               rng.choice((m["leaf2"], m["leaf3"], m["root"])), yaw=rng.uniform(0, 180))
-    for _ in range(int(A / 120 * dense) + 1):                           # damp dark patches
+    for _ in range(int(A / 120 * dense) + 1 if patches else 0):          # damp dark patches
         B.box((rng.uniform(x0, x1), rng.uniform(y0, y1), 0.065), (rng.uniform(2, 5), rng.uniform(2, 6), 0.02),
               m["grime"], yaw=rng.uniform(0, 90))
-    for _ in range(int(A / 220 * dense) + 1):                           # puddles
+    for _ in range(int(A / 220 * dense) + 1 if patches else 0):          # puddles
         B.box((rng.uniform(x0 + 2, x1 - 2), rng.uniform(y0, y1), 0.075), (rng.uniform(1.5, 3.5), rng.uniform(2, 4), 0.02),
               m["puddle"], yaw=rng.uniform(0, 90))
 

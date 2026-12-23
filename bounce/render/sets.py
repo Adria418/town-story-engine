@@ -747,6 +747,70 @@ def apply_haze(lk):
         m["hazed"] = True
 
 
+def ground_fog(prefix, lk, color, strength=1.0, half=160.0,
+               layers=((0.35, 0.26, 0.06), (1.3, 0.2, 0.045), (2.6, 0.13, 0.035))):
+    """Low drifting fog: a few see-through noise layers near the ground (z, opacity, noise scale), sliding slowly
+    forever. Shadows and silhouettes read against it. Skipped for looks without haze."""
+    if not lk.get("haze"):
+        return
+    for i, (z, a, sc) in enumerate(layers):
+        fm = bpy.data.materials.new(prefix + "%d" % i)
+        fm.use_nodes = True
+        nt = fm.node_tree
+        nt.nodes.clear()
+        out = nt.nodes.new("ShaderNodeOutputMaterial")
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        mp = nt.nodes.new("ShaderNodeMapping")
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 1.0
+        nz.inputs["Detail"].default_value = 3.0
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        mp.inputs["Scale"].default_value = (sc, sc * 1.6, 1.0)
+        nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].position = 0.42
+        ramp.color_ramp.elements[0].color = (0, 0, 0, 1)
+        ramp.color_ramp.elements[1].position = 0.75
+        ramp.color_ramp.elements[1].color = (a, a, a, 1)
+        nt.links.new(nz.outputs["Fac"], ramp.inputs["Fac"])
+        em = nt.nodes.new("ShaderNodeEmission")
+        em.inputs["Color"].default_value = hexcol(color)
+        em.inputs["Strength"].default_value = strength
+        tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+        mix = nt.nodes.new("ShaderNodeMixShader")
+        nt.links.new(ramp.outputs["Color"], mix.inputs[0])
+        nt.links.new(tr.outputs[0], mix.inputs[1])
+        nt.links.new(em.outputs[0], mix.inputs[2])
+        nt.links.new(mix.outputs[0], out.inputs["Surface"])
+        try:
+            fm.surface_render_method = "BLENDED"
+        except Exception:
+            pass
+        fm["no_haze"] = True
+        ob = plane(prefix + "plane%d" % i, -half, -half, half, half, z, fm)
+        if ob is not None:
+            ob.visible_shadow = False
+            try:
+                ob.visible_diffuse = ob.visible_glossy = False
+            except Exception:
+                pass
+        # drift: slide the noise along x forever
+        mp.inputs["Location"].default_value = (0, 0, 0)
+        mp.inputs["Location"].keyframe_insert("default_value", frame=1)
+        mp.inputs["Location"].default_value = (6.0 * (1 + i * 0.5), 1.0, 0)
+        mp.inputs["Location"].keyframe_insert("default_value", frame=2401)
+        ad = nt.animation_data
+        if ad and ad.action:
+            try:
+                curves = ad.action.fcurves
+            except AttributeError:
+                curves = [c for l in ad.action.layers for s in l.strips for cb in s.channelbags for c in cb.fcurves]
+            for fc in curves:
+                for kp in fc.keyframe_points:
+                    kp.interpolation = "LINEAR"
+                fc.extrapolation = "LINEAR"
+
+
 # ------------------------------------------------------------------ dressing
 
 
@@ -1428,6 +1492,21 @@ def build_effects(data):
                     ob.scale = (s, s, s * 0.8)
                     ob.keyframe_insert("location", frame=f)
                     ob.keyframe_insert("scale", frame=f)
+        elif kind == "swing":         # ring a hanging thing (the Vane bell): {"obj": "vn_bell_pivot", "amp": 28, "dur": 3.5}
+            ob = bpy.data.objects.get(e.get("obj", "vn_bell_pivot"))
+            if ob is not None:
+                amp, dur, per = math.radians(e.get("amp", 28.0)), e.get("dur", 3.5), e.get("period", 1.3)
+                axis = 1 if e.get("axis", "y") == "y" else 0
+                n = int(dur * fps)
+                for i in range(n + 2):
+                    t = i / fps
+                    env = min(1.0, t / 0.25) * max(0.0, 1.0 - max(0.0, t - dur * 0.45) / (dur * 0.55))
+                    r = [0.0, 0.0, 0.0]
+                    r[axis] = amp * env * math.sin(2 * math.pi * t / per)
+                    ob.rotation_euler = r
+                    ob.keyframe_insert("rotation_euler", frame=f0 + i)
+                ob.rotation_euler = (0, 0, 0)
+                ob.keyframe_insert("rotation_euler", frame=max(0, f0 - 1))
         elif kind == "sparkle":
             n = e.get("n", 1)
             area = e.get("area", 0.0)

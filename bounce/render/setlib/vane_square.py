@@ -309,8 +309,52 @@ def build(rng, lk):
     smoke_at = []
     signs = {0: "bread", 3: "mug", 5: "anvil", 9: "boot", 12: "bread"}
 
-    def house(cx, cy, w, d, h, face, k):
-        """face: the side that looks at the square, '+x', '-x' or '+y'. w runs along the face."""
+    sh_wood = mat("vn_shwood", "#8a5a34", 0.75)
+    sh_dark = mat("vn_shdark", "#5e3b20", 0.75)
+    curtain = emit_mat("vn_curtain", "#fff6e6", 1.6)
+    geran = [mat("vn_geran%d" % i, c, 0.7) for i, c in enumerate(("#e3262b", "#c81d25", "#ff3b30"))]
+    geran_leaf = mat("vn_geranleaf", "#3d8a2e", 0.85)
+
+    def flower_window(F, u, wz):
+        """Big wooden window (like an alpine chalet): 4 panes with white curtains, slatted shutters, a sill and two
+        wooden flower boxes with heart cut-outs full of red geraniums."""
+        W, Hh = 3.4, 2.3
+        fbox(H, F, u, 0.08, wz, W, 0.08, Hh, glow)                                      # warm glass behind
+        for pu in (-1.275, -0.425, 0.425, 1.275):                                        # curtains: plain top, lace
+            fbox(H, F, u + pu, 0.13, wz + 0.45, 0.72, 0.04, 1.1, curtain)                 # bottom with a scallop
+            fbox(H, F, u + pu, 0.13, wz - 0.3, 0.72, 0.04, 0.35, curtain)
+            fbox(H, F, u + pu, 0.13, wz - 0.5, 0.36, 0.04, 0.2, curtain)
+        fbox(H, F, u, 0.16, wz + Hh / 2 + 0.12, W + 0.5, 0.2, 0.26, sh_wood)            # head
+        for pu, pw in ((-W / 2 - 0.1, 0.22), (W / 2 + 0.1, 0.22), (0, 0.24), (-0.85, 0.12), (0.85, 0.12)):
+            fbox(H, F, u + pu, 0.16, wz, pw, 0.2, Hh, sh_wood)                           # posts and mullions
+        fbox(H, F, u, 0.17, wz + 0.05, W, 0.14, 0.08, sh_wood)                          # transom
+        fbox(H, F, u, 0.25, wz - Hh / 2 - 0.12, W + 0.9, 0.5, 0.2, sh_wood)             # sill
+        for side in (-1, 1):                                                            # slatted shutters, open
+            su = u + side * (W / 2 + 0.62)
+            fbox(H, F, su, 0.12, wz, 0.95, 0.1, Hh + 0.1, sh_wood)
+            for zz in (wz + Hh / 2 - 0.05, wz - 0.1, wz - Hh / 2 + 0.05):
+                fbox(H, F, su, 0.18, zz, 0.95, 0.06, 0.12, sh_dark)                     # rails
+            for j in range(7):                                                          # louvres
+                fbox(H, F, su, 0.18, wz + 0.1 + j * 0.13, 0.75, 0.05, 0.05, sh_dark)
+            fbox(H, F, su, 0.19, wz - 0.6, 0.45, 0.04, 0.04, iron)                      # latch
+        for bu in (-0.85, 0.85):                                                        # two flower boxes
+            bz = wz - Hh / 2 + 0.25
+            fbox(H, F, u + bu, 0.45, bz, 1.6, 0.55, 0.5, sh_wood)
+            for hu in (-0.07, 0.07):                                                    # heart cut-out
+                fbox(H, F, u + bu + hu, 0.73, bz + 0.05, 0.13, 0.02, 0.13, sh_dark, ang=45)
+            fbox(H, F, u + bu, 0.73, bz - 0.04, 0.12, 0.02, 0.12, sh_dark, ang=45)
+            fbox(H, F, u + bu, 0.45, bz + 0.35, 1.5, 0.45, 0.2, geran_leaf)             # leaves
+            for j in range(9):
+                fu = u + bu - 0.62 + j * 0.155
+                fz = bz + 0.5 + rng.uniform(0.0, 0.18)
+                fbox(H, F, fu, 0.45 + rng.uniform(-0.12, 0.12), fz, 0.22, 0.22, 0.2, geran[j % 3])
+                if j % 2 == 0:
+                    fbox(H, F, fu + 0.07, 0.6, fz - 0.17, 0.2, 0.08, 0.14, geran_leaf, ang=25)
+        S.point((F[0] + F[2] * u + F[4] * 1.2, F[1] + F[3] * u + F[5] * 1.2, wz), "#ffc27a", 90.0, 0.8)
+
+    def house(cx, cy, w, d, h, face, k, special=False):
+        """face: the side that looks at the square, '+x', '-x' or '+y'. w runs along the face. special: the
+        big flower window (the two houses beside the tower that face the square camera)."""
         if face == "+y":
             F = (cx, cy + d / 2, 1, 0, 0, 1)
             bw, bd = w, d
@@ -322,38 +366,35 @@ def build(rng, lk):
         z1 = h * 0.45                                                                  # first floor line
         H.box((cx, cy, z1 / 2), (bw, bd, z1), stone if k % 3 == 0 else pm)             # ground floor
         H.box((cx, cy, 0.6), (bw + 0.1, bd + 0.1, 1.2), dark)                          # stone footing
-        fbox(H, F, 0, 0.0, (z1 + h) / 2, w + 0.2, d + 1.0, h - z1, pm)                  # jettied upper floor (0.5 out)
+        fbox(H, F, 0, (0.5 - d) / 2, (z1 + h) / 2, w + 0.2, d + 0.5, h - z1, pm)        # jettied upper floor (0.5 out)
         F2 = (F[0] + F[4] * 0.5, F[1] + F[5] * 0.5) + F[2:]
         fbox(H, F, 0, 0.35, z1 - 0.1, w + 0.3, 0.7, 0.35, beam)                         # jetty beam
-        for t in (-.5, -.17, .17, .5):
+        for t in ((-.5, .5) if special else (-.5, -.17, .17, .5)):
             fbox(H, F2, t * w, 0.06, (z1 + h) / 2, 0.32, 0.12, h - z1, beam)             # upper posts
+        for t in (-.5, -.17, .17, .5):
             fbox(H, F, t * w, 0.06, z1 / 2, 0.32, 0.12, z1, beam)                        # lower posts
         fbox(H, F2, 0, 0.06, h - 0.15, w, 0.12, 0.32, beam)
-        if k % 2 == 0:                                                                 # diagonal braces
-            for t, a in ((-.335, 40), (.335, -40)):
-                fbox(H, F2, t * w, 0.07, z1 + (h - z1) * 0.28, 0.22, 0.1, (h - z1) * 0.55, beam, ang=a)
-        lit = [rng.random() < 0.75, rng.random() < 0.6]
-        for i, t in enumerate((-.335, .335)):                                          # upper windows
-            wz = z1 + (h - z1) * 0.55
-            fbox(H, F2, t * w, 0.08, wz, 1.3, 0.08, 1.5, glow if lit[i] else dark_win)
-            fbox(H, F2, t * w, 0.13, wz, 0.1, 0.06, 1.5, beam)                          # cross bars
-            fbox(H, F2, t * w, 0.13, wz, 1.3, 0.06, 0.1, beam)
-            fbox(H, F2, t * w, 0.1, wz - 0.85, 1.6, 0.25, 0.18, beam)                   # sill
-            sh = shutters[(k + i) % len(shutters)]
-            for side in (-1, 1):
-                fbox(H, F2, t * w + side * 0.95, 0.12, wz, 0.55, 0.08, 1.5, sh)          # open shutters
-            if (k + i) % 3 != 1:                                                       # flower box
-                fbox(H, F2, t * w, 0.35, wz - 1.15, 1.4, 0.45, 0.4, wood)
-                for j in range(4):
-                    fbox(H, F2, t * w - 0.5 + j * 0.33, 0.4, wz - 0.82, 0.24, 0.24, 0.24,
-                         flowers[(k + i + j) % len(flowers)])
-                fbox(H, F2, t * w, 0.38, wz - 0.92, 1.3, 0.35, 0.12, leaf)
+        wz = z1 + (h - z1) * 0.52
+        if special:
+            flower_window(F2, 0.0, wz)
+        else:
+            if k % 2 == 0:                                                             # diagonal braces (top only)
+                for t, a in ((-.335, 30), (.335, -30)):
+                    fbox(H, F2, t * w, 0.07, h - (h - z1) * 0.13, 0.2, 0.1, (h - z1) * 0.22, beam, ang=a)
+            for t in (-.335, .335):                                                    # two tidy, lit windows
+                fbox(H, F2, t * w, 0.08, wz, 1.3, 0.08, 1.6, glow)
+                fbox(H, F2, t * w, 0.12, wz + 0.85, 1.6, 0.14, 0.18, beam)               # frame
+                for side in (-1, 1):
+                    fbox(H, F2, t * w + side * 0.72, 0.12, wz, 0.16, 0.14, 1.85, beam)
+                fbox(H, F2, t * w, 0.13, wz, 0.1, 0.06, 1.6, beam)                      # cross bars
+                fbox(H, F2, t * w, 0.13, wz, 1.3, 0.06, 0.1, beam)
+                fbox(H, F2, t * w, 0.14, wz - 0.9, 1.7, 0.3, 0.16, beam)                 # sill
         # ground floor: a door with frame and step, one window
         fbox(H, F, -0.18 * w, 0.06, 1.5, 1.4, 0.12, 2.8, wood)
         fbox(H, F, -0.18 * w, 0.1, 3.0, 1.8, 0.16, 0.3, beam)
         fbox(H, F, -0.18 * w, 0.35, 0.1, 2.0, 0.7, 0.2, dark)                           # door step
         fbox(H, F, -0.18 * w + 0.45, 0.14, 1.45, 0.12, 0.08, 0.12, iron)               # handle
-        fbox(H, F, 0.25 * w, 0.08, 2.2, 1.2, 0.08, 1.1, glow if rng.random() < 0.6 else dark_win)
+        fbox(H, F, 0.25 * w, 0.08, 2.2, 1.2, 0.08, 1.1, glow)
         fbox(H, F, 0.25 * w, 0.12, 2.2, 1.2, 0.06, 0.1, beam)
         # roof: gable (ridge along the face or across it), with a chimney
         along = (k % 3 != 1)
@@ -398,7 +439,7 @@ def build(rng, lk):
             house(side * (22.0 + d / 2), y, w, d, h, "-x" if side > 0 else "+x", k)
             k += 1
     for x in (-15.0, -8.5, 8.5, 15.0):                                                # back row beside the tower
-        house(x, -18.0, 6.2, 7.0, rng.uniform(9, 13), "+y", k)
+        house(x, -18.0, 6.2, 7.0, rng.uniform(9, 13), "+y", k, special=abs(x) < 10)
         k += 1
     for x in (-24.0, -16.0, 16.0, 24.0):                                              # behind the camera, far back
         house(x, 44.0, 7.0, 7.0, rng.uniform(8, 11), "+y", k)

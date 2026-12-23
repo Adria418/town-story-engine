@@ -8,6 +8,7 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   queen       the Cootie Queen: crowned, angry face, purple-spotted, big wings; use scale 3.5-4.5
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
+  hush        the Hush, the wind-up maze monster ("hush[:reach|:wide|:hunch]"); ~11 tall at scale 1, use scale 2.4-2.8
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
@@ -16,7 +17,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -218,6 +219,231 @@ def gatekeeper(k, pose="down", red=False):
             piv.rotation_euler = (math.radians(6), math.radians(sx * 6), 0)
 
 
+def _reparent(objs, piv):
+    """Kit parts are made around the root; these were placed in the pivot's own space, so keep their location."""
+    for o in objs:
+        loc = o.location.copy()
+        o.parent = piv
+        o.location = loc
+
+
+def hush(k, pose="down"):
+    """The Hush (2026-12-23, "never let the music stop"): a wind-up monster that only moves while its music box plays.
+    Very tall and thin (about 14.5 studs at scale 1 with its hat; scale 2 = 29, the maze walls are 36). A cracked
+    porcelain mask with two deep, uneven eye holes (a cold light deep inside each), a stitched grin that runs up its
+    cheeks, stringy black hair, a crushed top hat; a filthy, patched striped suit that is too short for it; doll
+    ball-joints at the knees and elbows; arms so long its claw fingers drag on the ground; a big brass wind-up key in
+    its back. Pivots: hush_key (spin about local y while it moves), hush_head (tilt), hush_arm_L/R, hush_waist.
+    pose: down (arms hanging), reach (one arm stretched at you), wide (arms out wall to wall), hunch (bent forward,
+    head low, hunting)."""
+    import bpy
+    suit, suit2, stripe = "#2b2830", "#1f1c24", "#5c2626"
+    porc, porc2, crack = "#e6dfcf", "#cfc5ad", "#231a1f"
+    brass, brass2 = "#b8892b", "#7d5a1c"
+    black = "#0f0c10"
+
+    def pivot(name, loc, parent=None):
+        o = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = parent or k.root
+        o.location = loc
+        return o
+
+    # ---- legs (hips at z 6): long and thin, knock-kneed, trousers too short, porcelain ankles, long curled shoes
+    for sx in (-1, 1):
+        k.box((0.6, 0.6, 2.9), (sx * 0.5, 0, 4.55), suit, rough=0.9, bevel=0.06)
+        k.sphere(0.34, (sx * 0.44, 0.05, 3.05), porc, rough=0.22)                              # knee ball joint
+        k.box((0.48, 0.48, 2.2), (sx * 0.42, 0, 1.75), suit2, rough=0.9, bevel=0.06)
+        k.box((0.34, 0.34, 0.6), (sx * 0.42, 0, 0.55), porc2, rough=0.3, bevel=0.05)           # bare ankle
+        k.box((0.56, 1.9, 0.34), (sx * 0.42, 0.5, 0.17), black, rough=0.5, bevel=0.1)          # long shoe
+        k.box((0.3, 0.55, 0.28), (sx * 0.42, 1.5, 0.38), black, rot=(-35, 0, 0), rough=0.5, bevel=0.08)  # curled toe
+        for z in (1.2, 2.2, 3.9, 5.0):
+            k.box((0.62, 0.62, 0.08), (sx * 0.5 if z > 3 else sx * 0.42, 0, z), stripe, rough=0.9, bevel=0.0)
+    waist = pivot("hush_waist", (0, 0, 6.0))
+    up = []
+    # ---- torso: narrow, tall, a long ragged tailcoat
+    up.append(k.box((1.8, 1.0, 3.4), (0, 0, 7.7), suit, rough=0.85, bevel=0.1))
+    for x in (-0.55, -0.18, 0.18, 0.55):
+        up.append(k.box((0.08, 1.03, 3.3), (x, 0, 7.75), stripe, rough=0.9, bevel=0.0))       # dull red pinstripes
+    for i, (x, h) in enumerate(((-0.75, 1.3), (-0.38, 0.8), (0.0, 1.5), (0.4, 0.9), (0.75, 1.6))):
+        up.append(k.box((0.38, 0.9, h), (x, -0.12, 6.0 - h / 2 + 0.05), suit2, rot=(0, (i - 2) * 7, 0),
+                        rough=0.9, bevel=0.03))                                                # torn coat tails
+    for (cx, cz, w, h, c) in ((-0.42, 8.5, 0.65, 0.6, "#5a4a3a"), (0.48, 7.0, 0.55, 0.5, "#3f4a35")):
+        up.append(k.box((w, 0.08, h), (cx, 0.52, cz), c, rough=0.95, bevel=0.0))              # patches
+        for dx in (-0.2, 0.0, 0.2):
+            up.append(k.box((0.05, 0.1, 0.24), (cx + dx, 0.57, cz + h / 2), "#d8cfb6", rot=(0, 35, 0), bevel=0.0))
+    for z in (8.7, 8.0, 7.3, 6.6):
+        up.append(k.cyl(0.1, 0.08, (0.0, 0.53, z), brass2, rot=(90, 0, 0), rough=0.4))         # tarnished buttons
+    for sx in (-1, 1):
+        up.append(k.box((0.75, 1.05, 0.5), (sx * 0.95, 0, 9.35), suit, rot=(0, sx * -18, 0), rough=0.85, bevel=0.1))  # raised shoulders
+    # ---- high stiff coat collar and a torn black cravat
+    for sx in (-1, 1):
+        up.append(k.box((0.75, 0.18, 1.2), (sx * 0.5, -0.35, 9.95), suit, rot=(-15, 0, sx * 25), rough=0.85, bevel=0.04))
+        up.append(k.box((0.5, 0.15, 0.95), (sx * 0.55, 0.35, 9.55), suit2, rot=(20, 0, sx * -30), rough=0.85, bevel=0.04))
+    up.append(k.box((0.5, 0.15, 0.3), (0, 0.52, 9.3), "#0d0b0e", rough=0.6, bevel=0.04))
+    for sx in (-1, 1):
+        up.append(k.box((0.22, 0.1, 0.8), (sx * 0.12, 0.54, 8.85), "#0d0b0e", rot=(0, sx * 12, 0), rough=0.6, bevel=0.02))
+    # ---- long thin neck and the head on its own pivot (tilted)
+    up.append(k.cyl(0.24, 1.2, (0, 0, 10.1), porc2, rough=0.3))
+    for z in (9.8, 10.2, 10.55):
+        up.append(k.cyl(0.26, 0.06, (0, 0, z), crack, rough=0.9))                               # neck seams
+    head = pivot("hush_head", (0, 0, 4.6), waist)
+    hz = 1.05                                                                                   # head centre above pivot
+    hp = []
+    hp.append(k.sphere(1.0, (0, 0, hz), "#b9af9b", scale=(0.74, 0.78, 1.45), rough=0.55))
+
+    def surf(x, z):                                                                            # front of the mask
+        q = 1 - (x / 0.74) ** 2 - ((z - hz) / 1.45) ** 2
+        return 0.78 * math.sqrt(max(q, 0.0)) + 0.015
+
+    for sx, r, dz in ((-1, 0.3, 0.3), (1, 0.25, 0.4)):                                       # uneven eye holes
+        x = sx * 0.31
+        hp.append(k.sphere(r, (x, surf(x, hz + dz) - 0.12, hz + dz - (0.05 if sx < 0 else 0)), black,
+                           scale=(0.85, 0.5, 1.45), rough=0.95))
+        hp.append(k.sphere(0.065, (x * 0.95, surf(x, hz + dz) - 0.03, hz + dz - 0.08), "#f2fbff", emit=40.0))
+        for j in range(3):                                                                      # black drips
+            dx = x + (j - 1) * 0.08
+            ln = 0.55 + 0.45 * ((j + (sx > 0)) % 2)
+            hp.append(k.box((0.06, 0.05, ln), (dx, surf(dx, hz + dz - 0.4 - ln / 2) + 0.005, hz + dz - 0.42 - ln / 2),
+                            crack, bevel=0.0))
+    for i in range(13):                                                                         # grin up the cheeks
+        t = (i - 6) / 6.0
+        x, z = t * 0.62, hz - 0.7 + 0.62 * t * t
+        hp.append(k.box((0.13, 0.06, 0.05), (x, surf(x, z), z), crack, rot=(0, -math.degrees(math.atan(1.47 * t)), 0),
+                        bevel=0.0))
+        if i % 3 == 0:
+            hp.append(k.box((0.025, 0.07, 0.3), (x, surf(x, z) + 0.005, z), "#2a1a14",
+                            rot=(0, -math.degrees(math.atan(1.47 * t)) + 15, 0), bevel=0.0))    # thread stitches
+    for (x, z, ln, r) in ((0.18, hz + 0.95, 0.8, 20), (0.32, hz + 0.6, 0.45, -35), (-0.55, hz - 0.15, 0.6, 65),
+                          (-0.1, hz + 0.8, 0.5, -12), (0.5, hz - 0.35, 0.4, 30)):
+        hp.append(k.box((0.035, 0.05, ln), (x, surf(x, z), z), crack, rot=(0, r, 0), bevel=0.0))   # cracks
+    hp.append(k.sphere(0.2, (0.5, surf(0.5, hz + 0.85) - 0.1, hz + 0.85), "#2a2128", scale=(1, 0.45, 0.8), rough=0.9))
+    for i in range(14):                                                                         # stringy black hair
+        an = math.radians(-120 + i * 17.0)
+        x, y = math.sin(an) * 0.8, -abs(math.cos(an)) * 0.72 if abs(math.degrees(an)) > 60 else math.cos(an) * -0.2 - 0.55
+        ln = 1.1 + 0.6 * ((i * 7) % 3) / 2
+        hp.append(k.box((0.09, 0.09, ln), (x, y, hz + 1.0 - ln / 2), "#121014", rot=(0, math.sin(an) * 12, 0),
+                        rough=0.6, bevel=0.02))
+    hats = []
+    hat = None
+    for i in range(11):                                                                         # long black hair:
+        an = math.radians(-160 + i * 32.0)                                                      # flat locks hanging
+        if abs(math.degrees(an)) < 40:                                                          # from the scalp, not
+            continue                                                                            # over the mask
+        x, y = math.sin(an) * 0.72, math.cos(an) * 0.72 - 0.08
+        ln = 2.6 + 1.3 * ((i * 7) % 5) / 4
+        hp.append(k.box((0.5, 0.14, ln), (x, y, hz + 1.05 - ln / 2), "#09070a",
+                        rot=(0, 0, -math.degrees(an)), rough=0.85, bevel=0.04))
+        hp.append(k.box((0.22, 0.12, 0.6), (x + 0.1, y, hz + 1.05 - ln - 0.25), "#09070a",
+                        rot=(0, 10, -math.degrees(an)), rough=0.85, bevel=0.03))                 # ragged tip
+    for (x, ln, r) in ((-0.5, 2.7, 5), (-0.36, 2.0, -3)):                                     # locks over one eye
+        hp.append(k.box((0.12, 0.07, ln), (x, surf(x, hz + 0.3) + 0.07, hz + 1.2 - ln / 2), "#09070a",
+                        rot=(0, r, 0), rough=0.85, bevel=0.02))
+    # ---- wind-up key in its back
+    key = pivot("hush_key", (0, -0.5, 2.0), waist)
+    kp = [k.cyl(0.15, 1.3, (0, -0.65, 0), brass2, rot=(90, 0, 0), rough=0.35),
+          k.cyl(0.32, 0.25, (0, -0.1, 0), brass2, rot=(90, 0, 0), rough=0.4),
+          k.box((0.45, 0.3, 0.5), (0, -1.3, 0), brass, rough=0.3, bevel=0.08)]
+    for sz in (-1, 1):
+        kp.append(k.torus(0.62, 0.16, (0, -1.4, sz * 0.8), brass, rot=(0, 90, 0), rough=0.28))
+        kp.append(k.sphere(0.16, (0, -1.4, sz * 1.42), brass2, rough=0.3))
+    key["spin_axis"] = "y"
+    key.rotation_euler = (0, math.radians(40), 0)
+    # ---- arms: very long, ball-joint elbows, porcelain hands with long black-tipped fingers
+    arms = []
+    for sx, nm in ((-1, "L"), (1, "R")):
+        piv = pivot("hush_arm_" + nm, (sx * 1.2, 0, 3.1), waist)
+        arms.append(piv)
+        ap = [k.sphere(0.38, (0, 0, 0), suit, rough=0.85),
+              k.box((0.46, 0.46, 3.3), (0, 0, -1.75), suit, rough=0.85, bevel=0.05),
+              k.box((0.48, 0.48, 0.08), (0, 0, -1.1), stripe, bevel=0.0),
+              k.box((0.48, 0.48, 0.08), (0, 0, -2.4), stripe, bevel=0.0),
+              k.box((0.56, 0.56, 0.55), (0, 0, -3.35), suit2, rough=0.9, bevel=0.04),           # torn cuff
+              k.sphere(0.3, (0, 0, -3.7), porc, rough=0.2),                                     # elbow joint
+              k.box((0.32, 0.32, 3.2), (0, 0, -5.4), porc2, rough=0.28, bevel=0.05),             # bare forearm
+              k.box((0.035, 0.34, 1.1), (sx * 0.17, 0, -5.2), crack, bevel=0.0),
+              k.box((0.58, 0.4, 0.62), (0, 0.04, -7.25), porc, rough=0.22, bevel=0.1)]          # palm
+        for f in range(4):
+            fx = -0.21 + f * 0.14
+            ln = 1.8 + (0.45 if f in (1, 2) else 0.0)
+            ap.append(k.box((0.1, 0.1, ln), (fx, 0.1, -7.55 - ln / 2), porc2, rot=(-10, 0, 0), rough=0.3, bevel=0.03))
+            ap.append(k.box((0.1, 0.12, 0.55), (fx, 0.3, -7.7 - ln), black, rot=(-35, 0, 0), bevel=0.02))   # claws
+        ap.append(k.box((0.1, 0.1, 1.0), (sx * 0.32, 0.1, -7.6), porc2, rot=(0, sx * 16, 0), bevel=0.03))   # thumb
+        _reparent(ap, piv)
+        if pose == "reach" and sx == 1:
+            piv.rotation_euler = (math.radians(82), 0, math.radians(-6))
+        elif pose == "wide":
+            piv.rotation_euler = (math.radians(10), math.radians(sx * 78), 0)
+        elif pose == "hunch":
+            piv.rotation_euler = (math.radians(-30), math.radians(sx * 10), 0)
+        else:
+            piv.rotation_euler = (math.radians(6), math.radians(sx * 4), 0)
+    # ---- scarier details: long ragged coat to the knees, gears in a torn chest, teeth, music box, eye glow
+    for sx in (-1, 1):                                                                          # coat skirt
+        for j in range(4):
+            x = sx * (0.35 + j * 0.2)
+            h = 2.4 + 0.5 * ((j * 3 + (sx > 0)) % 3) / 2
+            up.append(k.box((0.24, 1.08, h), (x, -0.02, 6.1 - h / 2), suit2, rot=(0, sx * (4 + j * 3), 0),
+                            rough=0.95, bevel=0.02))
+            up.append(k.box((0.2, 0.1, 0.35), (x + sx * 0.05, 0.5, 6.1 - h + 0.1), suit2,
+                            rot=(0, sx * 30, 0), bevel=0.0))                                    # torn tips
+        up.append(k.box((0.75, 1.1, 0.35), (sx * 1.25, 0, 9.7), suit, rot=(0, sx * -32, 0), rough=0.85,
+                        bevel=0.06))                                                            # pointed shoulders
+        up.append(k.box((0.12, 0.6, 0.55), (sx * 1.55, 0, 9.95), suit2, rot=(0, sx * -40, 0), bevel=0.02))
+    up.append(k.box((0.95, 0.25, 1.15), (0.28, 0.42, 7.75), "#09070a", rough=1.0, bevel=0.0))   # torn chest hole
+    for (gx, gz, r) in ((0.15, 7.95, 0.34), (0.48, 7.45, 0.26), (0.22, 7.3, 0.18)):          # clockwork inside
+        up.append(k.cyl(r, 0.1, (gx, 0.53, gz), brass2, rot=(90, 0, 0), rough=0.35, sides=16))
+        for t in range(10):
+            an = 2 * math.pi * t / 10
+            up.append(k.box((0.09, 0.1, 0.11), (gx + math.cos(an) * (r + 0.04), 0.53, gz + math.sin(an) * (r + 0.04)),
+                            brass2, rot=(0, -math.degrees(an), 0), rough=0.35, bevel=0.0))
+        up.append(k.cyl(r * 0.3, 0.14, (gx, 0.56, gz), "#3a2a10", rot=(90, 0, 0)))
+    up.append(k.box((0.9, 0.05, 1.1), (0.28, 0.4, 7.75), "#ff7a1a", emit=3.0, bevel=0.0))      # ember glow behind
+    for (x, z, rr) in ((-0.2, 8.3, 20), (0.78, 7.2, -30), (0.7, 8.35, 60), (-0.15, 7.2, -50)):
+        up.append(k.box((0.3, 0.12, 0.12), (x, 0.55, z), suit2, rot=(0, rr, 0), bevel=0.0))      # ripped edges
+    # mouth: a black gap behind the stitches with little crooked teeth
+    for i in range(11):
+        t = (i - 5) / 5.0
+        x, z = t * 0.56, hz - 0.7 + 0.62 * (t * 0.92) ** 2
+        hp.append(k.box((0.14, 0.04, 0.2), (x, surf(x, z) - 0.015, z), "#060406",
+                        rot=(0, -math.degrees(math.atan(1.3 * t)), 0), bevel=0.0))
+        if abs(t) < 0.95:                                                                       # sharp teeth
+            hp.append(k.cyl(0.04, 0.17, (x - 0.02, surf(x, z) - 0.005, z + 0.05), "#d8ccab", r2=0.0, sides=4,
+                            rot=(180, 0, 0), bevel=0.0))
+            hp.append(k.cyl(0.035, 0.14, (x + 0.035, surf(x, z) - 0.005, z - 0.05), "#c4b895", r2=0.0, sides=4,
+                            bevel=0.0))
+    for (x, z, sc) in ((-0.3, hz + 0.05, 0.22), (0.55, hz + 0.2, 0.18), (0.1, hz - 0.95, 0.2)):   # grime stains
+        hp.append(k.sphere(sc, (x, surf(x, z) - sc * 0.55, z), "#8d826e", scale=(1, 0.4, 1.3), rough=0.95))
+    for sx in (-1, 1):                                                                          # cold light in the eyes
+        L = bpy.data.lights.new("hush_eye", "POINT")
+        L.energy, L.color, L.shadow_soft_size = 3.0, (0.7, 0.88, 1.0), 0.05
+        lo = bpy.data.objects.new("hush_eye_light", L)
+        bpy.context.scene.collection.objects.link(lo)
+        lo.parent = head
+        lo.location = (sx * 0.31, 0.95, hz + 0.32)
+    # the music box hangs from its belt on a chain
+    mb = [k.box((0.75, 0.55, 0.55), (-0.95, 0.35, 5.25), "#5a2e1e", rough=0.6, bevel=0.06),
+          k.box((0.8, 0.6, 0.12), (-0.95, 0.35, 5.56), "#3a1c12", rough=0.6, bevel=0.03),
+          k.box((0.5, 0.05, 0.25), (-0.95, 0.64, 5.25), brass, rough=0.3, bevel=0.0),
+          k.cyl(0.04, 0.35, (-1.37, 0.35, 5.3), brass2, rot=(0, 90, 0)),
+          k.box((0.06, 0.06, 0.28), (-1.55, 0.35, 5.18), brass2, bevel=0.0)]
+    for c in range(5):
+        mb.append(k.torus(0.07, 0.025, (-0.95, 0.33, 5.65 + c * 0.11), "#5f5a52", rot=(90 * (c % 2), 0, 0), seg=10, ring=6))
+    up.extend(mb)
+    # parent the upper body to the waist pivot (positions were made in root space)
+    for o in up:
+        loc = o.location.copy(); o.parent = waist; o.location = (loc.x, loc.y, loc.z - 6.0)
+    for o in hp:
+        loc = o.location.copy(); o.parent = head; o.location = loc
+    for o in kp:
+        loc = o.location.copy(); o.parent = key; o.location = loc
+    head.rotation_euler = (math.radians(6), math.radians(-14), math.radians(6))                # creepy head tilt
+    waist.rotation_euler = (math.radians(8), 0, 0)                                             # leans at you
+    if pose == "hunch":
+        waist.rotation_euler = (math.radians(38), 0, 0)
+        head.rotation_euler = (math.radians(-30), math.radians(-20), 0)                         # face still on you
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -238,6 +464,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "gatekeeper":                      # "gatekeeper", "gatekeeper:reach", "gatekeeper:wide:red"
         opts = arg.split(":") if arg else []
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
+    elif style == "hush":                            # "hush", "hush:reach", "hush:wide", "hush:hunch"
+        hush(k, pose=arg or "down")
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

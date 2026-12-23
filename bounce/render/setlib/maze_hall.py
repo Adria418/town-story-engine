@@ -27,5 +27,7 @@ def build(rng, lk):
     M.wall(B, m, -13.0, -153.0, 13.0, -150.0)                       # far end of the hall
     B.build()
     M.lanterns(lant, night, energy=240.0)
+    import sets as S
+    S.ground_fog("mh_fog", lk, "#30455a" if night else "#cfd8dc", strength=0.8)
     if night:
         M.fill_lights([(-6, 12, 9, 520), (6, 12, 9, 520), (0, 3, 11, 260), (0, -8, 8, 260)])

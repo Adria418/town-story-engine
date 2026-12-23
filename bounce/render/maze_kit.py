@@ -1,4 +1,4 @@
-"""Maze kit (2026-11-20, "the maze"): shared pieces for the maze sets in render/setlib/maze_*.py.
+"""Maze kit (2026-11-20, "the maze"; overgrowth + claw marks 2026-12-23): shared pieces for the maze sets.
 
     mats = M.materials(lk)
     M.wall(B, mats, x0, y0, x1, y1, H)               axis-aligned stone wall block (grooves + cap + moss foot)
@@ -40,6 +40,12 @@ def materials(lk):
         wood=mat("mz_wood", "#8a5a35", 0.7),
         iron=mat("mz_iron", "#3a3f47", 0.5),
         glow=emit_mat("mz_lantern", "#ffcf6a", 5.0),
+        leaf1=mat("mz_leaf1", "#2c7430", 0.85), leaf2=mat("mz_leaf2", "#4a9638", 0.85),
+        leaf3=mat("mz_leaf3", "#6aae45", 0.85), vine=mat("mz_vine", "#3a5a28", 0.9),
+        root=mat("mz_root", "#5b4330", 0.9), gouge=mat("mz_gouge", "#26282c", 0.98),
+        chip=mat("mz_chip", "#c9cbcc", 0.9), mosspatch=mat("mz_mosspatch", "#35662c", 0.98),
+        fl_w=mat("mz_fl_w", "#f3f1e4", 0.7), fl_y=mat("mz_fl_y", "#f2c94c", 0.7),
+        fl_p=mat("mz_fl_p", "#a979d6", 0.7), puddle=mat("mz_puddle", "#1d2a33", 0.05),
     )
 
 
@@ -52,6 +58,130 @@ def wall(B, m, x0, y0, x1, y1, h=H, grooves=False):
     if grooves:
         for k in range(1, int(h / 4)):
             B.box((cx, cy, k * 4.0), (sx + 0.16, sy + 0.16, 0.22), m["groove"])
+
+
+def fbox(B, F, u, n, z, su, sn, sz, mt, ang=0.0):
+    """Box in a wall's frame F = (ox, oy, tx, ty, nx, ny): u along the wall, n out of the face, z up; ang turns it
+    in the wall's plane (degrees) for diagonal vines and claw marks."""
+    ox, oy, tx, ty, nx, ny = F
+    c, s_ = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    pts = []
+    for dn in (-sn / 2, sn / 2):
+        for du, dz in ((-su / 2, -sz / 2), (su / 2, -sz / 2), (su / 2, sz / 2), (-su / 2, sz / 2)):
+            ru, rz = du * c - dz * s_, du * s_ + dz * c
+            pts.append((ox + tx * (u + ru) + nx * (n + dn), oy + ty * (u + ru) + ny * (n + dn), z + rz))
+    vs, fs = B.parts.setdefault(mt, ([], []))
+    o = len(vs)
+    vs.extend(pts)
+    fs.extend([(o, o + 1, o + 2, o + 3), (o + 7, o + 6, o + 5, o + 4)])
+    for k in range(4):
+        a, b = k, (k + 1) % 4
+        fs.append((o + b, o + a, o + 4 + a, o + 4 + b))
+
+
+def overgrow(B, m, rng, F, u0, u1, h=H, dense=1.0):
+    """Thick overgrowth on one wall face (frame F, see fbox) between u0 and u1: ivy curtains pouring from the top
+    with leafy clumps and loose hanging vines, creepers snaking up from the ground, moss patches, and at the foot
+    bushes, ferns, tall grass, small white / yellow / purple flowers and old roots."""
+    leaves = (m["leaf1"], m["leaf2"], m["leaf3"])
+    L = abs(u1 - u0)
+    lo, hi = min(u0, u1) + 1.0, max(u0, u1) - 1.0
+    for _ in range(max(1, int(L / 5.0 * dense))):                       # ivy curtains from the top
+        u = rng.uniform(lo, hi)
+        ln = rng.uniform(7, h * 0.85)
+        w = rng.uniform(2.0, 5.0)
+        fbox(B, F, u, 0.2, h - ln / 2, w, 0.4, ln, rng.choice(leaves))
+        for _k in range(int(ln / 2.2)):                                 # leafy clumps on the curtain
+            sz = rng.uniform(0.7, 1.7)
+            fbox(B, F, u + rng.uniform(-w / 2, w / 2), 0.45, h - rng.uniform(0, ln), sz, sz * 0.8, sz,
+                 rng.choice(leaves), ang=rng.uniform(0, 45))
+        for _k in range(rng.randint(1, 3)):                             # loose vines hanging below the curtain
+            vl = rng.uniform(2, 7)
+            fbox(B, F, u + rng.uniform(-w / 2, w / 2), 0.35, h - ln - vl / 2 + 0.5, 0.22, 0.22, vl, m["vine"],
+                 ang=rng.uniform(-6, 6))
+    for _ in range(max(1, int(L / 9.0 * dense))):                       # creepers climbing from the ground
+        u, z, ang = rng.uniform(lo, hi), 0.5, rng.uniform(-25, 25)
+        for _k in range(rng.randint(4, 9)):
+            seg = rng.uniform(1.6, 3.0)
+            fbox(B, F, u, 0.18, z + seg / 2, 0.25, 0.25, seg, m["vine"], ang=ang)
+            if rng.random() < 0.7:
+                lf = rng.uniform(0.5, 0.9)
+                fbox(B, F, u + rng.uniform(-0.4, 0.4), 0.35, z + seg / 2, lf, 0.3, lf, rng.choice(leaves), ang=45)
+            u -= math.sin(math.radians(ang)) * seg
+            z += math.cos(math.radians(ang)) * seg
+            ang = max(-35, min(35, ang + rng.uniform(-20, 20)))
+    for _ in range(max(1, int(L / 8.0 * dense))):                       # moss patches on the stone
+        fbox(B, F, rng.uniform(lo, hi), 0.06, rng.uniform(3, h * 0.6), rng.uniform(1.5, 4.0), 0.12,
+             rng.uniform(1.0, 2.6), m["mosspatch"])
+    for _ in range(max(2, int(L / 2.5 * dense))):                       # foot of the wall: bushes, ferns, grass
+        u = rng.uniform(lo, hi)
+        r = rng.random()
+        if r < 0.35:
+            for _k in range(rng.randint(3, 5)):
+                sz = rng.uniform(1.0, 2.2)
+                fbox(B, F, u + rng.uniform(-1.2, 1.2), rng.uniform(0.6, 1.8), sz * 0.45 + rng.uniform(0, 0.8),
+                     sz, sz, sz * 0.9, rng.choice(leaves), ang=rng.uniform(0, 40))
+        elif r < 0.6:
+            for _k in range(rng.randint(4, 7)):                         # fern / grass blades
+                bl = rng.uniform(1.0, 2.6)
+                fbox(B, F, u + rng.uniform(-0.8, 0.8), rng.uniform(0.4, 1.6), bl / 2, 0.22, 0.12, bl,
+                     rng.choice(leaves), ang=rng.uniform(-30, 30))
+        elif r < 0.85:
+            fl = rng.choice((m["fl_w"], m["fl_y"], m["fl_p"]))
+            for _k in range(rng.randint(2, 4)):
+                st = rng.uniform(0.6, 1.4)
+                uu, nn = u + rng.uniform(-0.8, 0.8), rng.uniform(0.5, 1.6)
+                fbox(B, F, uu, nn, st / 2, 0.1, 0.1, st, m["leaf2"])
+                fbox(B, F, uu, nn, st + 0.12, 0.38, 0.38, 0.22, fl)
+        else:
+            for _k in range(rng.randint(2, 3)):                         # old roots out of the stone
+                fbox(B, F, u + rng.uniform(-1, 1), 0.3, rng.uniform(0.3, 1.2), rng.uniform(2, 4), 0.35, 0.35,
+                     m["root"], ang=rng.uniform(-25, 25))
+
+
+def scratches(B, m, rng, F, u, z, size=1.0):
+    """Claw marks: 4 long parallel gouges dragged down the stone (dark groove, pale chipped edges), as if something
+    huge dragged its fingers along the wall. size 1 = about 8 studs long."""
+    ang = rng.uniform(-28, -12) * rng.choice((1, -1))
+    for k in range(4):
+        off = (k - 1.5) * 0.75 * size
+        ln = size * rng.uniform(6.5, 9.5) * (0.8 if k in (0, 3) else 1.0)
+        du = off * math.cos(math.radians(ang))
+        dz = off * math.sin(math.radians(ang))
+        fbox(B, F, u + du, 0.04, z - dz + rng.uniform(-0.3, 0.3), 0.2 * size, 0.1, ln, m["gouge"], ang=ang)
+        for e in (-1, 1):
+            fbox(B, F, u + du + e * 0.16 * size, 0.03, z - dz, 0.09 * size, 0.08, ln * 0.92, m["chip"], ang=ang)
+    for _ in range(5):                                                   # stone chips on the ground below
+        c = rng.uniform(0.2, 0.5)
+        fbox(B, F, u + rng.uniform(-2, 2), rng.uniform(0.5, 2.0), c / 2, c, c, c, m["chip"], ang=rng.uniform(0, 45))
+
+
+def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0):
+    """The hall floor: worn path in the middle, grass tufts and weeds, scattered stones, fallen leaves, dark damp
+    patches and puddles."""
+    leaves = (m["leaf1"], m["leaf2"], m["leaf3"])
+    A = abs((x1 - x0) * (y1 - y0))
+    for _ in range(int(A / 14 * dense)):                                # grass tufts
+        x, y = rng.uniform(x0, x1), rng.uniform(y0, y1)
+        if abs(x) < (x1 - x0) * 0.18 and rng.random() < 0.8:            # the worn path stays bare
+            continue
+        for _k in range(rng.randint(3, 6)):
+            bl = rng.uniform(0.5, 1.4)
+            B.box((x + rng.uniform(-0.4, 0.4), y + rng.uniform(-0.4, 0.4), bl / 2), (0.14, 0.14, bl),
+                  rng.choice(leaves), yaw=rng.uniform(0, 90))
+    for _ in range(int(A / 30 * dense)):                                # stones
+        sz = rng.uniform(0.25, 0.9)
+        B.box((rng.uniform(x0, x1), rng.uniform(y0, y1), sz * 0.3), (sz, sz * rng.uniform(0.7, 1.3), sz * 0.6),
+              m["groove"] if rng.random() < 0.6 else m["cap"], yaw=rng.uniform(0, 90))
+    for _ in range(int(A / 10 * dense)):                                # fallen leaves
+        B.box((rng.uniform(x0, x1), rng.uniform(y0, y1), 0.08), (0.45, 0.3, 0.04),
+              rng.choice((m["leaf2"], m["leaf3"], m["root"])), yaw=rng.uniform(0, 180))
+    for _ in range(int(A / 120 * dense) + 1):                           # damp dark patches
+        B.box((rng.uniform(x0, x1), rng.uniform(y0, y1), 0.065), (rng.uniform(2, 5), rng.uniform(2, 6), 0.02),
+              m["grime"], yaw=rng.uniform(0, 90))
+    for _ in range(int(A / 220 * dense) + 1):                           # puddles
+        B.box((rng.uniform(x0 + 2, x1 - 2), rng.uniform(y0, y1), 0.075), (rng.uniform(1.5, 3.5), rng.uniform(2, 4), 0.02),
+              m["puddle"], yaw=rng.uniform(0, 90))
 
 
 def ivy(B, m, rng, x0, x1, y, z1, face, n=None):
@@ -209,7 +339,8 @@ def houses(B, m, rng, spots, night=False):
         B.box((dx, dy, 1.8 * s), (0.3 if fx else 1.8 * s, 1.8 * s if fx else 0.3, 3.6 * s), m["wood"])
 
 
-def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True, seed=21, grid_y=None):
+def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True, seed=21, grid_y=None,
+             overgrowth=1.0):
     """A straight hall along y through the origin (x -half..half), 3-stud walls with openings (y ranges), a
     parallel hall beyond each wall (so a cutaway shows more maze, not void) and the random maze beyond that.
     The two side walls are cutaways: hidden whenever the camera is behind them (side angles work)."""
@@ -219,9 +350,20 @@ def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True
         W = Batch("mz_side_%s" % ("L" if sx < 0 else "R"))
         x0, x1 = sorted((sx * half, sx * (half + T)))
         ys = [y0] + [v for g in sorted(gaps) for v in g] + [y1]
+        F = (sx * half, 0.0, 0.0, 1.0, -sx, 0.0)                     # inner face: u = y, n toward the hall
         for a, b in zip(ys[::2], ys[1::2]):
             wall(W, m, x0, a, x1, b)
-            ivy_x(W, m, rng, a, b, sx * half, H, -sx, n=max(1, int((b - a) / 14)))
+            near = (max(a, -90), min(b, 90))
+            if near[1] - near[0] > 2:
+                overgrow(W, m, rng, F, near[0], near[1], dense=overgrowth)
+                y = near[0] + rng.uniform(4, 12)
+                while y < near[1] - 4:
+                    scratches(W, m, rng, F, y, rng.uniform(7, 24), size=rng.uniform(1.0, 1.6))
+                    y += rng.uniform(14, 30)
+            far = [(a, max(a, -90)), (min(b, 90), b)]
+            for fa, fb in far:
+                if fb - fa > 2:
+                    ivy_x(W, m, rng, fa, fb, sx * half, H, -sx, n=max(1, int((fb - fa) / 14)))
         if cut:
             cutaway(W.build(), (sx * half, 0, 0), (-sx, 0, 0), margin=0.6)
         else:
@@ -229,6 +371,9 @@ def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True
 
     side(-1, gaps_left)
     side(1, gaps_right)
+    Fl = Batch("mz_floor_litter")
+    floor_litter(Fl, m, rng, -half + 0.5, half - 0.5, max(y0, -90.0), min(y1, 90.0), dense=overgrowth)
+    Fl.build(shadows=False)
     gy0, gy1 = grid_y or (y0, y1)
     outer = half + T + 16.0                              # parallel halls are 16 wide
     r = random.Random(seed)

@@ -473,7 +473,7 @@ def _cut(S, t, v, subjects, kind, move="push", amount=None, drift=None, roll=0.0
 def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amount=None, drift=None,
          roll=0.0, fov=None, side=0.0, el=None, face_y=None, backing=False, width=None, world_az=False,
          orbit=None, orbit_drift=None, pan=0.0, tilt=0.0, dolly=None, decay=None, follow=None, lead=None,
-         start=None, fg=None, pose_t=None, top_y=None):
+         start=None, fg=None, pose_t=None, top_y=None, dutch=0.0):
     """Hard cut at t to a camera on `subject` (actor, box prop or a list = two-shot / group) that opens at FULL
     speed and eases out exponentially (velocity x0.85/fr: 85 % of the move done by fr 12), then drifts at a
     constant rate forever. The framing given (see `frame`) is where the ease-out SETTLES.
@@ -488,6 +488,8 @@ def shot(S, t, subject, size="medium", height="chest", az=0.0, move="push", amou
     Returns the new Camera."""
     v = frame(S, subject, t if pose_t is None else pose_t, size, height, az, fov, side, el, face_y, backing,
               width, world_az, top_y)
+    if dutch:                                                       # dutch angle: a held tilt of the horizon (deg)
+        v["roll"] = dutch
     return _cut(S, t, v, subject, "shot", move, amount, drift, roll, orbit, orbit_drift, pan, tilt, dolly, decay,
                 follow, lead, start, fg)
 

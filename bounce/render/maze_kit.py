@@ -267,20 +267,29 @@ def overgrow(B, m, rng, F, u0, u1, h=H, dense=1.0):
 
 
 def scratches(B, m, rng, F, u, z, size=1.0):
-    """Claw marks: 4 long parallel gouges dragged down the stone (dark groove, pale chipped edges), as if something
-    huge dragged its fingers along the wall. size 1 = about 8 studs long."""
-    ang = rng.uniform(-28, -12) * rng.choice((1, -1))
+    """Claw marks: 4 thin parallel slashes cut into the stone (flush with the wall, never sticking out). Each slash
+    is a slightly curved groove, pointed at both ends and widest in the middle, with a pale scraped edge on one side.
+    size 1 = about 4 studs long."""
+    ang = rng.uniform(-30, -10) * rng.choice((1, -1))
+    bend = rng.uniform(4, 9) * rng.choice((1, -1))
+    n_seg = 7
     for k in range(4):
-        off = (k - 1.5) * 0.75 * size
-        ln = size * rng.uniform(6.5, 9.5) * (0.8 if k in (0, 3) else 1.0)
-        du = off * math.cos(math.radians(ang))
-        dz = off * math.sin(math.radians(ang))
-        fbox(B, F, u + du, 0.04, z - dz + rng.uniform(-0.3, 0.3), 0.2 * size, 0.1, ln, m["gouge"], ang=ang)
-        for e in (-1, 1):
-            fbox(B, F, u + du + e * 0.16 * size, 0.03, z - dz, 0.09 * size, 0.08, ln * 0.92, m["chip"], ang=ang)
-    for _ in range(5):                                                   # stone chips on the ground below
-        c = rng.uniform(0.2, 0.5)
-        fbox(B, F, u + rng.uniform(-2, 2), rng.uniform(0.5, 2.0), c / 2, c, c, c, m["chip"], ang=rng.uniform(0, 45))
+        off = (k - 1.5) * 0.42 * size
+        ln = size * rng.uniform(3.6, 4.6) * (0.8 if k in (0, 3) else 1.0)
+        shift = rng.uniform(-0.25, 0.25) * size                         # fingers don't line up perfectly
+        for i in range(n_seg):
+            t = (i + 0.5) / n_seg
+            w = 0.16 * size * math.sin(math.pi * t) ** 0.7 + 0.02         # pointed ends, widest in the middle
+            a_ = math.radians(ang + bend * (t - 0.5))
+            along = (t - 0.5) * ln + shift
+            du = off * math.cos(math.radians(ang)) + along * -math.sin(a_)
+            dz = -off * math.sin(math.radians(ang)) + along * math.cos(a_)
+            seg = ln / n_seg * 1.08
+            fbox(B, F, u + du, 0.012, z + dz, w, 0.02, seg, m["gouge"], ang=math.degrees(a_))
+            fbox(B, F, u + du + w * 0.55, 0.014, z + dz, w * 0.35, 0.02, seg, m["chip"], ang=math.degrees(a_))
+    for _ in range(3):                                                   # a few stone chips on the ground below
+        c = rng.uniform(0.15, 0.3)
+        fbox(B, F, u + rng.uniform(-1.2, 1.2), rng.uniform(0.4, 1.2), c / 2, c, c, c, m["chip"], ang=rng.uniform(0, 45))
 
 
 def floor_litter(B, m, rng, x0, x1, y0, y1, dense=1.0, patches=True):
@@ -529,7 +538,7 @@ def corridor(B, m, rng, y0, y1, half=10.0, gaps_left=(), gaps_right=(), cut=True
                 overgrow(W, m, rng, F, near[0], near[1], dense=overgrowth)
                 y = near[0] + rng.uniform(4, 12)
                 while y < near[1] - 4:
-                    scratches(W, m, rng, F, y, rng.uniform(7, 24), size=rng.uniform(1.0, 1.6))
+                    scratches(W, m, rng, F, y, rng.uniform(4, 12), size=rng.uniform(0.8, 1.2))
                     y += rng.uniform(14, 30)
             far = [(a, max(a, -90)), (min(b, 90), b)]
             for fa, fb in far:

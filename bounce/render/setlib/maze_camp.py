@@ -127,15 +127,15 @@ def build(rng, lk):
             M.overgrow(O, m, rng, F, a, b, dense=1.5)
             u = a + rng.uniform(3, 9)
             while u < b - 3:
-                M.scratches(O, m, rng, F, u, rng.uniform(6, 26), size=rng.uniform(1.0, 1.8))
+                M.scratches(O, m, rng, F, u, rng.uniform(4, 12), size=rng.uniform(0.8, 1.3))
                 u += rng.uniform(10, 22)
     for sx in (-1, 1):                                                                 # the gate: covered in marks
         Fd = (0.0, BY1 + 2.83, 1.0, 0.0, 0.0, 1.0)
-        for (u, z, sz) in ((sx * (GX + 6.5), 22, 1.9), (sx * (GX + 11), 13, 1.6), (sx * (GX + 8), 6, 1.3),
-                           (sx * (GX + 12.5), 28, 1.4)):
+        for (u, z, sz) in ((sx * (GX + 6.5), 18, 1.5), (sx * (GX + 11), 11, 1.3), (sx * (GX + 8), 6, 1.1),
+                           (sx * (GX + 12.5), 24, 1.2)):
             M.scratches(O, m, rng, Fd, u, z, size=sz)
         Fp = (sx * (GX + 1.75), BY1 + 0.02, 1.0, 0.0, 0.0, 1.0)
-        M.scratches(O, m, rng, Fp, 0.0, 16.0, size=1.2)
+        M.scratches(O, m, rng, Fp, 0.0, 9.0, size=1.0)
         M.ivy_x(O, m, rng, -110, BY0, sx * GX, M.H, -sx, n=5)
     M.grid(W, m, rng, -250.0, -260.0, 250.0, 280.0, 16.0,
            clear=[(-SX - 4, BY0 - 1, SX + 4, FY + 4), (-GX - 4, -116, GX + 4, BY0)], seed=41, outer=True)

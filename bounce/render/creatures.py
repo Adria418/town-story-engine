@@ -297,11 +297,10 @@ def hush(k, pose="down"):
     for sx in (-1, 1):                                                                          # huge round eyes
         ex, ez = sx * 0.34, mc + 0.12
         y = surf(ex, ez)
-        hp.append(k.sphere(0.33, (ex, y - 0.1, ez), "#5a564e", scale=(1, 0.28, 1), rough=0.8))          # socket shade
-        hp.append(k.torus(0.25, 0.085, (ex, y - 0.03, ez), "#0d0d0f", rot=(90, 0, 0), rough=0.7))       # dark rim
-        hp.append(k.cyl(0.21, 0.04, (ex, y - 0.07, ez), "#3d3a35", rot=(90, 0, 0), rough=0.8, bevel=0.0))   # dull eye
-        hp.append(k.cyl(0.06, 0.05, (ex + sx * -0.02, y - 0.05, ez - 0.02), void, rot=(90, 0, 0), bevel=0.0))  # pupil
-        hp.append(k.sphere(0.018, (ex + sx * -0.02, y - 0.02, ez - 0.02), "#e9f7ff", emit=60.0))      # cold pinpoint
+        hp.append(k.torus(0.25, 0.085, (ex, y - 0.01, ez), "#0d0d0f", rot=(90, 0, 0), rough=0.9))       # dark rim
+        hp.append(k.cyl(0.22, 0.5, (ex, y - 0.19, ez), void, rot=(90, 0, 0), rough=1.0, bevel=0.0))    # hollow socket
+        hp.append(k.sphere(0.024, (ex + sx * -0.02, y + 0.075, ez - 0.02), "#e9f7ff", emit=80.0))      # cold pinpoint
+        hp.append(k.sphere(0.07, (ex + sx * -0.02, y + 0.065, ez - 0.02), "#4d7da0", emit=1.5, scale=(1, 0.15, 1)))  # halo
     for sx in (-1, 1):                                                                          # dark tear stains
         for j in range(4):
             z = mc - 0.2 - j * 0.09
@@ -328,16 +327,35 @@ def hush(k, pose="down"):
             w = 0.13 if abs(i) < 2 else (0.12 if abs(i) < 4 else 0.11)
             hp.append(k.box((w, 0.08, th * (1.0 if abs(i) < 3 else 0.85)), (x, y, tz), (tooth, tooth2, "#cfc29d")[(i * 7 + row) % 3],
                             rot=(0, 0, -math.degrees(an)), rough=0.25, bevel=0.025))           # tooth
-    # wires hanging out of the jaw and the back of the head
+    # wires hanging out of the jaw and the back of the head: each one bends out, then sags and hangs down
     wcols = ("#d23b2b", "#e07a1f", "#e8c33a", "#2f6fd1", "#3aa65a", "#c9c9c9")
-    for j, (x, y, z, ln, tilt) in enumerate(((-0.45, 0.25, jz - 0.35, 1.3, 8), (-0.3, 0.3, jz - 0.4, 0.9, -6),
-                                             (0.35, 0.3, jz - 0.4, 1.5, -10), (0.5, 0.2, jz - 0.35, 1.0, 12),
-                                             (0.1, 0.35, jz - 0.45, 0.7, 4), (-0.6, -0.3, mc - 0.6, 1.8, 15),
-                                             (0.6, -0.35, mc - 0.5, 2.0, -12), (0.2, -0.6, mc + 0.3, 2.2, -6),
-                                             (-0.25, -0.62, mc + 0.5, 2.5, 8))):
-        hp.append(k.cyl(0.028, ln, (x + math.sin(math.radians(tilt)) * ln / 2, y, z - ln / 2), wcols[j % len(wcols)],
-                        rot=(0, tilt, 0), rough=0.4, sides=8, bevel=0.0))
-        hp.append(k.box((0.06, 0.06, 0.1), (x + math.sin(math.radians(tilt)) * ln, y, z - ln), metal2, bevel=0.0))  # plug
+
+    def wire(lst, p0, out, ln, col, r=0.028, sway=0.0):
+        pts = [p0]
+        ox, oy = out
+        steps = ((ox * 0.25, oy * 0.25, -0.08), (ox * 0.2, oy * 0.2, -0.22), (ox * 0.08 + sway, oy * 0.08, -ln * 0.35),
+                 (sway * 0.5, 0.0, -ln * 0.45))
+        for d in steps:
+            q = pts[-1]
+            pts.append((q[0] + d[0], q[1] + d[1], q[2] + d[2]))
+        for (a0, a1) in zip(pts, pts[1:]):
+            dx, dy, dz = a1[0] - a0[0], a1[1] - a0[1], a1[2] - a0[2]
+            L = math.sqrt(dx * dx + dy * dy + dz * dz)
+            rx = math.degrees(math.asin(max(-1.0, min(1.0, -dy / L))))
+            ry = math.degrees(math.atan2(dx, dz))
+            lst.append(k.cyl(r, L + 0.02, ((a0[0] + a1[0]) / 2, (a0[1] + a1[1]) / 2, (a0[2] + a1[2]) / 2), col,
+                             rot=(rx, ry, 0), rough=0.4, sides=8, bevel=0.0))
+            lst.append(k.sphere(r * 1.05, a1, col, rough=0.4))                                  # smooth bend
+        e = pts[-1]
+        lst.append(k.box((0.06, 0.06, 0.1), (e[0], e[1], e[2] - 0.05), metal2, bevel=0.0))       # plug
+
+    for j, (x, y, z, ox, oy, ln, sw) in enumerate((
+            (-0.45, 0.25, jz - 0.35, -0.6, 0.5, 1.3, -0.05), (-0.25, 0.32, jz - 0.4, -0.2, 0.7, 0.9, 0.04),
+            (0.3, 0.32, jz - 0.4, 0.3, 0.7, 1.5, -0.06), (0.5, 0.22, jz - 0.35, 0.7, 0.4, 1.0, 0.05),
+            (0.05, 0.36, jz - 0.45, 0.0, 0.9, 0.7, 0.03), (-0.62, -0.3, mc - 0.6, -0.8, -0.3, 1.8, 0.0),
+            (0.62, -0.35, mc - 0.5, 0.8, -0.3, 2.0, 0.0), (0.2, -0.6, mc + 0.3, 0.3, -0.8, 2.2, 0.05),
+            (-0.25, -0.62, mc + 0.5, -0.3, -0.8, 2.5, -0.05))):
+        wire(hp, (x, y, z), (ox, oy), ln, wcols[j % len(wcols)], sway=sw)
     hp.append(k.box((0.9, 0.3, 0.6), (0, -0.72, mc + 0.1), metal, rough=0.5, bevel=0.05))         # box on the back
     for i in range(3):
         hp.append(k.sphere(0.035, (-0.25 + i * 0.25, -0.88, mc + 0.25), ("#ff3b2b", "#3bff6a", "#ff3b2b")[i], emit=8.0))

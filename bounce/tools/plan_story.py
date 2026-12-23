@@ -1041,7 +1041,7 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
-                           world_az=sh.get("world_az", False))
+                           world_az=sh.get("world_az", False), **_cine(sh))
                 if not others or not _blocked(S, t, others):
                     break
                 S.cuts.pop()
@@ -1049,7 +1049,7 @@ def build_beat(plan, i):
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
-                           follow=sh.get("follow", False), world_az=sh.get("world_az", False))
+                           follow=sh.get("follow", False), world_az=sh.get("world_az", False), **_cine(sh))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
@@ -1082,6 +1082,13 @@ def _blocked(S, t, others, samples=(0.05, 0.5)):
             if sum((p[k] - q[k]) ** 2 for k in range(3)) ** 0.5 < 1.5:
                 return True
     return False
+
+
+def _cine(sh):
+    """Cinematic shot options passed straight to the camera: fov (lens angle, deg: 18 = long telephoto, 75 = wide
+    and dramatic), el (camera elevation, deg: negative = looking up), dutch (tilted horizon, deg), roll (slow roll
+    creep, deg/fr), orbit (deg of swing around the subject while the shot settles), drift."""
+    return {k: sh[k] for k in ("fov", "el", "dutch", "roll", "orbit", "orbit_drift", "drift", "dolly") if k in sh}
 
 
 def _auto_shots(S, i, group, falls, walkers, reactions, dur):

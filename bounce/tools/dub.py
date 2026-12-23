@@ -6,7 +6,8 @@
                            "beats": ["one translated line per source beat", ...]}
 <dst>/audio/vo_raw.(mp3|wav) = the translated narration (same voice as the source).
    or: add "voice": "em_alex" (a Kokoro voice for that language) and dub.py makes the narration itself, one beat
-   at a time, so the word timings need no download. "say": {"Shloop": "Shlup"} respells words for the voice only.
+   at a time, so the word timings need no download. "voice": "eleven:" (or "eleven:<voice id>") does the same with
+   the ElevenLabs voice in settings.json, so a dub keeps the channel's narrator. "say": {"Shloop": "Shlup"} respells words for the voice only.
 
 Writes into <dst>:
   audio/vo.wav       tightened voice (same tidy/speed rules as vo_prep.py)
@@ -94,9 +95,53 @@ def kokoro_beats():
     print("narration made beat by beat with Kokoro (%s): %.1fs" % (cfg["voice"], t))
 
 
+def eleven_beats():
+    """Same as kokoro_beats, with the ElevenLabs voice from settings.json (multilingual model), so the dub keeps
+    the channel's narrator. Neighbouring lines go along as context so the beats sound like one read."""
+    import urllib.request
+    sys.path.insert(0, ROOT)
+    import settings
+    key = settings.key("ELEVENLABS_API_KEY")
+    vc = settings.load()["voice"]
+    voice = cfg["voice"].split(":", 1)[1] or vc.get("elevenlabs_voice")
+    speed = max(0.7, min(1.2, float(cfg.get("speed", vc.get("speed", 1.0)))))
+    gap = np.zeros(int(0.14 * SR), np.float32)
+    parts, spans, t = [], [], 0.0
+    lines = cfg["beats"]
+    for i, line in enumerate(lines):
+        said = line
+        for w, r in cfg.get("say", {}).items():
+            said = re.sub(r"\b%s\b" % re.escape(w), r, said)
+        body = dict(text=said, model_id="eleven_multilingual_v2", language_code=lang,
+                    previous_text=" ".join(lines[max(0, i - 2):i]) or None,
+                    next_text=" ".join(lines[i + 1:i + 3]) or None,
+                    voice_settings=dict(stability=0.45, similarity_boost=0.8, speed=speed))
+        body = {k: v for k, v in body.items() if v is not None}
+        tmp = os.path.join(A, "_beat.mp3")
+        for attempt in range(4):
+            try:
+                req = urllib.request.Request("https://api.elevenlabs.io/v1/text-to-speech/%s" % voice,
+                                             data=json.dumps(body).encode(),
+                                             headers={"xi-api-key": key, "Content-Type": "application/json",
+                                                      "Accept": "audio/mpeg"})
+                open(tmp, "wb").write(urllib.request.urlopen(req, timeout=120).read())
+                break
+            except Exception as e:  # noqa: BLE001
+                if attempt == 3:
+                    raise
+                print("retry beat", i, e)
+        b = N.tidy(read(tmp, SR), SR, maxp)
+        spans.append([round(t, 3), round(t + len(b) / SR, 3)])
+        parts += [b, gap]
+        t += (len(b) + len(gap)) / SR
+    write(os.path.join(A, "vo_raw.wav"), np.concatenate(parts[:-1]), SR)
+    json.dump(spans, open(spans_path, "w"))
+    print("narration made beat by beat with ElevenLabs (%s): %.1fs" % (voice, t))
+
+
 os.makedirs(A, exist_ok=True)
 if cfg.get("voice") and not glob.glob(os.path.join(A, "vo_raw.*")):
-    kokoro_beats()
+    eleven_beats() if cfg["voice"].startswith("eleven:") else kokoro_beats()
 
 # ---------------------------------------------------------------- 1. voice: tidy pauses, keep the natural pace
 src_tm = json.load(open(os.path.join(src, "timings.json")))

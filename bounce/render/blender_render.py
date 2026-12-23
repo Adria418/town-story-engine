@@ -946,5 +946,12 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
+if os.environ.get("TSE_STATS"):                      # debug: scene weight, no render
+    import collections
+    _L = [o for o in bpy.data.objects if o.type == "LIGHT"]
+    print("STATS lights", len(_L), "shadowed", sum(1 for o in _L if o.data.use_shadow), dict(collections.Counter(o.data.type for o in _L)),
+          "objects", len(bpy.data.objects), "verts", sum(len(o.data.vertices) for o in bpy.data.objects if o.type == "MESH"),
+          "blended mats", sum(1 for m_ in bpy.data.materials if getattr(m_, "surface_render_method", "") == "BLENDED"))
+    sys.exit(0)
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

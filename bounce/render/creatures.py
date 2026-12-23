@@ -403,7 +403,7 @@ def hush(k, pose="down"):
         elif pose == "wide":
             piv.rotation_euler = (math.radians(10), math.radians(sx * 78), 0)
         elif pose == "scrape":                                                                  # claws on the walls
-            piv.rotation_euler = (math.radians(-12), math.radians(sx * 30), 0)
+            piv.rotation_euler = (math.radians(-10), math.radians(sx * 38), 0)
         elif pose == "freeze":                                                                  # stopped mid-step
             piv.rotation_euler = (math.radians(55 if sx > 0 else -20), math.radians(sx * 12), 0)
         elif pose == "hunch":

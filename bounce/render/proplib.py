@@ -881,6 +881,23 @@ def _glow_mat(name, color, strength, alpha):
 def brass_key(k):
     """A tiny brass wind-up key (two round loops, a shaft) with a smiley face punched into the loop's middle."""
     br, br2 = "#c9a23a", "#8a6a1e"
+    k0 = k
+    class _K:                                        # drawn 1.6x so it reads on camera
+        def __getattr__(self, n):
+            f = getattr(k0, n)
+            def g(*a_, **kw):
+                a_ = list(a_)
+                if n == "box":
+                    a_[0] = tuple(v * 1.6 for v in a_[0]); a_[1] = tuple(v * 1.6 for v in a_[1])
+                elif n in ("cyl",):
+                    a_[0] *= 1.6; a_[1] *= 1.6; a_[2] = tuple(v * 1.6 for v in a_[2])
+                elif n == "torus":
+                    a_[0] *= 1.6; a_[1] *= 1.6; a_[2] = tuple(v * 1.6 for v in a_[2])
+                elif n == "sphere":
+                    a_[0] *= 1.6; a_[1] = tuple(v * 1.6 for v in a_[1])
+                return f(*a_, **kw)
+            return g
+    k = _K()
     for sx in (-1, 1):
         k.torus(0.2, 0.06, (sx * 0.2, 0, 1.05), br, rot=(90, 0, 0), seg=16, ring=6, rough=0.25)
     k.cyl(0.13, 0.12, (0, 0, 1.05), br, rot=(90, 0, 0), rough=0.25)

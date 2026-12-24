@@ -130,6 +130,9 @@ POSES = {
     "flex_l": {"larm.raise": -42, "larm.swing": 160, "rarm.raise": 84, "rarm.swing": 25, "head.tilt": -12,
                "head.turn": 10, "torso.twist": 25},
     "wave": {"rarm.raise": -25, "rarm.swing": 162, "head.tilt": 10},
+    # the Listener video: "shh" (one hand up in front of the lips) and both hands clamped over the mouth
+    "shh": {"rarm.swing": 101, "rarm.twist": 56, "rarm.raise": -4, "head.nod": 2, "head.tilt": -4},
+    "cover_mouth": {"arms.swing": (122, 122), "arms.twist": (46, 46), "head.nod": 4, "torso.pitch": 4},
 }
 POSES["ta-da"] = POSES["tada"] = POSES["both_arms_up"]
 POSES["carry"] = POSES["hold_forward"]

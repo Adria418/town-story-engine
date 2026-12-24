@@ -124,6 +124,41 @@ LOOKS["vane_dawn"] = dict(     # sunrise over Vane: gold and pink, long soft sha
     ambient=dict(color="#e0a6b8", strength=0.6),
     sky=[(0.0, "#ffcf80"), (0.06, "#ff9f8a"), (0.25, "#c58fc0"), (0.6, "#7f8fd8"), (1.0, "#4f6fc8")],
     clouds=[(0.5, "#ffb8a0"), (0.75, "#ffe0c0")])
+# ---- REALISTIC texture experiment (2026-12-24, the Listener): softer, filmic light and much stronger background
+# blur (like the reference Shorts). Used by quiet_street and listener rooms; the cartoony looks above are unchanged.
+LOOKS["real_night"] = dict(
+    exposure=0.35, sat=1.05, contrast=0.12, lift=(0.0, 0.004, 0.018),
+    bloom=0.8, bloom_threshold=0.7, bloom_size=0.7,
+    haze=dict(color="#1b2436", start=22.0, scale=60.0, max=0.9),
+    dof=((18.0, 5.0), (10.0, 14.0), (5.5, 22.0)),
+    sun=dict(energy=0.55, elev=38.0, az=40.0, color="#a9bcff", angle=3.0),
+    ambient=dict(color="#3c4a80", strength=0.55),
+    sky=[(0.0, "#26304e"), (0.1, "#18203a"), (0.4, "#0d1226"), (1.0, "#050817")], lights=1.0, night=True)
+LOOKS["real_dusk"] = dict(
+    exposure=0.1, sat=1.1, contrast=0.1, lift=(0.008, 0.0, 0.01),
+    bloom=0.6, bloom_threshold=0.8, bloom_size=0.65,
+    haze=dict(color="#c28a8e", start=70.0, scale=220.0, max=0.4),
+    dof=((18.0, 4.0), (10.0, 12.0), (5.5, 20.0)),
+    sun=dict(energy=2.6, elev=9.0, az=-70.0, color="#ffa35e", angle=3.0),
+    ambient=dict(color="#8a74c0", strength=0.5),
+    sky=[(0.0, "#ffb070"), (0.05, "#f07a62"), (0.2, "#b8547a"), (0.55, "#4e3a86"), (1.0, "#1e1d4e")],
+    clouds=[(0.5, "#c27088"), (0.75, "#ffc29a")])
+LOOKS["real_dawn"] = dict(
+    exposure=0.15, sat=1.08, contrast=0.08, lift=(0.006, 0.0, 0.0),
+    bloom=0.55, bloom_threshold=0.85, bloom_size=0.6,
+    haze=dict(color="#e8c2a8", start=70.0, scale=220.0, max=0.35),
+    dof=((18.0, 4.0), (10.0, 12.0), (5.5, 20.0)),
+    sun=dict(energy=3.0, elev=11.0, az=-75.0, color="#ffc890", angle=3.0),
+    ambient=dict(color="#c8b0c8", strength=0.6),
+    sky=[(0.0, "#ffd09a"), (0.06, "#f8b0a0"), (0.25, "#c8a0c8"), (0.6, "#8aa0d8"), (1.0, "#5a7ac8")],
+    clouds=[(0.5, "#ffc0a8"), (0.75, "#ffe6cc")])
+LOOKS["real_room"] = dict(     # dark bedroom at night: moonlight through the window, soft blue fill, big blur
+    exposure=0.85, sat=1.05, contrast=0.1, lift=(0.0, 0.004, 0.016),
+    bloom=0.7, bloom_threshold=0.75, bloom_size=0.6, haze=None,
+    dof=((16.0, 4.0), (10.0, 12.0), (5.5, 20.0)),
+    sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#9fb8ff", angle=4.0, shadow=False),
+    ambient=dict(color="#4a5698", strength=0.7), lights=1.0, night=True)
+LOOKS["real_day"] = dict(LOOKS["day"], dof=((18.0, 4.0), (10.0, 12.0), (5.5, 20.0)), contrast=0.08, sat=1.05)
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",
@@ -272,6 +307,32 @@ class Batch:
             for k in range(sides):
                 fs.append((o + k, o + (k + 1) % sides, o + sides))
         fs.append(tuple(o + k for k in reversed(range(sides))))
+
+    def sphere(self, center, r, material, seg=9, rings=6, scale=(1.0, 1.0, 1.0), jitter=None):
+        """Low-poly ball (leaf clumps, bushes); jitter: a random.Random to make it lumpy."""
+        cx, cy, cz = center
+        vs, fs = self.parts.setdefault(material, ([], []))
+        o = len(vs)
+        vs.append((cx, cy, cz - r * scale[2]))
+        for i in range(1, rings):
+            ph = math.pi * i / rings - math.pi / 2
+            for k in range(seg):
+                th = 2 * math.pi * k / seg + (0.5 if i % 2 else 0) * 2 * math.pi / seg
+                rr = r * (jitter.uniform(0.82, 1.12) if jitter else 1.0)
+                vs.append((cx + rr * math.cos(ph) * math.cos(th) * scale[0],
+                           cy + rr * math.cos(ph) * math.sin(th) * scale[1], cz + rr * math.sin(ph) * scale[2]))
+        vs.append((cx, cy, cz + r * scale[2]))
+        top = len(vs) - 1
+        for k in range(seg):
+            fs.append((o, o + 1 + (k + 1) % seg, o + 1 + k))
+        for i in range(rings - 2):
+            b0, b1 = o + 1 + i * seg, o + 1 + (i + 1) * seg
+            for k in range(seg):
+                k2 = (k + 1) % seg
+                fs.append((b0 + k, b0 + k2, b1 + k2, b1 + k))
+        last = o + 1 + (rings - 2) * seg
+        for k in range(seg):
+            fs.append((last + k, last + (k + 1) % seg, top))
 
     def build(self, shadows=True):
         obs = []

@@ -9,6 +9,7 @@ Styles (all face +y at yaw 0, base at z = 0, kid-sized so `scale` sets the size 
   dog         a friendly brown dog with floppy ears and a red collar (scale 0.8)
   gatekeeper  the maze's stone giant ("gatekeeper[:reach|:wide][:red]"); use scale 3.5-4.5
   hush        the Hush, the wind-up maze monster ("hush[:reach|:wide|:hunch]"); ~11 tall at scale 1, use scale 2.4-2.8
+  listener    the Listener, blind crawler whose head plates are its ears ("listener[:crawl|:rear|:low][:closed]")
 
 Wing pivots are empties named "bugwing_L/R"; sets.prop() keyframes their flap along the prop's path.
 Used through the turkey/creature system: plan beat "turkeys": [{"id": "q", "style": "queen", "scale": 4, ...}].
@@ -17,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -466,6 +467,192 @@ def hush(k, pose="down"):
         head.rotation_euler = (math.radians(-30), math.radians(-20), 0)                         # face still on you
 
 
+def listener(k, pose="crawl", head_open=True):
+    """The Listener (2026-12-24): a blind night creature that crawls on four long bony limbs ending in hooked
+    claws. Its head is an armoured pod of crusty plates; the plates are its ears: when it listens they open like a
+    flower around a red, wet mouth ringed with long teeth. About 9 studs tall crawling and 13 wide at scale 1 (use
+    scale 1.4-2 beside kids). Pivots: listener_head (turn/tilt), listener_petal_0..5 (the ear plates).
+    pose: crawl (on all fours), rear (up on the back legs, front claws raised), low (body flat, head forward).
+    "listener:crawl:closed" keeps the head shut."""
+    import bpy
+    import mathutils
+    V = mathutils.Vector
+    skin, skin2, knob = "#6f6358", "#4b4039", "#8a4b45"
+    plate, plate2 = "#8a857c", "#6a665f"
+    flesh, flesh2, throat = "#8c1f2c", "#b8404c", "#1a0507"
+    tooth = "#e9dfc3"
+
+    def seg(p0, p1, r0, r1, col, rough=0.7):
+        p0, p1 = V(p0), V(p1)
+        d = p1 - p0
+        L = d.length
+        th = math.degrees(math.acos(max(-1.0, min(1.0, d.z / L))))
+        ph = math.degrees(math.atan2(d.y, d.x))
+        return k.cyl(r0, L, tuple((p0 + p1) / 2), col, rot=(0, th, ph), r2=r1, sides=12, rough=rough)
+
+    def frame(name, loc, zaxis, ref, parent):
+        z = V(zaxis).normalized()
+        x = V(ref).cross(z).normalized()
+        y = z.cross(x)
+        o = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = parent
+        o.location = loc
+        o.rotation_euler = mathutils.Matrix((x, y, z)).transposed().to_euler()
+        return o
+
+    def claws(at, down, side, n=3, L=1.3):
+        out = []
+        a = V(at)
+        for j in range(n):
+            spread = (j - (n - 1) / 2) * 0.42
+            p = a + V(side) * spread
+            d = V(down).normalized()
+            r = 0.18
+            for t in range(4):                                       # a hook: straight, then curling under
+                q = p + d * (L / 4)
+                out.append(seg(p, q, r, r * 0.75, "#2a2320", rough=0.35))
+                p, r = q, r * 0.75
+                d = (d + V((0, 0.55, 0.35))).normalized() if t >= 1 else d
+        return out
+
+    rear = pose == "rear"
+    low = pose == "low"
+    hip = V((0, -1.8, 4.6 if not low else 3.4))
+    chest = V((0, 1.0, 6.2 if not rear else 8.6)) if not low else V((0, 1.4, 4.2))
+    neck = chest + V((0, 1.6, 1.3 if not low else 0.4))
+    # ---- body: pinched waist, bony hips, a narrow ribbed chest
+    k.sphere(1.15, tuple(hip), skin, scale=(1.1, 1.0, 0.85), rough=0.75)
+    mid = (hip + chest) / 2
+    seg(hip, mid, 0.85, 0.55, skin2)
+    seg(mid, chest, 0.55, 1.0, skin2)
+    k.sphere(1.35, tuple(chest), skin, scale=(1.05, 1.1, 0.9), rough=0.75)
+    sp = chest - hip
+    for t in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):                     # spine knobs
+        c = hip + sp * t
+        k.sphere(0.2, (c.x, c.y, c.z + 0.55 - 0.25 * abs(t - 0.5)), knob, rough=0.8)
+    for j in range(4):                                               # ribs on the chest sides
+        for sx in (-1, 1):
+            c = chest + V((sx * 1.25, -0.6 + j * 0.42, -0.1))
+            seg(c + V((0, 0, 0.6)), c + V((-sx * 0.35, 0.05, -0.65)), 0.11, 0.08, "#857565")
+    seg(chest + V((0, 0.4, 0.4)), neck, 0.6, 0.42, skin)
+    # ---- four long bony limbs with knobby joints and hooked claws
+    for sx in (-1, 1):
+        S = chest + V((sx * 0.95, 0.2, 0.1))
+        if rear:
+            E, W = S + V((sx * 1.8, 1.2, 2.4)), S + V((sx * 2.6, 3.4, 4.2))
+            cd = (sx * 0.2, 1.0, 0.2)
+        elif low:
+            E, W = S + V((sx * 2.4, 1.0, 3.0)), V((sx * 3.6, 5.6, 1.4))
+            cd = (0, 0.4, -1.0)
+        else:
+            E, W = S + V((sx * 2.0, 1.3, 2.6)), V((sx * 3.6, 4.6, 1.4))
+            cd = (0, 0.3, -1.0)
+        M = E + (W - E) * 0.5 + V((sx * 0.9, 0.7, 0.3))                    # a slight knobbly bend
+        seg(S, E, 0.6, 0.42, skin)
+        seg(E, M, 0.42, 0.32, skin)
+        seg(M, W, 0.32, 0.24, skin)
+        k.sphere(0.5, tuple(E), knob, rough=0.8)
+        k.sphere(0.35, tuple(M), skin2, rough=0.8)
+        k.sphere(0.34, tuple(W), knob, rough=0.8)
+        k.sphere(0.62, tuple(S), skin2, rough=0.8)
+        claws(W, cd, (1, 0, 0) if not rear else (1, 0, 0))
+        for (p0, p1, rr) in ((S, E, 0.5), (E, M, 0.36), (M, W, 0.28)):                         # sinews, wrinkles
+            off = V((0, 0.45 * rr / 0.5, 0.25 * rr / 0.5))
+            seg(p0 + off, p1 + off * 0.8, rr * 0.35, rr * 0.22, skin2)
+            seg(p0 - off + V((sx * 0.15, 0, 0)), p1 - off * 0.8, rr * 0.28, rr * 0.2, skin2)
+
+        H = hip + V((sx * 0.75, 0.0, -0.1))
+        K = H + V((sx * 2.0, 1.2, 2.4))
+        A = V((sx * 3.0, -3.4, 1.6))
+        N = K + (A - K) * 0.5 + V((sx * 0.8, -0.3, 0.5))
+        seg(H, K, 0.7, 0.45, skin)
+        seg(K, N, 0.45, 0.33, skin)
+        seg(N, A, 0.33, 0.24, skin)
+        k.sphere(0.52, tuple(K), knob, rough=0.8)
+        k.sphere(0.36, tuple(N), skin2, rough=0.8)
+        k.sphere(0.34, tuple(A), knob, rough=0.8)
+        claws(A, (0, 0.2, -1.0), (1, 0, 0), n=3, L=1.6)
+        for (p0, p1, rr) in ((H, K, 0.6), (K, N, 0.4), (N, A, 0.3)):
+            off = V((sx * 0.3 * rr / 0.6, 0.35 * rr / 0.6, 0))
+            seg(p0 + off, p1 + off * 0.8, rr * 0.35, rr * 0.22, skin2)
+
+    # ---- the head: an armoured pod on a pivot; six crusty plates (its ears) open around a ring of teeth
+    head = bpy.data.objects.new("listener_head", None)
+    bpy.context.scene.collection.objects.link(head)
+    head.parent = k.root
+    head.location = tuple(neck)
+    head.scale = (1.5, 1.5, 1.5)
+    hp = []
+    hp.append(k.sphere(0.75, (0, 0.3, 0), flesh, scale=(1.0, 1.25, 1.0), rough=0.25))             # wet inside
+    hp.append(k.sphere(0.55, (0, 1.0, 0), throat, scale=(1.0, 0.5, 1.0), rough=0.6))              # dark throat
+    for j in range(16):                                                                           # ring of fangs
+        a = 2 * math.pi * j / 16 + 0.07 * ((j * 5) % 3)
+        r = V((math.cos(a), 0, math.sin(a)))
+        base = V((0, 0.95, 0)) + r * 0.7
+        L = 0.55 + 0.5 * ((j * 7) % 5) / 4
+        tip = base + (-r * 0.45 + V((0, 1.0, 0))).normalized() * L
+        hp.append(seg(base, tip, 0.1, 0.012, tooth if j % 4 else "#d6c9a4", rough=0.3))
+    for j in range(12):                                                                           # inner ring
+        a = 2 * math.pi * (j + 0.5) / 12
+        r = V((math.cos(a), 0, math.sin(a)))
+        base = V((0, 0.85, 0)) + r * 0.48
+        hp.append(seg(base, base + (-r * 0.7 + V((0, 0.5, 0))).normalized() * 0.32, 0.05, 0.01, tooth, rough=0.3))
+    for j in range(6):                                                                            # gum ridges
+        a = 2 * math.pi * j / 6
+        r = V((math.cos(a), 0, math.sin(a)))
+        hp.append(seg(V((0, 0.2, 0)) + r * 0.6, V((0, 1.1, 0)) + r * 0.7, 0.1, 0.07, flesh2, rough=0.3))
+    for o in hp:
+        loc = o.location.copy(); o.parent = head; o.location = loc
+    t_open = math.radians(48 if head_open else 8)
+    for j in range(6):
+        a = 2 * math.pi * j / 6 + math.radians(30 + (j % 2) * 8)
+        r = V((math.cos(a), 0, math.sin(a)))
+        d = V((0, 1, 0)) * math.cos(t_open) + r * math.sin(t_open)
+        pv = frame("listener_petal_%d" % j, tuple(V((0, -0.1, 0)) + r * 0.55), d, r, head)
+        sz = (1.0, 0.86, 1.1, 0.92, 1.05, 0.8)[j]
+        pp = [k.sphere(1.0, (0, 0.06, 1.0 * sz), plate2, scale=(0.62, 0.24, 1.1 * sz), rough=0.9),  # plate
+              k.sphere(1.0, (0, 0.0, 1.9 * sz), plate2, scale=(0.3, 0.2, 0.55 * sz), rough=0.9),        # pointed tip
+              k.sphere(1.0, (0, -0.07, 0.8 * sz), flesh, scale=(0.36, 0.12, 0.75 * sz), rough=0.25),  # red inside
+              k.sphere(0.32, (0, 0.05, 2.0 * sz), plate, scale=(0.8, 0.5, 1.3), rough=0.95)]       # crusty tip
+        for (bx, bz, br) in ((-0.22, 0.45, 0.2), (0.2, 0.85, 0.24), (-0.12, 1.3, 0.2), (0.22, 1.55, 0.16),
+                             (0.0, 0.15, 0.24), (-0.25, 1.0, 0.15)):
+            pp.append(k.sphere(br, (bx, 0.2, bz * sz), plate, scale=(1, 0.55, 1), rough=0.95))    # crust lumps
+        for (bx, bz) in ((-0.15, 0.7), (0.12, 1.2)):
+            pp.append(seg((bx, -0.13, bz * sz - 0.3), (bx * 0.6, -0.15, bz * sz + 0.35), 0.03, 0.02, flesh2))  # veins
+        for o in pp:
+            loc = o.location.copy(); o.parent = pv; o.location = loc
+    head.rotation_euler = (math.radians(-25 if not rear else -10), 0, math.radians(8))
+    if low:
+        head.rotation_euler = (math.radians(-5), 0, 0)
+    # sinews along the limbs and wrinkles, then real textures on everything (mottled wrinkly skin, crusty plates,
+    # wet flesh)
+    import sets as S
+    def kids(o):
+        out, st = [], [o]
+        while st:
+            c = st.pop(); out.append(c); st.extend(c.children)
+        return out
+    TX = {
+        skin: S._noise_mat("lis_skin", "#54493f", "#857565", scale=380, rough=0.62, speck="#2e2420", bump=0.7, detail=9),
+        skin2: S._noise_mat("lis_skin2", "#3b322c", "#625548", scale=380, rough=0.65, speck="#221a16", bump=0.7, detail=9),
+        knob: S._noise_mat("lis_knob", "#6a3530", "#a0605a", scale=420, rough=0.55, speck="#3a1a18", bump=0.8, detail=9),
+        plate: S._noise_mat("lis_plate", "#5c5852", "#a39d92", scale=600, rough=0.95, speck="#2f2c28", bump=1.4, detail=10),
+        plate2: S._noise_mat("lis_plate2", "#46433e", "#86817a", scale=600, rough=0.95, speck="#24221f", bump=1.4, detail=10),
+        flesh: S._noise_mat("lis_flesh", "#3e070e", "#8f2232", scale=300, rough=0.35, speck="#1e0306", bump=0.9, detail=8),
+        flesh2: S._noise_mat("lis_flesh2", "#7a1a26", "#c4505c", scale=300, rough=0.2, bump=0.5, detail=7),
+        tooth: S._noise_mat("lis_tooth", "#c9b98f", "#f2ead2", scale=500, rough=0.3, bump=0.2, detail=5),
+        "#2a2320": S._noise_mat("lis_claw", "#151110", "#4a3d32", scale=500, rough=0.3, bump=0.3, detail=5),
+        "#857565": S._noise_mat("lis_rib", "#6f6052", "#9c8b78", scale=400, rough=0.6, bump=0.6, detail=8),
+    }
+    for o in kids(k.root):
+        if o.type == "MESH" and o.data.materials:
+            nm = o.data.materials[0].name
+            for c, m in TX.items():
+                if nm.startswith("prop_" + c.strip("#")):
+                    o.data.materials[0] = m
+                    break
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -488,6 +675,10 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         gatekeeper(k, pose=next((o for o in opts if o in ("down", "reach", "wide")), "down"), red="red" in opts)
     elif style == "hush":                            # "hush", "hush:reach", "hush:wide", "hush:hunch"
         hush(k, pose=arg or "down")
+    elif style == "listener":                        # "listener", "listener:rear", "listener:low", ":closed"
+        opts = arg.split(":") if arg else []
+        listener(k, pose=next((o for o in opts if o in ("crawl", "rear", "low")), "crawl"),
+                 head_open="closed" not in opts)
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

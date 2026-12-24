@@ -1,0 +1,9 @@
+{
+  "use": "the Listener's quiet town (realistic textures experiment): sidewalk in front of a row of clapboard houses with porches, picket fences, mailboxes, leafy trees, streetlights, the street; night, sunset, morning; Milo's house, Mrs. Bell's porch, outside, the town goes silent",
+  "look": "real_night",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -2, 14, 10],
+  "lanes": [[-90, 1.5, 90, 1.5], [-90, 30.5, 90, 30.5]],
+  "spots": [[-9, 1.5, 20], [9, 1.5, -20], [-14, 30.5, 180], [12, 30.5, 180]]
+}

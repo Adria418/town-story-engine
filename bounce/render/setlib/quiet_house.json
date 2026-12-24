@@ -1,0 +1,9 @@
+{
+  "use": "inside Milo's house at night in the Listener's town (realistic textures): Milo's bedroom with a big open window onto the dark back yard (the Listener looks in), Milo's bed and Rex's sleeping bag, nightstand, desk, toys; plus the old storage room at x 70 with shelves, boxes and a doorway to the moonlit hall; sleepover, hiding",
+  "look": "real_room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-12, -6, 12, 10],
+  "lanes": [],
+  "spots": []
+}

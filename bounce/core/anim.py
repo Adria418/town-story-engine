@@ -734,6 +734,11 @@ class Scene:
         shadow = [a.name for a in self.actors if getattr(a, "shadow", False)]
         if shadow:
             extra["shadow"] = shadow                                  # drawn as black silhouettes
+        wear = {a.name: a.wear for a in self.actors if getattr(a, "wear", None)}
+        if wear:
+            extra["wear"] = wear                                      # pillows on feet, sweat drops...
+        if getattr(self, "wear_all", None):
+            extra["wear_all"] = self.wear_all                         # worn by everyone, extras too
         wall = [a.name for a in self.actors if getattr(a, "on_wall", False)]
         if wall:
             extra["on_wall"] = wall                                   # flattened onto the wall behind them

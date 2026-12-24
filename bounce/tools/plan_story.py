@@ -502,6 +502,8 @@ def build_beat(plan, i):
     S = anim.Scene("beat_%02d" % i, duration=(f1 - f0) / FPS, set_name=b.get("set", "baseplate"))
     if b.get("look"):
         S.look = b["look"]
+    if b.get("wear_all", plan.p.get("wear_all")):        # "wear_all": ["pillows"] = everyone, extras too
+        S.wear_all = list(b.get("wear_all", plan.p.get("wear_all")))
     cast = plan.p["cast"]
     who = set(b.get("place", {})) | {d["who"] for d in b.get("do", []) if "who" in d}
     actors = {}
@@ -518,6 +520,11 @@ def build_beat(plan, i):
     for name in plan.p.get("shadows", []):              # "shadows": ["sh_milo"] = drawn as a pure black silhouette
         if name in actors:
             actors[name].shadow = True
+    wear = dict(plan.p.get("wear") or {})               # "wear": {"milo": ["pillows", "sweat"]} (plan or beat)
+    wear.update(b.get("wear") or {})
+    for name, items in wear.items():
+        if name in actors:
+            actors[name].wear = list(items)
     for name in b.get("on_wall", []):                   # "on_wall": ["sh_leo"] = a shadow flat on the wall behind it
         if name in actors:
             actors[name].on_wall = True

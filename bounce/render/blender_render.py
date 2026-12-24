@@ -171,6 +171,69 @@ for aname, items in (data.get("held") or {}).items():
     for kind, t0, t1 in items:
         HELD.setdefault(aname, []).append((_hand_item(kind, arm), t0, t1))
 
+def _to_rig(o, rig):
+    if o.name not in rig["collection"].objects:
+        rig["collection"].objects.link(o)
+    for c in list(o.users_collection):
+        if c != rig["collection"]:
+            c.objects.unlink(o)
+
+
+def _wear(aname, rig, items):
+    """Things a character wears: "pillows" (a fat pillow strapped under each foot, the Listener town),
+    "sweat" (glossy sweat drops on the forehead and cheeks)."""
+    from mathutils import Vector as _V
+    cols = ("#f4f1ea", "#dfe8f5", "#f2e2ea", "#e9f0dc")
+    for part in ("Left Leg", "Right Leg") if "pillows" in items else ():
+        ob = rig["parts"].get(part)
+        if ob is None:
+            continue
+        bb = [_V(c) for c in ob.bound_box]
+        lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+        hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+        w, d = (hi.x - lo.x), (hi.y - lo.y)
+        col = cols[sum(map(ord, aname)) % len(cols)]
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((lo.x + hi.x) / 2, (lo.y + hi.y) / 2 + d * 0.08, lo.z + 0.12))
+        pw = bpy.context.active_object
+        pw.name = "%s_pillow" % aname
+        pw.scale = (w * 1.45, d * 1.7, 0.42)
+        bv = pw.modifiers.new("b", "BEVEL"); bv.width = 0.16; bv.segments = 4
+        pw.data.materials.append(bsets.mat("pillow_" + col.strip("#"), col, 0.85))
+        for poly in pw.data.polygons:
+            poly.use_smooth = True
+        loc = pw.location.copy(); pw.parent = ob; pw.location = loc
+        bpy.ops.mesh.primitive_cube_add(size=1.0, location=((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z + 0.45))
+        st = bpy.context.active_object                                  # the strap
+        st.scale = (w * 1.05, d * 1.05, 0.12)
+        st.data.materials.append(bsets.mat("pillow_strap", "#8a6a4a", 0.7))
+        loc = st.location.copy(); st.parent = ob; st.location = loc
+        for o in (pw, st):
+            _to_rig(o, rig)
+    if "sweat" in items:
+        head = rig["parts"].get("Head")
+        if head is not None:
+            bb = [_V(c) for c in head.bound_box]
+            lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+            hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+            m = bsets.mat("sweat_drop", "#9fd8ff", 0.05)
+            for fx, fz, r in ((0.16, 0.62, 0.07), (0.84, 0.58, 0.08), (0.9, 0.36, 0.06), (0.12, 0.38, 0.055)):
+                bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=r,
+                                                     location=(lo.x + (hi.x - lo.x) * fx, hi.y + 0.03,
+                                                               lo.z + (hi.z - lo.z) * fz))
+                dr = bpy.context.active_object
+                dr.scale = (1.0, 0.55, 1.5)
+                dr.data.materials.append(m)
+                for poly in dr.data.polygons:
+                    poly.use_smooth = True
+                loc = dr.location.copy(); dr.parent = head; dr.location = loc
+                _to_rig(dr, rig)
+
+
+for aname, rig in rigs.items():
+    items = list((data.get("wear") or {}).get(aname, [])) + list(data.get("wear_all") or [])
+    if items:
+        _wear(aname, rig, items)
+
 for aname, rig in rigs.items():
     if any("girth" in fr["actors"].get(aname, {}) for fr in frames[:: max(1, len(frames) // 40)] + frames[-1:]):
         tor = rig["parts"]["Torso"]

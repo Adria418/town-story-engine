@@ -1474,6 +1474,8 @@ def prop(p, fps=24):
                 for o in keyp:
                     o.rotation_euler = (0, ang, 0)
                     o.keyframe_insert("rotation_euler", frame=i + 1)
+        if p.get("path") and any(o.name.startswith("lisleg_") for o in _all_children(r)):
+            _listener_anim(r, p, fps)
         if p.get("kind") == "turkey" and p.get("path"):
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
@@ -1654,3 +1656,117 @@ def build_effects(data):
 
 def update_effects(frame, data, fr):
     pass
+
+
+def _listener_anim(r, p, fps):
+    """The jointed Listener (render/creatures.py listener): every frame of its path it steps its four limbs
+    (diagonal pairs, stride tied to the distance really travelled, so no foot slides), breathes (chest swells, ear
+    plates flutter), sways its head while it waits, and plays the plan's moments: "snaps" (ears clamp shut then
+    burst open, head jerks), "lunges" (front claws and head strike forward), "listens" ([t, deg]: freeze, head turns
+    to the sound and tilts, ear plates tremble)."""
+    objs = _all_children(r)
+    legs = [o for o in objs if o.name.startswith("lisleg_")]
+    head = next((o for o in objs if o.name.startswith("listener_head")), None)
+    chest = next((o for o in objs if o.name.startswith("lis_chest")), None)
+    hinges = sorted((o for o in objs if o.name.startswith("lispetal_hinge")), key=lambda o: o.name)
+    path = p["path"]
+    t_end = path[-1][0]
+    sc = p.get("scale", 1.0)
+    stride = 4.4 * sc
+    snaps, lunges = p.get("snaps") or [], p.get("lunges") or []
+    listens = sorted(p.get("listens") or [])
+    h_rot = tuple(head.rotation_euler) if head else (0, 0, 0)
+    h_loc = tuple(head.location) if head else (0, 0, 0)
+    R = math.radians
+
+    def pos(t):
+        if t <= path[0][0]:
+            return path[0][1], path[0][2]
+        for a, b in zip(path, path[1:]):
+            if a[0] <= t <= b[0]:
+                u = (t - a[0]) / max(1e-6, b[0] - a[0])
+                return a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u
+        return path[-1][1], path[-1][2]
+
+    def pulse(t, ts, rise, fall):                        # 0 -> 1 in `rise` s, back to 0 over `fall` s
+        best = 0.0
+        for t0 in ts:
+            d = t - t0
+            if 0 <= d < rise:
+                best = max(best, math.sin(0.5 * math.pi * d / rise))
+            elif rise <= d < rise + fall:
+                u = (d - rise) / fall
+                best = max(best, 1 - u * u * (3 - 2 * u))
+        return best
+
+    def listen_at(t):                                    # (amount 0..1, yaw deg) of the latest listen
+        cur = None
+        for i, (t0, deg) in enumerate(listens):
+            if t >= t0:
+                nxt = listens[i + 1][0] if i + 1 < len(listens) else t0 + 2.6
+                cur = (t0, min(nxt, t0 + 2.6), deg)
+        if not cur:
+            return 0.0, 0.0
+        t0, t1, deg = cur
+        if t < t0 + 0.22:
+            a = (t - t0) / 0.22
+        elif t < t1:
+            a = 1.0
+        else:
+            a = max(0.0, 1 - (t - t1) / 0.5)
+        return a * a * (3 - 2 * a), deg
+
+    seed = (hash(p.get("style", "")) % 97) / 97.0 * 6.28 + path[0][1] * 0.37
+    prev = pos(0.0)
+    dist, move = 0.0, 0.0
+    for i in range(int(t_end * fps) + 2):
+        t = i / fps
+        cur = pos(t)
+        v = math.hypot(cur[0] - prev[0], cur[1] - prev[1]) * fps
+        prev = cur
+        dist += v / fps
+        move += (min(1.0, v / (2.5 * sc)) - move) * 0.3            # 0 = standing, 1 = walking / running
+        ph = dist / stride
+        L = pulse(t, lunges, 0.14, 0.6)
+        Sn = pulse(t, snaps, 0.07, 0.55)
+        la, ldeg = listen_at(t)
+        breath = math.sin(2 * math.pi * (0.35 + 0.5 * move) * t + seed)
+        for o in legs:
+            sx, front = o.get("side", 1), o.get("front", 1)
+            diag = ("_FL_" in o.name) or ("_BR_" in o.name)
+            a = 2 * math.pi * (ph + (0.0 if diag else 0.5))
+            sw, lift = math.sin(a), max(0.0, math.cos(a))
+            twitch = math.sin(t * 1.7 + sx * 1.3 + front * 2.1 + seed)
+            if o.name.endswith("_hip"):
+                rx = R(22 * sw * move + (34 * L if front else -6 * L) + 1.2 * twitch * (1 - move) - 4 * la * front)
+                ry = -sx * R(16 * lift * move + 4 * L * front)
+                o.rotation_euler = (rx, ry, 0)
+            else:
+                rx = R(16 * lift * move + (14 * L if front else 0) + 2.5 * twitch * (1 - move))
+                o.rotation_euler = (rx, 0, 0)
+            o.keyframe_insert("rotation_euler", frame=i + 1)
+        if chest:
+            k = 1 + 0.035 * breath + 0.05 * L
+            chest.scale = (k, 1 + 0.02 * breath, k)
+            chest.keyframe_insert("scale", frame=i + 1)
+        if head:
+            sway = (1 - move) * (1 - la)
+            head.rotation_euler = (
+                h_rot[0] + R(2.5 * breath + 3 * math.sin(4 * math.pi * ph) * move + 14 * L - 10 * Sn + 6 * la),
+                h_rot[1] + R(12 * la * (1 if ldeg >= 0 else -1) + 3 * math.sin(t * 0.7 + seed) * sway),
+                h_rot[2] + R(ldeg * la + 14 * math.sin(t * 0.45 + seed) * sway))
+            head.location = (h_loc[0], h_loc[1] + 1.8 * L + 0.4 * Sn, h_loc[2] + 0.12 * breath - 0.5 * L)
+            head.keyframe_insert("rotation_euler", frame=i + 1)
+            head.keyframe_insert("location", frame=i + 1)
+        for j, o in enumerate(hinges):
+            d = 0.0
+            for t0 in snaps:                              # clamp shut, then burst wide open
+                u = t - t0
+                if 0 <= u < 0.1:
+                    d = min(d, -38 * math.sin(math.pi * u / 0.2))
+                elif 0.1 <= u < 0.75:
+                    w = (u - 0.1) / 0.65
+                    d = -38 * (1 - w / 0.25) if w < 0.25 else 24 * math.sin(math.pi * (w - 0.25) / 0.75)
+            d += 5 * math.sin(2 * math.pi * 0.35 * t + j * 1.1 + seed) + 4 * la * math.sin(t * 38 + j * 2.3)
+            o.rotation_euler = (R(d), 0, 0)
+            o.keyframe_insert("rotation_euler", frame=i + 1)

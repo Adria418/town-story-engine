@@ -526,7 +526,7 @@ def listener(k, pose="crawl", head_open=True):
     mid = (hip + chest) / 2
     seg(hip, mid, 0.85, 0.55, skin2)
     seg(mid, chest, 0.55, 1.0, skin2)
-    k.sphere(1.35, tuple(chest), skin, scale=(1.05, 1.1, 0.9), rough=0.75)
+    chest_parts = [k.sphere(1.35, tuple(chest), skin, scale=(1.05, 1.1, 0.9), rough=0.75)]
     sp = chest - hip
     for t in (0.15, 0.3, 0.45, 0.6, 0.75, 0.9):                     # spine knobs
         c = hip + sp * t
@@ -534,9 +534,61 @@ def listener(k, pose="crawl", head_open=True):
     for j in range(4):                                               # ribs on the chest sides
         for sx in (-1, 1):
             c = chest + V((sx * 1.25, -0.6 + j * 0.42, -0.1))
-            seg(c + V((0, 0, 0.6)), c + V((-sx * 0.35, 0.05, -0.65)), 0.11, 0.08, "#857565")
+            chest_parts.append(seg(c + V((0, 0, 0.6)), c + V((-sx * 0.35, 0.05, -0.65)), 0.11, 0.08, "#857565"))
+    lung = bpy.data.objects.new("lis_chest", None)                    # breathing: sets.prop() scales this
+    bpy.context.scene.collection.objects.link(lung)
+    lung.parent = k.root
+    lung.location = tuple(chest)
+    for o in chest_parts:
+        loc = o.location.copy(); o.parent = lung; o.location = loc - chest
     seg(chest + V((0, 0.4, 0.4)), neck, 0.6, 0.42, skin)
-    # ---- four long bony limbs with knobby joints and hooked claws
+    # ---- four long bony limbs with knobby joints and hooked claws. Jointed (2026-12-24): each limb hangs on a hip
+    # pivot "lisleg_<F|B><L|R>_hip" (swings / lifts the whole limb) with a knee pivot "..._knee" at the first joint
+    # (curls the lower limb and claws). sets.prop() steps them along the creature's path.
+    def grab(fn):
+        before = set(k.root.children)
+        fn()
+        return [o for o in k.root.children if o not in before]
+
+    def pivot(name, loc, parent, **props):
+        o = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = parent
+        o.location = tuple(loc)
+        for kk, vv in props.items():
+            o[kk] = vv
+        return o
+
+    def attach(objs, piv, origin):
+        for o in objs:
+            loc = o.location.copy()
+            o.parent = piv
+            o.location = loc - V(origin)
+
+    def limb(tag, sx, S, E, M, W, rr, cd, cl_n, cl_L, front):
+        def upper():
+            seg(S, E, rr[0], rr[1], skin)
+            k.sphere(0.62 if front else 0.66, tuple(S), skin2, rough=0.8)
+            off = V((0, 0.45 * rr[0] / 0.6, 0.25 * rr[0] / 0.6)) if front else V((sx * 0.3 * rr[0] / 0.7, 0.35 * rr[0] / 0.7, 0))
+            seg(S + off, E + off * 0.8, rr[0] * 0.3, rr[0] * 0.19, skin2)
+            if front:
+                seg(S - off + V((sx * 0.15, 0, 0)), E - off * 0.8, rr[0] * 0.24, rr[0] * 0.17, skin2)
+
+        def lower():
+            seg(E, M, rr[1], rr[2], skin)
+            seg(M, W, rr[2], rr[3], skin)
+            k.sphere(0.5 if front else 0.52, tuple(E), knob, rough=0.8)
+            k.sphere(0.35, tuple(M), skin2, rough=0.8)
+            k.sphere(0.34, tuple(W), knob, rough=0.8)
+            claws(W, cd, (1, 0, 0), n=cl_n, L=cl_L)
+            for (p0, p1, r_) in ((E, M, rr[1] * 0.85), (M, W, rr[2] * 0.85)):
+                off = V((0, 0.45 * r_ / 0.5, 0.25 * r_ / 0.5)) if front else V((sx * 0.3 * r_ / 0.6, 0.35 * r_ / 0.6, 0))
+                seg(p0 + off, p1 + off * 0.8, r_ * 0.35, r_ * 0.22, skin2)
+        hp_ = pivot("lisleg_%s_hip" % tag, S, k.root, side=sx, front=int(front))
+        kp_ = pivot("lisleg_%s_knee" % tag, E - S, hp_, side=sx, front=int(front))
+        attach(grab(upper), hp_, S)
+        attach(grab(lower), kp_, E)
+
     for sx in (-1, 1):
         S = chest + V((sx * 0.95, 0.2, 0.1))
         if rear:
@@ -549,33 +601,12 @@ def listener(k, pose="crawl", head_open=True):
             E, W = S + V((sx * 2.0, 1.3, 2.6)), V((sx * 3.6, 4.6, 1.4))
             cd = (0, 0.3, -1.0)
         M = E + (W - E) * 0.5 + V((sx * 0.9, 0.7, 0.3))                    # a slight knobbly bend
-        seg(S, E, 0.6, 0.42, skin)
-        seg(E, M, 0.42, 0.32, skin)
-        seg(M, W, 0.32, 0.24, skin)
-        k.sphere(0.5, tuple(E), knob, rough=0.8)
-        k.sphere(0.35, tuple(M), skin2, rough=0.8)
-        k.sphere(0.34, tuple(W), knob, rough=0.8)
-        k.sphere(0.62, tuple(S), skin2, rough=0.8)
-        claws(W, cd, (1, 0, 0) if not rear else (1, 0, 0))
-        for (p0, p1, rr) in ((S, E, 0.5), (E, M, 0.36), (M, W, 0.28)):                         # sinews, wrinkles
-            off = V((0, 0.45 * rr / 0.5, 0.25 * rr / 0.5))
-            seg(p0 + off, p1 + off * 0.8, rr * 0.35, rr * 0.22, skin2)
-            seg(p0 - off + V((sx * 0.15, 0, 0)), p1 - off * 0.8, rr * 0.28, rr * 0.2, skin2)
-
+        limb(("FL", "FR")[sx > 0], sx, S, E, M, W, (0.6, 0.42, 0.32, 0.24), cd, 3, 1.3, True)
         H = hip + V((sx * 0.75, 0.0, -0.1))
         K = H + V((sx * 2.0, 1.2, 2.4))
         A = V((sx * 3.0, -3.4, 1.6))
         N = K + (A - K) * 0.5 + V((sx * 0.8, -0.3, 0.5))
-        seg(H, K, 0.7, 0.45, skin)
-        seg(K, N, 0.45, 0.33, skin)
-        seg(N, A, 0.33, 0.24, skin)
-        k.sphere(0.52, tuple(K), knob, rough=0.8)
-        k.sphere(0.36, tuple(N), skin2, rough=0.8)
-        k.sphere(0.34, tuple(A), knob, rough=0.8)
-        claws(A, (0, 0.2, -1.0), (1, 0, 0), n=3, L=1.6)
-        for (p0, p1, rr) in ((H, K, 0.6), (K, N, 0.4), (N, A, 0.3)):
-            off = V((sx * 0.3 * rr / 0.6, 0.35 * rr / 0.6, 0))
-            seg(p0 + off, p1 + off * 0.8, rr * 0.35, rr * 0.22, skin2)
+        limb(("BL", "BR")[sx > 0], sx, H, K, N, A, (0.7, 0.45, 0.33, 0.24), (0, 0.2, -1.0), 3, 1.6, False)
 
     # ---- the head: an armoured pod on a pivot; six crusty plates (its ears) open around a ring of teeth
     head = bpy.data.objects.new("listener_head", None)
@@ -609,7 +640,10 @@ def listener(k, pose="crawl", head_open=True):
         a = 2 * math.pi * j / 6 + math.radians(30 + (j % 2) * 8)
         r = V((math.cos(a), 0, math.sin(a)))
         d = V((0, 1, 0)) * math.cos(t_open) + r * math.sin(t_open)
-        pv = frame("listener_petal_%d" % j, tuple(V((0, -0.1, 0)) + r * 0.55), d, r, head)
+        pv0 = frame("listener_petal_%d" % j, tuple(V((0, -0.1, 0)) + r * 0.55), d, r, head)
+        pv = bpy.data.objects.new("lispetal_hinge_%d" % j, None)          # sets.prop() opens / shuts the ears
+        bpy.context.scene.collection.objects.link(pv)
+        pv.parent = pv0
         sz = (1.0, 0.86, 1.1, 0.92, 1.05, 0.8)[j]
         pp = [k.sphere(1.0, (0, 0.06, 1.0 * sz), plate2, scale=(0.62, 0.24, 1.1 * sz), rough=0.9),  # plate
               k.sphere(1.0, (0, 0.0, 1.9 * sz), plate2, scale=(0.3, 0.2, 0.55 * sz), rough=0.9),        # pointed tip

@@ -201,7 +201,7 @@ def bus_pass(S, t_mid, y=-9.5, speed=42.0, direction=1):
 
 # ------------------------------------------------------------------ creature props (turkey)
 
-def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
+def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, waddle=True):
     """Waddle keys: start (t, x, y, yaw); legs [(t, x, y)] walk to each point from t; pecks [t]. Body bobs and
     rocks while walking, a peck pitches the whole bird forward. Keys every 1/12 s."""
     t0, x, y, yaw = start
@@ -225,15 +225,15 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0):
                 u = (t - a) / max(1e-6, b_ - a)
                 px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
                 yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
-                z = 0.18 * abs(math.sin((t - a) * 14))
-                rock = 8 * math.sin((t - a) * 14)
+                z = 0.18 * abs(math.sin((t - a) * 14)) if waddle else 0.0
+                rock = 8 * math.sin((t - a) * 14) if waddle else 0.0
                 moving = True
                 break
         pitch = 0.0
         for pk in pecks:
             if 0 <= t - pk < 0.35:
                 pitch = -28 * math.sin(math.pi * (t - pk) / 0.35)
-        if not moving and pitch == 0.0:
+        if not moving and pitch == 0.0 and waddle:
             z = 0.03 * math.sin(t * 5)
         keys.append((t, px, py, yw + rock, z + z0, pitch))
         x, y = px, py
@@ -260,7 +260,8 @@ def add_turkeys(S, b, at, actors):
             vis.append([at(tk["hide"]), False])
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
-                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0))
+                            speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
+                            waddle=not str(tk.get("style", "")).startswith("listener"))
         if tk.get("trail") in actors:                # glued to an actor's path (e.g. the person who poofed)
             src = actors[tk["trail"]]
             keys = [(t, src.value("root.x", t), src.value("root.y", t), src.value("root.yaw", t), z, pt)
@@ -288,7 +289,12 @@ def add_turkeys(S, b, at, actors):
                     for (t, x_, y_, yw, z, pt) in keys]
         S.props.append(dict(kind="turkey", pos=(x, y, 0.0), yaw=yaw, scale=tk.get("scale", 1.0), path=keys,
                             vis=vis, style=tk.get("style", "turkey"),
-                            key_spin=[[at(w), v] for w, v in tk.get("key_spin", [])] or None))
+                            key_spin=[[at(w), v] for w, v in tk.get("key_spin", [])] or None,
+                            # jointed creatures (the Listener): "snaps" (ears flare + head jerk), "lunges" (strike
+                            # forward), "listens" (freeze, head turns to a sound: [["w4", -35], ...] deg, + = its left)
+                            snaps=[at(w) for w in tk.get("snaps", [])],
+                            lunges=[at(w) for w in tk.get("lunges", [])],
+                            listens=[[at(w[0]), w[1]] for w in tk.get("listens", [])]))
         out[tk["id"]] = (x, y)
     return out
 

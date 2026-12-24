@@ -185,6 +185,107 @@ def _storage_details(D, rng, shelf, card, sheetm):
     K.area_light((69.0, -6.5, 9.4), (3.0, 2.0), 90.0, "#a9bce8", shadow=True, rot=(math.radians(-70), 0, 0))
 
 
+def _bedroom_details(B, rng, wood, sheet):
+    """Milo's bedroom, lived in. Kept off the middle of the floor (x -6..9, y -4..8), where Milo and Rex stand, and off
+    the window (x 4..12 on the back wall). The front wall (y 12) is what the reverse shots see, so it gets the most."""
+    FY = 11.75                                                   # face of the front wall
+    RX = 13.75                                                   # face of the right wall
+    dark = mat("qb_dark", "#2a2622", 0.6)
+    white = mat("qb_white", "#efece4", 0.6)
+    metal = mat("qb_metal", "#9aa0a8", 0.3)
+    # wall things hide with their wall (cutaway) so a camera behind that wall never looks through them
+    Fw, Rw, Bw, Cw = Batch("qb_front"), Batch("qb_right"), Batch("qb_backw"), Batch("qb_ceil")
+    # --- front wall: the door, a hoodie on a hook, a wall clock
+    Fw.box((-5.0, FY - 0.05, 3.5), (4.2, 0.3, 7.2), mat("qb_doorframe", "#efece4", 0.55))
+    door = QS.wood_mat("qb_door", "#8a6442", "#a07650", scale=1.5, rough=0.55)
+    Fw.box((-5.0, FY - 0.2, 3.3), (3.4, 0.2, 6.6), door)
+    for k in range(2):
+        Fw.box((-5.0, FY - 0.32, 1.9 + k * 2.9), (2.6, 0.06, 2.2), mat("qb_doorpanel", "#7a5638", 0.6))
+    Fw.sphere((-6.3, FY - 0.45, 3.3), 0.18, mat("qb_knob", "#c9a24a", 0.25))
+    Fw.box((-8.0, FY - 0.2, 6.2), (0.25, 0.4, 0.25), dark)                                   # hook
+    Fw.box((-8.0, FY - 0.45, 4.9), (1.6, 0.5, 2.6), mat("qb_hoodie", "#d9622b", 0.9))        # orange hoodie
+    Fw.box((-8.0, FY - 0.45, 6.0), (0.9, 0.55, 0.6), mat("qb_hood", "#c25424", 0.9))
+    Fw.cone((-5.0, FY - 0.15, 9.2), 0.9, 0.9, 0.15, white, sides=20, rot=1.57)                # clock
+    Fw.cone((-5.0, FY - 0.08, 9.2), 1.0, 1.0, 0.12, mat("qb_clockrim", "#3b82c4", 0.4), sides=20, rot=1.57)
+    Fw.box((-5.0, FY - 0.25, 9.45), (0.08, 0.04, 0.55), dark)
+    Fw.box((-4.8, FY - 0.25, 9.2), (0.45, 0.04, 0.08), dark)
+    # sneakers by the door, a basketball, a laundry basket with clothes spilling out
+    for k, x in enumerate((-2.6, -1.8)):
+        Fw.box((x, 10.4, 0.3), (0.6, 1.3, 0.55), mat("qb_shoe", "#e9e6df", 0.6), yaw=10 * k)
+        Fw.box((x, 10.4, 0.06), (0.65, 1.35, 0.12), mat("qb_sole", "#c8352b", 0.6), yaw=10 * k)
+    Fw.sphere((0.2, 10.3, 0.75), 0.75, _noise_mat("qb_ball", "#d9622b", "#c25424", scale=60, rough=0.7))
+    Fw.cone((-12.2, 10.2, 0.0), 1.2, 1.4, 2.2, mat("qb_basket", "#b9a07a", 0.85), sides=12)
+    for k, c in enumerate(("#3b82c4", "#e9e6df", "#c8352b")):
+        Fw.box((-12.2 + (k - 1) * 0.5, 10.2 + (k % 2) * 0.3, 2.2 + k * 0.15), (1.2, 1.0, 0.35),
+              mat("qb_cloth%d" % k, c, 0.9), yaw=k * 30)
+    Fw.box((-11.0, 8.6, 0.08), (1.6, 1.2, 0.12), mat("qb_cloth0", "#3b82c4", 0.9), yaw=25)    # a sock trail
+    # dresser with drawers, and on top: a lamp, a trophy, a piggy bank, a fishbowl
+    Fw.box((4.0, 10.7, 2.0), (5.4, 2.0, 4.0), wood)
+    for z in (0.9, 2.1, 3.3):
+        Fw.box((4.0, 9.68, z), (5.0, 0.06, 1.0), mat("qb_drawer", "#8a5a34", 0.55))
+        for dx in (-1.3, 1.3):
+            Fw.box((4.0 + dx, 9.6, z), (0.5, 0.12, 0.15), metal)
+    Fw.cone((2.2, 10.7, 4.0), 0.4, 0.3, 1.2, mat("qb_lampb", "#3a3a40", 0.4), sides=12)
+    Fw.cone((2.2, 10.7, 5.1), 0.95, 0.55, 1.0, mat("qb_shade", "#e9dcc0", 0.9), sides=14)
+    Fw.box((3.7, 10.8, 4.2), (0.8, 0.8, 0.4), mat("qb_trophyb", "#3a3a40", 0.4))
+    Fw.cone((3.7, 10.8, 4.4), 0.12, 0.12, 0.8, mat("qb_gold", "#e6b838", 0.2), sides=8)
+    Fw.cone((3.7, 10.8, 5.2), 0.15, 0.45, 0.6, mat("qb_gold", "#e6b838", 0.2), sides=10)
+    Fw.sphere((5.0, 10.6, 4.45), 0.45, mat("qb_piggy", "#f2a0b8", 0.4), scale=(1.3, 0.9, 0.9))
+    Fw.sphere((6.3, 10.7, 4.6), 0.6, mat("qb_bowl", "#bfe3ff", 0.05), scale=(1.0, 1.0, 0.9))
+    Fw.box((6.3, 10.7, 4.55), (0.3, 0.12, 0.2), mat("qb_fish", "#f08a24", 0.4))
+    # a cork board above the dresser with pinned drawings and photos, and string lights along the top of the wall
+    Fw.box((4.0, FY - 0.08, 7.4), (5.0, 0.15, 3.2), _noise_mat("qb_cork", "#b08a5a", "#c49c68", scale=200, rough=0.95))
+    for k, (x, z, c) in enumerate(((2.4, 8.2, "#f4efe2"), (3.6, 7.0, "#bfe3ff"), (5.0, 8.1, "#f2e2a0"),
+                                   (5.9, 6.8, "#f4efe2"), (2.9, 6.6, "#f2c0d0"))):
+        Fw.box((x, FY - 0.2, z), (1.1, 0.04, 0.9), mat("qb_note%d" % k, c, 0.8), yaw=(k - 2) * 4)
+        Fw.sphere((x, FY - 0.25, z + 0.35), 0.08, mat("qb_pin", "#c8352b", 0.4))
+    glow = emit_mat("qb_bulbs", "#ffcf8a", 3.0)
+    for k in range(26):
+        x = -13.0 + k * 1.04
+        sag = 0.35 * math.sin(math.pi * ((k % 6) / 6.0))
+        Fw.sphere((x, FY - 0.3, H - 1.2 - sag), 0.12, glow)
+    Fw.box((0.0, FY - 0.25, H - 1.15), (26.5, 0.03, 0.03), dark)
+    S.point((-6.0, 10.5, H - 1.6), "#ffb870", 40.0, 2.0)
+    S.point((6.0, 10.5, H - 1.6), "#ffb870", 40.0, 2.0)
+    # a pennant over the desk; a world map and framed pictures on the right wall; a skateboard leaning on it
+    Fw.box((10.0, FY - 0.1, 7.8), (3.4, 0.05, 1.2), mat("qb_pennant", "#c8352b", 0.6))
+    Fw.box((10.0, FY - 0.14, 7.8), (2.2, 0.04, 0.35), white)
+    Rw.box((RX - 0.06, -3.0, 7.6), (0.1, 5.0, 3.4), mat("qb_mapframe", "#3a2a1e", 0.6))
+    Rw.box((RX - 0.12, -3.0, 7.6), (0.06, 4.6, 3.0), _noise_mat("qb_map", "#5a8ac0", "#7aa0c8", scale=8, rough=0.8))
+    for (y, z, w, h) in ((-3.8, 7.9, 1.4, 1.0), (-2.0, 7.2, 1.2, 0.9), (-3.0, 8.4, 0.8, 0.5)):
+        Rw.box((RX - 0.16, y, z), (0.05, w, h), mat("qb_land", "#7aa04a", 0.8))
+    for k, (y, z) in enumerate(((2.0, 9.0), (4.0, 9.4), (6.0, 8.8))):
+        Rw.box((RX - 0.08, y, z), (0.1, 1.5, 1.8), dark)
+        Rw.box((RX - 0.14, y, z), (0.05, 1.2, 1.5), mat("qb_photo%d" % k, ("#e0a060", "#80b0d0", "#a0c080")[k], 0.5))
+    Rw.box((RX - 0.5, -6.6, 2.0), (0.4, 1.0, 3.8), mat("qb_deck", "#2a5a3a", 0.5), yaw=0)
+    for z in (0.7, 3.3):
+        for dy in (-0.35, 0.35):
+            Rw.cone((RX - 0.85, -6.6 + dy, z), 0.22, 0.22, 0.25, mat("qb_wheel", "#e6b838", 0.5), sides=10)
+    # a beanbag in the corner under the window, a comic book on it; a trash can with paper balls under the desk
+    Bw.sphere((12.0, -5.2, 1.2), 1.6, _noise_mat("qb_beanbag", "#6a3aa0", "#7d4ab8", scale=120, rough=0.9, bump=0.4),
+             scale=(1.1, 1.1, 0.75), jitter=rng)
+    Bw.box((11.8, -5.0, 2.35), (1.0, 1.3, 0.1), mat("qb_comic", "#e6b838", 0.6), yaw=20)
+    Fw.cone((11.5, 10.4, 0.0), 0.7, 0.8, 1.6, mat("qb_bin", "#3a5a8a", 0.5), sides=12)
+    for k in range(4):
+        Bw.sphere((11.5 + (k - 1.5) * 0.3, 10.4 + (k % 2) * 0.3, 1.7 + (k % 2) * 0.2), 0.3, white, seg=7, rings=5,
+                 jitter=rng)
+    Fw.sphere((9.6, 10.9, 0.25), 0.3, white, seg=7, rings=5, jitter=rng)                     # one that missed
+    # a shelf on the back wall between the posters and the window, with a model rocket and a snow globe
+    Bw.box((0.0, -7.4, 8.2), (4.0, 0.9, 0.25), wood)
+    Bw.cone((-1.0, -7.3, 8.33), 0.3, 0.3, 1.6, white, sides=10)
+    Bw.cone((-1.0, -7.3, 9.93), 0.3, 0.0, 0.6, mat("qb_rocket", "#c8352b", 0.4), sides=10)
+    Bw.sphere((0.6, -7.3, 8.8), 0.45, mat("qb_globe", "#dff0ff", 0.05))
+    Bw.box((1.4, -7.3, 8.7), (0.6, 0.6, 0.7), mat("qb_dino", "#4f9a4a", 0.5))
+    # glow-in-the-dark stars on the ceiling
+    star = emit_mat("qb_star", "#c8ffb0", 1.6)
+    for k in range(14):
+        Cw.box((rng.uniform(-12, 12), rng.uniform(-6, 10), H - 0.02), (0.35, 0.35, 0.02), star, yaw=rng.uniform(0, 90))
+    cutaway(Fw.build(), (0, 12.0, 0), (0, -1, 0))
+    cutaway(Rw.build(), (14.0, 2.0, 0), (-1, 0, 0))
+    cutaway(Bw.build(), (0, -8.0, 0), (0, 1, 0))
+    cutaway(Cw.build(shadows=False), (0, 2.0, H), (0, 0, -1))
+
+
 def _cycle(ob):
     act = ob.animation_data.action
     try:
@@ -218,10 +319,12 @@ def build(rng, lk):
     B.box((cx, -8.0, (WZ0 + WZ1) / 2), (0.25, 0.3, WZ1 - WZ0), trim)
     B.box((cx, -8.0, (WZ0 + WZ1) / 2), (WX1 - WX0, 0.3, 0.25), trim)
     cur = _noise_mat("qh_curtain", "#c9c2b2", "#e2dccd", scale=90, rough=0.95, bump=0.6, detail=5)
+    Cu = Batch("qh_curtains")
     for sx in (-1, 1):
         for k in range(5):
-            B.box((cx + sx * (4.6 + k * 0.35), -7.4, 6.8), (0.45, 0.35 + 0.15 * (k % 2), 12.0), cur)
-    B.box((cx, -7.3, H - 0.6), (WX1 - WX0 + 5, 0.25, 0.25), mat("qh_rod", "#2a2a2e", 0.4))
+            Cu.box((cx + sx * (4.6 + k * 0.35), -7.4, 6.8), (0.45, 0.35 + 0.15 * (k % 2), 12.0), cur)
+    Cu.box((cx, -7.3, H - 0.6), (WX1 - WX0 + 5, 0.25, 0.25), mat("qh_rod", "#2a2a2e", 0.4))
+    cutaway(Cu.build(), (0, -8.0, 0), (0, 1, 0))                    # curtains hide with the back wall
     # Milo's bed (left), headboard on the back wall
     B.box((-8.0, -3.0, 1.2), (6.0, 10.0, 1.4), wood)
     B.box((-8.0, -3.0, 2.2), (5.6, 9.6, 0.7), sheet)
@@ -234,27 +337,35 @@ def build(rng, lk):
     bag = _noise_mat("qh_bag", "#b8452e", "#d0583a", scale=150, rough=0.9, bump=0.6, detail=6)
     B.box((-9.8, 7.0, 0.35), (3.6, 8.0, 0.7), bag)                                        # along the left wall,
     B.box((-9.8, 3.4, 0.75), (2.6, 1.2, 0.5), sheet)                                      # out of every shot's way
+    Ns = Batch("qh_nightstand")                                         # hides with the back wall
     # nightstand with a lamp (off) and an alarm clock
-    B.box((-3.6, -6.5, 1.6), (2.4, 2.0, 3.2), wood)
-    B.cone((-3.6, -6.5, 3.2), 0.45, 0.35, 1.4, mat("qh_lampbase", "#3a3a40", 0.4), sides=12)
-    B.cone((-3.6, -6.5, 4.4), 1.0, 0.6, 1.1, mat("qh_shade", "#e9dcc0", 0.9), sides=14)
-    B.box((-3.0, -6.6, 3.6), (0.9, 0.5, 0.7), mat("qh_clock", "#c8352b", 0.5))
-    B.box((-3.0, -6.32, 3.6), (0.6, 0.05, 0.4), emit_mat("qh_clockface", "#7dff9a", 2.0))
-    # desk + chair + toys on the right
-    B.box((10.0, 8.5, 3.0), (7.0, 3.0, 0.4), wood)
+    Ns.box((-3.6, -6.5, 1.6), (2.4, 2.0, 3.2), wood)
+    Ns.cone((-3.6, -6.5, 3.2), 0.45, 0.35, 1.4, mat("qh_lampbase", "#3a3a40", 0.4), sides=12)
+    Ns.cone((-3.6, -6.5, 4.4), 1.0, 0.6, 1.1, mat("qh_shade", "#e9dcc0", 0.9), sides=14)
+    Ns.box((-3.0, -6.6, 3.6), (0.9, 0.5, 0.7), mat("qh_clock", "#c8352b", 0.5))
+    Ns.box((-3.0, -6.32, 3.6), (0.6, 0.05, 0.4), emit_mat("qh_clockface", "#7dff9a", 2.0))
+    cutaway(Ns.build(), (0, -8.0, 0), (0, 1, 0))
+    # desk + toys on the right (they hide with their walls, like the wall things)
+    Dk, Ts = Batch("qh_desk"), Batch("qh_toys")
+    Dk.box((10.0, 8.5, 3.0), (7.0, 3.0, 0.4), wood)
     for x in (7.0, 13.0):
         for y in (7.3, 9.7):
-            B.box((x, y, 1.4), (0.4, 0.4, 2.8), wood)
-    B.box((9.0, 8.4, 3.6), (2.2, 1.6, 0.8), mat("qh_books", "#3c6a3a", 0.7))
-    B.box((11.5, 8.6, 3.9), (1.6, 0.3, 1.4), mat("qh_frame", "#22252b", 0.4))
-    B.box((13.2, 2.0, 2.4), (1.4, 5.0, 4.8), wood)                                       # toy shelf
+            Dk.box((x, y, 1.4), (0.4, 0.4, 2.8), wood)
+    Dk.box((9.0, 8.4, 3.6), (2.2, 1.6, 0.8), mat("qh_books", "#3c6a3a", 0.7))
+    Dk.box((11.5, 8.6, 3.9), (1.6, 0.3, 1.4), mat("qh_frame", "#22252b", 0.4))
+    Ts.box((13.2, 2.0, 2.4), (1.4, 5.0, 4.8), wood)                                       # toy shelf
     for z, c in ((1.2, "#e6b838"), (2.8, "#3b82c4"), (4.4, "#d64545")):
-        B.box((12.9, 1.0, z), (0.9, 1.2, 1.0), mat("qh_toy" + c.strip("#"), c, 0.5))
-        B.box((12.9, 3.0, z), (0.9, 1.0, 0.8), mat("qh_toyb" + c.strip("#"), c, 0.5))
+        Ts.box((12.9, 1.0, z), (0.9, 1.2, 1.0), mat("qh_toy" + c.strip("#"), c, 0.5))
+        Ts.box((12.9, 3.0, z), (0.9, 1.0, 0.8), mat("qh_toyb" + c.strip("#"), c, 0.5))
+    cutaway(Dk.build(), (0, 12.0, 0), (0, -1, 0))
+    cutaway(Ts.build(), (14.0, 2.0, 0), (-1, 0, 0))
+    Po = Batch("qh_posters")                                             # hide with the back wall
     for i, (x, c) in enumerate(((-11.0, "#e06a3a"), (-4.0, "#3aa0c8"))):                 # posters
-        B.box((x, -7.7, 9.0), (3.2, 0.1, 4.2), mat("qh_poster%d" % i, c, 0.6))
-        B.box((x, -7.62, 9.3), (2.4, 0.08, 2.0), mat("qh_postin%d" % i, "#f4efe2", 0.6))
+        Po.box((x, -7.7, 9.0), (3.2, 0.1, 4.2), mat("qh_poster%d" % i, c, 0.6))
+        Po.box((x, -7.62, 9.3), (2.4, 0.08, 2.0), mat("qh_postin%d" % i, "#f4efe2", 0.6))
+    cutaway(Po.build(), (0, -8.0, 0), (0, 1, 0))
     B.box((-1.0, 4.0, 0.03), (9.0, 6.0, 0.04), _noise_mat("qh_rug", "#6a3a5a", "#82476e", scale=200, rough=0.95))
+    _bedroom_details(B, rng, wood, sheet)
     B.build()
     # the back yard outside the window: a fence, a tree and the moon (so the window is never a black hole)
     Y = Batch("qh_yard")

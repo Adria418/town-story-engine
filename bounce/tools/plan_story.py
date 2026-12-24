@@ -1011,10 +1011,16 @@ def build_beat(plan, i):
         ys = [a.value("root.y", 0) for a in actors.values()] or [0]
         ko = (min(xs) - 8, min(ys) - 4, max(xs) + 8, max(ys) + 4)
         avoid = tuple(set(cast.values()))           # extras never look like a story character
+        ext = info.get("extras")                     # a set can choose who lives there (e.g. pajama grown-ups)
+        items = info.get("extra_items") or []
+        made = []
         if life[0]:
-            crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid)
+            made += crowd.walkers(S, 0.0, dur, n=life[0], seed=11 + i, keep_out=ko, avoid=avoid, avatars=ext) or []
         if life[1]:
-            crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid)
+            made += crowd.groups(S, 0.0, dur, n=life[1], seed=61 + i, avoid=avoid, avatars=ext) or []
+        for j, ea in enumerate(made):
+            if items and items[(j + i) % len(items)]:
+                hold_item(ea, items[(j + i) % len(items)], 0.0, dur)
     if b.get("bus") is not None:
         bus_pass(S, at(b["bus"]), direction=b.get("bus_dir", 1))
     for name, tt, g in b.get("sfx", []):

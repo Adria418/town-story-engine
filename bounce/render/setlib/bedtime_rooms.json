@@ -1,0 +1,9 @@
+{
+  "use": "BEDTIME inside places (realistic textures): Milo's bedroom at x 0 (big window onto the night town and the hill, bed with a noob quilt, alarm clock at 7:59, glow stars, BED BY 8 chart); the TV guy's living room at x 70 (couch facing a glowing boxy TV, popcorn, armchair, fireplace); the classroom at x 140 (chalkboard NIGHT SKY, 3x3 desks, teacher's desk with apple, cubbies, globe, sunny window); the town hall basement at x 210 (stone walls, stairs, bare bulb, piles of a hundred old blankets, open trunk with the 70-year-old babysitting list, the Mom and Dad note and bundles of letters)",
+  "look": "real_room",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [-12, -6, 12, 10],
+  "lanes": [],
+  "spots": []
+}

@@ -14,6 +14,8 @@ PROPS = {
     # hand props
     "controller":   dict(size=(1.4, 0.8, 0.45), hand=True),
     "mug":          dict(size=(0.9, 0.7, 0.9), hand=True),
+    "briefcase":    dict(size=(0.9, 0.3, 0.8), hand=True, grip=(0.0, 0.0, -2.05), hold_rot=(0.0, 0.0, 90.0)),
+    "teddy":        dict(size=(0.6, 0.5, 1.1), hand=True),
     "knife":        dict(size=(0.25, 2.0, 0.12), hand=True),
     "soda":         dict(size=(0.55, 0.55, 1.0), hand=True),
     "toothbrush":   dict(size=(0.18, 1.5, 0.2), hand=True),

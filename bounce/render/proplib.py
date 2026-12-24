@@ -107,6 +107,27 @@ def mug(k):
     k.cyl(0.325, 0.12, (0, 0, 0.5), "#ef4444", bevel=0.01)                      # stripe
 
 
+def briefcase(k):
+    """A brown work briefcase held by its handle."""
+    k.box((0.9, 0.28, 0.66), (0, 0, -0.45), "#6b3f22", bevel=0.05)
+    k.box((0.92, 0.3, 0.06), (0, 0, -0.3), "#4e2c17", bevel=0.01)
+    for sx in (-1, 1):
+        k.box((0.08, 0.32, 0.08), (sx * 0.25, 0, -0.32), "#d4a84a", bevel=0.01)
+    k.box((0.36, 0.08, 0.08), (0, 0, -0.06), "#3a2112", bevel=0.02)
+    k.box((0.06, 0.08, 0.14), (-0.16, 0, -0.1), "#3a2112", bevel=0.01)
+    k.box((0.06, 0.08, 0.14), (0.16, 0, -0.1), "#3a2112", bevel=0.01)
+
+
+def teddy(k):
+    """A small teddy bear (a grown-up in pajamas carrying it to work)."""
+    k.sphere(0.3, (0, 0, 0.35), "#b07a4a", scale=(1, 0.8, 1.1))
+    k.sphere(0.22, (0, 0, 0.78), "#b07a4a")
+    for sx in (-1, 1):
+        k.sphere(0.09, (sx * 0.16, 0, 0.98), "#b07a4a")
+        k.sphere(0.03, (sx * 0.08, -0.2, 0.82), "#1a1a1a")
+    k.sphere(0.07, (0, -0.21, 0.74), "#e8c8a0")
+
+
 def knife(k):
     k.box((0.16, 0.8, 0.12), (0, -0.55, 0.06), "#3a2416", bevel=0.05)            # handle
     k.box((0.2, 0.08, 0.16), (0, -0.13, 0.06), "#9ca3af", bevel=0.02)            # bolster
@@ -952,7 +973,7 @@ def candle(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug briefcase teddy knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "

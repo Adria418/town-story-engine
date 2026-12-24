@@ -1,9 +1,100 @@
 {
-  "use": "the Giant Babysitter's town (BEDTIME): cobblestone town square with the clock tower stuck at 7:59, the bakery with a striped awning, the white church with a steeple and bell, the town hall with columns and the mayor's megaphone, Main Street with houses, laundry lines of pajamas, bunting, a BED BY 8 sign, fountain, benches; the hill far behind with her giant empty rocking chair and blanket basket; dusk and night",
+  "use": "the Giant Babysitter's town (BEDTIME): cobblestone town square with the clock tower stuck at 7:59, the bakery with a striped awning, the white church with a steeple and bell, the town hall with columns and the mayor's megaphone, Main Street with houses, laundry lines of pajamas, bunting, a BED BY 8 sign, fountain, benches; the hill far behind with her giant empty rocking chair and blanket basket; dusk and night; townspeople are grown-ups in pajamas going to work (briefcases, coffee mugs, teddies)",
   "look": "real_dusk",
   "surface": "concrete",
   "ambience": null,
-  "stage": [-14, -6, 14, 14],
-  "lanes": [[-120, 22, 120, 22], [-120, 43, 120, 43]],
-  "spots": [[-8, 4, 15], [8, 4, -15], [-14, 22, 0], [12, 22, 0]]
+  "stage": [
+    -14,
+    -6,
+    14,
+    14
+  ],
+  "lanes": [
+    [
+      -45,
+      -7,
+      45,
+      -7
+    ],
+    [
+      -45,
+      -11.5,
+      45,
+      -11.5
+    ],
+    [
+      -45,
+      3,
+      45,
+      3
+    ],
+    [
+      -45,
+      13,
+      45,
+      13
+    ],
+    [
+      -120,
+      22,
+      120,
+      22
+    ],
+    [
+      -120,
+      43,
+      120,
+      43
+    ]
+  ],
+  "spots": [
+    [
+      -30,
+      4,
+      15
+    ],
+    [
+      26,
+      4,
+      -15
+    ],
+    [
+      -40,
+      12,
+      20
+    ],
+    [
+      34,
+      14,
+      -20
+    ],
+    [
+      -14,
+      22,
+      0
+    ],
+    [
+      12,
+      22,
+      0
+    ]
+  ],
+  "extras": [
+    "pj_dad",
+    "pj_mom",
+    "pj_teacher",
+    "pj_doctor",
+    "pj_grandpa",
+    "pj_lady",
+    "pj_mayor"
+  ],
+  "extra_items": [
+    "briefcase",
+    "mug",
+    null,
+    "briefcase",
+    "teddy",
+    "mug",
+    "briefcase"
+  ]
 }

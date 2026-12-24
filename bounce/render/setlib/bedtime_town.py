@@ -689,6 +689,158 @@ def town_hall(Bt, M, x, y0, night, lights, rng):
     return [(x - w / 2 + 1.5, y0 + 0.6, 12.0), (x + w / 2 - 1.5, y0 + 0.6, 12.0)]
 
 
+def rocking_chair(M, rng, ox, oy, oz, s):
+    """The Giant Babysitter's empty rocking chair (faces +y, toward the town), rocking very slightly in the wind.
+    Curved rockers, turned legs and spindles, stretchers, a woven cane seat with a tufted cushion, a carved crest rail
+    with a moon cut-out and ear finials, scrolled armrests, a granny-square quilt over the back, her knitting."""
+    C = Batch("bt_chair")
+    W, D = M["chair"], M["chair_dk"]
+
+    def P(u, v, z):
+        return (ox + u * s, oy + v * s, oz + z * s)
+
+    def bx(u, v, z, su, sv, sz, m, yaw=0.0):
+        C.box(P(u, v, z), (su * s, sv * s, sz * s), m, yaw=yaw)
+
+    def turned(u, v, z0, z1, r, m):
+        """A turned (lathe) post: a shaft with beads and rings like real chair legs."""
+        h = z1 - z0
+        C.cone(P(u, v, z0), r * s, r * 0.8 * s, h * s, m, sides=10)
+        for f in (0.18, 0.5, 0.82):
+            C.sphere(P(u, v, z0 + h * f), r * 1.35 * s, m, seg=10, rings=6, scale=(1, 1, 0.55))
+        for f in (0.3, 0.7):
+            C.cone(P(u, v, z0 + h * f - 0.03), r * 1.15 * s, r * 1.15 * s, 0.06 * s, D, sides=10)
+
+    def arc_band(u0, u1, pts_outer, pts_inner, m):
+        """A curved piece (v, z) extruded across x from u0 to u1."""
+        pts = [(oy + v * s, oz + z * s) for (v, z) in pts_outer] + [(oy + v * s, oz + z * s) for (v, z) in reversed(pts_inner)]
+        prism(C, pts, ox + u0 * s, ox + u1 * s, m, axis="x")
+
+    def rock_z(v):
+        return 0.12 + 0.11 * v * v
+
+    # rockers: long curved runners, scrolled up at the back
+    for su in (-1, 1):
+        vs = [(-2.9 + k * 0.26) for k in range(22)]
+        outer = [(v, rock_z(v)) for v in vs]
+        inner = [(v, rock_z(v) + 0.32) for v in vs]
+        arc_band(su * 1.9 - 0.16, su * 1.9 + 0.16, outer, inner, W)
+        C.sphere(P(su * 1.9, -3.0, rock_z(-2.9) + 0.25), 0.22 * s, W, seg=10, rings=6)          # scroll ends
+        C.sphere(P(su * 1.9, 2.6, rock_z(2.6) + 0.2), 0.18 * s, W, seg=10, rings=6)
+    # legs (turned) from the rockers up to the seat
+    for su in (-1, 1):
+        for v in (-1.35, 1.35):
+            turned(su * 1.9, v, rock_z(v) + 0.3, 2.3, 0.15, W)
+    # stretchers between the legs (front, back, sides) with a middle bead
+    for zz in (0.95, 1.5):
+        for v in (-1.35, 1.35):
+            bx(0, v, zz + rock_z(v) * 0.5, 3.8, 0.13, 0.13, W)
+            C.sphere(P(0, v, zz + rock_z(v) * 0.5), 0.12 * s, W, seg=8, rings=5)
+        for su in (-1, 1):
+            bx(su * 1.9, 0, zz + 0.15, 0.13, 2.7, 0.13, W)
+    # seat: frame, woven cane, front apron with a scalloped edge, tufted cushion
+    bx(0, 0, 2.35, 4.2, 3.2, 0.28, W)
+    for k in range(13):
+        bx(-1.8 + k * 0.3, 0, 2.5, 0.12, 2.8, 0.04, M["cane"])
+        bx(0, -1.3 + k * 0.22, 2.51, 3.6, 0.1, 0.04, M["cane_dk"])
+    bx(0, 1.62, 2.05, 4.0, 0.12, 0.35, W)
+    for k in range(7):
+        C.sphere(P(-1.5 + k * 0.5, 1.64, 1.9), 0.2 * s, W, seg=8, rings=5, scale=(1, 0.3, 0.7))
+    bx(0, 0.1, 2.7, 3.5, 2.8, 0.3, M["cushion"])
+    for (u, v) in ((-1.0, -0.6), (0.0, -0.6), (1.0, -0.6), (-1.0, 0.6), (0.0, 0.6), (1.0, 0.6), (-0.5, 0.0), (0.5, 0.0)):
+        C.sphere(P(u, v + 0.1, 2.86), 0.08 * s, M["button"], seg=6, rings=4)
+    for su in (-1, 1):                                                                        # cushion ties
+        bx(su * 1.6, -1.25, 2.4, 0.06, 0.06, 0.6, M["cushion"])
+    # back: tilted posts with ear finials, 7 turned spindles, a mid rail, a carved crest rail with a moon cut-out
+    tilt = 0.14
+    def back_v(z):
+        return -1.45 - (z - 2.4) * tilt
+    for su in (-1, 1):
+        n = 9
+        for k in range(n):
+            z0 = 2.4 + k * 5.0 / n
+            C.cone(P(su * 1.9, back_v(z0), z0), 0.17 * s, 0.17 * s, 5.0 / n * s * 1.02, W, sides=10)
+            if k % 3 == 1:
+                C.sphere(P(su * 1.9, back_v(z0), z0), 0.22 * s, W, seg=10, rings=6, scale=(1, 1, 0.5))
+        C.sphere(P(su * 1.9, back_v(7.6), 7.65), 0.28 * s, W, seg=10, rings=6)                # finials
+        C.cone(P(su * 1.9, back_v(7.9), 7.85), 0.2 * s, 0.0, 0.5 * s, W, sides=10)
+    for k in range(7):
+        u = -1.35 + k * 0.45
+        for j in range(6):
+            z0 = 3.0 + j * 0.62
+            C.cone(P(u, back_v(z0), z0), 0.07 * s, 0.07 * s, 0.64 * s, W, sides=8)
+        C.sphere(P(u, back_v(4.2), 4.2), 0.12 * s, W, seg=8, rings=5)
+    bx(0, back_v(3.0), 3.0, 3.8, 0.22, 0.32, W)
+    bx(0, back_v(5.0), 5.0, 3.8, 0.18, 0.18, W)
+    crest = [(-2.0, 6.5), (2.0, 6.5), (2.0, 7.1)] + [(1.9 - k * 0.38, 7.1 + 0.55 * math.sin(math.pi * k / 10)) for k in range(11)] + [(-2.0, 7.1)]
+    prism(C, [(ox + u * s, oz + z * s) for (u, z) in crest], oy + (back_v(6.9) - 0.13) * s, oy + (back_v(6.9) + 0.13) * s, W)
+    prism(C, [(ox + u * s, oz + z * s) for (u, z) in circle_pts(0.0, 7.0, 0.32, 18)],
+          oy + (back_v(6.9) + 0.13) * s, oy + (back_v(6.9) + 0.16) * s, M["chair_moon"])
+    prism(C, [(ox + u * s, oz + z * s) for (u, z) in circle_pts(0.14, 7.06, 0.27, 18)],
+          oy + (back_v(6.9) + 0.14) * s, oy + (back_v(6.9) + 0.18) * s, W)
+    for su in (-1, 1):                                                                        # carved swirls
+        for k in range(8):
+            a = 2 * math.pi * k / 8
+            C.sphere(P(su * 1.1 + 0.22 * math.cos(a), back_v(6.85) + 0.15, 6.85 + 0.18 * math.sin(a)), 0.05 * s, D,
+                     seg=6, rings=4)
+    # arms: an S-curved armrest on a turned post with 3 small spindles, ending in a carved scroll
+    for su in (-1, 1):
+        u = su * 2.05
+        arm = [(back_v(4.3) + 0.1, 4.25), (0.0, 4.15), (1.3, 4.05), (1.75, 4.15), (1.75, 4.45), (1.3, 4.35), (0.0, 4.45),
+               (back_v(4.3) + 0.1, 4.55)]
+        prism(C, [(oy + v * s, oz + z * s) for (v, z) in arm], ox + (u - 0.2) * s, ox + (u + 0.2) * s, W, axis="x")
+        C.sphere(P(u, 1.72, 4.3), 0.26 * s, W, seg=10, rings=6)
+        C.sphere(P(u + su * 0.05, 1.8, 4.3), 0.14 * s, D, seg=8, rings=5)
+        turned(u, 1.35, 2.45, 4.1, 0.12, W)
+        for v in (-0.6, 0.0, 0.6):
+            C.cone(P(u, v, 2.45), 0.06 * s, 0.06 * s, 1.75 * s, W, sides=8)
+    # her granny-square quilt over the back, hanging down with a fringe
+    cols = ("pj_blue", "pj_pink", "pj_yellow", "pj_green", "blanket", "aw_red")
+    for r in range(6):
+        for c in range(7):
+            z = 7.1 - r * 0.58
+            v = back_v(z) - 0.25
+            u = -1.75 + c * 0.58
+            m = M[cols[(r * 2 + c) % 6]]
+            bx(u, v, z, 0.56, 0.08, 0.56, m)
+            bx(u, v - 0.03, z, 0.3, 0.05, 0.3, M[cols[(r + c * 3 + 2) % 6]])
+    for c in range(14):
+        bx(-1.9 + c * 0.29, back_v(3.6) - 0.25, 3.55, 0.06, 0.05, 0.35, M["paper"])
+    bx(0, back_v(7.4) - 0.12, 7.35, 4.1, 0.3, 0.3, M["blanket"])                              # fold over the top
+    # her knitting on the seat: a half-done scarf, two needles, yarn balls (one rolled off, string trailing)
+    bx(0.6, 0.6, 2.95, 1.3, 1.0, 0.1, M["aw_pink"])
+    for k in range(5):
+        bx(0.6, 0.15 + k * 0.22, 3.0, 1.3, 0.04, 0.06, M["aw_red"])
+    for su in (-1, 1):
+        C.box(P(0.6 + su * 0.25, 0.3, 3.05), (0.05 * s, 1.8 * s, 0.05 * s), M["brass"], yaw=su * 18)
+        C.sphere(P(0.6 + su * 0.25 - su * 0.28, -0.55, 3.05), 0.07 * s, M["aw_purple"], seg=6, rings=4)
+    C.sphere(P(-0.8, 0.5, 3.05), 0.32 * s, M["fl_y"], seg=10, rings=6)
+    C.sphere(P(-0.8, 0.5, 3.05), 0.33 * s, M["cane_dk"], seg=5, rings=3, scale=(1, 0.05, 1))
+    obs = C.build()
+    pv = _pivot("bt_chair_rock", (ox, oy, oz + 0.12 * s), obs)
+    _cyclic(pv, "rotation_euler", [(0, (math.radians(-2.2), 0, 0)), (60, (math.radians(2.2), 0, 0)),
+                                   (120, (math.radians(-2.2), 0, 0))])
+    # things on the ground beside it: a yarn ball that rolled off with its string, a side table with a mug and lamp
+    G = Batch("bt_chair_side")
+    for k in range(12):
+        t = k / 11
+        G.box((ox + (-0.8 - t * 1.8) * s, oy + (0.5 + t * 2.2) * s, oz + (3.0 * (1 - t) ** 3 + 0.05) * s),
+              (0.05 * s, 0.25 * s, 0.05 * s), M["fl_y"], yaw=40)
+    G.sphere((ox - 2.8 * s, oy + 2.9 * s, oz + 0.3 * s), 0.3 * s, M["fl_y"], seg=10, rings=6)
+    tx, ty = ox + 3.6 * s, oy + 0.4 * s
+    G.cone((tx, ty, oz), 0.5 * s, 0.15 * s, 0.3 * s, M["chair"], sides=10)
+    G.cone((tx, ty, oz + 0.3 * s), 0.12 * s, 0.12 * s, 2.4 * s, M["chair"], sides=10)
+    G.cone((tx, ty, oz + 2.7 * s), 0.8 * s, 0.8 * s, 0.15 * s, M["chair"], sides=18)
+    G.cone((tx, ty, oz + 2.68 * s), 0.85 * s, 0.85 * s, 0.05 * s, M["paper"], sides=18)      # doily
+    G.cone((tx - 0.3 * s, ty, oz + 2.85 * s), 0.22 * s, 0.24 * s, 0.45 * s, M["mug"], sides=10)
+    G.box((tx - 0.56 * s, ty, oz + 3.07 * s), (0.08 * s, 0.06 * s, 0.25 * s), M["mug"])
+    G.cone((tx + 0.3 * s, ty, oz + 2.85 * s), 0.25 * s, 0.25 * s, 0.1 * s, M["iron"], sides=10)
+    G.cone((tx + 0.3 * s, ty, oz + 2.95 * s), 0.18 * s, 0.18 * s, 0.6 * s, M["lamp_on"], sides=10)
+    G.cone((tx + 0.3 * s, ty, oz + 3.55 * s), 0.25 * s, 0.05 * s, 0.25 * s, M["iron"], sides=10)
+    G.build()
+    point((tx + 0.3 * s, ty, oz + 3.3 * s), "#ffc988", 900.0, 1.0)
+
+
 def laundry_line(rng, M, x0, x1, y, z, name):
     Bt = Batch(name)
     n = int(abs(x1 - x0) / 2.6)
@@ -808,7 +960,13 @@ def build(rng, lk):
         paper=mat("bt_paper", "#fbf6e6", 0.8), board=QS.wood_mat("bt_board", "#9a6a40", "#b07c4e", rough=0.8),
         milk=mat("bt_milk", "#f8f8f5", 0.2),
         cat=_noise_mat("bt_cat", "#e08a2e", "#f4a850", scale=500, rough=0.9, bump=0.3),
-        chair=QS.wood_mat("bt_chair", "#8a5a34", "#a8703f", rough=0.7),
+        chair=QS.wood_mat("bt_chair", "#8a5a34", "#a8703f", rough=0.55),
+        chair_dk=QS.wood_mat("bt_chair_dk", "#5a3a22", "#6e4a2c", rough=0.6),
+        chair_moon=mat("bt_chair_moon", "#f6e3a1", 0.5, emit=0.4),
+        cane=_noise_mat("bt_cane", "#d9b97a", "#ecd29a", scale=900, rough=0.8, bump=0.4),
+        cane_dk=mat("bt_cane_dk", "#b8955a", 0.8),
+        cushion=fabric_mat("bt_cushion", "#e98aa8"), button=mat("bt_button", "#fbf6e6", 0.4),
+        mug=mat("bt_mug", "#5fa8d3", 0.3),
         basket=QS.wood_mat("bt_basket", "#b78b4f", "#d2a866", scale=6.0, rough=0.9),
         hill=_noise_mat("bt_hill", "#3f7a3a", "#5d9a48", scale=50, rough=0.95, bump=0.3),
         path=_noise_mat("bt_path", "#a88e68", "#cdb48c", scale=200, rough=0.95, speck="#7a6448", bump=0.7, detail=7),
@@ -1123,23 +1281,9 @@ def build(rng, lk):
             QS.tree(BH, M, rng, tx, ty, rng.uniform(1.4, 2.0))
     top = HILL_TOP
     cx, cy = hx + 45.0, hy + 8.0
-    s = 6.0
-    for sx in (-1, 1):
-        Bt.box((cx + sx * 2.0 * s, cy, top + 0.4 * s), (0.4 * s, 4.6 * s, 0.35 * s), M["chair"])
-        for yy2 in (-1.5, 1.5):
-            Bt.box((cx + sx * 1.8 * s, cy + yy2 * s, top + 1.4 * s), (0.35 * s, 0.35 * s, 2.2 * s), M["chair"])
-        Bt.box((cx + sx * 1.8 * s, cy - 1.5 * s, top + 3.6 * s), (0.35 * s, 0.35 * s, 2.6 * s), M["chair"])
-        Bt.box((cx + sx * 1.8 * s, cy, top + 3.1 * s), (0.3 * s, 3.4 * s, 0.25 * s), M["chair"])
-    Bt.box((cx, cy, top + 2.5 * s), (4.0 * s, 3.6 * s, 0.4 * s), M["chair"])
-    for k in range(5):
-        Bt.box((cx - 1.4 * s + k * 0.7 * s, cy - 1.6 * s, top + 4.0 * s), (0.25 * s, 0.25 * s, 2.4 * s), M["chair"])
-    Bt.box((cx, cy - 1.6 * s, top + 5.2 * s), (3.8 * s, 0.35 * s, 0.4 * s), M["chair"])
-    Bt.box((cx, cy - 0.1 * s, top + 2.8 * s), (3.4 * s, 3.0 * s, 0.4 * s), M["blanket"])
-    Bt.box((cx + 0.9 * s, cy + 0.3 * s, top + 3.1 * s), (1.2 * s, 1.2 * s, 0.35 * s), M["aw_pink"])
-    for q in range(2):
-        Bt.sphere((cx + (0.7 + q * 0.6) * s, cy + 0.4 * s, top + 3.4 * s), 0.35 * s, M[("fl_y", "pj_blue")[q]], seg=8,
-                  rings=5)
+    rocking_chair(M, rng, cx, cy, hill_z(cx, cy) - 0.3, 6.0)
     bx, by = hx - 40.0, hy + 14.0
+    top = hill_z(bx, by) + 0.6
     Bt.cone((bx, by, top - 2.0), 14.0, 16.0, 14.0, M["basket"], sides=18)
     for k in range(14):
         Bt.box((bx + 15.2 * math.cos(2 * math.pi * k / 14), by + 15.2 * math.sin(2 * math.pi * k / 14), top + 5.0),

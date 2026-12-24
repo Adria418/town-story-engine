@@ -70,6 +70,131 @@ def _room(name, X0, X1, Y0, Y1, wallpaper, trim, holes=()):
     cutaway(C.build(shadows=False), ((X0 + X1) / 2, (Y0 + Y1) / 2, H), (0, 0, -1))
 
 
+def _storage_details(D, rng, shelf, card, sheetm):
+    """The lived-in clutter of the old storage room (x 56..84, y -8..12). The middle (x 62..76, y -3..12) stays clear:
+    Milo and Rex stand there and the camera looks at them from +y, so the back wall behind them carries the detail."""
+    import bpy
+    BY = -7.7                                                    # face of the back wall
+    tape = mat("qh_tape", "#c9a86a", 0.5)
+    label = mat("qh_label", "#efe9da", 0.8)
+    ink = mat("qh_ink", "#2a2622", 0.8)
+    metal = mat("qh_metal", "#7d838a", 0.35)
+    rust = _noise_mat("qh_rust", "#6a4a36", "#8a5a3a", scale=200, rough=0.9, bump=0.5, detail=6)
+    dark = mat("qh_darkwood", "#3e2c20", 0.7)
+    # tape strips and labels on the boxes already on the shelves and floor
+    for (x, y, sz) in ((64, -5.5, 2.4), (66.5, -5.8, 2.0), (73.5, -5.6, 2.2)):
+        top = sz if sz > 2 else 2.4 + sz
+        D.box((x, y, top + 0.01), (0.35, sz * 1.02, 0.03), tape)
+        D.box((x, y + sz / 2 + 0.01, top * 0.55), (sz * 0.55, 0.03, sz * 0.32), label)
+        D.box((x - sz * 0.1, y + sz / 2 + 0.03, top * 0.58), (sz * 0.35, 0.02, 0.07), ink)
+    # pegboard with tools (left of the middle)
+    D.box((61.2, BY + 0.05, 5.6), (4.6, 0.15, 4.2), mat("qh_peg", "#b49a72", 0.85))
+    for i in range(10):
+        for j in range(8):
+            D.box((59.3 + i * 0.42, BY + 0.14, 3.8 + j * 0.5), (0.07, 0.02, 0.07), dark)
+    D.box((59.9, BY + 0.3, 6.0), (0.18, 0.15, 2.2), mat("qh_handle", "#8a5a34", 0.6))      # hammer
+    D.box((59.9, BY + 0.3, 7.1), (0.9, 0.25, 0.35), metal)
+    D.box((61.2, BY + 0.25, 5.3), (1.5, 0.06, 2.6), metal)                                  # saw blade
+    D.box((61.2, BY + 0.3, 6.9), (0.5, 0.2, 0.8), mat("qh_sawgrip", "#6b3a22", 0.6))
+    D.box((62.5, BY + 0.3, 5.8), (0.22, 0.12, 2.0), metal)                                  # wrench
+    D.cone((62.5, BY + 0.3, 6.8), 0.3, 0.3, 0.12, metal, sides=8, rot=1.57)
+    D.cone((62.3, BY + 0.35, 4.3), 0.5, 0.5, 0.25, mat("qh_tape2", "#3a5a8a", 0.5), sides=12, rot=1.57)  # tape roll
+    # a small high window: frosted, moonlit, with a cobweb in its corner
+    D.box((69.0, BY + 0.05, 9.6), (4.0, 0.2, 2.6), mat("qh_wframe", "#6a5a48", 0.8))
+    D.box((69.0, BY + 0.12, 9.6), (3.4, 0.1, 2.0), emit_mat("qh_frost", "#a9bce8", 1.4))
+    D.box((69.0, BY + 0.2, 9.6), (0.12, 0.08, 2.0), mat("qh_wframe", "#6a5a48", 0.8))
+    D.box((69.0, BY + 0.5, 8.35), (4.2, 0.9, 0.2), mat("qh_wframe", "#6a5a48", 0.8))          # sill
+    D.cone((68.0, BY + 0.6, 8.45), 0.22, 0.2, 0.6, mat("qh_candle", "#efe4cf", 0.7), sides=10)  # old candle
+    D.cone((70.4, BY + 0.6, 8.45), 0.3, 0.4, 0.5, mat("qh_pot", "#9a5b34", 0.6), sides=10)     # dead plant pot
+    for k in range(4):
+        D.box((70.4 + (k - 1.5) * 0.12, BY + 0.6, 9.2), (0.05, 0.05, 1.0), mat("qh_stick", "#5a4a30", 0.9))
+    # an old ladder leaning on the wall, a rolled-up mattress, a toolbox, an old radio on a crate
+    for sx in (-0.7, 0.7):
+        D.box((71.6 + sx, BY + 1.0, 4.5), (0.22, 0.22, 9.0), mat("qh_ladder", "#8a7050", 0.8))
+    for k in range(7):
+        D.box((71.6, BY + 1.0 - (k - 3) * 0.04, 1.0 + k * 1.15), (1.4, 0.18, 0.18), mat("qh_ladder", "#8a7050", 0.8))
+    D.box((68.5, -6.2, 1.0), (2.2, 2.2, 2.0), QS.wood_mat("qh_crate", "#8a6a44", "#a8845a", scale=2.5, rough=0.85))
+    for z in (0.5, 1.5):
+        D.box((68.5, -5.08, z), (2.25, 0.06, 0.2), dark)
+    D.box((68.3, -6.2, 2.35), (1.5, 0.8, 0.7), mat("qh_radio", "#7a4a2a", 0.45))           # old radio
+    D.box((68.3, -5.78, 2.35), (0.9, 0.04, 0.45), mat("qh_grille", "#c9b28a", 0.7))
+    D.cone((68.95, -5.75, 2.35), 0.14, 0.14, 0.08, metal, sides=10, rot=1.57)
+    D.box((62.2, -6.4, 0.55), (2.4, 1.1, 1.1), mat("qh_toolbox", "#b8352a", 0.4))         # red toolbox
+    D.box((62.2, -6.4, 1.2), (1.2, 0.2, 0.25), metal)
+    # suitcases stacked by the left shelves, a rocking horse, a hat box
+    for k, (c, h) in enumerate((("#5a3a2a", 1.0), ("#2f4a5e", 0.85), ("#7a6a3a", 0.7))):
+        z = sum((1.0, 0.85, 0.7)[:k])
+        D.box((60.2, 9.0, z + h / 2), (2.8 - k * 0.3, 1.8 - k * 0.15, h), mat("qh_case%d" % k, c, 0.55))
+        D.box((60.2, 9.0, z + h + 0.05), (0.5, 0.2, 0.15), metal)
+    horse = mat("qh_horse", "#e9e2d2", 0.6)
+    D.box((79.0, -4.5, 2.2), (2.6, 0.9, 1.1), horse)                                       # rocking horse body
+    D.box((80.2, -4.5, 3.2), (0.7, 0.8, 1.4), horse)                                       # neck
+    D.box((80.7, -4.5, 3.8), (1.2, 0.75, 0.65), horse)                                     # head
+    D.box((80.0, -4.5, 3.5), (0.4, 0.95, 1.4), mat("qh_mane", "#7a3a22", 0.8))
+    D.box((79.0, -4.5, 2.75), (1.0, 1.0, 0.12), mat("qh_saddle", "#b8352a", 0.5))
+    for sy in (-0.45, 0.45):
+        for sx in (-0.9, 0.9):
+            D.box((79.0 + sx, -4.5 + sy, 1.15), (0.22, 0.22, 1.2), horse)
+        D.box((79.0, -4.5 + sy, 0.35), (3.6, 0.2, 0.3), mat("qh_rocker", "#8a5a34", 0.6))
+    # a coat rack with old coats, an umbrella, and a hat box
+    D.cone((82.6, -6.4, 0.0), 0.6, 0.15, 0.3, dark, sides=10)
+    D.cone((82.6, -6.4, 0.3), 0.12, 0.12, 7.4, dark, sides=8)
+    D.box((82.6, -6.0, 6.0), (1.2, 0.8, 3.4), mat("qh_coat", "#4a5a3a", 0.9))
+    D.box((82.4, -6.8, 5.6), (1.0, 0.7, 3.8), mat("qh_coat2", "#6a3a3a", 0.9))
+    D.cone((83.2, -5.5, 0.0), 0.1, 0.35, 3.6, mat("qh_umbrella", "#2a2a3a", 0.5), sides=8)
+    D.cone((58.8, 9.8, 2.55), 0.75, 0.75, 0.9, mat("qh_hatbox", "#c87a8a", 0.7), sides=16)
+    # a worn rug under the middle, and a rolled carpet by the right shelves
+    D.box((69.0, 1.5, 0.03), (10.0, 7.0, 0.04), _noise_mat("qh_oldrug", "#6a3a32", "#8a4f3e", scale=160, rough=0.95,
+                                                          bump=0.4, detail=6))
+    D.box((69.0, 1.5, 0.05), (9.0, 6.0, 0.03), _noise_mat("qh_oldrug2", "#7f5a3a", "#9a7048", scale=160, rough=0.95))
+    D.box((80.6, 1.6, 0.6), (1.2, 6.5, 1.2), _noise_mat("qh_roll", "#4a5a7a", "#5e6f90", scale=120, rough=0.95))
+    # a stack of old books and a mouse hole in the baseboard (a little secret for sharp eyes)
+    for k in range(5):
+        D.box((74.6, -5.0, 0.2 + k * 0.38), (1.4 - (k % 2) * 0.15, 1.0, 0.36),
+              mat("qh_oldbook%d" % (k % 3), ("#5a2a2a", "#2a4a3a", "#7a6a4a")[k % 3], 0.7), yaw=(k * 7) % 15)
+    D.box((65.6, BY + 0.06, 0.35), (0.6, 0.06, 0.7), mat("qh_hole", "#0e0b0a", 0.9))
+    # cobwebs in the top corners
+    web = emit_mat("qh_web", "#c8c8d8", 0.35, alpha=0.22)
+    for (x, y, yaw) in ((56.6, -7.4, 45), (83.4, -7.4, -45), (56.6, 11.4, -45)):
+        D.box((x, y, H - 1.0), (1.8, 0.02, 1.8), web, yaw=yaw)
+    # the bare bulb on its cord swings a tiny bit; dust floats in the light from the little window
+    import sets as _S
+    Lb = Batch("qh_bulb")
+    Lb.cone((0, 0, -2.0), 0.05, 0.05, 2.0, mat("qh_cord", "#1d1d20", 0.6), sides=6)
+    Lb.sphere((0, 0, -2.3), 0.45, mat("qh_bulb", "#e8e2c8", 0.2))
+    for ob in Lb.build():
+        ob.location = (70.0, 2.0, H)
+        for f, a in ((0, -3.0), (60, 3.0), (120, -3.0)):
+            ob.rotation_euler = (math.radians(a), math.radians(a * 0.4), 0)
+            ob.keyframe_insert("rotation_euler", frame=f)
+        _cycle(ob)
+    dust = emit_mat("qh_dust", "#dfe6ff", 2.5)
+    for i in range(18):
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=0.04,
+                                              location=(rng.uniform(66.5, 71.5), rng.uniform(-7.0, -2.0),
+                                                        rng.uniform(2.0, 9.0)))
+        ob = bpy.context.object
+        ob.data.materials.append(dust)
+        ob.visible_shadow = False
+        x0, y0, z0 = ob.location
+        per = int(rng.uniform(90, 150))
+        for f, dz in ((0, 0.0), (per // 2, rng.uniform(0.4, 0.9)), (per, 0.0)):
+            ob.location = (x0 + 0.3 * math.sin(f / per * 6.28 + i), y0, z0 + dz)
+            ob.keyframe_insert("location", frame=f)
+        _cycle(ob)
+    K.area_light((69.0, -6.5, 9.4), (3.0, 2.0), 90.0, "#a9bce8", shadow=True, rot=(math.radians(-70), 0, 0))
+
+
+def _cycle(ob):
+    act = ob.animation_data.action
+    try:
+        curves = act.fcurves
+    except AttributeError:                                                           # Blender 4.4+ layered actions
+        curves = [c for l in act.layers for st in l.strips for cb in st.channelbags for c in cb.fcurves]
+    for fc in curves:
+        fc.modifiers.new("CYCLES")
+
+
 def build(rng, lk):
     floor = QS.wood_mat("qh_floor", "#6a4a30", "#8a6442", scale=1.0, rough=0.55)
     plane("qh_floor", -40, -40, 110, 40, 0.0, floor)
@@ -107,8 +232,8 @@ def build(rng, lk):
         B.box((x, 1.8, 0.6), (0.5, 0.5, 1.2), wood)
     # Rex's sleeping bag on the floor (right of the bed) with a pillow
     bag = _noise_mat("qh_bag", "#b8452e", "#d0583a", scale=150, rough=0.9, bump=0.6, detail=6)
-    B.box((1.0, 2.0, 0.35), (3.6, 8.0, 0.7), bag)
-    B.box((1.0, -1.6, 0.75), (2.6, 1.2, 0.5), sheet)
+    B.box((-9.8, 7.0, 0.35), (3.6, 8.0, 0.7), bag)                                        # along the left wall,
+    B.box((-9.8, 3.4, 0.75), (2.6, 1.2, 0.5), sheet)                                      # out of every shot's way
     # nightstand with a lamp (off) and an alarm clock
     B.box((-3.6, -6.5, 1.6), (2.4, 2.0, 3.2), wood)
     B.cone((-3.6, -6.5, 3.2), 0.45, 0.35, 1.4, mat("qh_lampbase", "#3a3a40", 0.4), sides=12)
@@ -175,8 +300,7 @@ def build(rng, lk):
     D.box((60.0, 3.0, 2.2), (0.3, 4.6, 3.0), mat("qh_bike", "#b83a2e", 0.4))                 # a bike on the wall
     for y in (1.2, 4.8):
         D.cone((60.0, y, 2.2), 1.3, 1.3, 0.25, mat("qh_tire", "#1d1d20", 0.7), sides=16)
-    D.cone((70.0, 2.0, H - 2.0), 0.05, 0.05, 2.0, mat("qh_cord", "#1d1d20", 0.6), sides=6)    # bare bulb, off
-    D.sphere((70.0, 2.0, H - 2.3), 0.45, mat("qh_bulb", "#e8e2c8", 0.2))
+    _storage_details(D, rng, shelf, card, sheetm)
     D.build()
     # the moonlit hall beyond the doorway
     Hb = Batch("qh_hall")

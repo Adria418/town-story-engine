@@ -18,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -687,6 +687,177 @@ def listener(k, pose="crawl", head_open=True):
                     o.data.materials[0] = m
                     break
 
+
+def babysitter(k, arms="carry"):
+    """The Giant Babysitter (BEDTIME, 2026-12-24): a kind, tired old nanny in Roblox block style, about 9.4 studs
+    tall at scale 1 (use scale 5-7 to tower over the clock tower). Grey hair in a bun with a pencil stuck in it,
+    round reading glasses on a bead chain, sleepy half-closed eyes, rosy cheeks, a soft smile; a lavender cardigan
+    over a flowered blue dress, a white apron with big pockets (a baby bottle and a rattle poke out), pink bunny
+    slippers. A patchwork quilt hangs over her left arm and her right hand holds a glowing lantern.
+    Pivots: sitter_head (nod / turn), sitter_arm_L / sitter_arm_R (shoulders), sitter_quilt.
+    arms: carry (quilt + lantern), reach (both arms out, quilt held open to tuck someone in)."""
+    import bpy
+    skin, skin2 = "#f0c6a0", "#e2aa86"
+    hair, hair2 = "#bdb6ae", "#9d958c"
+    cardi, cardi2 = "#a98bc9", "#8d70ae"
+    dress, dot = "#7fb2e0", "#fdf3c8"
+    apron, slip, slip2 = "#fbf8f1", "#f4a6c4", "#ffd6e5"
+    brass, glass = "#c9a24a", "#cfe8ff"
+
+    def piv(name, loc, parent=None):
+        o = bpy.data.objects.new(name, None)
+        bpy.context.scene.collection.objects.link(o)
+        o.parent = parent or k.root
+        o.location = loc
+        return o
+
+    def grab(fn):
+        before = set(k.root.children)
+        fn()
+        return [o for o in k.root.children if o not in before]
+
+    def attach(objs, pv, origin):
+        for o in objs:
+            loc = o.location.copy()
+            o.parent = pv
+            o.location = (loc[0] - origin[0], loc[1] - origin[1], loc[2] - origin[2])
+
+    # ---- bunny slippers, stockings
+    for sx in (-1, 1):
+        x = sx * 0.62
+        k.box((1.05, 1.75, 0.55), (x, 0.25, 0.28), slip, bevel=0.22, rough=0.95)
+        k.sphere(0.32, (x, 1.05, 0.5), slip2, rough=1.0)                                      # bunny face
+        for ex in (-0.18, 0.18):
+            k.box((0.16, 0.12, 0.62), (x + ex, 0.95, 1.0), slip, rot=(-15, ex * 60, 0), bevel=0.06, rough=0.95)
+            k.box((0.08, 0.13, 0.42), (x + ex, 0.96, 1.0), slip2, rot=(-15, ex * 60, 0), bevel=0.03)
+        for ex in (-0.12, 0.12):
+            k.sphere(0.05, (x + ex, 1.33, 0.58), "#222222", rough=0.3)
+        k.sphere(0.06, (x, 1.37, 0.5), "#ff7fa8")
+        k.sphere(0.22, (x, -0.6, 0.45), "#ffffff", rough=1.0)                                  # pompom tail
+        k.box((0.82, 0.82, 1.3), (x, 0.0, 1.2), "#d9b89a", rough=0.7)                          # stockings
+    # ---- the dress: a flared square skirt with little flowers, then the bodice
+    k.cyl(1.9, 2.9, (0, 0, 3.0), dress, r2=1.42, sides=4, rot=(0, 0, 45), bevel=0.12, rough=0.6)
+    import random
+    rr = random.Random(7)
+    for j in range(70):                                                                          # flower print
+        z = rr.uniform(1.8, 4.3)
+        half = 1.32 + (4.45 - z) / 2.9 * 0.32 - 0.02
+        side = rr.choice(("f", "l", "r", "b"))
+        u = rr.uniform(-half + 0.15, half - 0.15)
+        loc = {"f": (u, half + 0.02, z), "b": (u, -half - 0.02, z), "l": (-half - 0.02, u, z),
+               "r": (half + 0.02, u, z)}[side]
+        k.sphere(0.09, loc, rr.choice((dot, "#ffffff", "#ffd1e3")), scale=(1, 1, 1), rough=0.6)
+    k.box((2.62, 1.32, 2.3), (0, 0, 5.55), dress, bevel=0.1)
+    # ---- apron with pockets (a bottle and a rattle poke out), ties
+    k.box((2.1, 0.08, 3.1), (0, 1.46, 3.25), apron, rot=(-4, 0, 0), bevel=0.04, rough=0.8)
+    k.box((1.5, 0.08, 1.2), (0, 0.72, 5.6), apron, bevel=0.04, rough=0.8)
+    for sx in (-1, 1):
+        k.box((0.18, 0.08, 0.5), (sx * 0.62, 0.72, 6.42), apron, bevel=0.03)
+        k.box((0.18, 0.7, 0.08), (sx * 0.62, 0.35, 6.66), apron, bevel=0.03)                     # over the shoulder
+        k.box((0.85, 0.1, 0.8), (sx * 0.55, 1.58, 2.7), apron, rot=(-4, 0, 0), bevel=0.05, rough=0.8)  # pocket
+        k.box((0.85, 0.11, 0.08), (sx * 0.55, 1.6, 3.1), "#f2a3bf", rot=(-4, 0, 0), bevel=0.02)       # pocket trim
+        for t in range(9):                                                                            # lace hem
+            k.sphere(0.1, (-0.95 + t * 0.237, 1.5 + 0.06, 1.72), apron, rough=0.9)
+    k.cyl(0.15, 0.6, (-0.55, 1.6, 3.35), "#f6fbff", sides=12)                                    # baby bottle
+    k.cyl(0.11, 0.25, (-0.55, 1.6, 3.75), "#f4a6c4", sides=12)
+    k.sphere(0.09, (-0.55, 1.6, 3.95), "#e8c070")
+    k.cyl(0.04, 0.5, (0.55, 1.62, 3.3), "#ffd84d", sides=8)                                      # rattle
+    k.sphere(0.2, (0.55, 1.62, 3.65), "#6fd3c2", rough=0.4)
+    k.box((2.68, 1.38, 0.18), (0, 0, 4.5), apron, bevel=0.05)                                    # waist tie
+    k.box((0.5, 0.2, 0.4), (0, -0.75, 4.5), apron, rot=(0, 45, 0), bevel=0.08)                   # bow at the back
+    # ---- cardigan (open at the front over the dress), buttons, collar
+    for sx in (-1, 1):
+        k.box((0.75, 1.42, 2.36), (sx * 1.0, 0.0, 5.52), cardi, bevel=0.12, rough=0.9)
+        k.box((2.7 / 2 - 0.05, 0.1, 2.36), (sx * 0.68, -0.68, 5.52), cardi, bevel=0.04, rough=0.9)
+        for t in range(4):
+            k.sphere(0.08, (sx * 0.66, 0.74, 4.6 + t * 0.55), "#f3e6c8", rough=0.3)
+        k.box((0.7, 0.12, 0.5), (sx * 0.38, 0.62, 6.55), "#ffffff", rot=(0, sx * 30, 0), bevel=0.04)  # collar
+    for t in range(6):                                                                          # knit ribbing
+        k.box((2.74, 1.46, 0.07), (0, 0, 4.45 + t * 0.06 + (t // 2) * 0.0), cardi2, bevel=0.02)
+    # ---- arms on shoulder pivots
+    pose_reach = arms == "reach"
+    for sx in (-1, 1):
+        S = (sx * 1.82, 0.0, 6.4)
+        def arm(sx=sx):
+            k.box((1.0, 1.05, 1.25), (sx * 1.82, 0.0, 5.95), cardi, bevel=0.2, rough=0.9)            # sleeve top
+            k.box((0.98, 1.0, 1.25), (sx * 1.82, 0.0, 4.8), cardi, bevel=0.15, rough=0.9)
+            k.box((1.02, 1.04, 0.22), (sx * 1.82, 0.0, 4.2), cardi2, bevel=0.06)                     # cuff
+            k.box((0.9, 0.9, 0.95), (sx * 1.82, 0.0, 3.6), skin, bevel=0.25)                          # hand
+            k.box((0.3, 0.3, 0.12), (sx * 1.82 - sx * 0.1, 0.42, 3.62), "#e8a5a5", bevel=0.05)       # nail polish hint
+        pv = piv("sitter_arm_%s" % ("L" if sx < 0 else "R"), S)
+        attach(grab(arm), pv, S)
+        if pose_reach:
+            pv.rotation_euler = (math.radians(80), 0, math.radians(-sx * 18))
+        elif sx < 0:
+            pv.rotation_euler = (math.radians(55), 0, math.radians(-10))                  # bent forward: quilt
+        else:
+            pv.rotation_euler = (math.radians(35), 0, math.radians(6))                  # holding the lantern
+        if sx > 0:                                                                           # the lantern
+            def lantern():
+                L = (sx * 1.82, 0.0, 2.6)
+                k.cyl(0.06, 0.7, (L[0], L[1], 3.15), brass, sides=8)
+                k.cyl(0.42, 0.12, (L[0], L[1], 2.8), brass, sides=8)
+                k.cyl(0.36, 0.95, (L[0], L[1], 2.25), "#ffd27a", sides=8, emit=6.0, rough=0.2)
+                for a in range(4):
+                    ang = math.radians(a * 90 + 45)
+                    k.cyl(0.04, 1.0, (L[0] + math.cos(ang) * 0.38, L[1] + math.sin(ang) * 0.38, 2.25), brass, sides=6)
+                k.cyl(0.46, 0.14, (L[0], L[1], 1.72), brass, sides=8)
+                k.cyl(0.22, 0.24, (L[0], L[1], 2.95), brass, r2=0.08, sides=8)
+            attach(grab(lantern), pv, S)
+        else:                                                                                 # the quilt
+            def quilt():
+                # folded over the forearm: it lies along the arm (local z) and hangs down on the outer side
+                cols = ("#f28b82", "#fbbc04", "#fff475", "#ccff90", "#a7ffeb", "#aecbfa", "#d7aefb", "#fdcfe8")
+                x0 = sx * 1.82
+                k.box((1.3, 1.25, 2.1), (x0, 0.0, 4.35), "#f28b82", bevel=0.18, rough=0.95)          # roll on the arm
+                for r_ in range(4):                                                             # hanging patchwork
+                    for c in range(3):
+                        col = cols[(r_ * 3 + c) % len(cols)]
+                        k.box((0.12, 0.7, 0.7), (x0 - 0.68 - 0.04 * r_, 0.75 - r_ * 0.71, 4.95 - c * 0.7),
+                              col, bevel=0.04, rough=0.95)
+                for r_ in range(4):
+                    k.box((0.14, 0.05, 2.15), (x0 - 0.7 - 0.04 * r_, 0.4 - r_ * 0.71, 4.25), "#ffffff", bevel=0.01)
+            qv = piv("sitter_quilt", S, pv)
+            qv.location = (0, 0, 0)
+            attach(grab(quilt), qv, S)
+    # ---- head on a neck pivot: Roblox head, grey bun, glasses, sleepy kind face
+    N = (0.0, 0.0, 6.7)
+    def head():
+        k.cyl(0.42, 0.3, (0, 0, 6.82), skin, sides=16)                                          # neck
+        k.cyl(0.78, 1.35, (0, 0, 7.6), skin, sides=24, bevel=0.3, rough=0.5)                    # head
+        k.sphere(0.84, (0, -0.22, 8.18), hair, scale=(1.0, 0.92, 0.48), rough=0.95)             # hair cap
+        k.sphere(0.8, (0, -0.32, 7.6), hair, scale=(1.02, 0.7, 0.9), rough=0.95)                # back of hair
+        for sx_ in (-1, 1):
+            k.sphere(0.36, (sx_ * 0.72, -0.05, 7.75), hair2, rough=0.95)                        # side curls
+            k.sphere(0.3, (sx_ * 0.66, 0.2, 7.45), hair, rough=0.95)
+        k.sphere(0.5, (0, -0.2, 8.75), hair, rough=0.95)                                        # the bun
+        k.sphere(0.32, (0.12, -0.12, 9.1), hair2, rough=0.95)
+        k.cyl(0.05, 1.1, (0.15, -0.2, 9.0), "#f5c542", rot=(0, 55, 20), sides=6)                # pencil in the bun
+        k.cyl(0.05, 0.14, (0.6, -0.04, 9.32), "#f29bb3", rot=(0, 55, 20), sides=6)              # its eraser
+        fy = 0.79
+        for sx_ in (-1, 1):
+            ex = sx_ * 0.3
+            k.sphere(0.13, (ex, fy - 0.02, 7.62), "#2b2320", scale=(1, 0.4, 1.15), rough=0.3)  # eye
+            k.box((0.34, 0.08, 0.15), (ex, fy + 0.02, 7.72), skin2, bevel=0.05)                 # sleepy lid
+            k.box((0.28, 0.05, 0.05), (ex, fy + 0.03, 7.97), hair2, rot=(0, sx_ * 14, 0), bevel=0.02)  # kind brow
+            k.sphere(0.13, (sx_ * 0.48, fy - 0.1, 7.38), "#f19a9a", scale=(1, 0.35, 0.7), rough=0.9)  # cheek
+            for t in range(14):                                                                 # glasses rim (a ring)
+                a = 2 * math.pi * t / 14
+                k.box((0.11, 0.05, 0.04), (ex + math.cos(a) * 0.22, fy + 0.08, 7.62 + math.sin(a) * 0.22), brass,
+                      rot=(0, -math.degrees(a) + 90, 0), bevel=0.0)
+            k.box((0.3, 0.04, 0.04), (sx_ * 0.66, fy - 0.1, 7.66), brass, rot=(0, 0, sx_ * 70))   # arms
+            k.sphere(0.08, (sx_ * 0.8, 0.0, 7.3), "#f5efe6", rough=0.2)                         # pearl earrings
+        k.box((0.14, 0.04, 0.04), (0, fy + 0.08, 7.66), brass)                                  # bridge
+        k.sphere(0.1, (0, fy + 0.02, 7.44), skin2, scale=(1, 0.6, 0.9))                         # nose
+        for t in range(7):                                                                       # soft smile
+            a = math.radians(-60 + t * 20)
+            k.sphere(0.035, (math.sin(a) * 0.18, fy - 0.01, 7.22 + (1 - math.cos(a)) * 0.12), "#7a3b33")
+        for t in range(10):                                                                      # bead chain
+            a = math.radians(-80 + t * 160 / 9)
+            k.sphere(0.035, (math.sin(a) * 0.8, 0.2 + math.cos(a) * 0.62, 7.45 - math.cos(a) ** 0.6 * 0.95), "#d8c8f0")
+    hv = piv("sitter_head", N)
+    attach(grab(head), hv, N)
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -713,6 +884,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         opts = arg.split(":") if arg else []
         listener(k, pose=next((o for o in opts if o in ("crawl", "rear", "low")), "crawl"),
                  head_open="closed" not in opts)
+    elif style == "babysitter":                      # "babysitter", "babysitter:reach"
+        babysitter(k, arms=arg or "carry")
     else:
         raise ValueError("unknown creature style %r" % style_spec)
     k.root.location = loc

@@ -18,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -952,6 +952,286 @@ def babysitter(k, arms="carry"):
     hv = piv("sitter_head", N)
     attach(grab(head), hv, N)
 
+
+BT_PATCH = ("#f28b82", "#fbbc04", "#fff475", "#ccff90", "#a7ffeb", "#aecbfa", "#d7aefb", "#fdcfe8", "#ffffff")
+
+
+def _quilt_box(k, cx, cy, z0, w, d, h, patch=2.4, base="#f6e7d0", top=True, seed=1, hem=None):
+    """A box wrapped in a patchwork quilt: patches on every side, white stitch lines, a ruffled hem."""
+    import random
+    rr = random.Random(seed)
+    k.box((w, d, h), (cx, cy, z0 + h / 2), base, bevel=min(1.2, h * 0.08), rough=0.95)
+    def grid(nu, nv):
+        return max(1, int(round(nu / patch))), max(1, int(round(nv / patch)))
+    for face in ("f", "b", "l", "r"):
+        L = w if face in "fb" else d
+        nu, nv = grid(L, h)
+        for i in range(nu):
+            for j in range(nv):
+                u = -L / 2 + (i + 0.5) * L / nu
+                zz = z0 + (j + 0.5) * h / nv
+                pw, ph = L / nu - 0.14, h / nv - 0.14
+                col = BT_PATCH[rr.randrange(len(BT_PATCH))]
+                if face == "f":
+                    k.box((pw, 0.12, ph), (cx + u, cy + d / 2 + 0.04, zz), col, bevel=0.03, rough=0.95)
+                elif face == "b":
+                    k.box((pw, 0.12, ph), (cx + u, cy - d / 2 - 0.04, zz), col, bevel=0.03, rough=0.95)
+                elif face == "l":
+                    k.box((0.12, pw, ph), (cx - w / 2 - 0.04, cy + u, zz), col, bevel=0.03, rough=0.95)
+                else:
+                    k.box((0.12, pw, ph), (cx + w / 2 + 0.04, cy + u, zz), col, bevel=0.03, rough=0.95)
+    if top:
+        nu, nv = grid(w, d)
+        for i in range(nu):
+            for j in range(nv):
+                col = BT_PATCH[rr.randrange(len(BT_PATCH))]
+                k.box((w / nu - 0.14, d / nv - 0.14, 0.12),
+                      (cx - w / 2 + (i + 0.5) * w / nu, cy - d / 2 + (j + 0.5) * d / nv, z0 + h + 0.04), col,
+                      bevel=0.03, rough=0.95)
+    hem = hem if hem is not None else min(0.45, patch * 0.2)
+    n = max(6, int((w + d) * 2 / (hem * 2)))                                               # ruffled hem
+    per = 2 * (w + d)
+    for t in range(n):
+        q = per * t / n
+        if q < w:
+            loc = (cx - w / 2 + q, cy + d / 2 + 0.25)
+        elif q < w + d:
+            loc = (cx + w / 2 + 0.25, cy + d / 2 - (q - w))
+        elif q < 2 * w + d:
+            loc = (cx + w / 2 - (q - w - d), cy - d / 2 - 0.25)
+        else:
+            loc = (cx - w / 2 - 0.25, cy - d / 2 + (q - 2 * w - d))
+        k.sphere(hem, (loc[0], loc[1], z0 + hem * 0.8), "#fffaf0", scale=(1, 1, 0.7), rough=0.95)
+
+
+def _sleepy_head(k, x, y, z, skin, s=1.0, cap=None, stache=None, hair=None, face_y=1):
+    """A blocky Roblox head propped up, eyes closed, little smile (faces +y)."""
+    k.box((1.15 * s, 1.15 * s, 1.15 * s), (x, y, z), skin, bevel=0.25 * s)
+    fy = y + face_y * 0.6 * s
+    for ex in (-0.24, 0.24):
+        for t in range(5):
+            a = math.radians(-60 + t * 30)
+            k.box((0.07 * s, 0.04, 0.035 * s), (x + (ex + math.sin(a) * 0.1) * s, fy, z + (0.08 - (1 - math.cos(a)) * 0.06) * s),
+                  "#222222", bevel=0.0)
+    for t in range(5):
+        a = math.radians(-50 + t * 25)
+        k.box((0.06 * s, 0.04, 0.035 * s), (x + math.sin(a) * 0.16 * s, fy, z + (-0.25 + (1 - math.cos(a)) * 0.1) * s),
+              "#222222", bevel=0.0)
+    if stache:
+        for sx in (-1, 1):
+            k.sphere(0.17 * s, (x + sx * 0.15 * s, fy + 0.03, z - 0.13 * s), stache, scale=(1.3, 0.5, 0.7))
+        for ex in (-0.24, 0.24):
+            k.box((0.3 * s, 0.06, 0.08 * s), (x + ex * s, fy + 0.02, z + 0.27 * s), stache, bevel=0.02)
+    if hair:
+        k.box((1.22 * s, 1.22 * s, 0.35 * s), (x, y, z + 0.5 * s), hair, bevel=0.1 * s, rough=0.95)
+    if cap == "chef":
+        k.cyl(0.62 * s, 0.35 * s, (x, y, z + 0.75 * s), "#ffffff", sides=20, rough=0.9)
+        for a in range(6):
+            ang = a * math.pi / 3
+            k.sphere(0.38 * s, (x + math.cos(ang) * 0.35 * s, y + math.sin(ang) * 0.35 * s, z + 1.15 * s), "#ffffff", rough=0.95)
+    elif cap:
+        k.cyl(0.66 * s, 1.3 * s, (x, y, z + 1.1 * s), cap, r2=0.08 * s, sides=16, rot=(0, -25, 0), rough=0.95)
+        k.cyl(0.68 * s, 0.22 * s, (x, y, z + 0.55 * s), "#ffffff", sides=16, rough=0.95)
+        k.sphere(0.22 * s, (x + 0.6 * s, y, z + 1.6 * s), "#ffffff", rough=1.0)
+
+
+def bt(k, what):
+    """BEDTIME story props (each built around its own origin, bottom at z 0):
+    hand: her giant hand holding a patchwork blanket down (blanket bottom at z 0; use z_keys to lower it);
+    lump / lump_kid: someone tucked in on the ground (blanket mound, pillow, sleepy head, nightcap);
+    dough: the night-shift baker tucked into a giant bread-dough loaf on his bakery table;
+    couch: a guy tucked in with his couch AND his TV under one blanket (antenna and remote poking out);
+    moon: the sleepy moon in a nightcap, tucked under a cloud blanket (radius 6);
+    quilt_bakery: the bakery folded into a quilt (fits the BAKERY at x -38, centre y -23);
+    pillowcase: a truck stuffed in a giant pillowcase, its back end and wheels sticking out;
+    church: a blanket over the church body + a nightcap on the steeple (origin = church x 40, y 0);
+    clock_broken: the cracked clock face with hands hanging loose and a spring popping out (tower front)."""
+    if what == "hand":
+        skin, skin2, cardi = "#f0c6a0", "#e2aa86", "#a98bc9"
+        bw, bh = 14.0, 10.0
+        # the blanket hangs from her fingers, a little wavy
+        import random
+        rr = random.Random(5)
+        nu, nv = 6, 4
+        for i in range(nu):
+            for j in range(nv):
+                x = -bw / 2 + (i + 0.5) * bw / nu
+                z = (j + 0.5) * bh / nv
+                y = math.sin(i * 1.3) * 0.35
+                k.box((bw / nu - 0.08, 0.35, bh / nv - 0.08), (x, y, z), BT_PATCH[rr.randrange(8)], bevel=0.06, rough=0.95)
+        for t in range(20):
+            k.sphere(0.4, (-bw / 2 + 0.35 + t * (bw - 0.7) / 19, 0.0, 0.1), "#fffaf0", scale=(1, 0.8, 0.7), rough=0.95)
+        for i in range(nu + 1):
+            k.box((0.06, 0.4, bh), (-bw / 2 + i * bw / nu, math.sin(i * 1.3) * 0.35, bh / 2), "#ffffff", bevel=0.0)
+        # the hand gripping the top edge (palm towards the camera side +y, fingers over the edge)
+        hz = bh + 0.6
+        k.box((4.2, 2.6, 3.4), (0, 0.9, hz + 1.2), skin, bevel=0.8)
+        for f in range(4):
+            k.box((0.95, 1.1, 2.4), (-1.5 + f * 1.0, 1.9, hz - 0.3), skin, bevel=0.42)
+            k.box((0.5, 0.15, 0.4), (-1.5 + f * 1.0, 2.46, hz - 1.15), "#e8a5a5", bevel=0.1)
+        k.box((1.1, 1.2, 2.2), (2.5, 1.3, hz + 0.4), skin, rot=(0, -25, 0), bevel=0.45)
+        for t in range(3):
+            k.box((0.9, 0.05, 0.05), (-0.8 + t * 0.8, 2.22, hz + 1.6 + (t % 2) * 0.3), skin2, bevel=0.0)
+        k.cyl(2.5, 1.2, (0, 0.6, hz + 3.4), "#8d70ae", sides=20, rough=0.95)                    # cuff
+        k.cyl(2.6, 18.0, (0, 0.6, hz + 13.0), cardi, sides=20, rough=0.95)                     # sleeve up out of frame
+        for t in range(10):
+            a = 2 * math.pi * t / 10
+            k.box((0.12, 0.12, 1.2), (math.cos(a) * 2.52, 0.6 + math.sin(a) * 2.52, hz + 3.4), "#7c6aa0", bevel=0.0)
+    elif what in ("lump", "lump_kid", "lump_noob"):
+        skin = {"lump": "#e9b48f", "lump_kid": "#f3c6a0", "lump_noob": "#f5cd30"}[what]
+        _quilt_box(k, 0.4, 0, 0, 4.2, 2.6, 1.1, patch=0.9, seed=hash(what) % 97)
+        k.sphere(1.3, (0.6, 0, 1.1), "#f6e7d0", scale=(1.5, 0.9, 0.45), rough=0.95)              # body bump
+        k.box((1.9, 2.6, 0.7), (-2.1, 0, 0.45), "#ffffff", bevel=0.3, rough=0.9)                 # pillow
+        _sleepy_head(k, -2.0, 0.1, 1.3, skin, 0.9, cap="#7fb2e0")
+        for t in range(2):
+            k.box((0.35, 0.5, 0.2), (2.75, -0.5 + t * 1.0, 0.25), "#ffd6e5", bevel=0.1)          # toes poking out
+    elif what == "dough":
+        wood, wood2 = "#a8743f", "#7a5230"
+        k.box((8.0, 4.0, 0.4), (0, 0, 3.0), wood, bevel=0.08)
+        for lx in (-3.6, 3.6):
+            for ly in (-1.6, 1.6):
+                k.box((0.4, 0.4, 2.8), (lx, ly, 1.4), wood2, bevel=0.05)
+        for t in range(14):
+            k.sphere(0.25, (-3.5 + (t * 0.53) % 7, -1.5 + (t * 0.37) % 3, 3.22), "#ffffff", scale=(1, 1, 0.2), rough=1.0)
+        k.sphere(1.0, (0.8, 0, 4.4), "#f1dcb0", scale=(3.0, 1.55, 1.15), rough=0.9)            # the dough "blanket"
+        k.sphere(1.0, (-1.1, 0.05, 4.95), "#ead1a0", scale=(0.6, 1.62, 0.6), rough=0.9)         # folded edge at his chin
+        for t in range(6):
+            k.sphere(0.12, (0.0 + t * 0.6, 1.45, 4.6 + math.sin(t) * 0.2), "#fff6e0", rough=1.0)  # flour dust
+        k.sphere(0.9, (-2.9, 0, 4.0), "#d99a52", scale=(1.1, 1.4, 0.55), rough=0.6)              # bread-roll pillow
+        _sleepy_head(k, -2.7, 0.1, 4.75, "#f0c6a0", 0.9, cap="chef", stache="#f5f5f0")
+        k.cyl(0.2, 3.2, (2.6, 1.9, 3.4), wood, rot=(0, 90, 10), sides=12)                       # rolling pin
+        k.box((1.4, 0.9, 1.8), (-3.2, -1.2, 4.1), "#efe6d2", rot=(0, 0, 15), bevel=0.2, rough=1.0)  # flour bag
+        k.box((1.0, 0.92, 0.5), (-3.2, -1.2, 5.0), "#efe6d2", rot=(0, 0, 15), bevel=0.15, rough=1.0)
+    elif what == "couch":
+        # a couch (back to -y) with a TV in front of it, one huge blanket over both
+        _quilt_box(k, 0, -0.8, 0, 7.4, 3.4, 3.3, patch=1.2, seed=11)                            # couch under the blanket
+        k.box((7.0, 1.0, 1.6), (0, -2.1, 4.0), "#f6e7d0", bevel=0.45, rough=0.95)                # back cushion bump
+        for i in range(5):
+            k.box((1.3, 0.12, 1.3), (-2.8 + i * 1.4, -1.55, 4.1), BT_PATCH[(i * 3) % 8], bevel=0.04)
+        _quilt_box(k, 0, 3.6, 0, 3.4, 2.4, 3.6, patch=1.2, seed=12)                             # the TV under it too
+        k.box((3.4, 2.6, 0.5), (0, 2.0, 3.0), "#f6e7d0", bevel=0.2, rough=0.95)                  # blanket bridge
+        for sx in (-1, 1):
+            k.cyl(0.05, 2.4, (sx * 0.6, 3.6, 4.6), "#c9ccd2", rot=(0, sx * 30, 0), sides=6)        # antenna poking out
+            k.sphere(0.12, (sx * 1.2, 3.6, 5.65), "#c9ccd2")
+        k.box((2.4, 0.08, 0.5), (0, 4.82, 0.55), "#9fd8ff", emit=3.0)                            # TV glow under the hem
+        for lx in (-3.4, 3.4):
+            k.cyl(0.18, 0.4, (lx, 0.7, 0.2), "#5a3a22", sides=8)                                 # couch feet
+        _sleepy_head(k, -2.3, 0.5, 4.2, "#c98d5e", 1.0, cap="#f28b82")
+        k.box((0.9, 0.4, 0.9), (-1.4, 1.0, 3.7), "#c98d5e", bevel=0.2)                           # hand on top
+        k.box((0.35, 1.2, 0.18), (-1.4, 1.5, 4.2), "#222222", bevel=0.05)                        # remote
+        for t in range(3):
+            k.sphere(0.06, (-1.4 - 0.1 + t * 0.1, 1.9, 4.32), ("#ef4444", "#22c55e", "#3b82f6")[t])
+        for t in range(6):
+            k.sphere(0.35, (-3.0 + t * 0.4, 0.8 + (t % 2) * 0.3, 3.4), "#ffd84d", rough=0.9)        # spilled popcorn
+    elif what == "moon":
+        R = 6.0
+        k.sphere(R, (0, 0, R), "#fff0b8", emit=0.45, rough=0.6)
+        for (cx, cz, cr) in ((-2.5, 9.0, 0.9), (2.8, 8.2, 0.6), (1.2, 10.5, 0.5), (-3.8, 6.0, 0.5)):
+            k.sphere(cr, (cx, R * 0.62, cz), "#e8d590", scale=(1, 0.4, 1), emit=0.3)
+        fy = R * 0.97
+        for ex in (-1.8, 1.8):
+            for t in range(7):
+                a = math.radians(-60 + t * 20)
+                k.box((0.4, 0.2, 0.18), (ex + math.sin(a) * 0.8, fy, R + 0.9 - (1 - math.cos(a)) * 0.5), "#5a4a2a", bevel=0.0)
+        for t in range(7):
+            a = math.radians(-60 + t * 20)
+            k.box((0.35, 0.2, 0.18), (math.sin(a) * 1.2, fy - 0.2, R - 1.3 + (1 - math.cos(a)) * 0.6), "#5a4a2a", bevel=0.0)
+        for sx in (-1, 1):
+            k.sphere(0.7, (sx * 3.0, fy - 0.7, R - 0.7), "#f6a2a2", scale=(1, 0.3, 0.7), emit=0.3)
+        k.cyl(4.6, 7.0, (1.2, 0, R + 7.0), "#7fb2e0", r2=0.4, rot=(0, -28, 0), sides=20, rough=0.95)  # nightcap
+        k.cyl(5.0, 1.2, (0.2, 0, R + 4.4), "#ffffff", rot=(0, -14, 0), sides=20, rough=0.95)
+        k.sphere(1.1, (4.6, 0, R + 10.3), "#ffffff", rough=1.0)
+        import random
+        rr = random.Random(3)
+        for t in range(22):                                                                        # the cloud blanket
+            x = -9 + t * 0.85
+            k.sphere(rr.uniform(2.0, 3.2), (x, rr.uniform(-0.5, 1.5), rr.uniform(1.5, 3.8)), "#f4f1ff", emit=0.12, rough=1.0)
+        for t in range(9):
+            k.sphere(1.6, (-7 + t * 1.8, 2.8, 4.6), "#e7e1ff", emit=0.12, rough=1.0)
+    elif what == "quilt_bakery":
+        D = 19.0                                                         # front reaches past the awning (y -12.5)
+        cy = 1.5
+        _quilt_box(k, 0, cy, 0, 22.0, D, 17.5, patch=2.9, seed=21)
+        k.box((13.0, 7.0, 3.0), (0, cy - 2.0, 19.0), "#ffffff", bevel=1.2, rough=0.9)            # pillow on top
+        for t in range(14):
+            k.sphere(0.5, (-6.3 + t * 0.97, cy + 1.6, 18.0), "#fffaf0", rough=0.95)
+        fy = cy + D / 2 + 0.15
+        k.box((22.4, 0.3, 1.0), (0, fy, 9.0), "#e05a7a", bevel=0.1)                              # ribbon round it
+        k.box((0.3, D + 0.4, 1.0), (0, cy, 17.9), "#e05a7a", bevel=0.1)
+        for sx in (-1, 1):
+            k.box((2.6, 0.6, 1.6), (sx * 1.5, fy + 0.2, 9.0), "#e05a7a", rot=(0, sx * 25, 0), bevel=0.4)
+            k.box((0.6, 0.4, 3.2), (sx * 0.9, fy + 0.2, 7.0), "#e05a7a", rot=(0, sx * 18, 0), bevel=0.1)
+        k.sphere(0.6, (0, fy + 0.3, 9.0), "#c2405e")
+        k.box((5.0, 2.2, 0.4), (-6.0, fy + 1.0, 0.7), "#d99a52", bevel=0.15)                     # bread spilling out
+        for t in range(5):
+            k.sphere(0.6, (-8 + t * 1.0, fy + 1.6 + (t % 2) * 0.5, 0.6), "#d99a52", scale=(1.4, 0.8, 0.6), rough=0.6)
+        k.box((2.2, 1.6, 4.0), (6.5, cy - 3.0, 19.0), "#a0522d", bevel=0.1)                     # the chimney pokes out
+        for t in range(3):
+            k.sphere(0.9 + t * 0.3, (6.5 + t * 0.4, cy - 3.0, 22.0 + t * 1.6), "#d8d8e0", rough=1.0)  # still smoking
+    elif what == "pillowcase":
+        k.sphere(1.0, (0, 0, 2.6), "#f8f4ff", scale=(5.5, 2.9, 2.6), rough=0.9)                 # stuffed pillowcase
+        for t in range(9):
+            k.box((0.4, 5.6, 0.12), (-4.0 + t * 1.0, 0, 5.15 - abs(t - 4) * 0.12), "#aecbfa", bevel=0.02)  # stripes
+        for t in range(16):
+            a = 2 * math.pi * t / 16
+            k.sphere(0.45, (5.4, math.cos(a) * 2.5, 2.6 + math.sin(a) * 2.3), "#fdcfe8", rough=0.95)  # lace at the open end
+        # the truck's back end sticking out
+        k.box((3.2, 4.0, 2.6), (6.6, 0, 2.4), "#d9443a", bevel=0.2)
+        k.box((0.2, 3.6, 2.0), (8.2, 0, 2.6), "#b8352d", bevel=0.05)
+        for sy in (-1.4, 1.4):
+            k.box((0.2, 0.6, 0.4), (8.25, sy, 3.2), "#ff5050", emit=4.0)                       # tail lights
+            k.cyl(0.85, 0.7, (7.0, sy * 1.45, 0.85), "#222222", rot=(90, 0, 0), sides=18)        # wheels
+            k.cyl(0.4, 0.75, (7.0, sy * 1.45, 0.85), "#c9ccd2", rot=(90, 0, 0), sides=12)
+        k.box((0.25, 2.0, 0.6), (8.3, 0, 1.3), "#c9ccd2", bevel=0.05)                            # bumper
+        k.box((0.1, 1.4, 0.45), (8.4, 0, 2.0), "#fbbf24", bevel=0.02)                            # licence plate
+        k.box((2.0, 0.08, 1.0), (6.5, 2.05, 2.9), "#ffffff", bevel=0.02)                         # door stripe
+    elif what == "church":
+        # the church body (x 40 +-11, y -20..-52, wall 15, roof ridge ~25) under a blanket + the steeple's nightcap
+        _quilt_box(k, 0, -36.0, 0, 24.0, 33.5, 16.0, patch=3.0, seed=31)
+        import random
+        rr = random.Random(9)
+        rise = 11.5
+        for i in range(8):                                                                    # blanket over the roof
+            for sgn in (-1, 1):
+                for j in range(11):
+                    u = (i + 0.5) / 8
+                    x = sgn * (12.0 - u * 12.0)
+                    z = 16.0 + u * rise
+                    k.box((3.3, 3.0, 0.4), (x, -51.0 + j * 3.0 + 1.5, z), BT_PATCH[rr.randrange(9)],
+                          rot=(0, sgn * -44, 0), bevel=0.05, rough=0.95)
+        k.box((14.0, 6.0, 3.6), (0, -48.0, 28.0), "#ffffff", bevel=1.4, rough=0.9)               # a pillow at the back
+        # the steeple tower wrapped too, up to the belfry
+        _quilt_box(k, 0, -17.0, 0, 10.4, 10.4, 26.0, patch=2.6, seed=32)
+        # nightcap on the spire (spire base z 36.4, top 53.4)
+        k.cyl(4.2, 13.0, (0.0, -17.0, 47.5), "#7fb2e0", r2=0.6, rot=(0, -12, 0), sides=20, rough=0.95)
+        k.cyl(4.4, 1.4, (0.0, -17.0, 41.2), "#ffffff", sides=20, rough=0.95)
+        k.sphere(1.3, (2.6, -17.0, 54.6), "#ffffff", rough=1.0)
+    elif what == "clock_broken":
+        # sits on the tower's front clock (face at y 0 here, centre z 0; place at (0, -33.4, 33.5) ... z offset)
+        k.cyl(3.98, 0.12, (0, 0.55, 4.0), "#cfc8b4", rot=(90, 0, 0), sides=28, rough=0.8)          # dead, cracked glass
+        for t in range(12):
+            a = 2 * math.pi * t / 12
+            k.box((0.22, 0.08, 0.7 if t % 3 == 0 else 0.4), (math.sin(a) * 3.4, 0.62, 4.0 + math.cos(a) * 3.4), "#2b2320",
+                  rot=(0, math.degrees(a), 0), bevel=0.0)
+        k.box((1.8, 0.1, 1.4), (-1.6, 0.63, 5.2), "#1a1210", rot=(0, 30, 0), bevel=0.0)             # a missing chunk
+        for t in range(9):                                                                          # cracks
+            a = rr_a = t * 0.7 + 0.3
+            L = 1.5 + (t % 3) * 0.8
+            k.box((L, 0.1, 0.26), (math.cos(a) * L / 2, 0.62, 4.0 + math.sin(a) * L / 2), "#1a1210",
+                  rot=(0, -math.degrees(a), 0), bevel=0.0)
+        k.box((0.35, 0.2, 3.2), (0.6, 0.75, 2.2), "#2b2320", rot=(0, -12, 0), bevel=0.04)          # hands hang down
+        k.box((0.3, 0.2, 2.4), (-0.3, 0.8, 2.6), "#2b2320", rot=(0, 18, 0), bevel=0.04)
+        for t in range(14):                                                                         # spring popping out
+            a = t * 0.9
+            k.sphere(0.12, (1.2 + math.cos(a) * 0.4, 0.9 + t * 0.12, 4.6 + math.sin(a) * 0.4), "#c9a24a")
+        k.cyl(0.6, 0.25, (-1.4, 1.2, 5.0), "#c9a24a", rot=(70, 0, 20), sides=12)                  # a gear
+        for t in range(8):
+            a = 2 * math.pi * t / 8
+            k.box((0.25, 0.25, 0.25), (-1.4 + math.cos(a) * 0.7, 1.2, 5.0 + math.sin(a) * 0.7), "#c9a24a", bevel=0.0)
+    else:
+        raise ValueError("unknown bt prop %r" % what)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -978,6 +1258,8 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         opts = arg.split(":") if arg else []
         listener(k, pose=next((o for o in opts if o in ("crawl", "rear", "low")), "crawl"),
                  head_open="closed" not in opts)
+    elif style == "bt":                              # BEDTIME story props: "bt:hand", "bt:lump", ...
+        bt(k, arg)
     elif style == "babysitter":                      # "babysitter", "babysitter:reach", "babysitter:bag"
         babysitter(k, arms=arg or "carry")
     else:

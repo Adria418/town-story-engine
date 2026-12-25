@@ -63,8 +63,11 @@ scene.render.resolution_percentage = 100
 scene.render.fps = data["fps"]
 scene.frame_start, scene.frame_end = 1, len(frames)
 if FR:
+    FR, _, step = FR.partition(":")                  # "a-b:step" renders every step-th frame (quick checks)
     a, b = FR.split("-")
     scene.frame_start, scene.frame_end = int(a), int(b)
+    if step:
+        scene.frame_step = int(step)
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"

@@ -55,6 +55,7 @@ PROPS = {
     "oven_mitt":    dict(size=(0.9, 0.7, 1.0), hand=True),
     "mailbag":      dict(size=(1.5, 0.6, 1.4), hand=True),
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
+    "megaphone":    dict(size=(1.3, 1.8, 1.4), hand=True, grip=(0.0, 0.0, -0.25)),
     "onion":        dict(size=(1.1, 1.1, 1.4)),
     "pepper_shaker": dict(size=(0.7, 0.7, 1.3)),
     "flower_pot":   dict(size=(1.6, 1.6, 2.4)),
@@ -111,6 +112,9 @@ SEATS = {
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},
     "bedroom": {"bed": (-5.9, -3.0, -90.0, 2.5)},
+    "bedtime_town": {"roof": (18.0, -15.6, 0.0, 17.4)},
+    "bedtime_rooms": {"couch": (70.0, 7.4, 180.0, 2.65), "milo_bed": (-4.9, -2.0, -90.0, 3.0),
+                      "armchair": (80.0, 3.0, 180.0, 2.3)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "theater": {"seat%d%d" % (r + 1, i + 1): (x, y, 0.0, 1.6 + rz)
                 for r, (y, rz) in enumerate(((-2.0, 0.0), (-6.0, 1.2)))

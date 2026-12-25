@@ -382,6 +382,15 @@ def mailbag(k):
         k.box((0.5, 0.06, 0.4), (-0.4 + i * 0.4, -0.1, 1.3), c, rot=(0, 0, 6 - i * 6), bevel=0.01)
 
 
+def megaphone(k):
+    """A red-and-white megaphone held by its handle (cone points +y)."""
+    k.cyl(0.18, 0.5, (0, 0, 0.25), "#222222", sides=10)                                   # handle
+    k.box((0.12, 0.3, 0.12), (0, 0.18, 0.42), "#facc15", bevel=0.02)                       # trigger
+    k.cyl(0.22, 0.6, (0, -0.15, 0.75), "#f8fafc", rot=(90, 0, 0), sides=16)                # mouthpiece
+    k.cyl(0.25, 1.4, (0, 0.85, 0.75), "#ef4444", r2=0.62, rot=(-90, 0, 0), sides=20)       # the horn
+    k.cyl(0.64, 0.12, (0, 1.58, 0.75), "#f8fafc", rot=(90, 0, 0), sides=20)                # white rim
+
+
 def microphone(k):
     k.cyl(0.6, 0.12, (0, 0, 0.06), "#1f2937", sides=20)
     k.cyl(0.07, 4.2, (0, 0, 2.15), "#4b5563", sides=10, bevel=0.0)
@@ -973,7 +982,7 @@ def candle(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug briefcase teddy knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug briefcase teddy megaphone knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "

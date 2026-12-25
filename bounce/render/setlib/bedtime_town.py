@@ -1354,3 +1354,8 @@ def build(rng, lk):
         S.ground_fog("bt_fog", lk, "#c79aa6", strength=0.5, layers=((0.5, 0.14, 0.05), (2.0, 0.08, 0.035)))
         for (lx, ly) in ((-38.0, -12.0), (-18.0, -12.0), (18.0, -12.0), (64.0, -12.0), (-58.0, -12.0)):
             point((lx, ly, 4.0), "#ffc988", 500.0, 2.0)
+    # speed: dozens of lamp lights each drawing shadow maps made every frame ~5x slower on the render machine;
+    # the little decorative lamps don't need shadows (the sun/moon and the big floodlights keep theirs)
+    for ob in bpy.data.objects:
+        if ob.type == "LIGHT" and ob.data.type == "POINT" and ob.name.startswith("glow") and ob.data.energy < 2500:
+            ob.data.use_shadow = False

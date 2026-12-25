@@ -1476,6 +1476,8 @@ def prop(p, fps=24):
                     o.keyframe_insert("rotation_euler", frame=i + 1)
         if p.get("path") and any(o.name.startswith("lisleg_") for o in _all_children(r)):
             _listener_anim(r, p, fps)
+        if p.get("path") and any(o.name.startswith("sitter_head") for o in _all_children(r)):
+            _sitter_anim(r, p, fps)
         if p.get("kind") == "turkey" and p.get("path"):
             sc = p.get("scale", 1.0) * (p.get("size_mult", 1.0))
             MOVERS.append(dict(objs=_all_children(r), keys=[(k[0], k[1], k[2], k[4] if len(k) > 4 else z)
@@ -1656,6 +1658,79 @@ def build_effects(data):
 
 def update_effects(frame, data, fr):
     pass
+
+
+def _sitter_anim(r, p, fps):
+    """The Giant Babysitter (creatures.babysitter): slow sleepy head sway, arms swing while she walks, and the plan's
+    moments: "listens" [[t, deg], ...] (her head turns to look, + = her left, held until the next), "snaps" [t, ...]
+    (a slow nod: kiss / whisper), "lunges" [t, ...] (her right arm reaches forward and down, 1.6 s)."""
+    objs = _all_children(r)
+    head = next((o for o in objs if o.name.startswith("sitter_head")), None)
+    arms = [o for o in objs if o.name.startswith("sitter_arm_")]
+    path = p["path"]
+    t_end = path[-1][0]
+    R = math.radians
+    rest = {o.name: tuple(o.rotation_euler) for o in arms + ([head] if head else [])}
+    listens = sorted(p.get("listens") or [])
+    snaps, lunges = p.get("snaps") or [], p.get("lunges") or []
+
+    def pos(t):
+        if t <= path[0][0]:
+            return path[0][1], path[0][2]
+        for a, b in zip(path, path[1:]):
+            if a[0] <= t <= b[0]:
+                u = (t - a[0]) / max(1e-6, b[0] - a[0])
+                return a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u
+        return path[-1][1], path[-1][2]
+
+    def smooth(u):
+        u = max(0.0, min(1.0, u))
+        return u * u * (3 - 2 * u)
+
+    def look(t):
+        v = 0.0
+        for (t0, deg) in listens:
+            if t >= t0:
+                v = v + (deg - v) * smooth((t - t0) / 0.6)
+        return v
+
+    def pulse(t, ts, rise, hold, fall):
+        best = 0.0
+        for t0 in ts:
+            d = t - t0
+            if 0 <= d < rise:
+                best = max(best, smooth(d / rise))
+            elif rise <= d < rise + hold:
+                best = 1.0
+            elif rise + hold <= d < rise + hold + fall:
+                best = max(best, 1 - smooth((d - rise - hold) / fall))
+        return best
+    phase = 0.0
+    px, py = pos(0.0)
+    sc = p.get("scale", 1.0)
+    for i in range(int(t_end * fps) + 2):
+        t = i / fps
+        x, y = pos(t)
+        sp = math.hypot(x - px, y - py) * fps / max(0.1, sc)
+        px, py = x, y
+        walking = min(1.0, sp / 1.5)
+        phase += sp / fps / 4.0 * 2 * math.pi
+        if head:
+            hr = rest[head.name]
+            nod = pulse(t, snaps, 0.5, 0.5, 0.7)
+            head.rotation_euler = (hr[0] + R(2.5 * math.sin(t * 1.1) + 16 * nod), hr[1] + R(3 * math.sin(t * 0.7)),
+                                   hr[2] + R(5 * math.sin(t * 0.45) + look(t)))
+            head.keyframe_insert("rotation_euler", frame=i + 1)
+        reach = pulse(t, lunges, 0.5, 0.8, 0.6)
+        for o in arms:
+            ar = rest[o.name]
+            side = -1 if o.name.startswith("sitter_arm_L") else 1
+            swing = R(14) * walking * math.sin(phase + (0 if side < 0 else math.pi)) + R(1.5) * math.sin(t * 1.3)
+            rx = ar[0] + swing
+            if side > 0 and reach > 0:
+                rx = rx + (R(85) - rx) * reach
+            o.rotation_euler = (rx, ar[1], ar[2])
+            o.keyframe_insert("rotation_euler", frame=i + 1)
 
 
 def _listener_anim(r, p, fps):

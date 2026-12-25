@@ -92,6 +92,94 @@ def fabric_mat(name, c):
     return _noise_mat(name, dk, c, scale=1600, rough=0.95, bump=0.25, detail=3)
 
 
+def canvas_mat(name, c, weather=0.3):
+    """Circus-tent canvas (2026-12-25): fine crossed fibres (a weave), soft sun-faded patches, a little bump."""
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    b.inputs["Roughness"].default_value = 0.9
+    try:
+        b.inputs["Specular IOR Level"].default_value = 0.2
+        b.inputs["Sheen Weight"].default_value = 0.35
+    except KeyError:
+        pass
+    rgb = hexcol(c)
+    dk = tuple(v * 0.72 for v in rgb[:3]) + (1.0,)
+    lt = tuple(min(1.0, v * 1.12 + 0.05) for v in rgb[:3]) + (1.0,)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    fib = []
+    for sc in ((1.0, 1.0, 7.0), (7.0, 7.0, 1.0)):                     # vertical and horizontal threads
+        mp = nt.nodes.new("ShaderNodeMapping")
+        mp.inputs["Scale"].default_value = sc
+        nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+        nz = nt.nodes.new("ShaderNodeTexNoise")
+        nz.inputs["Scale"].default_value = 11.0
+        nz.inputs["Detail"].default_value = 2.0
+        nt.links.new(mp.outputs["Vector"], nz.inputs["Vector"])
+        fib.append(nz)
+    av = nt.nodes.new("ShaderNodeMath")
+    av.operation = "ADD"
+    nt.links.new(fib[0].outputs["Fac"], av.inputs[0])
+    nt.links.new(fib[1].outputs["Fac"], av.inputs[1])
+    half = nt.nodes.new("ShaderNodeMath")
+    half.operation = "MULTIPLY"
+    half.inputs[1].default_value = 0.5
+    nt.links.new(av.outputs[0], half.inputs[0])
+    weave = nt.nodes.new("ShaderNodeValToRGB")                         # threads: base <-> slightly dark
+    weave.color_ramp.elements[0].position = 0.4
+    weave.color_ramp.elements[0].color = tuple(v * 0.78 for v in rgb[:3]) + (1.0,)
+    weave.color_ramp.elements[1].position = 0.58
+    weave.color_ramp.elements[1].color = lt
+    nt.links.new(half.outputs[0], weave.inputs[0])
+    wz = nt.nodes.new("ShaderNodeTexNoise")                            # big soft weathering patches
+    wz.inputs["Scale"].default_value = 0.08
+    wz.inputs["Detail"].default_value = 3.0
+    nt.links.new(tc.outputs["Object"], wz.inputs["Vector"])
+    wr = nt.nodes.new("ShaderNodeMapRange")
+    wr.inputs["From Min"].default_value = 0.45
+    wr.inputs["From Max"].default_value = 0.75
+    wr.inputs["To Max"].default_value = weather
+    nt.links.new(wz.outputs["Fac"], wr.inputs["Value"])
+    mix = nt.nodes.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    nt.links.new(wr.outputs["Result"], mix.inputs[0])
+    nt.links.new(weave.outputs[0], mix.inputs[6])
+    mix.inputs[7].default_value = dk
+    fm = nt.nodes.new("ShaderNodeMapping")                             # soft vertical folds in the canvas
+    fm.inputs["Scale"].default_value = (1.0, 1.0, 0.08)
+    nt.links.new(tc.outputs["Object"], fm.inputs["Vector"])
+    fz = nt.nodes.new("ShaderNodeTexNoise")
+    fz.inputs["Scale"].default_value = 0.9
+    fz.inputs["Detail"].default_value = 1.0
+    nt.links.new(fm.outputs["Vector"], fz.inputs["Vector"])
+    fr = nt.nodes.new("ShaderNodeMapRange")
+    fr.inputs["From Min"].default_value = 0.3
+    fr.inputs["From Max"].default_value = 0.7
+    fr.inputs["To Min"].default_value = 0.8
+    fr.inputs["To Max"].default_value = 1.06
+    nt.links.new(fz.outputs["Fac"], fr.inputs["Value"])
+    sh = nt.nodes.new("ShaderNodeMix")
+    sh.data_type = "RGBA"
+    sh.blend_type = "MULTIPLY"
+    sh.inputs[0].default_value = 1.0
+    nt.links.new(mix.outputs[2], sh.inputs[6])
+    cv = nt.nodes.new("ShaderNodeCombineColor")
+    for k in ("Red", "Green", "Blue"):
+        nt.links.new(fr.outputs["Result"], cv.inputs[k])
+    nt.links.new(cv.outputs[0], sh.inputs[7])
+    nt.links.new(sh.outputs[2], b.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.6
+    bp.inputs["Distance"].default_value = 0.02
+    nt.links.new(half.outputs[0], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
 # ------------------------------------------------------------------ geometry helpers
 
 def prism(Bt, pts, a0, a1, m, axis="y"):
@@ -1147,7 +1235,9 @@ def circus(Bt, M, rng, BH, lights):
         T.box((cx - 3.5, ey + 1.55, 3.0), (2.6, 0.1, 1.0), M["paper"])
         _txt("NO LAUGHING", (cx - 3.5, ey + 1.6, 3.0), 0.28, "#1f4a86")
     else:                                                                              # open: warm light spills out
-        T.box((cx, ey - 1.5, H / 2), (2 * half, 0.1, H), M["tent_glow"])
+        quad(T, M["tent_glow"], [(cx - half, ey - 1.5, 0.0), (cx - half, ey - 1.5, H), (cx + half, ey - 1.5, H),
+                                 (cx + half, ey - 1.5, 0.0)])                          # faces +y: seen from outside only
+        M["tent_glow"].use_backface_culling = True
     # ---- inside: sawdust, the ring, bleachers, the centre pole, string lights, trapeze, stars
     T.cone((cx, cy, 0.02), R - 0.1, R - 0.1, 0.06, M["sawdust"], sides=N)
     T.cone((cx, cy, 0.05), 8.0, 8.0, 0.06, M["ring_floor"], sides=N)
@@ -1186,6 +1276,50 @@ def circus(Bt, M, rng, BH, lights):
     T.box((cx + 4.0, cy - 4.0, H + 1.5), (2.6, 0.2, 0.2), M["gold"])
     T.cone((cx - 9.0, cy - 13.0, 0.05), 1.2, 1.2, 2.0, M["bal_r"], sides=16)          # a big drum by the band stand
     T.cone((cx - 9.0, cy - 13.0, 2.05), 1.25, 1.25, 0.1, M["paper"], sides=16)
+    # ---- a little more life inside (2026-12-25): wall pennants, ring balloons, a WELCOME banner, two prop corners
+    for k in range(48):                                                                # pennants round the wall top
+        a = 2 * math.pi * (k + 0.5) / 48
+        T.cone((cx + (R - 0.6) * math.cos(a), cy + (R - 0.6) * math.sin(a), H - 1.4), 0.0, 0.55, 1.0,
+               M[BAL[k % 6]], sides=3, rot=math.degrees(a))
+    for k in range(48):
+        a = 2 * math.pi * k / 48
+        T.box((cx + (R - 0.55) * math.cos(a), cy + (R - 0.55) * math.sin(a), H - 0.35), (2 * math.pi * R / 48, 0.08, 0.08),
+              M["string"], yaw=math.degrees(a) + 90)
+    for k, a_deg in enumerate((200, 240, 300, 340, 20, 160)):                          # balloon bunches on the curb
+        a = math.radians(a_deg)
+        bx_, by_ = cx + 8.4 * math.cos(a), cy + 8.4 * math.sin(a)
+        for j in range(3):
+            balloon(T, M, bx_ + (j - 1) * 0.45, by_ + (j % 2) * 0.3, 3.6 + (j % 2) * 0.5, BAL[(k + j) % 6], r=0.42,
+                    string=2.1 + (j % 2) * 0.5)
+    T.box((cx, cy + R - 1.3, H - 2.2), (9.0, 0.15, 1.6), M["aw_red"])                  # WELCOME banner over the door
+    T.box((cx, cy + R - 1.1, H - 2.2), (9.4, 0.1, 1.9), M["gold"])
+    _txt("WELCOME!", (cx, cy + R - 1.42, H - 2.6), 0.9, "#fff6c8", emit=0.6, rot_z=0)
+    ux, uy = cx - 9.5, cy + 4.5                                                        # unicycle, pins, big ball
+    T.sphere((ux, uy, 0.85), 0.85, M["iron"], seg=16, rings=8, scale=(1.0, 0.14, 1.0))              # wheel
+    T.sphere((ux, uy, 0.85), 0.62, M["bal_y"], seg=16, rings=8, scale=(1.0, 0.18, 1.0))
+    T.box((ux, uy, 2.1), (0.12, 0.12, 2.4), M["pole"])
+    T.box((ux, uy, 3.35), (0.5, 0.9, 0.18), M["bal_r"])
+    T.box((ux + 1.6, uy - 0.4, 0.6), (1.4, 0.7, 1.2), M["wood"])                       # pin stand
+    for j in range(4):
+        T.cone((ux + 1.1 + j * 0.33, uy - 0.4, 1.2), 0.08, 0.15, 0.75, M[BAL[j]], sides=8)
+        T.sphere((ux + 1.1 + j * 0.33, uy - 0.4, 2.0), 0.1, M["paper"], seg=6, rings=4)
+    T.sphere((ux - 0.6, uy - 1.8, 0.95), 0.95, M["bal_b"], seg=14, rings=8)            # big striped ball
+    T.cone((ux - 0.6, uy - 1.8, 0.85), 0.97, 0.97, 0.22, M["gold"], sides=18)
+    T.cone((ux - 0.6, uy - 1.8, 1.25), 0.86, 0.86, 0.18, M["tent_w"], sides=18)
+    px_, py_ = cx + 9.8, cy + 4.0                                                      # ringmaster podium, hoop stand
+    T.cone((px_, py_, 0.05), 1.0, 0.8, 1.6, M["tent_r"], sides=14)
+    T.cone((px_, py_, 1.65), 0.95, 0.95, 0.15, M["gold"], sides=14)
+    T.box((px_, py_ - 0.2, 2.1), (0.9, 0.5, 0.15), M["wood_dk"])                       # a top hat on it
+    T.cone((px_ + 0.2, py_ + 0.2, 1.8), 0.42, 0.42, 0.06, M["chain"], sides=12)
+    T.cone((px_ + 0.2, py_ + 0.2, 1.86), 0.27, 0.27, 0.55, M["chain"], sides=12)
+    T.cone((px_ + 0.2, py_ + 0.2, 1.95), 0.28, 0.28, 0.1, M["bal_r"], sides=12)
+    T.box((px_ + 1.5, py_ - 1.6, 1.6), (0.15, 0.15, 3.2), M["pole"])                   # hoops hung on a post
+    for j, col in enumerate(("bal_y", "bal_g", "bal_p")):
+        hx, hz = px_ + 1.5, 2.2 - j * 0.35
+        for q in range(12):
+            a = 2 * math.pi * q / 12
+            T.box((hx + 0.55 * math.cos(a), py_ - 1.6 + 0.05 * j, hz + 0.55 * math.sin(a) - 0.55),
+                  (0.3, 0.08, 0.08), M[col], yaw=0)
     T.build()
     for (lx, ly, lz) in ((cx, cy, H + 6.0), (cx + 9.0, cy + 6.0, H), (cx - 9.0, cy + 6.0, H), (cx, cy - 10.0, H)):
         L = point((lx, ly, lz), "#ffd8a0", 2200.0 if VARIANT != "boarded" else 500.0, 2.0)
@@ -1402,8 +1536,8 @@ def build(rng, lk):
         duck=mat("lu_duck", "#fff3c4", 0.6), duck_g=mat("lu_duck_g", "#2f8f4f", 0.4),
         lily=mat("lu_lily", "#4fbf5a", 0.6), boat=QS.wood_mat("lu_boat", "#b2542a", "#cc6a38", rough=0.6),
         camera=mat("lu_camera", "#2a2d34", 0.35), cam_red=emit_mat("lu_cam_red", "#ff2a2a", 2.5),
-        tent_r=fabric_mat("lt_tent_r", "#e23b3b"), tent_w=fabric_mat("lt_tent_w", "#fbf3e2"),
-        tent_in=fabric_mat("lt_tent_in", "#c8545a"), tent_glow=emit_mat("lt_tent_glow", "#ffcf8a", 1.2),
+        tent_r=canvas_mat("lt_tent_r2", "#e3343a"), tent_w=canvas_mat("lt_tent_w2", "#fbf3e2", weather=0.16),
+        tent_in=canvas_mat("lt_tent_in2", "#c4262e", weather=0.18), tent_glow=emit_mat("lt_tent_glow", "#ffcf8a", 1.2),
         pole=_noise_mat("lt_pole", "#e8e0d0", "#fbf6ea", scale=300, rough=0.5, bump=0.2),
         gold=_noise_mat("lt_gold", "#c9952f", "#f2c65a", scale=500, rough=0.3, bump=0.2),
         bulb_on=emit_mat("lt_bulb_on", "#fff0b8", 4.0), bulb_off=mat("lt_bulb_off", "#e8e2cc", 0.3),

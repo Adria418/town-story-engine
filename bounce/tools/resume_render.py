@@ -12,6 +12,8 @@ ap.add_argument("--samples", default="4")
 ap.add_argument("--quality", default="final")
 ap.add_argument("--budget-min", type=float, default=100.0)
 ap.add_argument("--chunk", type=int, default=48, help="frames per Blender run")
+ap.add_argument("--worker", type=int, default=0, help="this worker's number (several can run at once)")
+ap.add_argument("--workers", type=int, default=1, help="how many workers share the segments")
 a = ap.parse_args()
 spec = importlib.util.spec_from_file_location("story", os.path.join(a.clip, "story.py"))
 story = importlib.util.module_from_spec(spec)
@@ -23,6 +25,8 @@ for i, seg in enumerate(story.SEGMENTS):
     t0, t1 = seg[1], seg[2]
     total += int(round(t1 * FPS)) - int(round(t0 * FPS))
 for i, seg in enumerate(story.SEGMENTS):
+    if i % a.workers != a.worker:
+        continue
     t0, t1 = seg[1], seg[2]
     n = int(round(t1 * FPS)) - int(round(t0 * FPS))
     out = os.path.join(a.clip, "segs", str(i))

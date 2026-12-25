@@ -774,6 +774,59 @@ def babysitter(k, arms="carry"):
         k.box((0.7, 0.12, 0.5), (sx * 0.38, 0.62, 6.55), "#ffffff", rot=(0, sx * 30, 0), bevel=0.04)  # collar
     for t in range(6):                                                                          # knit ribbing
         k.box((2.74, 1.46, 0.07), (0, 0, 4.45 + t * 0.06 + (t // 2) * 0.0), cardi2, bevel=0.02)
+    # ---- more detail: lace hem ruffle, bib embroidery, pocket watch stuck at 7:59, a ring of everyone's keys,
+    #      hanky in the cardigan pocket, brooch, safety pins, a bow with long tails, slipper whiskers, stocking seams
+    def half(z):
+        return 1.32 + (4.45 - z) / 2.9 * 0.32
+    hz = 1.66
+    hh = half(hz) + 0.04
+    n = 15
+    for t in range(n):
+        u = -hh + (t + 0.5) * 2 * hh / n
+        for loc in ((u, hh, hz), (u, -hh, hz), (hh, u, hz), (-hh, u, hz)):
+            k.sphere(0.13, loc, "#fffaf0", scale=(1, 1, 0.8), rough=0.95)
+    for (sz, c) in ((1.95, "#f4a6c4"),):
+        hb = half(sz) + 0.03
+        for (sx_, sy_, w, d) in ((0, 1, 2 * hb, 0.06), (0, -1, 2 * hb, 0.06), (1, 0, 0.06, 2 * hb), (-1, 0, 0.06, 2 * hb)):
+            k.box((w, d, 0.12), (sx_ * hb, sy_ * hb, sz), c, bevel=0.0)
+    k.sphere(0.22, (0.0, 0.78, 5.78), "#f5d36b", scale=(1, 0.25, 1), rough=0.5)              # embroidered moon
+    k.sphere(0.19, (0.09, 0.8, 5.84), apron, scale=(1, 0.25, 1), rough=0.8)
+    for (sx_, sz_) in ((-0.42, 5.95), (0.4, 5.6), (-0.3, 5.45), (0.45, 6.05)):
+        k.sphere(0.05, (sx_, 0.78, sz_), "#f5d36b", rough=0.5)
+    for t in range(12):                                                                       # bib stitching
+        a = 2 * math.pi * t / 12
+        k.box((0.1, 0.03, 0.03), (math.cos(a) * 0.6, 0.78, 5.62 + math.sin(a) * 0.45), "#f4a6c4", bevel=0.0)
+    wx_, wy_, wz_ = -1.05, 0.76, 5.15                                                         # pocket watch
+    k.box((0.6, 0.06, 0.45), (wx_, 0.73, wz_ - 0.15), cardi2, bevel=0.03)                     # cardigan pocket
+    k.cyl(0.2, 0.08, (wx_ + 0.05, wy_ + 0.04, wz_ + 0.18), brass, rot=(90, 0, 0), sides=18)
+    k.cyl(0.16, 0.09, (wx_ + 0.05, wy_ + 0.05, wz_ + 0.18), "#fffaf0", rot=(90, 0, 0), sides=18)
+    k.box((0.03, 0.03, 0.1), (wx_ + 0.0, wy_ + 0.1, wz_ + 0.16), "#222222", rot=(0, -60, 0), bevel=0.0)   # ~8
+    k.box((0.025, 0.03, 0.14), (wx_ + 0.04, wy_ + 0.1, wz_ + 0.25), "#222222", rot=(0, -6, 0), bevel=0.0)  # ~59
+    for t in range(8):
+        k.sphere(0.03, (wx_ + 0.05 + t * 0.09, wy_ + 0.03, wz_ + 0.4 + math.sin(t / 7 * math.pi) * -0.18), brass)
+    k.box((0.22, 0.06, 0.2), (1.02, 0.74, 5.3), "#ffffff", rot=(0, 20, 0), bevel=0.04)          # hanky poking out
+    k.box((0.5, 0.06, 0.4), (1.02, 0.73, 5.05), cardi2, bevel=0.03)
+    k.sphere(0.12, (0.62, 0.74, 6.25), "#e05a7a", rough=0.3)                                   # heart brooch
+    k.sphere(0.06, (0.62, 0.8, 6.27), "#ffd1e3", rough=0.2)
+    for t in range(3):                                                                         # safety pins
+        k.box((0.04, 0.04, 0.22), (-0.62, 0.78, 6.0 - t * 0.12), "#c9ccd2", rot=(0, 0, 90), bevel=0.0)
+    k.cyl(0.26, 0.05, (1.2, 0.72, 4.15), brass, rot=(90, 0, 0), sides=16)                    # key ring
+    k.cyl(0.21, 0.07, (1.2, 0.72, 4.15), cardi, rot=(90, 0, 0), sides=16)
+    for t in range(5):
+        a = math.radians(-70 + t * 35)
+        kx, kz = 1.2 + math.sin(a) * 0.3, 4.15 - math.cos(a) * 0.35
+        k.box((0.06, 0.04, 0.32), (kx, 0.74, kz - 0.1), ("#c9a24a", "#c9ccd2", "#c9a24a", "#e08a5a", "#c9ccd2")[t],
+              rot=(0, math.degrees(a), 0), bevel=0.0)
+        k.sphere(0.06, (kx, 0.74, kz + 0.05), ("#c9a24a", "#c9ccd2", "#c9a24a", "#e08a5a", "#c9ccd2")[t])
+    for sx_ in (-1, 1):                                                                        # bow tails
+        k.box((0.18, 0.05, 1.1), (sx_ * 0.2, -0.78, 3.85), apron, rot=(0, sx_ * 12, 0), bevel=0.03)
+        k.box((0.45, 0.25, 0.32), (sx_ * 0.3, -0.76, 4.5), apron, rot=(0, sx_ * 30, 0), bevel=0.08)
+        x = sx_ * 0.62
+        for wz in (-0.05, 0.05):
+            for ws in (-1, 1):
+                k.box((0.32, 0.02, 0.02), (x + ws * 0.22, 1.36, 0.52 + wz), "#444444", rot=(0, ws * wz * 200, 0),
+                      bevel=0.0)                                                             # slipper whiskers
+        k.box((0.04, 0.04, 1.25), (x, -0.42, 1.2), "#b99878", bevel=0.0)                        # stocking seams
     # ---- arms on shoulder pivots
     pose_reach = arms == "reach"
     for sx in (-1, 1):
@@ -784,6 +837,14 @@ def babysitter(k, arms="carry"):
             k.box((1.02, 1.04, 0.22), (sx * 1.82, 0.0, 4.2), cardi2, bevel=0.06)                     # cuff
             k.box((0.9, 0.9, 0.95), (sx * 1.82, 0.0, 3.6), skin, bevel=0.25)                          # hand
             k.box((0.3, 0.3, 0.12), (sx * 1.82 - sx * 0.1, 0.42, 3.62), "#e8a5a5", bevel=0.05)       # nail polish hint
+            k.box((0.62, 0.08, 0.62), (sx * 1.82, -0.53, 4.95), "#7c6aa0", bevel=0.05, rough=0.95)   # elbow patch
+            for t in range(8):
+                a = 2 * math.pi * t / 8
+                k.box((0.05, 0.03, 0.05), (sx * 1.82 + math.cos(a) * 0.26, -0.58, 4.95 + math.sin(a) * 0.26), "#f3e6c8",
+                      bevel=0.0)
+            for t in range(5):                                                                        # cuff ribs
+                k.box((0.06, 1.06, 0.24), (sx * 1.82 - 0.4 + t * 0.2, 0.0, 4.2), cardi, bevel=0.0)
+            k.box((0.18, 0.18, 0.3), (sx * 1.82 + sx * 0.32, 0.45, 3.45), skin2, bevel=0.06)          # thumb
         pv = piv("sitter_arm_%s" % ("L" if sx < 0 else "R"), S)
         attach(grab(arm), pv, S)
         if pose_reach:
@@ -792,7 +853,21 @@ def babysitter(k, arms="carry"):
             pv.rotation_euler = (math.radians(55), 0, math.radians(-10))                  # bent forward: quilt
         else:
             pv.rotation_euler = (math.radians(35), 0, math.radians(6))                  # holding the lantern
-        if sx > 0:                                                                           # the lantern
+        if sx > 0 and arms == "bag":                                                          # her carpet bag
+            def bag():
+                L = (sx * 1.82, 0.0, 2.3)
+                k.box((1.6, 0.9, 1.25), (L[0], L[1], 2.1), "#8a3a4a", bevel=0.2, rough=0.95)
+                for t in range(10):
+                    k.sphere(0.11, (L[0] - 0.65 + (t % 5) * 0.32, 0.47, 1.85 + (t // 5) * 0.5),
+                             ("#f5d36b", "#f4a6c4", "#8ec5ff")[t % 3], scale=(1, 0.3, 1))
+                k.box((1.66, 0.96, 0.16), (L[0], L[1], 2.7), "#5a2a32", bevel=0.05)
+                k.box((0.3, 0.1, 0.25), (L[0], 0.5, 2.6), brass, bevel=0.03)
+                for ex in (-0.4, 0.4):
+                    k.box((0.12, 0.12, 0.7), (L[0] + ex, 0, 3.05), "#5a2a32", rot=(0, -ex * 50, 0), bevel=0.04)
+                k.box((0.95, 0.12, 0.12), (L[0], 0, 3.4), "#5a2a32", bevel=0.04)
+                k.box((0.25, 0.3, 0.5), (L[0] + 0.5, 0.0, 2.9), "#f28b82", rot=(0, 20, 0), bevel=0.05)   # quilt corner
+            attach(grab(bag), pv, S)
+        elif sx > 0:                                                                         # the lantern
             def lantern():
                 L = (sx * 1.82, 0.0, 2.6)
                 k.cyl(0.06, 0.7, (L[0], L[1], 3.15), brass, sides=8)
@@ -803,6 +878,9 @@ def babysitter(k, arms="carry"):
                     k.cyl(0.04, 1.0, (L[0] + math.cos(ang) * 0.38, L[1] + math.sin(ang) * 0.38, 2.25), brass, sides=6)
                 k.cyl(0.46, 0.14, (L[0], L[1], 1.72), brass, sides=8)
                 k.cyl(0.22, 0.24, (L[0], L[1], 2.95), brass, r2=0.08, sides=8)
+                k.sphere(0.13, (L[0], L[1], 2.2), "#fff3b0", scale=(1, 1, 1.7), emit=12.0)                # flame
+                k.cyl(0.05, 0.3, (L[0], L[1], 1.95), "#f8f1e0", sides=8)                                   # candle
+                k.box((0.5, 0.05, 0.05), (L[0], L[1], 3.5), brass, bevel=0.0)                              # handle
             attach(grab(lantern), pv, S)
         else:                                                                                 # the quilt
             def quilt():
@@ -848,6 +926,22 @@ def babysitter(k, arms="carry"):
             k.box((0.3, 0.04, 0.04), (sx_ * 0.66, fy - 0.1, 7.66), brass, rot=(0, 0, sx_ * 70))   # arms
             k.sphere(0.08, (sx_ * 0.8, 0.0, 7.3), "#f5efe6", rough=0.2)                         # pearl earrings
         k.box((0.14, 0.04, 0.04), (0, fy + 0.08, 7.66), brass)                                  # bridge
+        for sx_ in (-1, 1):
+            ex = sx_ * 0.3
+            for t in range(3):                                                                   # smile lines
+                k.box((0.1, 0.03, 0.025), (ex + sx_ * 0.27, fy - 0.01, 7.56 + t * 0.07), skin2,
+                      rot=(0, sx_ * (25 - t * 25), 0), bevel=0.0)
+            for t in range(3):                                                                   # lashes
+                k.box((0.025, 0.03, 0.08), (ex - 0.1 + t * 0.1, fy + 0.03, 7.82), "#2b2320", rot=(0, (t - 1) * 20, 0),
+                      bevel=0.0)
+            k.box((0.04, 0.04, 0.3), (sx_ * 0.62, 0.3, 7.95), "#3a3530", rot=(0, sx_ * 30, 0), bevel=0.0)   # bobby pins
+            for t in range(3):                                                                   # freckles
+                k.sphere(0.022, (sx_ * (0.4 + t * 0.06), fy - 0.03, 7.45 + (t % 2) * 0.05), "#c98a6a")
+        k.cyl(0.42, 0.12, (0, -0.2, 8.42), "#a98bc9", sides=16)                                  # ribbon round the bun
+        for sx_ in (-1, 1):
+            k.box((0.3, 0.1, 0.22), (sx_ * 0.2, 0.18, 8.5), "#a98bc9", rot=(0, sx_ * 25, 0), bevel=0.05)
+        k.sphere(0.08, (0, 0.2, 8.5), "#8d70ae")
+        k.box((0.22, 0.03, 0.035), (0, fy, 7.22), "#d46a7a", bevel=0.0)                          # a little lipstick
         k.sphere(0.1, (0, fy + 0.02, 7.44), skin2, scale=(1, 0.6, 0.9))                         # nose
         for t in range(7):                                                                       # soft smile
             a = math.radians(-60 + t * 20)
@@ -884,7 +978,7 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         opts = arg.split(":") if arg else []
         listener(k, pose=next((o for o in opts if o in ("crawl", "rear", "low")), "crawl"),
                  head_open="closed" not in opts)
-    elif style == "babysitter":                      # "babysitter", "babysitter:reach"
+    elif style == "babysitter":                      # "babysitter", "babysitter:reach", "babysitter:bag"
         babysitter(k, arms=arg or "carry")
     else:
         raise ValueError("unknown creature style %r" % style_spec)

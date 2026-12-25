@@ -1507,38 +1507,32 @@ def _fire_truck(k):
     k.box((2.8, 2.8, 1.6), (0, -7.0, 6.2), red, bevel=0.2)
     k.box((1.2, 1.2, 1.1), (1.2, -7.6, 7.5), "#2b2e35", bevel=0.1)                               # control pedestal
     k.box((1.0, 0.1, 0.6), (1.2, -7.0, 7.9), "#7dd3fc", emit=0.6)
-    k.cyl(0.35, 5.0, (0, -7.0 + math.cos(math.radians(62)) * 3.0, 7.0 + math.sin(math.radians(62)) * 3.0 - 1.0),
-          chrome, rot=(-28, 0, 0), sides=12, rough=0.2)                                         # hydraulic ram
-    L, a = 26.0, math.radians(62)
-    oy, oz = -7.0, 7.2
-
-    def at_(t, off=0.0):
-        return (oy + math.cos(a) * t - math.sin(a) * off, oz + math.sin(a) * t + math.cos(a) * off)
-    rot = (math.degrees(a) - 90, 0, 0)
+    # the ladder is its own group "truckladder" pivoting at the turntable: lies flat over the cab (pointing +y);
+    # sets.py raises it by the prop's "ladder" keys [[t, deg], ...] (62 = up toward the sky)
+    lk = proplib.Kit("truckladder")
+    lk.root.parent = k.root
+    lk.root.location = (0, -7.0, 7.2)
+    lk.root.rotation_euler = (math.radians(k.__dict__.get("ladder_deg", 0.0)), 0, 0)
+    L = 26.0
     for sx in (-1, 1):
         for off in (0.0, 0.9):                                                                   # truss: two rails per side
-            y, z = at_(L / 2, off)
-            k.box((0.22, 0.22, L), (sx * 1.15, y, z), "#d1d5db", rot=rot, bevel=0.03, rough=0.25)
-        for i in range(26):                                                                      # truss zig-zag
+            lk.box((0.22, L, 0.22), (sx * 1.15, L / 2, off), "#d1d5db", bevel=0.03, rough=0.25)
+        for i in range(26):
             t = (i + 0.5) / 26 * L
-            y, z = at_(t, 0.45)
-            k.box((0.1, 0.1, 1.15), (sx * 1.15, y, z), "#aeb4bd", rot=(math.degrees(a) + (35 if i % 2 else -35), 0, 0))
+            lk.box((0.1, 0.1, 1.15), (sx * 1.15, t, 0.45), "#aeb4bd", rot=(35 if i % 2 else -35, 0, 0))
+        for t in (4.0, 13.0, 22.0):                                                              # red section bands
+            lk.box((0.3, 1.3, 0.3), (sx * 1.15, t, 0.45), red)
     for i in range(30):                                                                          # rungs
-        t = (i + 0.5) / 30 * L
-        y, z = at_(t)
-        k.box((2.3, 0.16, 0.16), (0, y, z), "#f1f3f6", rot=rot, rough=0.3)
-    for t in (4.0, 13.0, 22.0):                                                                  # red section bands
-        y, z = at_(t, 0.45)
-        for sx in (-1, 1):
-            k.box((0.3, 0.3, 1.3), (sx * 1.15, y, z), red, rot=rot)
-    by, bz = at_(L)
-    k.box((3.2, 2.2, 0.25), (0, by + 0.6, bz - 0.4), chrome, rough=0.25)                         # rescue basket
+        lk.box((2.3, 0.16, 0.16), (0, (i + 0.5) / 30 * L, 0.0), "#f1f3f6", rough=0.3)
+    lk.box((1.6, 1.6, 0.9), (0, 0.4, -0.3), "#2b2e35", bevel=0.1)                                # hinge block
+    lk.cyl(0.35, 2.6, (0, 0.2, -0.1), chrome, rot=(0, 90, 0), sides=12)                          # hinge pin
+    lk.box((3.2, 2.2, 0.25), (0, L + 0.6, -0.4), chrome, rough=0.25)                             # rescue basket
     for sx in (-1, 1):
-        k.box((0.12, 2.2, 1.4), (sx * 1.6, by + 0.6, bz + 0.3), "#facc15")
-    k.box((3.2, 0.12, 1.4), (0, by + 1.7, bz + 0.3), "#facc15")
-    k.box((3.3, 2.3, 0.15), (0, by + 0.6, bz + 1.05), "#facc15")
-    k.sphere(0.3, (1.4, by + 1.7, bz + 1.2), "#ff2a2a", emit=2.5)
-    k.cyl(0.25, 0.8, (-1.0, by + 1.7, bz + 0.9), chrome, rot=(-60, 0, 0), sides=10)              # water cannon
+        lk.box((0.12, 2.2, 1.4), (sx * 1.6, L + 0.6, 0.3), "#facc15")
+    lk.box((3.2, 0.12, 1.4), (0, L + 1.7, 0.3), "#facc15")
+    lk.box((3.3, 2.3, 0.15), (0, L + 0.6, 1.05), "#facc15")
+    lk.sphere(0.3, (1.4, L + 1.7, 1.2), "#ff2a2a", emit=2.5)
+    lk.cyl(0.25, 0.8, (-1.0, L + 1.7, 0.9), chrome, rot=(-60, 0, 0), sides=10)                   # water cannon
 
 def lu(k, what):
     """LOOK UP story props (base z 0, front +y):

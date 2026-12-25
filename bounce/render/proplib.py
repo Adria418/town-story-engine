@@ -395,6 +395,14 @@ def megaphone(k):
     k.cyl(0.64, 0.12, (0, 1.58, 0.75), "#f8fafc", rot=(90, 0, 0), sides=20)                # white rim
 
 
+def mic_hand(k):
+    """A reporter's handheld microphone with a station flag (WEATHER 5 blue), held by the grip (head +z)."""
+    k.cyl(0.13, 1.0, (0, 0, 0.5), "#1f2937", sides=12)                                      # grip
+    k.box((0.42, 0.42, 0.36), (0, 0, 1.1), "#2563eb", bevel=0.04)                            # station flag cube
+    k.box((0.44, 0.05, 0.2), (0, 0.22, 1.1), "#ffffff", emit=0.3)
+    k.sphere(0.26, (0, 0, 1.5), "#9ca3af", rough=0.3)                                        # mesh head
+
+
 def big_mirror(k):
     """LOOK UP: the barber's giant mirror, carried by its bottom handle: gold oval frame with beads, shiny glass (+y)."""
     k.cyl(0.16, 0.9, (0, 0, 0.45), "#7a4a26", sides=10)                                    # handle
@@ -999,7 +1007,7 @@ def candle(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug briefcase teddy megaphone big_mirror knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug briefcase teddy megaphone big_mirror mic_hand knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "

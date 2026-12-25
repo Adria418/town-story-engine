@@ -1480,6 +1480,13 @@ def prop(p, fps=24):
                 for o in keyp:
                     o.rotation_euler = (0, ang, 0)
                     o.keyframe_insert("rotation_euler", frame=i + 1)
+        lads = [o for o in _all_children(r) if o.name == "truckladder" or o.name.startswith("truckladder.")]
+        if lads:                              # LOOK UP fire truck: the ladder raises by "ladder" [[t, deg], ...]
+            lk = p.get("ladder") or [[0.0, 0.0]]
+            for o in lads:
+                for t, deg in lk:
+                    o.rotation_euler = (math.radians(deg), 0, 0)
+                    o.keyframe_insert("rotation_euler", frame=int(round(t * fps)) + 1)
         if p.get("path") and any(o.name.startswith("lisleg_") for o in _all_children(r)):
             _listener_anim(r, p, fps)
         if p.get("path") and any(o.name.startswith("sitter_head") for o in _all_children(r)):

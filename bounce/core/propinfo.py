@@ -57,6 +57,7 @@ PROPS = {
     "microphone":   dict(size=(1.2, 1.2, 4.9)),
     "megaphone":    dict(size=(1.3, 1.8, 1.4), hand=True, grip=(0.0, 0.0, -0.25)),
     "big_mirror":   dict(size=(2.7, 0.4, 4.9), hand=True),
+    "mic_hand":     dict(size=(0.5, 0.5, 1.8), hand=True),
     "onion":        dict(size=(1.1, 1.1, 1.4)),
     "pepper_shaker": dict(size=(0.7, 0.7, 1.3)),
     "flower_pot":   dict(size=(1.6, 1.6, 2.4)),

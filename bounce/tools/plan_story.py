@@ -201,7 +201,7 @@ def bus_pass(S, t_mid, y=-9.5, speed=42.0, direction=1):
 
 # ------------------------------------------------------------------ creature props (turkey)
 
-def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, waddle=True):
+def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, waddle=True, drive=False):
     """Waddle keys: start (t, x, y, yaw); legs [(t, x, y)] walk to each point from t; pecks [t]. Body bobs and
     rocks while walking, a peck pitches the whole bird forward. Keys every 1/12 s."""
     t0, x, y, yaw = start
@@ -224,8 +224,14 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, waddle=True):
             elif t >= a:
                 u = (t - a) / max(1e-6, b_ - a)
                 px, py = x0 + (x1 - x0) * u, y0 + (y1 - y0) * u
-                yw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
-                z = 0.18 * abs(math.sin((t - a) * 14)) if waddle else 0.0
+                tgt = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
+                if drive:                              # a vehicle: steer smoothly (max 110 deg/s), light body sway
+                    dd = (tgt - yw + 180.0) % 360.0 - 180.0
+                    yw = yw + max(-9.0, min(9.0, dd))
+                    z = 0.05 * math.sin(t * 9)
+                else:
+                    yw = tgt
+                z = (0.18 * abs(math.sin((t - a) * 14)) if waddle else 0.0) if not drive else z
                 rock = 8 * math.sin((t - a) * 14) if waddle else 0.0
                 moving = True
                 break
@@ -240,9 +246,57 @@ def _turkey_keys(start, legs, pecks, dur, speed=5.5, z0=0.0, waddle=True):
     return keys
 
 
+def _suck_keys(S, keys, sk, at, base):
+    """{"at": "w3", "to": [x, y, z] (the mouth), "dur": 2.4, "shake": 0.6}: from "at" the prop rattles in place, its
+    nose lifts and it hops, then it is pulled off the ground and spirals up into "to", spinning faster and faster,
+    tumbling, stretching, and shrinking into the mouth; vanishes at the end. Dust ring + rattle + whoosh sounds."""
+    t0, dur, sh = at(sk["at"]), sk.get("dur", 2.4), sk.get("shake", 0.6)
+    tx, ty, tz = sk["to"]
+    before = [k for k in keys if k[0] < t0]
+    last = before[-1] if before else keys[0]
+    x0, y0, yaw0, z0 = last[1], last[2], last[3], last[4] if len(last) > 4 else 0.0
+    out = [tuple(k[:6]) + ((k[6],) if len(k) > 6 else (base,)) for k in before]
+    S.effect(t0, "dust", pos=(x0, y0, 0.5), n=14, spread=6.0)
+    S.effect(t0, "sfx", name="metal_heavy", gain=0.6)
+    S.effect(t0 + sh * 0.5, "sfx", name="metal", gain=0.5)
+    S.effect(t0 + sh, "sfx", name="whoosh", gain=0.8)
+    S.effect(t0 + sh, "dust", pos=(x0, y0, 0.5), n=18, spread=8.0)
+    S.effect(t0 + sh + 0.4, "sparkle", pos=(x0, y0, 6.0), n=10, area=6.0)
+    S.effect(t0 + dur * 0.6, "sfx", name="whoosh", gain=0.7)
+    S.effect(t0 + dur - 0.1, "sfx", name="ui_pop", gain=0.9)
+    n = int(dur * 24) + 2
+    spin = 0.0
+    for i in range(n):
+        t = t0 + i / 24.0
+        u = (t - t0)
+        if u <= sh:                                  # rattling: shakes, front lifts, little hops
+            a = u / sh
+            x = x0 + 0.25 * math.sin(u * 61) * a
+            y = y0 + 0.2 * math.sin(u * 47) * a
+            z = z0 + 0.6 * a * abs(math.sin(u * 22))
+            pitch = -9 * a + 3 * math.sin(u * 40)
+            out.append((t, x, y, yaw0 + 4 * math.sin(u * 33), z, pitch, base))
+            continue
+        v = min(1.0, (u - sh) / max(0.1, dur - sh))  # 0 -> 1 up the spiral
+        e = v * v * (3 - 2 * v) * 0.5 + v * v * 0.5   # slow off the ground, then whipped up
+        rad = 7.0 * math.sin(math.pi * min(1.0, v * 1.2)) * (1 - v)
+        spin += (90 + 1000 * v * v) / 24.0
+        ang = math.radians(spin * 1.5)
+        x = x0 + (tx - x0) * e + rad * math.cos(ang)
+        y = y0 + (ty - y0) * e + rad * math.sin(ang)
+        z = z0 + 0.6 + (tz - z0) * e
+        pitch = -9 - 50 * math.sin(v * math.pi * 2.5) * v
+        sc = base * (1.0 - 0.85 * v ** 2.2)
+        out.append((t, x, y, yaw0 + spin, z, pitch, sc))
+    tl = out[-1]
+    out.append((tl[0] + 1 / 24.0,) + tl[1:6] + (0.01,))
+    return out
+
+
 def add_turkeys(S, b, at, actors):
     """beat["turkeys"]: [{"id": "t1", "at": [x, y, yaw] or actor name, "show": "w3" (default 0), "hide": "w9",
-    "walk": [["w4", x, y], ...], "pecks": ["w12"], "scale": 1.0}] -> animated turkey props.
+    "walk": [["w4", x, y], ...], "pecks": ["w12"], "scale": 1.0, "drive": true (a vehicle: smooth steering)}]
+    -> animated turkey props.
     Verbs: {"who": "dad", "do": "turkey", "id": "t1", "at": "w5"} hides the person and pops the turkey in at their
     spot; {"who": "jax", "do": "unturkey", "id": "t1", "at": ...} pops the person back and removes the turkey."""
     out = {}
@@ -261,7 +315,11 @@ def add_turkeys(S, b, at, actors):
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
                             speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
-                            waddle=not str(tk.get("style", "")).startswith("listener"))
+                            waddle=not str(tk.get("style", "")).startswith(("listener", "lu:", "cloud")),
+                            drive=bool(tk.get("drive")))
+        if tk.get("suck"):                           # sucked up into the sky (LOOK UP's Cloud): shake, lift, spiral
+            keys = _suck_keys(S, keys, tk["suck"], at, tk.get("scale", 1.0))
+            vis.append([at(tk["suck"]["at"]) + tk["suck"].get("dur", 2.4), False])
         if tk.get("trail") in actors:                # glued to an actor's path (e.g. the person who poofed)
             src = actors[tk["trail"]]
             keys = [(t, src.value("root.x", t), src.value("root.y", t), src.value("root.yaw", t), z, pt)
@@ -294,7 +352,8 @@ def add_turkeys(S, b, at, actors):
                             # forward), "listens" (freeze, head turns to a sound: [["w4", -35], ...] deg, + = its left)
                             snaps=[at(w) for w in tk.get("snaps", [])],
                             lunges=[at(w) for w in tk.get("lunges", [])],
-                            listens=[[at(w[0]), w[1]] for w in tk.get("listens", [])]))
+                            listens=[[at(w[0]), w[1]] for w in tk.get("listens", [])],
+                            ladder=[[at(w), v] for w, v in tk.get("ladder", [])] or None))
         out[tk["id"]] = (x, y)
     return out
 

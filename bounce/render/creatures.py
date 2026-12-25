@@ -1267,6 +1267,17 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     k.root.location = loc
     k.root.rotation_euler = (0, 0, math.radians(yaw))
     k.root.scale = (scale, scale, scale)
+    if style == "babysitter":                         # a soft warm glow on her face so she reads at night
+        import bpy
+        L = bpy.data.lights.new("sitter_facelight", "POINT")
+        L.energy = 260.0 * scale * scale
+        L.color = (1.0, 0.86, 0.7)
+        L.shadow_soft_size = 1.5 * scale
+        L.use_shadow = False
+        ob = bpy.data.objects.new("sitter_facelight", L)
+        bpy.context.scene.collection.objects.link(ob)
+        ob.parent = k.root
+        ob.location = (0.0, 3.2, 7.4)                 # in her own (unscaled) space: in front of the face
     return k.root
 
 

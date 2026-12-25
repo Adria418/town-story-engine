@@ -1011,6 +1011,10 @@ for ob in list(bpy.data.objects) + [cam.data]:
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
+_L = [o for o in bpy.data.objects if o.type == "LIGHT"]
+print("LIGHTS", len(_L), "shadowed", sum(1 for o in _L if o.data.use_shadow),
+      "by type", {t: sum(1 for o in _L if o.data.type == t) for t in ("POINT", "SPOT", "SUN", "AREA")},
+      "shadowed>=2500", sorted(set((o.name.rstrip("0123456789."), int(o.data.energy)) for o in _L if o.data.use_shadow))[:40])
 print("LOOK", LOOK["name"], "quality", QUALITY, "dof", "auto" if DOF == 0 else DOF)
 if os.environ.get("TSE_STATS"):                      # debug: scene weight, no render
     import collections

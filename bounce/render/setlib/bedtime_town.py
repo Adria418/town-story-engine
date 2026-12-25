@@ -1357,5 +1357,5 @@ def build(rng, lk):
     # speed: dozens of lamp lights each drawing shadow maps made every frame ~5x slower on the render machine;
     # the little decorative lamps don't need shadows (the sun/moon and the big floodlights keep theirs)
     for ob in bpy.data.objects:
-        if ob.type == "LIGHT" and ob.data.type == "POINT" and ob.name.startswith("glow") and ob.data.energy < 2500:
+        if ob.type == "LIGHT" and ob.data.type == "POINT" and ob.name.startswith("glow") and ob.data.energy < 6000:
             ob.data.use_shadow = False

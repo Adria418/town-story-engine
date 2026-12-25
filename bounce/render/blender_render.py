@@ -269,6 +269,45 @@ def _wear_brimhat(aname, rig):
         _to_rig(o, rig)
 
 
+def _wear_clown(aname, rig):
+    """DON'T LAUGH flashback: a clown's rainbow wig puffs, big red nose and a ruffled collar (on any avatar)."""
+    from mathutils import Vector as _V
+    head = rig["parts"].get("Head")
+    if head is None:
+        return
+    bb = [_V(c) for c in head.bound_box]
+    lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+    hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+    w = hi.x - lo.x
+    cx, cy, cz = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2, (lo.z + hi.z) / 2
+    cols = ("#ff3b4e", "#ff8a1f", "#ffd21f", "#36c25a", "#3aa0ff", "#b45cff")
+    parts = []
+
+    def ball(r, loc, col, emit=0.15, sc=(1, 1, 1)):
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=10, radius=r, location=loc)
+        o = bpy.context.active_object
+        o.scale = sc
+        o.data.materials.append(bsets.mat("clown_" + col.strip("#"), col, 0.5, emit=emit))
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+        parts.append(o)
+    for i, sx in enumerate((-1, 1)):                                     # wig puffs over the ears
+        for j in range(4):
+            ball(w * 0.24, (cx + sx * (w * 0.55 + (j % 2) * w * 0.12), cy - w * 0.05 + (j // 2) * w * 0.18 - w * 0.1,
+                            cz + w * 0.12 + (j % 2) * w * 0.18), cols[(i * 3 + j) % 6])
+    for j in range(5):                                                   # puffs across the top
+        ball(w * 0.2, (cx + (j - 2) * w * 0.22, cy - w * 0.05, hi.z + w * 0.06 + (0.06 if j % 2 else 0) * w), cols[j % 6])
+    ball(w * 0.16, (cx, hi.y + w * 0.08, cz - w * 0.02), "#ff1f2e", emit=0.35)   # the red nose
+    for k in range(14):                                                  # ruffled collar under the head
+        a = 2 * math.pi * k / 14
+        ball(w * 0.2, (cx + math.cos(a) * w * 0.62, cy + math.sin(a) * w * 0.5, lo.z - w * 0.02),
+             "#ffffff" if k % 2 else "#ff7ab8", emit=0.1, sc=(1.0, 1.0, 0.55))
+    for o in parts:
+        o.name = "%s_clown" % aname
+        loc = o.location.copy(); o.parent = head; o.location = loc
+        _to_rig(o, rig)
+
+
 def _wear_shh(aname, rig):
     """DON'T LAUGH: everyone's red SHH badge on the chest (a finger-on-lips sign: a white bar over a red disc)."""
     from mathutils import Vector as _V
@@ -312,6 +351,8 @@ for aname, rig in rigs.items():
         _wear_brimhat(aname, rig)
     if "shh" in items:
         _wear_shh(aname, rig)
+    if "clown" in items:
+        _wear_clown(aname, rig)
     if items:
         _wear(aname, rig, items)
 

@@ -1157,7 +1157,7 @@ def circus(Bt, M, rng, BH, lights):
               M["tent_r"] if k % 2 == 0 else M["tent_w"], yaw=math.degrees(a) + 90)
         T.box((cx + 8.4 * math.cos(a), cy + 8.4 * math.sin(a), 1.15), (1.8, 1.0, 0.12), M["gold"],
               yaw=math.degrees(a) + 90)
-    for (px, py, col) in ((-3.0, -2.5, "bal_b"), (3.2, -3.0, "bal_r")):                # star pedestals
+    for (px, py, col) in ((-6.0, 1.5, "bal_b"), (6.2, -1.0, "bal_r")):                 # star pedestals
         T.cone((cx + px, cy + py, 0.05), 1.1, 1.1, 1.4, M[col], sides=16)
         T.cone((cx + px, cy + py, 1.45), 1.2, 1.2, 0.2, M["gold"], sides=16)
         T.sphere((cx + px, cy + py + 1.0, 0.8), 0.35, M["gold"], scale=(1, 0.2, 1))

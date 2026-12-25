@@ -269,12 +269,49 @@ def _wear_brimhat(aname, rig):
         _to_rig(o, rig)
 
 
+def _wear_shh(aname, rig):
+    """DON'T LAUGH: everyone's red SHH badge on the chest (a finger-on-lips sign: a white bar over a red disc)."""
+    from mathutils import Vector as _V
+    tor = rig["parts"].get("Torso")
+    if tor is None:
+        return
+    bb = [_V(c) for c in tor.bound_box]
+    lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+    hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+    w, h = hi.x - lo.x, hi.z - lo.z
+    fy = SHH_FRONT * (hi.y if SHH_FRONT > 0 else -lo.y)
+    cx, cz = lo.x + w * 0.72, lo.z + h * 0.7
+    r = w * 0.17
+    parts = []
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=r * 1.12, depth=0.04, location=(cx, fy + SHH_FRONT * 0.02, cz),
+                                        rotation=(math.radians(90), 0, 0))
+    o = bpy.context.active_object; o.data.materials.append(bsets.mat("shh_rim", "#ffffff", 0.4, emit=0.15)); parts.append(o)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=28, radius=r, depth=0.06, location=(cx, fy + SHH_FRONT * 0.04, cz),
+                                        rotation=(math.radians(90), 0, 0))
+    o = bpy.context.active_object; o.data.materials.append(bsets.mat("shh_red", "#e11d48", 0.4, emit=0.2)); parts.append(o)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, fy + SHH_FRONT * 0.08, cz))
+    o = bpy.context.active_object; o.scale = (r * 0.28, 0.03, r * 1.3)
+    o.data.materials.append(bsets.mat("shh_white", "#ffffff", 0.4, emit=0.3)); parts.append(o)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, fy + SHH_FRONT * 0.075, cz - r * 0.12))
+    o = bpy.context.active_object; o.scale = (r * 1.2, 0.025, r * 0.2)
+    o.data.materials.append(bsets.mat("shh_lips", "#7f1d1d", 0.5)); parts.append(o)
+    for o in parts:
+        o.name = "%s_shh" % aname
+        loc = o.location.copy(); o.parent = tor; o.location = loc
+        _to_rig(o, rig)
+
+
+SHH_FRONT = 1
+
+
 for aname, rig in rigs.items():
     items = list((data.get("wear") or {}).get(aname, []))
     if aname not in (data.get("no_wear") or []):
         items += list(data.get("wear_all") or [])
     if "brimhat" in items:
         _wear_brimhat(aname, rig)
+    if "shh" in items:
+        _wear_shh(aname, rig)
     if items:
         _wear(aname, rig, items)
 

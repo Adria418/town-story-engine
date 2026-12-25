@@ -18,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt", "cloud", "lu")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt", "cloud", "lu", "jar", "dl")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -1597,6 +1597,395 @@ def lu(k, what):
         raise ValueError("unknown LOOK UP prop %r" % what)
 
 
+# ------------------------------------------------------------------ DON'T LAUGH: the Grinner (a giant glass jar)
+
+def _glass_mat(name, tint="#bfefff", alpha=0.07, edge=0.7):
+    """Clear glass that still reads in a cartoon: almost see-through in the middle, bright tinted edges."""
+    import bpy
+    import sets as SS
+    m = bpy.data.materials.get(name)
+    if m:
+        return m
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.35
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    tr.inputs["Color"].default_value = tuple(SS.hexcol(tint)[:3]) + (1.0,)
+    gl = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    gl.inputs["Base Color"].default_value = tuple(SS.hexcol(tint)[:3]) + (1.0,)
+    gl.inputs["Roughness"].default_value = 0.05
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = tuple(SS.hexcol(tint)[:3]) + (1.0,)
+    em.inputs["Strength"].default_value = 0.45
+    add = nt.nodes.new("ShaderNodeAddShader")
+    nt.links.new(gl.outputs[0], add.inputs[0])
+    nt.links.new(em.outputs[0], add.inputs[1])
+    mp = nt.nodes.new("ShaderNodeMath")                       # edge factor -> mix (alpha in the middle, edge at rims)
+    mp.operation = "MULTIPLY_ADD"
+    mp.inputs[1].default_value = edge - alpha
+    mp.inputs[2].default_value = alpha
+    nt.links.new(lw.outputs["Facing"], mp.inputs[0])
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mp.outputs[0], mix.inputs[0])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(add.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs[0])
+    try:
+        m.surface_render_method = "BLENDED"
+    except Exception:
+        m.blend_method = "BLEND"
+    try:
+        m.use_backface_culling = False
+    except Exception:
+        pass
+    m["no_haze"] = True
+    return m
+
+
+JAR_R, JAR_H = 5.0, 12.0
+JAR_PEOPLE = (("#f5c79a", "#3b82f6", "#1f2937", "#5a3a22"), ("#8d5a3a", "#ef4444", "#334155", "#1c1c1c"),
+              ("#ffd8b0", "#22c55e", "#0f766e", "#c8a050"), ("#c68a5a", "#a855f7", "#475569", "#2a1a10"),
+              ("#f1c27d", "#f97316", "#1e3a8a", "#e8e0d0"), ("#ffe0bd", "#ec4899", "#374151", "#7a4a2a"),
+              ("#a86b45", "#eab308", "#14532d", "#111111"), ("#ffd1a8", "#06b6d4", "#3f3f46", "#a0522d"),
+              ("#e0ac69", "#f43f5e", "#1f2937", "#3a2a1a"))
+
+
+def _jar_person(k, x, y, z, i, s=1.0, tilt=(0, 0, 0)):
+    """A small sleeping blocky person floating inside the jar (about 2 tall at scale 1)."""
+    import random
+    skin, shirt, pants, hair = JAR_PEOPLE[i % len(JAR_PEOPLE)]
+    before = set(k.root.children)
+    k.box((0.8 * s, 0.42 * s, 0.82 * s), (0, 0, 0), shirt, bevel=0.06 * s)
+    for sx in (-1, 1):
+        k.box((0.38 * s, 0.4 * s, 0.8 * s), (sx * 0.2 * s, 0, -0.8 * s), pants, bevel=0.05 * s,
+              rot=(sx * 8, 0, 0))
+        k.box((0.36 * s, 0.38 * s, 0.78 * s), (sx * 0.6 * s, 0, 0.18 * s), skin, bevel=0.05 * s,
+              rot=(0, -sx * 35, 0))
+    _sleepy_head(k, 0, 0, 0.82 * s, skin, s=0.68 * s, hair=hair)
+    piv = __import__("bpy").data.objects.new("jar_person%d" % i, None)
+    __import__("bpy").context.scene.collection.objects.link(piv)
+    piv.parent = k.root
+    for ob in list(k.root.children):
+        if ob not in before and ob is not piv:
+            ob.parent = piv
+    piv.location = (x, y, z)
+    piv.rotation_euler = tuple(math.radians(a) for a in tilt)
+    return piv
+
+
+def _jar_paint(k, pose):
+    """The painted face on the glass (front +y): wide staring eyes and a huge painted grin."""
+    R = JAR_R + 0.06
+    ink, white, red, gum = "#1b1640", "#fffdf4", "#e11d48", "#7f1d1d"
+
+    def at(deg, z, d=0.0):
+        a = math.radians(deg)
+        return (R * math.sin(a) + d * math.sin(a), R * math.cos(a) + d * math.cos(a), z)
+
+    wide = 1.18 if pose == "swell" else 1.0
+    EZ = 12.7                                                            # eyes up by the shoulder, small and staring
+    for sx in (-1, 1):
+        for t in range(5):
+            a = sx * 21 * wide + (t - 2) * 3.0
+            hz = 0.95 * math.cos((t - 2) / 2.6 * math.pi / 2) + 0.08
+            k.box((0.56, 0.06, 2 * hz), at(a, EZ), white, rot=(0, 0, -a), bevel=0.0, emit=0.25)
+            k.box((0.56, 0.05, 0.14), at(a, EZ + hz + 0.05, 0.02), ink, rot=(0, 0, -a), bevel=0.0)
+            k.box((0.56, 0.05, 0.14), at(a, EZ - hz - 0.05, 0.02), ink, rot=(0, 0, -a), bevel=0.0)
+        k.sphere(0.24, at(sx * 20 * wide, EZ - 0.05, 0.05), ink, scale=(1.0, 0.2, 1.0))
+        k.sphere(0.08, at(sx * 20 * wide + 1.0, EZ + 0.15, 0.12), "#ffffff", emit=0.8)
+        for t in range(4):                                               # painted brows, arched
+            a = sx * (15 + t * 3.4) * wide
+            k.box((0.66, 0.05, 0.22), at(a, EZ + 1.45 + 0.25 * math.sin(t / 3 * math.pi), 0.02), ink, rot=(0, 0, -a),
+                  bevel=0.0)
+    # the grin: a wide crescent low on the jar, dark mouth, a band of teeth, red lips, dimples
+    n = 25
+    for t in range(n):
+        u = (t - (n - 1) / 2) / ((n - 1) / 2)
+        a = u * 48 * wide
+        top = 4.7 - 0.8 * u * u
+        bot = top - 1.9 * (1 - u * u) - 0.2
+        mid = (top + bot) / 2
+        k.box((0.78, 0.06, max(0.18, top - bot)), at(a, mid), gum, rot=(0, 0, -a), bevel=0.0)
+        if abs(u) < 0.9:
+            k.box((0.74, 0.05, 0.6), at(a, top - 0.32, 0.02), white, rot=(0, 0, -a), bevel=0.0, emit=0.2)
+            k.box((0.06, 0.05, 0.6), at(a + 1.9, top - 0.32, 0.04), "#9ca3af", rot=(0, 0, -a), bevel=0.0)
+        k.box((0.8, 0.05, 0.2), at(a, top + 0.07, 0.03), red, rot=(0, 0, -a), bevel=0.0)
+        k.box((0.8, 0.05, 0.22), at(a, bot - 0.08, 0.03), red, rot=(0, 0, -a), bevel=0.0)
+        if abs(u) < 0.45:
+            k.box((0.74, 0.05, 0.4), at(a, bot + 0.26, 0.02), "#fb7185", rot=(0, 0, -a), bevel=0.0)     # tongue
+    for sx in (-1, 1):
+        k.sphere(0.26, at(sx * 50 * wide, 4.1, 0.03), red, scale=(1.0, 0.2, 1.0))
+        k.sphere(0.6, at(sx * 34 * wide, 11.3, 0.01), "#fda4af", scale=(1.2, 0.12, 0.6), emit=0.15)    # cheeks
+    for (a, z) in ((-8, 14.0), (12, 14.2), (32, 13.6)):                  # little painted sparkles
+        k.box((0.5, 0.05, 0.11), at(a, z, 0.03), "#facc15", rot=(0, 0, -a), bevel=0.0, emit=0.6)
+        k.box((0.11, 0.05, 0.5), at(a, z, 0.03), "#facc15", rot=(0, 0, -a), bevel=0.0, emit=0.6)
+
+
+def jar(k, pose="idle"):
+    """The Grinner (DON'T LAUGH): a giant floating glass jar with a painted grin, full of sleeping people and
+    glowing laughs. ~10 wide, ~17 tall at scale 1 (use scale 2.4-3), base at z 0, painted face toward +y.
+    Poses: idle | open (lid flipped back) | scoop (tilted forward, lid open) | swell (bulging, cracking) |
+    pop (burst: shards + confetti, no jar) | hiccup (lid popped off, people tumbling out)."""
+    import random
+    import bpy
+    rr = random.Random(21)
+    glass = _glass_mat("jar_glass")
+    R, H = JAR_R, JAR_H
+    before = set(k.root.children)
+    if pose == "pop":
+        for t in range(46):                                              # glass shards flying out
+            a = rr.uniform(0, 2 * math.pi)
+            z = rr.uniform(1, 16)
+            d = rr.uniform(5.5, 11)
+            sh = k.box((rr.uniform(0.6, 1.6), 0.08, rr.uniform(0.8, 2.2)), (math.cos(a) * d, math.sin(a) * d, z),
+                       "#cdf3ff", rot=(rr.uniform(-60, 60), rr.uniform(-60, 60), math.degrees(a)), bevel=0.0)
+            sh.data.materials[0] = glass
+        for t in range(160):                                             # confetti burst
+            a = rr.uniform(0, 2 * math.pi)
+            e = rr.uniform(-0.4, 1.0)
+            d = rr.uniform(3, 15)
+            k.box((0.35, 0.05, 0.25), (math.cos(a) * d, math.sin(a) * d, 8 + e * d),
+                  rr.choice(("#ff3b4e", "#ffd21f", "#3aa0ff", "#36c25a", "#b45cff", "#ff8a1f", "#ffffff")),
+                  rot=(rr.uniform(0, 180), rr.uniform(0, 180), rr.uniform(0, 180)), bevel=0.0, emit=0.4)
+        fl = k.sphere(6.0, (0, 0, 8), "#fff6c8", rough=1.0, emit=3.0)    # the flash
+        fl.data.materials[0] = S_emit("jar_flash", "#fff3c0", 3.0, 0.35)
+        for t in range(14):                                              # golden laughs set free
+            a = rr.uniform(0, 2 * math.pi)
+            k.sphere(rr.uniform(0.3, 0.6), (math.cos(a) * rr.uniform(4, 12), math.sin(a) * rr.uniform(4, 12),
+                                            rr.uniform(4, 20)), "#ffe066", emit=3.0)
+        return
+    sw = pose == "swell"
+    body_sc = (1.28, 1.28, 1.06) if sw else (1.0, 1.0, 1.0)
+    # glass body: a rounded cylinder (thick base, rounded shoulders, a neck with screw threads)
+    b = k.cyl(R, H, (0, 0, 1.2 + H / 2), "#cdf3ff", sides=48, rough=0.05, bevel=0.0)
+    b.data.materials[0] = glass
+    b.scale = body_sc
+    for (z, r, sq) in ((1.2, R, 0.35), (1.2 + H, R, 0.42)):
+        e = k.sphere(r, (0, 0, z), "#cdf3ff", scale=(body_sc[0], body_sc[1], sq), rough=0.05)
+        e.data.materials[0] = glass
+    nk = k.cyl(R * 0.82, 1.6, (0, 0, H + 2.7), "#cdf3ff", sides=40, rough=0.05, bevel=0.0)
+    nk.data.materials[0] = glass
+    for t in range(3):                                                   # screw threads
+        th = k.torus(R * 0.83, 0.1, (0, 0, H + 2.2 + t * 0.45), "#e6fbff", rot=(0, 0, 0), seg=40, ring=6)
+        th.data.materials[0] = glass
+    base = k.cyl(R * 0.98, 0.9, (0, 0, 0.75), "#a8e4f5", sides=48, rough=0.05, bevel=0.0)
+    base.data.materials[0] = _glass_mat("jar_glass_thick", "#9fdcf0", 0.35, 0.85)
+    base.scale = body_sc
+    for t in range(2):                                                   # shine streaks on the glass
+        a = math.radians(-44 + t * 7)
+        st = k.box((0.16 if t % 2 else 0.34, 0.04, H * (0.7 - 0.2 * t)),
+                   (R * 1.01 * math.sin(a) * body_sc[0], R * 1.01 * math.cos(a) * body_sc[1], 1.2 + H * 0.52),
+                   "#ffffff", rot=(0, 0, -math.degrees(a)), bevel=0.0, emit=1.6)
+        st.data.materials[0] = S_emit("jar_shine", "#ffffff", 1.2, 0.35)
+    # the lid: chunky purple-and-gold screw lid with ridges and a knob
+    lid_parts = []
+    lz = H + 3.5
+    lid_parts.append(k.cyl(R * 0.95, 1.5, (0, 0, lz + 0.75), "#7c3aed", sides=48, rough=0.35, bevel=0.12))
+    for t in range(24):
+        a = 2 * math.pi * t / 24
+        lid_parts.append(k.box((0.3, 0.25, 1.3), (R * 0.96 * math.cos(a), R * 0.96 * math.sin(a), lz + 0.75), "#a78bfa",
+                               rot=(0, 0, math.degrees(a)), bevel=0.05))
+    lid_parts.append(k.cyl(R * 0.88, 0.35, (0, 0, lz + 1.6), "#facc15", sides=48, rough=0.3, bevel=0.05))
+    lid_parts.append(k.cyl(1.2, 0.9, (0, 0, lz + 2.1), "#facc15", sides=24, rough=0.3, bevel=0.1))
+    lid_parts.append(k.sphere(0.9, (0, 0, lz + 2.9), "#fde047", rough=0.25, emit=0.2))
+    for t in range(6):                                                   # star rivets on the lid top
+        a = 2 * math.pi * t / 6
+        lid_parts.append(k.sphere(0.32, (R * 0.6 * math.cos(a), R * 0.6 * math.sin(a), lz + 1.85), "#fde047", emit=0.3))
+    if pose in ("open", "scoop"):                                        # hinged at the back, flipped up
+        hinge = bpy.data.objects.new("jar_lid_hinge", None)
+        bpy.context.scene.collection.objects.link(hinge)
+        hinge.parent = k.root
+        hinge.location = (0, -R * 0.95, lz)
+        for ob in lid_parts:
+            ob.parent = hinge
+            ob.location = (ob.location[0], ob.location[1] + R * 0.95, ob.location[2] - lz)
+        hinge.rotation_euler = (math.radians(-115), 0, 0)
+    elif pose == "hiccup":                                               # popped right off, tumbling
+        hinge = bpy.data.objects.new("jar_lid_pop", None)
+        bpy.context.scene.collection.objects.link(hinge)
+        hinge.parent = k.root
+        hinge.location = (1.5, 0, lz + 6.5)
+        for ob in lid_parts:
+            ob.parent = hinge
+            ob.location = (ob.location[0], ob.location[1], ob.location[2] - lz)
+        hinge.rotation_euler = (math.radians(25), math.radians(-30), 0)
+    _jar_paint(k, pose)
+    if sw:                                                               # stretched paint + cracks
+        for ob in list(k.root.children):
+            if ob.name.startswith(k.name + "_part") and ob not in (b, nk, base) and ob.location[2] < H + 2:
+                pass
+        for t in range(9):
+            a = math.radians(rr.uniform(-70, 70))
+            z = rr.uniform(3, 12)
+            x0, y0 = R * 1.3 * math.sin(a), R * 1.3 * math.cos(a)
+            for j in range(4):
+                k.box((0.12, 0.06, 1.1), (x0 + j * 0.25 * math.cos(a), y0 - j * 0.25 * math.sin(a), z + j * 0.9),
+                      "#ffffff", rot=(0, rr.uniform(-40, 40), -math.degrees(a)), bevel=0.0, emit=1.5)
+        for ob in list(k.root.children):
+            if ob in before:
+                continue
+            if "jar_" not in ob.name and ob.location[2] < H + 2.5 and ob.location[2] > 0.5:
+                d = math.hypot(ob.location[0], ob.location[1])
+                if d > R * 0.9:                                          # push the painted face out with the bulge
+                    f = 1.27
+                    ob.location = (ob.location[0] * f, ob.location[1] * f, ob.location[2])
+    # inside: sleeping people floating, golden laughs swirling
+    people = []                                                          # packed with sleeping people
+    for i in range(24):
+        a = rr.uniform(0, 2 * math.pi) if i % 3 else rr.uniform(-0.9, 0.9) + math.pi / 2     # a third near the front
+        r = rr.uniform(1.6, R * 0.8)
+        people.append((math.cos(a) * r, math.sin(a) * r, 2.6 + (i * 0.43) % 10.2,
+                       (rr.uniform(-25, 25), rr.uniform(-25, 25), rr.uniform(0, 360))))
+    if pose == "hiccup":
+        people = people[6:]
+    for i, (x, y, z, tl) in enumerate(people):
+        _jar_person(k, x * body_sc[0], y * body_sc[1], z, i, s=1.0, tilt=tl)
+    for t in range(40):                                                  # the kept laughs: glowing gold motes
+        a = rr.uniform(0, 2 * math.pi)
+        r = rr.uniform(0.5, R * 0.85)
+        k.sphere(rr.uniform(0.1, 0.28), (math.cos(a) * r * body_sc[0], math.sin(a) * r * body_sc[1], rr.uniform(2, H)),
+                 rr.choice(("#ffe066", "#fff3b0", "#ffd21f")), emit=3.5)
+    for t in range(5):                                                   # swirls of laugh light
+        z = 2.5 + t * 2.2
+        sw_ = k.torus(R * rr.uniform(0.5, 0.8), 0.07, (0, 0, z), "#ffe580", rot=(rr.uniform(-15, 15), rr.uniform(-15, 15), 0),
+                      seg=40, ring=6, emit=2.5)
+        sw_.data.materials[0] = S_emit("jar_swirl", "#ffe580", 2.2, 0.5)
+    if pose == "hiccup":                                                 # people tumbling out of the top + a HIC burst
+        for i, (x, z, tl) in enumerate(((-3.0, 20.5, (40, 20, 30)), (2.5, 22.0, (-30, -20, 100)),
+                                       (0.0, 24.5, (70, 10, -40)))):
+            _jar_person(k, x, 0.5, z, i, s=1.0, tilt=tl)
+        for t in range(12):
+            a = 2 * math.pi * t / 12
+            k.box((0.25, 0.25, 1.6), (math.cos(a) * 7.0, 0.5, H + 5 + math.sin(a) * 4.0), "#ffffff",
+                  rot=(0, -math.degrees(a) + 90, 0), bevel=0.05, emit=1.5)
+    if pose == "scoop":                                                  # tip the whole jar forward, mouth first
+        piv = bpy.data.objects.new("jar_tilt", None)
+        bpy.context.scene.collection.objects.link(piv)
+        piv.parent = k.root
+        piv.location = (0, 0, H / 2)
+        for ob in list(k.root.children):
+            if ob is piv or ob in before:
+                continue
+            ob.parent = piv
+            ob.location = (ob.location[0], ob.location[1], ob.location[2] - H / 2)
+        piv.rotation_euler = (math.radians(52), 0, 0)
+    # a soft glow from the laughs inside so the jar reads at night
+    L = bpy.data.lights.new("jar_glow", "POINT")
+    L.energy = 900.0
+    L.color = (1.0, 0.86, 0.45)
+    L.shadow_soft_size = 3.0
+    L.use_shadow = False
+    lo = bpy.data.objects.new("jar_glow", L)
+    bpy.context.scene.collection.objects.link(lo)
+    lo.parent = k.root
+    lo.location = (0, 0, H * 0.6)
+
+
+def dl(k, what):
+    """DON'T LAUGH story props (base z 0, front +y):
+    recorder   Max's old cassette tape recorder (handle, speaker grille, tape window with reels, red PLAY light)
+    ball       the juggling ball with the silly face Max drew (r 0.45)
+    ballN      plain juggling balls (N = 0..2: red, blue, yellow)
+    shoes      Max's red sneakers left on the ground
+    balloon    one red balloon on a short string (Grandma's, held high; the knot at z 0)
+    pop        a balloon bursting: rubber scraps + a white flash star
+    confetti   a cloud of confetti and streamers (~14 wide, falls with z_keys)
+    planks     a pile of torn-off boards
+    laughs     glowing gold motes drifting up (a laugh being swallowed)
+    """
+    import random
+    rr = random.Random(3)
+    what, _, arg = what.partition(":")
+    if what == "recorder":
+        k.box((2.4, 1.0, 1.5), (0, 0, 0.75), "#3a3f4a", bevel=0.12, rough=0.4)
+        k.box((2.42, 0.6, 0.18), (0, 0.25, 1.42), "#9aa3b2", bevel=0.05)
+        for t in range(5):                                               # keys on top
+            k.box((0.32, 0.4, 0.2), (-0.8 + t * 0.4, -0.15, 1.6), ("#d1d5db", "#ef4444", "#d1d5db", "#d1d5db", "#d1d5db")[t],
+                  bevel=0.04)
+        k.cyl(0.42, 0.06, (-0.6, 0.52, 0.78), "#1f2937", rot=(90, 0, 0), sides=20)   # speaker
+        for t in range(4):
+            k.box((0.7, 0.05, 0.04), (-0.6, 0.56, 0.6 + t * 0.12), "#9aa3b2", bevel=0.0)
+        k.box((1.0, 0.06, 0.62), (0.55, 0.52, 0.85), "#1e293b", bevel=0.03)          # tape window
+        for sx in (-1, 1):
+            k.cyl(0.18, 0.04, (0.55 + sx * 0.26, 0.56, 0.86), "#fbbf24", rot=(90, 0, 0), sides=12)
+            k.cyl(0.07, 0.05, (0.55 + sx * 0.26, 0.58, 0.86), "#ffffff", rot=(90, 0, 0), sides=8)
+        k.box((0.6, 0.05, 0.12), (0.55, 0.57, 1.06), "#f8fafc", bevel=0.0)
+        k.sphere(0.08, (1.0, 0.52, 1.25), "#ff2a2a", emit=3.0)                      # red PLAY light
+        for sx in (-1, 1):
+            k.box((0.15, 0.15, 0.6), (sx * 0.9, 0, 1.75), "#9aa3b2", bevel=0.04)    # handle
+        k.box((1.95, 0.15, 0.15), (0, 0, 2.05), "#9aa3b2", bevel=0.05)
+        k.box((1.0, 0.05, 0.3), (-0.55, 0.53, 1.25), "#facc15", bevel=0.0)          # a strip of tape: "MAX"
+        _ktext(k, "MAX", (-0.55, 0.57, 1.25), 0.2, "#1b1640", rot=(90, 0, 180))
+    elif what == "ball":                                                 # the silly face
+        k.sphere(0.45, (0, 0, 0.45), "#ffffff", rough=0.6, emit=0.1)
+        for t in range(10):                                              # stitched seam like Max drew
+            a = math.radians(-80 + t * 18)
+            k.box((0.05, 0.03, 0.12), (0.44 * math.cos(a) * 0.98, 0.44 * math.sin(a) * 0.2, 0.45 + 0.44 * math.sin(a) * 0.9),
+                  "#ef4444", bevel=0.0)
+        for sx in (-1, 1):                                               # crossed googly eyes
+            k.sphere(0.12, (sx * 0.15, 0.4, 0.58), "#ffffff", scale=(1, 0.4, 1))
+            k.sphere(0.055, (sx * 0.15 - sx * 0.04, 0.45, 0.57), "#111111", scale=(1, 0.4, 1))
+        k.box((0.36, 0.04, 0.05), (0, 0.44, 0.38), "#111111", rot=(0, 8, 0), bevel=0.0)   # grin
+        k.sphere(0.09, (0.07, 0.43, 0.31), "#fb7185", scale=(1, 0.4, 1.3))                # tongue out
+    elif what.startswith("ball") and what[4:].isdigit():
+        col = ("#ef4444", "#3b82f6", "#facc15")[int(what[4:]) % 3]
+        k.sphere(0.42, (0, 0, 0.42), col, rough=0.5, emit=0.1)
+        k.torus(0.42, 0.04, (0, 0, 0.42), "#ffffff", rot=(90, 0, 30), seg=24, ring=6)
+    elif what == "shoes":
+        for sx, yaw in ((-0.7, 12), (0.75, -25)):
+            k.box((0.9, 1.9, 0.6), (sx, 0, 0.3), "#ef4444", rot=(0, 0, yaw), bevel=0.2)
+            k.box((0.95, 1.95, 0.18), (sx, 0, 0.09), "#f8fafc", rot=(0, 0, yaw), bevel=0.06)
+            k.box((0.6, 0.6, 0.1), (sx, -0.3, 0.62), "#1f2937", rot=(0, 0, yaw), bevel=0.04)
+            for t in range(3):
+                k.box((0.6, 0.06, 0.05), (sx, 0.15 + t * 0.22, 0.62), "#ffffff", rot=(0, 0, yaw), bevel=0.0)
+    elif what == "balloon":
+        k.sphere(0.9, (0, 0, 2.0), "#ff3b4e", scale=(1, 1, 1.2), rough=0.2, emit=0.12)
+        k.sphere(0.2, (-0.3, 0.6, 2.5), "#ffffff", scale=(0.6, 0.4, 1.0), emit=0.8)
+        k.cyl(0.12, 0.25, (0, 0, 0.82), "#c81e2e", r2=0.04, sides=10)
+        k.box((0.04, 0.04, 0.8), (0, 0, 0.4), "#f8fafc", bevel=0.0)
+    elif what == "pop":
+        for t in range(9):
+            a = 2 * math.pi * t / 9
+            k.box((0.4, 0.08, 0.25), (math.cos(a) * 1.4, math.sin(a) * 0.3, 2.0 + math.sin(a) * 1.2), "#ff3b4e",
+                  rot=(0, math.degrees(a), 0), bevel=0.02)
+        for t in range(8):
+            a = 2 * math.pi * t / 8
+            k.box((0.18, 0.06, 1.2), (math.cos(a) * 0.9, 0.2, 2.0 + math.sin(a) * 0.9), "#ffffff",
+                  rot=(0, -math.degrees(a) + 90, 0), bevel=0.0, emit=2.0)
+        fl = k.sphere(0.9, (0, 0.1, 2.0), "#ffffff", emit=4.0)
+        fl.data.materials[0] = S_emit("pop_flash", "#fffbe0", 4.0, 0.6)
+    elif what == "confetti":
+        for t in range(260):
+            k.box((0.32, 0.04, 0.22), (rr.uniform(-7, 7), rr.uniform(-7, 7), rr.uniform(0, 10)),
+                  rr.choice(("#ff3b4e", "#ffd21f", "#3aa0ff", "#36c25a", "#b45cff", "#ff8a1f", "#ffffff")),
+                  rot=(rr.uniform(0, 180), rr.uniform(0, 180), rr.uniform(0, 180)), bevel=0.0, emit=0.4)
+        for t in range(10):                                              # curly streamers
+            x, y, z = rr.uniform(-6, 6), rr.uniform(-6, 6), rr.uniform(2, 9)
+            col = rr.choice(("#ff3b4e", "#ffd21f", "#3aa0ff", "#b45cff"))
+            for j in range(8):
+                k.box((0.12, 0.04, 0.4), (x + 0.3 * math.sin(j), y, z - j * 0.35), col, rot=(0, 30 * math.cos(j), 0),
+                      bevel=0.0, emit=0.4)
+    elif what == "planks":
+        for t in range(6):
+            k.box((5.0, 0.9, 0.25), (rr.uniform(-0.6, 0.6), rr.uniform(-0.5, 0.5), 0.15 + t * 0.26), "#9a7550",
+                  rot=(0, 0, rr.uniform(-30, 30)), bevel=0.04, rough=0.9)
+        for t in range(5):
+            k.box((0.12, 0.12, 0.3), (rr.uniform(-2, 2), rr.uniform(-0.4, 0.4), 1.7), "#4b5563", bevel=0.0)
+    elif what == "laughs":
+        for t in range(30):
+            a = rr.uniform(0, 2 * math.pi)
+            r = rr.uniform(0.2, 1.4)
+            k.sphere(rr.uniform(0.08, 0.2), (math.cos(a) * r, math.sin(a) * r, rr.uniform(0, 8)),
+                     rr.choice(("#ffe066", "#fff3b0")), emit=3.5)
+    else:
+        raise ValueError("unknown DON'T LAUGH prop %r" % what)
+
+
 def S_emit(name, color, strength, alpha):
     import sets
     return sets.emit_mat(name, color, strength, alpha)
@@ -1632,6 +2021,10 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
         bt(k, arg)
     elif style == "lu":                              # LOOK UP props: "lu:ladder", "lu:truck", "lu:hat:3", ...
         lu(k, arg)
+    elif style == "jar":                             # DON'T LAUGH: "jar", "jar:open|scoop|swell|pop|hiccup"
+        jar(k, pose=arg or "idle")
+    elif style == "dl":                              # DON'T LAUGH props: "dl:recorder", "dl:ball", ...
+        dl(k, arg)
     elif style == "cloud":                           # LOOK UP: "cloud", "cloud:slurp|scared|sneeze|hat"
         cloud(k, pose=arg or "idle")
     elif style == "babysitter":                      # "babysitter", "babysitter:reach", "babysitter:bag"

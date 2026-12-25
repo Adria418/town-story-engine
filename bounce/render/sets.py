@@ -165,6 +165,31 @@ LOOKS["toon_day"] = dict(LOOKS["day"],     # LOOK UP experiment: sunny, cartooni
                          dof=((18.0, 1.5), (10.0, 5.0), (5.5, 9.0)),
                          sun=dict(energy=3.1, elev=55.0, az=-35.0, color="#fff4e0", angle=3.0),
                          ambient=dict(color="#a9c8ff", strength=0.75))
+# ---- DON'T LAUGH (2026-12-25): golden memory (Max), faded sepia flashback (Grandma), the dark sky, the tent at night
+LOOKS["laugh_gold"] = dict(LOOKS["toon_day"], exposure=0.12, sat=1.18, contrast=0.05, lift=(0.03, 0.012, 0.0),
+                           bloom=0.7, bloom_threshold=0.75, bloom_size=0.7,
+                           haze=dict(color="#ffc98a", start=50.0, scale=150.0, max=0.6),
+                           dof=((18.0, 3.0), (10.0, 8.0), (5.5, 14.0)),
+                           sun=dict(energy=3.4, elev=13.0, az=-65.0, color="#ffb45e", angle=3.0),
+                           ambient=dict(color="#ffc9a0", strength=0.7),
+                           sky=[(0.0, "#ffe2a0"), (0.06, "#ffbe6e"), (0.25, "#ff9a6a"), (0.6, "#e47aa0"), (1.0, "#8a6ac8")],
+                           clouds=[(0.5, "#ffb890"), (0.75, "#fff0d0")])
+LOOKS["laugh_sepia"] = dict(LOOKS["toon_day"], exposure=0.05, sat=0.22, contrast=0.12, lift=(0.07, 0.035, -0.01),
+                            bloom=0.5, bloom_threshold=0.8, bloom_size=0.6,
+                            haze=dict(color="#d8c09a", start=40.0, scale=120.0, max=0.65),
+                            dof=((18.0, 3.0), (10.0, 8.0), (5.5, 14.0)),
+                            sun=dict(energy=2.8, elev=40.0, az=-40.0, color="#ffe2b8", angle=3.0),
+                            ambient=dict(color="#e8d0b0", strength=0.75),
+                            sky=[(0.0, "#f2dcb4"), (0.3, "#dcc49c"), (1.0, "#b89c74")],
+                            clouds=[(0.5, "#e8d4b0"), (0.75, "#f6e8cc")])
+LOOKS["laugh_dark"] = dict(LOOKS["vane_dusk"], exposure=0.25, sat=1.15,
+                           haze=dict(color="#4a4470", start=45.0, scale=120.0, max=0.7),
+                           sun=dict(energy=1.6, elev=12.0, az=-60.0, color="#c88aff", angle=3.0),
+                           ambient=dict(color="#7a70d0", strength=0.75))
+LOOKS["laugh_night"] = dict(LOOKS["vane_night"], exposure=0.3, sat=1.15,
+                            haze=dict(color="#2c2c58", start=40.0, scale=110.0, max=0.75),
+                            sun=dict(energy=0.6, elev=35.0, az=-40.0, color="#9fb4ff", angle=3.0),
+                            ambient=dict(color="#5a62b8", strength=0.8))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

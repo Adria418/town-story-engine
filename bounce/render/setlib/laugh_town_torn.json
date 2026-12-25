@@ -1,0 +1,104 @@
+{
+  "use": "the town where laughing is forbidden (DON'T LAUGH): sunny cobblestone square with the clock tower, a boarded-up JOKE SHOP, BAKERY, CAFE, LIBRARY (joke books chained up), church, BALLOONS (Hush Patrol HQ), town hall; a SHHH NO LAUGHING sign, Grandma's balloon cart, fountain; Main Street with cars and houses; far behind, the CIRCUS FIELD and the striped BIG TOP (boarded up), ticket booth, popcorn cart, hay bales; VARIANT: the circus tent open with its roof ripped",
+  "look": "toon_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -14,
+    -6,
+    14,
+    14
+  ],
+  "lanes": [
+    [
+      -45,
+      -7,
+      45,
+      -7
+    ],
+    [
+      -45,
+      -11.5,
+      45,
+      -11.5
+    ],
+    [
+      -45,
+      3,
+      45,
+      3
+    ],
+    [
+      -45,
+      13,
+      45,
+      13
+    ],
+    [
+      -120,
+      22,
+      120,
+      22
+    ],
+    [
+      -120,
+      43,
+      120,
+      43
+    ]
+  ],
+  "spots": [
+    [
+      -30,
+      4,
+      15
+    ],
+    [
+      26,
+      4,
+      -15
+    ],
+    [
+      -40,
+      12,
+      20
+    ],
+    [
+      34,
+      14,
+      -20
+    ],
+    [
+      -14,
+      22,
+      0
+    ],
+    [
+      12,
+      22,
+      0
+    ]
+  ],
+  "extras": [
+    "dad",
+    "mom",
+    "teacher",
+    "doctor",
+    "grandpa",
+    "lady",
+    "farmer",
+    "chef",
+    "coach"
+  ],
+  "extra_items": [
+    null,
+    "mug",
+    null,
+    "briefcase",
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

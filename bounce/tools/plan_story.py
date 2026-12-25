@@ -417,6 +417,8 @@ def _fly_layer(a):
                 break
         if h <= 0.01:
             return {}
+        if getattr(actor, "perched", False):          # standing up high (a tower top): no hover bob
+            return {"root.z": h}
         return {"root.z": h + 0.25 * math.sin(t * 2 * math.pi * 1.6) * min(1.0, h / 1.5)}
 
 
@@ -510,6 +512,7 @@ def build_beat(plan, i):
         S.look = b["look"]
     if b.get("wear_all", plan.p.get("wear_all")):        # "wear_all": ["pillows"] = everyone, extras too
         S.wear_all = list(b.get("wear_all", plan.p.get("wear_all")))
+        S.no_wear = list(b.get("no_wear", plan.p.get("no_wear", [])))   # roles that skip wear_all (Milo's own hat)
     cast = plan.p["cast"]
     who = set(b.get("place", {})) | {d["who"] for d in b.get("do", []) if "who" in d}
     actors = {}
@@ -548,6 +551,11 @@ def build_beat(plan, i):
             bug_to(actors[name], 0.0, float(st), 0.0)
     for name, h in (b.get("flying") or {}).items():     # "flying": {"fogg": 5} = starts the beat in the air
         if name in actors:
+            actors[name].fly_start = float(h)
+            fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, h in (b.get("perch") or {}).items():      # "perch": {"milo": 44} = stands that high (tower top), no bob
+        if name in actors:
+            actors[name].perched = True
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
     for name, v in (b.get("faded") or {}).items():    # "faded": {"mila": 0.75} = starts see-through

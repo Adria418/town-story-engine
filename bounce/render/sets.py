@@ -159,6 +159,12 @@ LOOKS["real_room"] = dict(     # dark bedroom at night: moonlight through the wi
     sun=dict(energy=0.0, elev=40.0, az=-30.0, color="#9fb8ff", angle=4.0, shadow=False),
     ambient=dict(color="#4a5698", strength=0.7), lights=1.0, night=True)
 LOOKS["real_day"] = dict(LOOKS["day"], dof=((18.0, 4.0), (10.0, 12.0), (5.5, 20.0)), contrast=0.08, sat=1.05)
+LOOKS["toon_day"] = dict(LOOKS["day"],     # LOOK UP experiment: sunny, cartoonish, colours pop a little more
+                         sat=1.22, contrast=0.07, bloom=0.4, bloom_threshold=0.85,
+                         haze=dict(color="#bfe3ff", start=90.0, scale=220.0, max=0.55),
+                         dof=((18.0, 1.5), (10.0, 5.0), (5.5, 9.0)),
+                         sun=dict(energy=3.1, elev=55.0, az=-35.0, color="#fff4e0", angle=3.0),
+                         ambient=dict(color="#a9c8ff", strength=0.75))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

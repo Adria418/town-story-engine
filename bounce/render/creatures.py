@@ -18,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt", "cloud", "lu")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -1232,6 +1232,382 @@ def bt(k, what):
         raise ValueError("unknown bt prop %r" % what)
 
 
+# ------------------------------------------------------------------ LOOK UP: the Cloud
+CL_TOP, CL_MID, CL_LOW, CL_BELLY = "#ffffff", "#f1f4ff", "#cdd8ff", "#9fb1ff"     # bright top -> periwinkle belly
+
+
+def _puff(k, r, loc, color, sq=(1.0, 0.9, 0.85), emit=0.18):
+    return k.sphere(r, loc, color, scale=sq, rough=0.95, emit=emit)
+
+
+def _cloud_arm(k, sx, pose):
+    """A stubby puff arm on side sx: a chain of shrinking puffs ending in a round puff 'hand' with 3 nubs."""
+    if pose in ("slurp", "sneeze"):
+        pts = [(7.0, 0.6, 4.4), (8.4, 1.0, 5.4), (9.6, 1.4, 6.6)]            # out wide, up
+    elif pose == "scared":
+        pts = [(6.6, 1.6, 4.6), (6.2, 3.0, 5.8), (5.0, 4.0, 6.6)]             # hands up to the cheeks
+    else:
+        pts = [(7.0, 0.4, 3.6), (8.0, 0.9, 2.8), (8.6, 1.4, 2.0)]             # resting, hanging down
+    for i, (x, y, z) in enumerate(pts):
+        _puff(k, 1.25 - 0.18 * i, (sx * x, y, z), CL_MID if i < 2 else CL_TOP)
+    hx, hy, hz = pts[-1]
+    for a in (-35, 0, 35):                                                 # three round finger nubs
+        r = math.radians(a)
+        _puff(k, 0.42, (sx * (hx + 0.7 * math.cos(r)), hy + 0.35, hz + 0.75 * math.sin(r) + 0.5), CL_TOP)
+
+
+def _cloud_face(k, pose):
+    fy = 4.15                                         # front surface of the face puff
+    ink, navy = "#1b1640", "#241a5c"
+    # eyes
+    for sx in (-1, 1):
+        ex, ez = sx * 2.25, 6.0
+        if pose == "sneeze":                          # squeezed shut: thick ^ ^ arcs
+            for t in range(6):
+                a = math.radians(-70 + t * 28)
+                k.box((0.55, 0.3, 0.34), (ex + math.sin(a) * 0.9, fy + 0.25, ez + math.cos(a) * 0.55 - 0.2), ink,
+                      rot=(0, math.degrees(a), 0), bevel=0.08)
+            continue
+        big = 1.7 if pose == "scared" else 1.5
+        k.sphere(big, (ex, fy - 0.25, ez), "#ffffff", scale=(0.9, 0.45, 1.12), rough=0.25, emit=0.15)
+        k.torus(big * 0.93, 0.13, (ex, fy - 0.05, ez), ink, rot=(90, 0, 0), seg=36, ring=8)
+        k.objects_last().scale = (1.0 * 0.92, 1.12, 1.0)
+        pr = 0.42 if pose == "scared" else 0.82
+        px = ex + (0.0 if pose in ("scared", "hat") else -sx * 0.12)
+        py = fy - 0.25 + 0.45 * big - pr * 0.25        # just proud of the eye's front
+        k.sphere(pr, (px, py, ez - (0.05 if pose == "scared" else 0.18)), navy, scale=(1, 0.4, 1.12), rough=0.2)
+        k.sphere(pr * 0.34, (px + 0.22, py + 0.2, ez + pr * 0.45), "#ffffff", rough=0.1, emit=0.6)   # catch-lights
+        k.sphere(pr * 0.16, (px - 0.18, py + 0.2, ez - pr * 0.3), "#ffffff", rough=0.1, emit=0.6)
+        # brows: hungry/mischievous (inner end down) | scared (raised, worried) | hat (happy arch)
+        tilt = {"scared": 24, "hat": 8}.get(pose, -26)
+        bz = ez + (2.0 if pose == "scared" else 1.55)
+        k.box((1.9, 0.5, 0.5), (ex - sx * 0.1, fy + 0.05, bz), ink, rot=(0, sx * tilt, 0), bevel=0.22)
+        for lx in (-0.55, 0.0, 0.55):                                          # three chunky lashes
+            k.box((0.14, 0.22, 0.5), (ex + lx * 1.4 + sx * 0.35, fy - 0.05, ez + big * 1.05), ink,
+                  rot=(0, sx * 25 + lx * 30, 0), bevel=0.05)
+    # cheeks
+    for sx in (-1, 1):
+        k.sphere(0.85, (sx * 3.9, fy - 0.55, 4.55), "#ff8fb8", scale=(1, 0.3, 0.62), rough=0.7, emit=0.25)
+    # mouth
+    if pose == "slurp":
+        k.sphere(1.8, (0, fy - 0.35, 3.0), "#2a0b3d", scale=(1.0, 0.4, 1.0), rough=0.6)            # big round O
+        k.torus(1.75, 0.38, (0, fy - 0.05, 3.0), "#7c3aed", rot=(90, 0, 0), rough=0.5)              # lips
+        k.sphere(0.8, (0, fy + 0.15, 2.0), "#ff5fa2", scale=(1.1, 0.4, 0.55), rough=0.5)            # tongue
+        for sx in (-1, 1):
+            k.sphere(0.35, (sx * 0.7, fy + 0.1, 4.35), "#ffffff", scale=(1, 0.6, 1.25), rough=0.3)  # two puffy teeth
+    elif pose == "scared":
+        for t in range(9):                                                                        # wobbly line
+            x = -1.8 + t * 0.45
+            k.box((0.52, 0.3, 0.34), (x, fy + 0.15, 3.25 + (0.22 if t % 2 else -0.08)), ink,
+                  rot=(0, 28 if t % 2 else -28, 0), bevel=0.1)
+        k.sphere(0.5, (4.6, fy - 0.2, 7.6), "#7dd3fc", scale=(0.7, 0.4, 1.1), rough=0.1, emit=0.35)   # sweat drop
+        k.cyl(0.36, 0.7, (4.6, fy - 0.2, 8.15), "#7dd3fc", r2=0.02, rot=(90, 0, 0), sides=12, emit=0.35)
+    elif pose == "sneeze":
+        k.sphere(1.3, (0, fy - 0.3, 3.1), "#2a0b3d", scale=(1.35, 0.4, 0.8), rough=0.6)
+        k.torus(1.25, 0.3, (0, fy - 0.05, 3.1), "#7c3aed", rot=(90, 0, 0), rough=0.5)
+        import random
+        rr = random.Random(7)
+        for t in range(26):                                                                       # the sneeze burst
+            a = rr.uniform(0, 2 * math.pi)
+            d = rr.uniform(2.0, 6.5)
+            _puff(k, rr.uniform(0.35, 0.9), (math.cos(a) * d * 0.8, fy + 1.5 + d, 3.1 + math.sin(a) * d * 0.55),
+                  CL_TOP, emit=0.3)
+    else:                                             # hungry grin (idle) / happy grin (hat)
+        w = 2.0 if pose == "hat" else 2.4
+        k.sphere(1.0, (0, fy - 0.3, 3.15), "#2a0b3d", scale=(w, 0.4, 0.95), rough=0.6)              # open mouth
+        k.box((w * 1.55, 0.5, 0.42), (0, fy - 0.08, 3.85), "#ffffff", bevel=0.18)                    # top teeth row
+        k.sphere(0.9, (0, fy - 0.02, 2.55), "#ff5fa2", scale=(1.25, 0.4, 0.5), rough=0.5)            # tongue
+        k.torus(1.0, 0.14, (0, fy - 0.1, 3.15), ink, rot=(90, 0, 0), seg=40, ring=8)
+        k.objects_last().scale = (w, 0.95, 1.0)
+        if pose != "hat":
+            k.sphere(0.36, (w * 0.75, fy + 0.02, 2.4), "#7dd3fc", scale=(0.7, 0.5, 1.3), rough=0.1, emit=0.4)  # drool
+
+def cloud(k, pose="idle"):
+    """The Cloud (LOOK UP): a giant, round, cartoon cloud with a face, puffy arms and a slurping mouth.
+    ~20 wide, ~11 tall at scale 1, base at z 0, face toward +y. Poses: idle | slurp (wind funnel) | scared | sneeze | hat."""
+    import random
+    rr = random.Random(11)
+    # belly row: wide flattened periwinkle puffs
+    for i in range(9):
+        x = -6.4 + i * 1.6
+        _puff(k, 2.0 + 0.35 * math.cos(i), (x, rr.uniform(-0.6, 0.6), 1.7), CL_BELLY, sq=(1.15, 1.6, 0.6), emit=0.12)
+    # body: a ring of big puffs, lighter as they go up
+    for (x, z, r) in ((-6.0, 3.4, 2.6), (6.0, 3.4, 2.6), (-4.2, 5.6, 3.2), (4.2, 5.6, 3.2), (-1.6, 7.6, 3.3),
+                      (1.9, 7.9, 3.0), (0.0, 4.2, 4.0), (-2.8, 3.0, 3.0), (2.8, 3.0, 3.0), (-6.8, 5.6, 1.8),
+                      (6.8, 5.6, 1.8), (-4.0, 8.6, 1.9), (4.4, 8.8, 1.6), (0.2, 10.2, 1.8)):
+        col = CL_TOP if z > 6 else (CL_MID if z > 3.8 else CL_LOW)
+        _puff(k, r, (x, rr.uniform(-0.8, 0.0), z), col)
+    for (x, z, r) in ((-3.4, 7.0, 3.0), (3.4, 7.0, 3.0), (0.0, 7.3, 3.9), (0.0, 4.6, 3.4)):           # face puffs
+        _puff(k, r, (x, 2.0, z), CL_TOP, sq=(1.0, 0.85, 0.95))
+    for (x, z, r) in ((-3.2, 11.4, 2.8), (2.6, 12.0, 2.6), (-0.2, 13.4, 2.4), (5.2, 10.0, 2.2), (-5.8, 9.6, 2.2)):
+        _puff(k, r, (x, -0.4, z), CL_TOP)                                                             # tall top
+    # back fill so it reads round from the side
+    for (x, z, r) in ((-3.0, 5.0, 3.0), (3.0, 5.0, 3.0), (0.0, 6.5, 3.4)):
+        _puff(k, r, (x, -2.4, z), CL_MID)
+    # little highlight dabs on top puffs (cartoon shine)
+    for (x, y, z) in ((-2.6, 1.6, 13.6), (2.2, 1.6, 14.0), (-5.6, 1.4, 11.2)):
+        k.sphere(0.5, (x, y, z), "#ffffff", scale=(1.6, 0.6, 0.5), rough=0.2, emit=0.9)
+    # baby cloudlets floating around it
+    for (x, y, z, r) in ((-11.5, 0.5, 8.5, 0.9), (11.2, -0.5, 9.8, 0.8), (-10.0, 1.5, 0.8, 0.7), (10.8, 2.0, 1.4, 0.6)):
+        for dx in (-0.8, 0.0, 0.8):
+            _puff(k, r * (1.0 if dx == 0 else 0.75), (x + dx * r, y, z + (0.25 * r if dx == 0 else 0)), CL_TOP)
+    for sx in (-1, 1):
+        _cloud_arm(k, sx, pose)
+    n0 = len(k.root.children)
+    _cloud_face(k, pose)
+    for ob in list(k.root.children)[n0:]:            # the face sits proud of the fluff, higher up
+        ob.location = (ob.location[0], ob.location[1] + 1.4, ob.location[2] + 1.6)
+    if pose == "slurp":                               # the suction funnel: spinning translucent wind rings
+        for i in range(9):
+            R = 3.2 - i * 0.28
+            ring = k.torus(R, 0.16 + 0.02 * (i % 2), (0.25 * math.sin(i * 1.3), 6.6 + i * 0.35, 2.6 - i * 2.0),
+                           "#bff4ff", rot=(8 * math.sin(i), 4 * math.cos(i), i * 23), rough=0.3, emit=0.9)
+            ring.data.materials[0] = S_emit("cl_wind%d" % (i % 3), "#c6f6ff", 1.4, 0.55)
+        for t in range(16):                                                    # streaks swirling up
+            a = t * 0.8
+            z = 0.8 - t * 1.05
+            R = 2.8 - t * 0.11
+            st = k.box((0.12, 0.12, 1.4), (math.cos(a) * R, 6.8 + math.sin(a) * R * 0.4 + t * 0.2, z + 1.4), "#e0fbff",
+                       rot=(30 * math.cos(a), 30 * math.sin(a), 0), bevel=0.0, emit=1.0)
+            st.data.materials[0] = S_emit("cl_streak", "#effdff", 1.6, 0.7)
+    if pose == "hat":                                 # the ending: the Cloud in the biggest hat of all
+        k.cyl(10.5, 0.6, (0, 0, 14.6), "#ffd21f", sides=48, rough=0.7, emit=0.7)                                # brim
+        k.cyl(10.6, 0.25, (0, 0, 14.3), "#f5b800", sides=48, rough=0.7)
+        k.cyl(4.8, 4.6, (0, -0.4, 17.1), "#ffd21f", r2=4.3, sides=40, rough=0.7, emit=0.7)                    # crown
+        k.cyl(4.85, 1.0, (0, -0.4, 15.6), "#ff3b3b", sides=40, rough=0.6, emit=0.3)                           # band
+        k.sphere(1.0, (3.6, 3.4, 15.8), "#22c55e", scale=(1, 0.5, 1.2), rough=0.5)                   # flower
+        for a in range(5):
+            r = math.radians(a * 72)
+            k.sphere(0.6, (3.6 + 0.9 * math.cos(r), 3.75, 15.8 + 0.9 * math.sin(r)), "#f472b6", scale=(1, 0.4, 1))
+        k.sphere(0.45, (3.6, 3.95, 15.8), "#fde047", emit=0.4)
+
+
+def _ktext(k, body, loc, size, color, rot=(90, 0, 0), emit=0.0):
+    """Raised lettering parented to a prop Kit (rot in degrees; default reads from +y... flip with rot z)."""
+    import sets_school as SS
+    ob = SS.text(body, loc, size, color, rot=tuple(math.radians(r) for r in rot), extrude=0.04, emit=emit)
+    ob.parent = k.root
+    return ob
+
+
+def _fire_truck(k):
+    """The town's fire ladder truck (front +y, ~25 long, ~6.4 wide, ladder raised to the sky at 62 deg).
+    Rounded red cab with a roof light bar, chrome grille, bumper, mirrors, steps and a brass bell; gold 'FIRE DEPT'
+    lettering and shield; side lockers with roll-up doors, a pump panel with gauges, hose reels, an axe and an
+    extinguisher; six wheels with chrome hubs and mud flaps; outrigger legs; a truss ladder with a rescue basket."""
+    red, dk, chrome, gold, blk, wh = "#e3262b", "#9e1418", "#e6e9ee", "#ffcc33", "#1c1c20", "#f8fafc"
+    glass = "#33475e"
+    # ---- chassis + body
+    k.box((5.4, 24.0, 0.8), (0, -0.8, 1.35), "#2b2e35", bevel=0.1)                             # frame rails
+    k.box((6.2, 17.0, 3.2), (0, -3.4, 3.0), red, bevel=0.35)                                    # rear body
+    k.box((6.0, 16.8, 0.2), (0, -3.4, 4.65), dk, bevel=0.06)                                    # red deck on top
+    for sx in (-1, 1):
+        k.box((0.25, 17.2, 0.3), (sx * 3.08, -3.4, 4.7), chrome, rough=0.2, bevel=0.05)          # chrome edge trim
+    for i in range(8):
+        k.box((5.6, 0.15, 0.06), (0, -11.0 + i * 2.0, 4.78), "#b91c1c")                          # deck tread plates
+    k.box((6.35, 16.8, 0.55), (0, -3.4, 1.9), wh, bevel=0.08)                                   # white stripe
+    k.box((6.38, 16.8, 0.14), (0, -3.4, 2.25), gold, emit=0.3, bevel=0.03)                      # gold pinstripe
+    k.box((6.38, 16.8, 0.14), (0, -3.4, 1.58), gold, emit=0.3, bevel=0.03)
+    # ---- cab (rounded, crew windows)
+    k.box((6.2, 6.4, 4.4), (0, 8.4, 3.6), red, bevel=0.6)
+    k.box((6.0, 6.0, 0.5), (0, 8.4, 6.0), red, bevel=0.35)                                      # roof
+    k.box((5.4, 0.25, 2.0), (0, 11.55, 4.9), glass, rough=0.05, bevel=0.15)                     # windshield
+    k.box((0.12, 0.12, 2.0), (0, 11.65, 4.9), blk)                                              # centre post
+    for sx in (-1, 1):
+        k.box((0.2, 2.4, 1.7), (sx * 3.08, 9.8, 4.9), glass, rough=0.05, bevel=0.1)              # front door window
+        k.box((0.2, 2.0, 1.7), (sx * 3.08, 6.9, 4.9), glass, rough=0.05, bevel=0.1)              # crew window
+        k.box((0.1, 0.12, 3.2), (sx * 3.12, 8.45, 3.6), dk)                                      # door seam
+        k.box((0.18, 0.5, 0.14), (sx * 3.15, 9.0, 3.9), chrome, rough=0.2)                       # door handle
+        k.sphere(0.95, (sx * 3.14, 9.7, 2.9), gold, scale=(0.12, 0.85, 1.0), emit=0.35)          # gold shield
+        k.sphere(0.72, (sx * 3.2, 9.7, 2.9), red, scale=(0.1, 0.85, 1.0))
+        k.box((0.1, 0.6, 0.1), (sx * 3.25, 9.7, 3.1), gold, emit=0.4)                            # shield cross
+        k.box((0.1, 0.1, 0.6), (sx * 3.25, 9.7, 3.0), gold, emit=0.4)
+        k.box((0.15, 0.15, 1.3), (sx * 3.4, 11.2, 5.2), blk)                                     # mirror arm
+        k.box((0.3, 0.6, 1.0), (sx * 3.75, 11.2, 5.3), blk, bevel=0.08)                          # mirror
+        k.box((0.06, 0.5, 0.85), (sx * 3.92, 11.25, 5.3), "#bcd7f0", rough=0.05)
+        for z in (1.2, 1.9):                                                                     # cab steps
+            k.box((0.9, 1.6, 0.18), (sx * 3.0, 9.6, z), chrome, rough=0.3, bevel=0.04)
+        k.box((0.12, 0.12, 2.4), (sx * 3.15, 10.9, 3.9), chrome, rough=0.2)                      # grab rail
+    _ktext(k, "FIRE DEPT", (3.3, -3.0, 3.4), 0.9, gold, rot=(90, 0, 90), emit=0.4)               # lettering, both sides
+    _ktext(k, "FIRE DEPT", (-3.3, -3.0, 3.4), 0.9, gold, rot=(90, 0, -90), emit=0.4)
+    _ktext(k, "5", (3.25, 6.9, 3.0), 1.0, gold, rot=(90, 0, 90), emit=0.4)
+    _ktext(k, "5", (-3.25, 6.9, 3.0), 1.0, gold, rot=(90, 0, -90), emit=0.4)
+    # ---- front: grille, bumper, lights, bell, siren
+    k.box((4.6, 0.3, 2.0), (0, 11.65, 2.7), chrome, rough=0.15, bevel=0.1)
+    for i in range(7):
+        k.box((4.2, 0.1, 0.12), (0, 11.82, 1.95 + i * 0.25), "#7b818c")                          # grille slats
+    k.box((6.8, 0.8, 0.9), (0, 12.0, 1.4), chrome, rough=0.15, bevel=0.2)                       # bumper
+    k.box((1.4, 0.2, 0.4), (0, 12.42, 1.4), wh)                                                  # plate
+    _ktext(k, "5", (0, 12.54, 1.32), 0.3, "#c81e2e", rot=(90, 0, 180))
+    for sx in (-1, 1):
+        k.cyl(0.5, 0.25, (sx * 2.45, 11.8, 2.9), chrome, rot=(90, 0, 0), sides=18)
+        k.sphere(0.4, (sx * 2.45, 11.95, 2.9), "#fff6c8", scale=(1, 0.5, 1), emit=2.0)          # headlights
+        k.box((0.5, 0.15, 0.3), (sx * 2.45, 11.85, 3.6), "#ff9d2e", emit=1.5)                    # turn signals
+        k.box((0.6, 0.2, 0.4), (sx * 2.6, 11.9, 4.0), "#ff2a2a", emit=2.0, bevel=0.06)           # warning lights
+    k.cyl(0.5, 0.55, (-2.0, 11.9, 1.4), gold, r2=0.28, rot=(-90, 0, 0), sides=16, rough=0.2)    # brass bell
+    k.cyl(0.4, 0.4, (2.0, 11.9, 1.4), chrome, r2=0.25, rot=(-90, 0, 0), sides=16, rough=0.2)    # siren
+    # roof light bar
+    k.box((5.2, 1.0, 0.25), (0, 9.8, 6.3), blk, bevel=0.05)
+    for i, c in enumerate(("#ff2a2a", "#ffffff", "#ff2a2a", "#3b82f6", "#ff2a2a", "#ffffff", "#ff2a2a")):
+        k.box((0.62, 0.85, 0.45), (-2.2 + i * 0.73, 9.8, 6.6), c, emit=2.2 if c != "#ffffff" else 1.0, bevel=0.08)
+    k.cyl(0.2, 0.6, (1.6, 7.0, 6.5), chrome, sides=10)                                           # horns
+    k.cyl(0.18, 1.0, (1.6, 7.0, 6.8), chrome, r2=0.38, rot=(-90, 0, 0), sides=12)
+    # ---- side lockers (roll-up doors), pump panel, gear
+    for sx in (-1, 1):
+        for (y, w) in ((-9.6, 3.4), (-6.0, 3.4), (-2.4, 3.4)):
+            k.box((0.1, w - 0.3, 2.2), (sx * 3.12, y, 3.2), chrome, rough=0.35, bevel=0.04)
+            for i in range(7):
+                k.box((0.13, w - 0.4, 0.06), (sx * 3.15, y, 2.25 + i * 0.3), "#aeb4bd")        # roll-up ribs
+            k.box((0.18, 0.7, 0.12), (sx * 3.2, y, 2.25), blk)                                   # pull bar
+        k.box((0.12, 3.2, 2.4), (sx * 3.12, 2.0, 3.3), "#cfd4db", rough=0.3, bevel=0.05)         # pump panel
+        for (dy, dz) in ((-0.8, 3.9), (0.0, 3.9), (0.8, 3.9)):
+            k.cyl(0.36, 0.1, (sx * 3.2, 2.0 + dy, dz), wh, rot=(0, 90, 0), sides=16)             # gauges
+            k.cyl(0.4, 0.06, (sx * 3.18, 2.0 + dy, dz), chrome, rot=(0, 90, 0), sides=16)
+            k.box((0.05, 0.05, 0.25), (sx * 3.27, 2.0 + dy, dz + 0.08), "#c81e2e")
+        for dy in (-0.9, 0.0, 0.9):
+            k.cyl(0.28, 0.4, (sx * 3.3, 2.0 + dy, 2.6), gold, rot=(0, 90, 0), sides=12, rough=0.2)  # hose outlets
+        k.cyl(0.95, 1.1, (sx * 2.7, 5.2, 5.3), "#facc15", rot=(0, 90, 0), sides=20)              # hose reel
+        k.cyl(1.05, 0.15, (sx * 2.15, 5.2, 5.3), chrome, rot=(0, 90, 0), sides=20)
+        k.cyl(1.05, 0.15, (sx * 3.25, 5.2, 5.3), chrome, rot=(0, 90, 0), sides=20)
+        for i in range(3):
+            k.torus(0.6 + i * 0.12, 0.08, (sx * (2.4 + i * 0.3), 5.2, 5.3), "#f5f0e0", rot=(0, 90, 0), seg=20, ring=6)
+        k.box((0.3, 12.0, 0.3), (sx * 2.9, -4.0, 5.2), chrome, rough=0.2)                         # rail
+        for y in (-9.0, -5.0, -1.0):
+            k.box((0.12, 0.12, 0.6), (sx * 2.9, y, 4.95), chrome, rough=0.2)
+    k.box((0.12, 0.25, 1.6), (3.22, -0.2, 3.3), "#a0632e", rot=(0, 0, 0))                        # axe handle
+    k.box((0.14, 0.8, 0.5), (3.24, -0.2, 4.1), "#c0c4cc", rough=0.25, bevel=0.03)                 # axe head
+    k.cyl(0.3, 1.2, (-3.35, -0.2, 3.2), "#e11d48", sides=14, rough=0.3)                          # extinguisher
+    k.box((0.2, 0.3, 0.2), (-3.35, -0.2, 3.9), blk)
+    # ---- wheels: tyres, chrome hubs, lug nuts, mud flaps
+    for (y, sx) in ((8.8, -1), (8.8, 1), (-4.0, -1), (-4.0, 1), (-7.2, -1), (-7.2, 1)):
+        k.cyl(1.35, 0.95, (sx * 3.0, y, 1.35), blk, rot=(0, 90, 0), sides=24, rough=0.8)
+        k.torus(1.05, 0.12, (sx * 3.5, y, 1.35), "#2f3238", rot=(0, 90, 0), seg=24, ring=6, rough=0.8)
+        k.cyl(0.75, 0.2, (sx * 3.45, y, 1.35), chrome, rot=(0, 90, 0), sides=18, rough=0.15)
+        k.cyl(0.3, 0.3, (sx * 3.6, y, 1.35), "#c81e2e", rot=(0, 90, 0), sides=12)
+        for i in range(6):
+            a = 2 * math.pi * i / 6
+            k.sphere(0.08, (sx * 3.6, y + math.cos(a) * 0.5, 1.35 + math.sin(a) * 0.5), "#9ca3af")
+        if sx > 0:
+            k.box((6.5, 2.9, 0.25), (0, y, 2.85), dk, bevel=0.1)                                 # wheel arch lip
+        if y < 0:
+            k.box((0.12, 1.0, 1.3), (sx * 3.0, y - 1.7, 0.9), blk)                               # mud flap
+    # ---- rear: tail lights, step, outriggers
+    k.box((6.3, 0.3, 3.2), (0, -12.0, 3.0), red, bevel=0.15)
+    for sx in (-1, 1):
+        k.box((0.7, 0.2, 1.0), (sx * 2.5, -12.2, 3.6), "#ff2a2a", emit=1.8, bevel=0.06)
+        k.box((0.7, 0.2, 0.4), (sx * 2.5, -12.2, 2.8), "#ff9d2e", emit=1.4)
+        k.box((0.6, 0.6, 2.2), (sx * 4.0, -8.6, 1.1), "#facc15", bevel=0.06)                     # outrigger legs
+        k.box((2.0, 0.5, 0.5), (sx * 3.4, -8.6, 2.2), "#facc15", bevel=0.06)
+        k.box((1.4, 1.4, 0.2), (sx * 4.0, -8.6, 0.1), "#2b2e35")
+        for i in range(4):                                                                       # chevrons
+            k.box((0.5, 0.2, 0.18), (-1.8 + i * 1.2 + sx * 0.0, -12.18, 2.0 + 0.0), "#facc15" if i % 2 else red)
+    k.box((5.6, 1.0, 0.25), (0, -12.4, 1.7), chrome, rough=0.3)                                  # rear step
+    # ---- the turntable + truss ladder raised to the sky, with a rescue basket
+    k.cyl(2.0, 0.9, (0, -7.0, 5.1), chrome, sides=24, rough=0.2)
+    k.box((2.8, 2.8, 1.6), (0, -7.0, 6.2), red, bevel=0.2)
+    k.box((1.2, 1.2, 1.1), (1.2, -7.6, 7.5), "#2b2e35", bevel=0.1)                               # control pedestal
+    k.box((1.0, 0.1, 0.6), (1.2, -7.0, 7.9), "#7dd3fc", emit=0.6)
+    k.cyl(0.35, 5.0, (0, -7.0 + math.cos(math.radians(62)) * 3.0, 7.0 + math.sin(math.radians(62)) * 3.0 - 1.0),
+          chrome, rot=(-28, 0, 0), sides=12, rough=0.2)                                         # hydraulic ram
+    L, a = 26.0, math.radians(62)
+    oy, oz = -7.0, 7.2
+
+    def at_(t, off=0.0):
+        return (oy + math.cos(a) * t - math.sin(a) * off, oz + math.sin(a) * t + math.cos(a) * off)
+    rot = (math.degrees(a) - 90, 0, 0)
+    for sx in (-1, 1):
+        for off in (0.0, 0.9):                                                                   # truss: two rails per side
+            y, z = at_(L / 2, off)
+            k.box((0.22, 0.22, L), (sx * 1.15, y, z), "#d1d5db", rot=rot, bevel=0.03, rough=0.25)
+        for i in range(26):                                                                      # truss zig-zag
+            t = (i + 0.5) / 26 * L
+            y, z = at_(t, 0.45)
+            k.box((0.1, 0.1, 1.15), (sx * 1.15, y, z), "#aeb4bd", rot=(math.degrees(a) + (35 if i % 2 else -35), 0, 0))
+    for i in range(30):                                                                          # rungs
+        t = (i + 0.5) / 30 * L
+        y, z = at_(t)
+        k.box((2.3, 0.16, 0.16), (0, y, z), "#f1f3f6", rot=rot, rough=0.3)
+    for t in (4.0, 13.0, 22.0):                                                                  # red section bands
+        y, z = at_(t, 0.45)
+        for sx in (-1, 1):
+            k.box((0.3, 0.3, 1.3), (sx * 1.15, y, z), red, rot=rot)
+    by, bz = at_(L)
+    k.box((3.2, 2.2, 0.25), (0, by + 0.6, bz - 0.4), chrome, rough=0.25)                         # rescue basket
+    for sx in (-1, 1):
+        k.box((0.12, 2.2, 1.4), (sx * 1.6, by + 0.6, bz + 0.3), "#facc15")
+    k.box((3.2, 0.12, 1.4), (0, by + 1.7, bz + 0.3), "#facc15")
+    k.box((3.3, 2.3, 0.15), (0, by + 0.6, bz + 1.05), "#facc15")
+    k.sphere(0.3, (1.4, by + 1.7, bz + 1.2), "#ff2a2a", emit=2.5)
+    k.cyl(0.25, 0.8, (-1.0, by + 1.7, bz + 0.9), chrome, rot=(-60, 0, 0), sides=10)              # water cannon
+
+def lu(k, what):
+    """LOOK UP story props (base z 0, front +y):
+    ladder        a wooden ladder standing up (12 tall), paint drips, a rag on a rung
+    truck         the fire ladder truck: red cab, chrome, lights, hoses, the ladder raised to the sky (~24 long)
+    balloon       Dex's red balloon on a long string with a bow (string end at z 0)
+    puddle        a puddle with the Cloud's face reflected in it, seen from above (r ~3.2)
+    puddle_swerve the same puddle, the reflected Cloud turning away (scared face, tilted)
+    hat:<n>       one flying hat (n picks the colours; 0-7)
+    """
+    import random
+    what, _, arg = what.partition(":")
+    if what == "ladder":
+        for sx in (-1, 1):
+            k.box((0.35, 0.35, 12.0), (sx * 1.1, 0, 6.0), "#c8873f", bevel=0.06)
+        for i in range(10):
+            k.box((2.2, 0.28, 0.28), (0, 0, 0.9 + i * 1.18), "#b47534", bevel=0.05)
+        for (x, z) in ((-1.1, 7.4), (1.1, 3.9), (0.4, 5.1)):
+            k.box((0.12, 0.38, 0.5), (x, 0.0, z), "#ffffff", bevel=0.04)                      # paint drips
+        k.box((0.8, 0.12, 0.9), (0.6, 0.18, 4.4), "#ef4444", rot=(0, 10, 0), bevel=0.05)       # a rag
+        for sx in (-1, 1):
+            k.box((0.5, 0.5, 0.3), (sx * 1.1, 0, 0.15), "#2a2d34", bevel=0.08)                 # rubber feet
+    elif what == "truck":
+        _fire_truck(k)
+    elif what == "balloon":
+        import math as _m
+        for i in range(14):                                                                     # wavy string
+            z = 0.4 + i * 0.6
+            k.box((0.05, 0.05, 0.62), (0.18 * _m.sin(i * 0.9), 0, z), "#f8fafc", bevel=0.0)
+        k.sphere(1.25, (0, 0, 10.2), "#ef2b3b", scale=(1, 1, 1.18), rough=0.18, emit=0.15)
+        k.sphere(0.32, (-0.45, 0.9, 10.8), "#ffffff", scale=(0.6, 0.4, 1.0), emit=0.8)          # shine
+        k.cyl(0.18, 0.35, (0, 0, 8.75), "#c81e2e", r2=0.05, sides=10)                           # knot
+        for sx in (-1, 1):
+            k.box((0.5, 0.12, 0.25), (sx * 0.28, 0, 8.55), "#ef2b3b", rot=(0, sx * 30, 0), bevel=0.04)
+    elif what in ("puddle", "puddle_swerve"):
+        k.cyl(3.4, 0.05, (0, 0, 0.21), "#7fd8ff", sides=36, rough=0.1, emit=0.2)               # rim
+        k.cyl(3.15, 0.06, (0, 0, 0.24), "#4cc0ff", sides=36, rough=0.02, emit=0.35)             # the sky in it
+        rr = random.Random(5)
+        for t in range(5):                                                                     # ripples
+            k.torus(1.0 + t * 0.55, 0.035, (0.0, 0.0, 0.28), "#c6f1ff", seg=36, ring=6, emit=0.6)
+        # the reflected Cloud: a mini cloud face lying flat under the water line, seen from above
+        sw = what == "puddle_swerve"
+        pk = proplib.Kit("bug_puddlecloud")
+        cloud(pk, pose="scared" if sw else "idle")
+        pk.root.parent = k.root
+        pk.root.scale = (0.17, 0.17, 0.17)
+        pk.root.location = (0.6 if sw else 0.0, 0.9, 0.3)
+        pk.root.rotation_euler = (math.radians(90), 0, math.radians(35 if sw else 0))           # face up out of the water
+        for t in range(6):                                                                     # pebbles and a leaf
+            a = rr.uniform(0, 2 * math.pi)
+            k.sphere(0.25, (math.cos(a) * 3.5, math.sin(a) * 3.5, 0.25), "#8b8f97", scale=(1.3, 1, 0.5))
+        k.box((0.7, 0.4, 0.04), (-2.2, -1.4, 0.3), "#f2a33a", rot=(0, 0, 30), bevel=0.02)
+    elif what == "hat":
+        pal = (("#ffd21f", "#ff3b3b"), ("#ff7ab8", "#7c3aed"), ("#38bdf8", "#facc15"), ("#4ade80", "#ef4444"),
+               ("#fb923c", "#2563eb"), ("#a78bfa", "#fde047"), ("#f472b6", "#22c55e"), ("#facc15", "#0ea5e9"))
+        hc, bc = pal[int(arg or 0) % len(pal)]
+        k.cyl(1.9, 0.12, (0, 0, 0.06), hc, sides=32, emit=0.1)
+        k.cyl(0.8, 0.75, (0, 0, 0.5), hc, r2=0.72, sides=24, emit=0.1)
+        k.cyl(0.82, 0.2, (0, 0, 0.22), bc, sides=24)
+        k.sphere(0.2, (0.6, 0.55, 0.3), "#ffffff", emit=0.2)
+    else:
+        raise ValueError("unknown LOOK UP prop %r" % what)
+
+
+def S_emit(name, color, strength, alpha):
+    import sets
+    return sets.emit_mat(name, color, strength, alpha)
+
+
 def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     style, _, arg = str(style_spec).partition(":")
     k = proplib.Kit("bug_" + style)
@@ -1260,6 +1636,10 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
                  head_open="closed" not in opts)
     elif style == "bt":                              # BEDTIME story props: "bt:hand", "bt:lump", ...
         bt(k, arg)
+    elif style == "lu":                              # LOOK UP props: "lu:ladder", "lu:truck", "lu:hat:3", ...
+        lu(k, arg)
+    elif style == "cloud":                           # LOOK UP: "cloud", "cloud:slurp|scared|sneeze|hat"
+        cloud(k, pose=arg or "idle")
     elif style == "babysitter":                      # "babysitter", "babysitter:reach", "babysitter:bag"
         babysitter(k, arms=arg or "carry")
     else:

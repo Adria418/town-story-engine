@@ -232,8 +232,49 @@ def _wear(aname, rig, items):
                 _to_rig(dr, rig)
 
 
+def _wear_brimhat(aname, rig):
+    """LOOK UP: a hat with a giant brim, so nobody can look up. Colour picked from the name; crown, band, a flower."""
+    from mathutils import Vector as _V
+    head = rig["parts"].get("Head")
+    if head is None:
+        return
+    bb = [_V(c) for c in head.bound_box]
+    lo = _V((min(c.x for c in bb), min(c.y for c in bb), min(c.z for c in bb)))
+    hi = _V((max(c.x for c in bb), max(c.y for c in bb), max(c.z for c in bb)))
+    w = max(hi.x - lo.x, hi.y - lo.y)
+    cx, cy, top = (lo.x + hi.x) / 2, (lo.y + hi.y) / 2, hi.z
+    pal = (("#ffd21f", "#ff3b3b"), ("#ff7ab8", "#7c3aed"), ("#38bdf8", "#facc15"), ("#4ade80", "#ef4444"),
+           ("#fb923c", "#2563eb"), ("#a78bfa", "#fde047"), ("#f472b6", "#22c55e"), ("#facc15", "#0ea5e9"))
+    hat_c, band_c = pal[sum(map(ord, aname)) % len(pal)]
+    hm = bsets.mat("brimhat_" + hat_c.strip("#"), hat_c, 0.7, emit=0.12)
+    bm_ = bsets.mat("brimband_" + band_c.strip("#"), band_c, 0.6, emit=0.12)
+    parts = []
+    for (r, h, z, m, sides) in ((w * 1.35, w * 0.07, top - w * 0.05, hm, 40), (w * 0.56, w * 0.5, top + w * 0.2, hm, 28),
+                                (w * 0.575, w * 0.13, top + w * 0.02, bm_, 28)):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=sides, radius=r, depth=h, location=(cx, cy, z))
+        o = bpy.context.active_object
+        o.data.materials.append(m)
+        for poly in o.data.polygons:
+            poly.use_smooth = True
+        bv = o.modifiers.new("b", "BEVEL"); bv.width = min(h * 0.3, 0.06); bv.segments = 2
+        parts.append(o)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=8, radius=w * 0.12,
+                                         location=(cx + w * 0.42, cy + w * 0.36, top + w * 0.06))
+    fl = bpy.context.active_object
+    fl.data.materials.append(bsets.mat("brimflower", "#ffffff", 0.5, emit=0.2))
+    parts.append(fl)
+    for o in parts:
+        o.name = "%s_brimhat" % aname
+        loc = o.location.copy(); o.parent = head; o.location = loc
+        _to_rig(o, rig)
+
+
 for aname, rig in rigs.items():
-    items = list((data.get("wear") or {}).get(aname, [])) + list(data.get("wear_all") or [])
+    items = list((data.get("wear") or {}).get(aname, []))
+    if aname not in (data.get("no_wear") or []):
+        items += list(data.get("wear_all") or [])
+    if "brimhat" in items:
+        _wear_brimhat(aname, rig)
     if items:
         _wear(aname, rig, items)
 

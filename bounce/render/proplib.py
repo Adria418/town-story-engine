@@ -38,6 +38,7 @@ class Kit:
         ob = bpy.data.objects.new(self.name + "_part", me)
         bpy.context.scene.collection.objects.link(ob)
         ob.parent = self.root
+        self._last = ob
         ob.location = loc
         ob.rotation_euler = tuple(math.radians(a) for a in rot)
         if bevel:
@@ -46,6 +47,9 @@ class Kit:
             md.segments = 2
             md.limit_method = "ANGLE"
         return ob
+
+    def objects_last(self):
+        return self._last
 
     def box(self, size, loc, color, rot=(0, 0, 0), rough=0.5, emit=0.0, bevel=0.05):
         bm = bmesh.new()
@@ -389,6 +393,19 @@ def megaphone(k):
     k.cyl(0.22, 0.6, (0, -0.15, 0.75), "#f8fafc", rot=(90, 0, 0), sides=16)                # mouthpiece
     k.cyl(0.25, 1.4, (0, 0.85, 0.75), "#ef4444", r2=0.62, rot=(-90, 0, 0), sides=20)       # the horn
     k.cyl(0.64, 0.12, (0, 1.58, 0.75), "#f8fafc", rot=(90, 0, 0), sides=20)                # white rim
+
+
+def big_mirror(k):
+    """LOOK UP: the barber's giant mirror, carried by its bottom handle: gold oval frame with beads, shiny glass (+y)."""
+    k.cyl(0.16, 0.9, (0, 0, 0.45), "#7a4a26", sides=10)                                    # handle
+    k.sphere(1.6, (0, 0, 2.6), "#d8a93a", scale=(0.82, 0.1, 1.15), rough=0.25)               # frame
+    k.sphere(1.38, (0, 0.06, 2.6), "#cfe9ff", scale=(0.8, 0.08, 1.12), rough=0.02, emit=0.35)  # glass
+    k.sphere(0.3, (-0.45, 0.2, 3.3), "#ffffff", scale=(0.35, 0.1, 1.5), emit=2.0)             # shine streaks
+    k.sphere(0.18, (-0.05, 0.2, 3.65), "#ffffff", scale=(0.35, 0.1, 1.2), emit=2.0)
+    for i in range(14):
+        a = 2 * math.pi * i / 14
+        k.sphere(0.13, (math.cos(a) * 1.3, 0.12, 2.6 + math.sin(a) * 1.82), "#f2c94c", rough=0.3)
+    k.sphere(0.3, (0, 0.1, 4.55), "#d8a93a")
 
 
 def microphone(k):
@@ -982,7 +999,7 @@ def candle(k):
 
 
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
-    "controller mug briefcase teddy megaphone knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
+    "controller mug briefcase teddy megaphone big_mirror knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "

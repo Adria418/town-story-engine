@@ -739,6 +739,7 @@ class Scene:
             extra["wear"] = wear                                      # pillows on feet, sweat drops...
         if getattr(self, "wear_all", None):
             extra["wear_all"] = self.wear_all                         # worn by everyone, extras too
+            extra["no_wear"] = list(getattr(self, "no_wear", []) or [])
         wall = [a.name for a in self.actors if getattr(a, "on_wall", False)]
         if wall:
             extra["on_wall"] = wall                                   # flattened onto the wall behind them

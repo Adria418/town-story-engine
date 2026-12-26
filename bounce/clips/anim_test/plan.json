@@ -1,0 +1,415 @@
+{
+ "cast": {
+  "benny": "an_benny",
+  "clucky": "an_clucky",
+  "bongo": "an_bongo",
+  "dash": "an_dash"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "benny",
+      "clucky",
+      "bongo",
+      "dash"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "benny",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "clucky",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "bongo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dash",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "toon_day",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "benny",
+      "clucky",
+      "bongo",
+      "dash"
+     ],
+     "size": "medium",
+     "az": 140,
+     "height": "chest",
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "one two three four five six",
+   "set": "baseplate",
+   "place": {
+    "benny": [
+     -4.5,
+     0,
+     0
+    ],
+    "clucky": [
+     -1.5,
+     0,
+     0
+    ],
+    "bongo": [
+     1.5,
+     0,
+     0
+    ],
+    "dash": [
+     4.5,
+     0,
+     0
+    ]
+   },
+   "do": [],
+   "life": [
+    0,
+    0
+   ],
+   "look": "laugh_night",
+   "wear": {
+    "benny": [
+     "anim_bear"
+    ],
+    "clucky": [
+     "anim_hen"
+    ],
+    "bongo": [
+     "anim_bunny"
+    ],
+    "dash": [
+     "anim_dog"
+    ]
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "benny",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true,
+     "fov": 40
+    }
+   ]
+  }
+ ]
+}

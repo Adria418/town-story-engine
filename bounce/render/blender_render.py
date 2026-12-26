@@ -353,6 +353,10 @@ for aname, rig in rigs.items():
         _wear_shh(aname, rig)
     if "clown" in items:
         _wear_clown(aname, rig)
+    for it in items:
+        if it.startswith("anim_"):
+            import animatronics
+            animatronics.wear_anim(aname, rig, it[5:], bsets, _to_rig)
     if items:
         _wear(aname, rig, items)
 

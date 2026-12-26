@@ -1006,12 +1006,31 @@ def candle(k):
     _prop_light(k, (0, 0, 1.25), 60.0, "#ff9a3c", 0.15)
 
 
+def pocket_mirror(k):
+    """DON'T PEEK: Milo's little round brass pocket mirror on a short handle, glass facing +y."""
+    import creatures_peek
+    creatures_peek.hmirror(k)
+
+
+def water_bucket(k):
+    """DON'T PEEK: a wooden water bucket with iron hoops and a handle."""
+    import creatures_peek
+    creatures_peek.bucket(k)
+
+
+def peek_mirror(k):
+    """DON'T PEEK: a square wooden-framed wall mirror (the villagers give theirs to Milo)."""
+    k.box((1.3, 0.12, 1.7), (0, 0, 1.0), "#8a5a2a", rough=0.6)
+    k.box((1.05, 0.05, 1.45), (0, 0.07, 1.0), "#9fc4d8", rough=0.02, emit=0.05)
+    k.box((0.6, 0.01, 0.06), (0.1, 0.1, 1.3), "#e8f6ff", rot=(0, 35, 0), emit=0.8, bevel=0.0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug briefcase teddy megaphone big_mirror mic_hand knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key pocket_mirror water_bucket peek_mirror").split()}
 
 
 def build(name, parent=None):

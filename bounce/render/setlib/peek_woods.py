@@ -83,17 +83,21 @@ def cabin(B, M, rng, name, c, th, snow, lights):
         z = 0.75 + i * (CH - 0.6) / n
         lg = M["log"] if i % 3 else M["log2"]
         for (u0, v0, u1, v1) in ((-hw - 0.5, hd, hw + 0.5, hd), (-hw - 0.5, -hd, hw + 0.5, -hd)):
-            if name == "milo" and v0 > 0 and z < 4.2:                                 # Milo's front: door + window
+            if name == "milo" and v0 > 0 and z < 5.0:                                 # Milo's front: door + window
                 segs = [(-hw - 0.5, -4.4), (-2.2, -1.4), (1.4, hw + 0.5)]
-                if not (1.5 < z < 3.7):
+                if not (2.3 < z < 4.45):
                     segs.append((-4.4, -2.2))
+                if z >= 4.2:
+                    segs.append((-1.4, 1.4))
                 for (a0, a1) in segs:
                     tube(B, lg, P(a0, v0) + (z + 0.27,), P(a1, v0) + (z + 0.27,), 0.3, 7)
                 continue
             tube(B, lg, P(u0, v0) + (z + 0.27,), P(u1, v1) + (z + 0.27,), 0.3, 7)
         for (u0, v0, u1, v1) in ((-hw, -hd - 0.5, -hw, hd + 0.5), (hw, -hd - 0.5, hw, hd + 0.5)):
+            if name == "milo" and VARIANT == "cut" and u0 < 0:                        # the side wall taken away
+                continue
             tube(B, lg, P(u0, v0) + (z,), P(u1, v1) + (z,), 0.3, 7)
-    for u in (-hw, hw):                                                               # gable ends
+    for u in ((-hw, hw) if not (name == "milo" and VARIANT == "cut") else (hw,)):    # gable ends
         for j in range(5):
             z = CH + 0.3 + j * 0.55
             half = hd * (1 - (j + 0.5) / 5.5)
@@ -165,18 +169,21 @@ def cabin(B, M, rng, name, c, th, snow, lights):
             B.sphere((x, y, 1.85), 0.32, M["leaf%d" % (f % 3)], seg=7, rings=5, jitter=rng)
     if name == "milo":                                                                # the peephole window
         wu = -3.3
-        for (pu, pz, pw, ph) in ((-0.7, 2.7, 0.6, 1.8), (0.7, 2.7, 0.6, 1.8), (0, 3.35, 0.8, 0.5), (0, 2.05, 0.8, 0.5)):
+        WZ = 3.5                                                                      # at Milo's eye height
+        for (pu, pz, pw, ph) in ((-0.7, WZ, 0.6, 1.8), (0.7, WZ, 0.6, 1.8), (0, WZ + 0.65, 0.8, 0.5), (0, WZ - 0.65, 0.8, 0.5)):
             x, y = P(wu + pu, hd + 0.12)
             B.box((x, y, pz), (pw, 0.12, ph), M["blackpaint"], yaw=th)
-        for (fu, fz, sw, sh) in ((0, 1.75, 2.4, 0.22), (0, 3.65, 2.4, 0.22), (-1.1, 2.7, 0.22, 2.1), (1.1, 2.7, 0.22, 2.1)):
+        for (fu, fz, sw, sh) in ((0, WZ - 0.95, 2.4, 0.22), (0, WZ + 0.95, 2.4, 0.22), (-1.1, WZ, 0.22, 2.1), (1.1, WZ, 0.22, 2.1)):
             x, y = P(wu + fu, hd + 0.2)
             B.box((x, y, fz), (sw, 0.14, sh), M["frame"], yaw=th)
+        x, y = P(wu, hd + 0.5)
+        B.box((x, y, WZ - 1.15), (2.6, 0.8, 0.2), M["plank2"], yaw=th)
         for k in range(10):                                                           # paint flakes round the hole
             a = 2 * math.pi * k / 10
             x, y = P(wu + math.cos(a) * 0.48, hd + 0.16)
-            B.box((x, y, 2.7 + math.sin(a) * 0.3), (0.16, 0.05, 0.12), M["blackpaint"], yaw=th + k * 17)
+            B.box((x, y, WZ + math.sin(a) * 0.3), (0.16, 0.05, 0.12), M["blackpaint"], yaw=th + k * 17)
     # lived-in clutter round the cabin
-    x, y = P(-hw - 1.3, hd - 1.0)
+    x, y = P(-hw - 1.3, hd - 1.0) if not (name == "milo" and VARIANT == "cut") else P(hw + 1.3, hd - 1.0)
     B.cone((x, y, 0), 0.7, 0.75, 1.8, M["barrel"], sides=10)                          # rain barrel
     B.cone((x, y, 1.8), 0.76, 0.76, 0.08, M["iron"], sides=10)
     B.cone((x, y, 1.86), 0.62, 0.62, 0.02, M["water"], sides=10)
@@ -237,19 +244,20 @@ def milo_room(B, M, rng, c, th, lights):
         for j in range(5):
             xx, yy = P(hw - 0.4, -2.3 + j * 0.65)
             B.cone((xx, yy, z + 0.05), 0.2, 0.18, 0.5, M[("jar", "jar2", "jar3")[(j + int(z)) % 3]], sides=8)
-    x, y = P(-hw + 0.25, 1.0)                                                          # mirror on the wall
-    B.box((x, y, 3.0), (0.08, 1.3, 1.7), M["frame"], yaw=th)
-    B.box((x + 0.0, y, 3.0), (0.1, 1.05, 1.45), M["mirror"], yaw=th)
+    x, y = P(-3.5, -hd + 0.25)                                                         # mirror on the back wall
+    B.box((x, y, 3.0), (1.3, 0.08, 1.7), M["frame"], yaw=th)
+    B.box((x, y, 3.0), (1.05, 0.1, 1.45), M["mirror"], yaw=th)
     for j in range(4):                                                                 # pegs: coats + blindfolds
         x, y = P(-2.6 + j * 0.8, hd - 0.15)
         B.box((x, y, 3.7), (0.12, 0.3, 0.12), M["plank3"], yaw=th)
         B.box((x, y, 3.35), (0.5, 0.12, 0.7 if j % 2 else 0.25), M[("cloth_a", "coat", "cloth_b", "coat2")[j]], yaw=th)
-    x, y = P(-2.0, 1.0)                                                                # Grandpa's chair
+    cu0, cv0 = -3.2, -1.8                                                              # Grandpa's chair
+    x, y = P(cu0, cv0)
     B.box((x, y, 1.4), (1.4, 1.4, 0.16), M["plank3"], yaw=th + 30)
-    xb, yb = P(-2.4, 0.6)
+    xb, yb = P(cu0 - 0.4, cv0 - 0.4)
     B.box((xb, yb, 2.3), (1.4, 0.16, 1.8), M["plank3"], yaw=th + 30)
     for sgn in (-1, 1):
-        xr, yr = P(-2.0 + sgn * 0.5, 1.0 + sgn * 0.4)
+        xr, yr = P(cu0 + sgn * 0.5, cv0 + sgn * 0.4)
         B.box((xr, yr, 0.85), (0.12, 1.8, 0.2), M["plank2"], yaw=th + 30)
     B.box((x, y, 1.55), (1.3, 1.3, 0.12), M["quilt_a"], yaw=th + 30)
     if lights:
@@ -476,10 +484,10 @@ def build(rng, lk):
         dd = math.hypot(dx, dy)
         ex, ey = dx / dd * 3.4, dy / dd * 3.4
         knot_rope(Bt, M, (dx, dy), (ex, ey), 10 if nm == "milo" else rng.randrange(4, 8))
-    knot_rope(Bt, M, (-20.0, 14.0), (-7.0, 13.0), 4)                                    # to the garden
+    # (no rope to the garden: it crossed the camera into the cut-away cabin)
     knot_rope(Bt, M, (3.4, 1.2), (12.0, 22.0), 6)                                       # to the woodshed / creek path
     # ---------------- around the clearing
-    for (x, y) in ((-6.0, 6.0), (7.0, 7.0), (-24.0, -6.0), (22.0, -12.0), (2.0, -10.0)):   # lantern posts
+    for (x, y) in ((-8.6, 8.2), (12.5, 6.5), (-24.0, -6.0), (22.0, -12.0), (2.0, -10.0)):   # lantern posts
         tube(Bt, M["post"], (x, y, 0), (x, y, 5.2), 0.18, 6)
         tube(Bt, M["post"], (x, y, 5.0), (x + 0.9, y, 5.0), 0.08, 5)
         Bt.box((x + 0.9, y, 4.3), (0.45, 0.45, 0.6), M["lamp_on"] if lights else M["lamp_glass"])
@@ -627,7 +635,7 @@ def build(rng, lk):
     if room_lamp:
         point(room_lamp, "#ffc27a", 600.0, 0.4)
     if lights:
-        for (x, y) in ((-6.0, 6.0), (7.0, 7.0), (-24.0, -6.0), (22.0, -12.0), (2.0, -10.0)):
+        for (x, y) in ((-8.6, 8.2), (12.5, 6.5), (-24.0, -6.0), (22.0, -12.0), (2.0, -10.0)):
             point((x + 0.9, y, 4.3), "#ffc988", 900.0, 1.0)
         for (nm, c, th) in CABINS:
             x, y = R(c, th, 2.6, CD / 2 + 2.2)

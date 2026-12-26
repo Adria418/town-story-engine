@@ -1,377 +1,5898 @@
 {
-  "cast": {},
-  "beats": [
+ "cast": {
+  "milo": "noob",
+  "ivy": "dp_ivy",
+  "gp": "grandpa",
+  "kid": "newkid",
+  "yg": "bandkid",
+  "v1": "farmer",
+  "v2": "lady",
+  "v3": "blacksmith",
+  "p1": "oldwoman",
+  "p2": "dad",
+  "p3": "mom",
+  "s0": "farmer",
+  "s1": "lady",
+  "s2": "oldwoman",
+  "s3": "dad",
+  "s4": "mom"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In these woods, if you open your eyes outside, you turn into a tree.",
+   "place": {
+    "kid": [
+     -2.0,
+     7.0,
+     -70
+    ],
+    "v1": [
+     -6.5,
+     1.1,
+     -90
+    ],
+    "v2": [
+     -4.5,
+     1.3,
+     -90
+    ]
+   },
+   "do": [
     {
-      "text": "In these woods, if you open your eyes outside, you turn into a tree.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "run",
+     "at": 0,
+     "to": [
+      4.0,
+      8.0
+     ]
     },
     {
-      "text": "You see, every tree in these woods used to be a person.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "turn",
+     "at": "w6",
+     "yaw": 15
     },
     {
-      "text": "Our cabins have black-painted windows.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
     },
     {
-      "text": "Outside, everyone wears a blindfold and holds a rope from door to door.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": -18,
+      "arms.swing": [
+       30,
+       30
+      ]
+     },
+     "keep": true
     },
     {
-      "text": "My big sister Ivy taught me the ropes.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "shock",
+     "at": "w7"
     },
     {
-      "text": "\"Count the knots,\" she said.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "kid",
+     "do": "turkey",
+     "at": "w12",
+     "id": "hooktree"
     },
     {
-      "text": "\"Ten knots to the well.\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "v1",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
     },
     {
-      "text": "She carved us bird whistles.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Two whistles means \"I'm safe.\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "One morning, Ivy went for water.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I heard one whistle.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Then nothing.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Next day, there was a new tree by the well, with her red scarf in its branches.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Everyone said she was gone.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "But I had to see what did it.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "So I put a bucket of water outside, and watched its reflection from the window.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "The birds went quiet.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Something stepped out of the fog.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Taller than the cabins.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Made of branches.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Covered in eyes, all blinking.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It walked to Ivy's tree...",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "and watered it.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Then I heard two whistles.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "From inside the tree.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Ivy was alive.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I grabbed my blindfold.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Grandpa grabbed my arm.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"Don't.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It wants you to look.\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"You knew she was alive?\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"They're all alive.\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"When I was your age, my mirror fell in the snow.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "The Watcher saw its own eyes, screamed, and ran.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "And three trees turned back into people.\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"So it's scared of itself,\" I said.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "That night, the whole village gave me their mirrors.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "We hung them around the well, counting knots, and waited.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "The Watcher came.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It pulled down every mirror, one by one, with its eyes shut.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It was too smart.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I had one mirror left.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "My little pocket one.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "So I did the one thing you never do.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I took off my blindfold.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It turned, and opened every eye.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "My feet turned to bark.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Then my knees.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"Hey!\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "I yelled, holding up the mirror.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "\"Look at YOU!\"",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It saw a hundred eyes staring back.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "It screamed.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Every eye slammed shut.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "And it shrank, and shrank, into a tiny seed.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "The bark fell off my legs.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Then the whole forest cracked open, and people stepped out of every trunk.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "From the tree by the well came two whistles.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Ivy.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Now every tree in these woods is just a tree.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "Well...",
-      "set": "baseplate",
-      "place": {},
-      "do": []
-    },
-    {
-      "text": "almost every tree.",
-      "set": "baseplate",
-      "place": {},
-      "do": []
+     "who": "v2",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
     }
-  ]
+   ],
+   "wear": {
+    "kid": [
+     "pk_neck"
+    ],
+    "v1": [
+     "pk_blind"
+    ],
+    "v2": [
+     "pk_blind"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "pk_bark_1_40_80",
+     "style": "pk:bark:1",
+     "at": [
+      4.0,
+      8.0,
+      0
+     ],
+     "scale": 0.75,
+     "z": 0.0,
+     "show": "w9",
+     "hide": "w11"
+    },
+    {
+     "id": "pk_bark_3_40_80",
+     "style": "pk:bark:3",
+     "at": [
+      4.0,
+      8.0,
+      0
+     ],
+     "scale": 0.75,
+     "z": 0.0,
+     "show": "w11",
+     "hide": "w12"
+    },
+    {
+     "id": "pk_ptree_caphook_40_80",
+     "style": "pk:ptree:cap",
+     "at": [
+      4.0,
+      8.0,
+      15
+     ],
+     "scale": 0.55,
+     "z": 0.0,
+     "show": "w12"
+    }
+   ],
+   "signs": [
+    {
+     "text": "EYES OPEN!",
+     "over": "kid",
+     "show": 0,
+     "hide": "w9",
+     "color": "#ef4444"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w9",
+     0.7
+    ],
+    [
+     "wood_knock",
+     "w11",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w12",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "open": "the kid's blindfold is pulled down round his neck, eyes wide",
+    "eyes": "his open eyes",
+    "outside": "outside in the misty village",
+    "tree": "bark climbs his legs, then he IS a tree with his cap in the branches"
+   },
+   "frames": [
+    {
+     "name": "kidtree",
+     "pos": [
+      4.0,
+      8.0,
+      4.5
+     ],
+     "size": [
+      6,
+      3,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "kid",
+     "size": "medium",
+     "az": -30,
+     "height": "chest",
+     "fov": 62,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "kid",
+     "size": "close",
+     "az": 15,
+     "height": "chest",
+     "fov": 45,
+     "world_az": true
+    },
+    {
+     "at": "w12",
+     "on": "prop:kidtree",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "You see, every tree in these woods used to be a person.",
+   "place": {},
+   "do": [],
+   "signs": [
+    {
+     "text": "PEOPLE",
+     "pos": [
+      -27,
+      7,
+      14
+     ],
+     "show": "w10",
+     "color": "#facc15",
+     "size": 2.2
+    }
+   ],
+   "not_shown": {
+    "tree": "the trees around the village have legs, arms up and faces",
+    "person": "each has a person's shape, one with glasses, one with a scarf"
+   },
+   "frames": [
+    {
+     "name": "pt1",
+     "pos": [
+      -27,
+      4,
+      7
+     ],
+     "size": [
+      8,
+      6,
+      14
+     ]
+    },
+    {
+     "name": "pt2",
+     "pos": [
+      21,
+      -27,
+      7
+     ],
+     "size": [
+      8,
+      6,
+      14
+     ]
+    },
+    {
+     "name": "pt3",
+     "pos": [
+      31,
+      -9,
+      7
+     ],
+     "size": [
+      8,
+      6,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pt2",
+     "size": "medium",
+     "az": 30,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:pt3",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "prop:pt1",
+     "size": "medium",
+     "az": 60,
+     "height": "chest",
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Our cabins have black-painted windows.",
+   "place": {},
+   "do": [],
+   "sfx": [
+    [
+     "wood_knock",
+     "w3",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "cabins": "the log cabins round the well",
+    "black-painted": "every window painted solid black",
+    "windows": "the windows"
+   },
+   "frames": [
+    {
+     "name": "cabD",
+     "pos": [
+      8.1,
+      -15.5,
+      3.4
+     ],
+     "size": [
+      11,
+      3,
+      8
+     ]
+    },
+    {
+     "name": "winD",
+     "pos": [
+      10.9,
+      -14.0,
+      1.8600000000000003
+     ],
+     "size": [
+      2.4,
+      1.5,
+      2.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cabD",
+     "size": "medium",
+     "az": 28,
+     "height": "chest",
+     "fov": 55,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Outside, everyone wears a blindfold and holds a rope from door to door.",
+   "place": {
+    "v1": [
+     -8.6,
+     1.1,
+     -90
+    ],
+    "v2": [
+     -6.4,
+     -0.8,
+     -90
+    ],
+    "v3": [
+     7.6,
+     -9.6,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "v1",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -6.6,
+      1.1
+     ]
+    },
+    {
+     "who": "v2",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -4.4,
+      -0.8
+     ]
+    },
+    {
+     "who": "v3",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      5.0,
+      -6.2
+     ]
+    },
+    {
+     "who": "v1",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "v2",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "v3",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "v1": [
+     "pk_blind"
+    ],
+    "v2": [
+     "pk_blind"
+    ],
+    "v3": [
+     "pk_blind"
+    ]
+   },
+   "not_shown": {
+    "everyone": "the villagers outside",
+    "blindfold": "a cloth tied over every villager's eyes",
+    "rope": "hands on the knotted guide rope on posts",
+    "door": "the rope runs from the cabin door to the well"
+   },
+   "frames": [
+    {
+     "name": "rope",
+     "pos": [
+      -6.0,
+      0.6,
+      3.0
+     ],
+     "size": [
+      7,
+      3,
+      5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "v1",
+      "v2"
+     ],
+     "size": "medium",
+     "az": -45,
+     "height": "chest",
+     "fov": 72,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "v1",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:rope",
+     "size": "medium",
+     "az": -30,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "My big sister Ivy taught me the ropes.",
+   "place": {
+    "ivy": [
+     -6.0,
+     1.6,
+     -70
+    ],
+    "milo": [
+     -3.6,
+     -2.0,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "ivy",
+     "do": "nod",
+     "at": "w5"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_blind",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ]
+   },
+   "signs": [
+    {
+     "text": "IVY",
+     "over": "ivy",
+     "show": "w3",
+     "hide": "w6",
+     "color": "#ef4444"
+    }
+   ],
+   "not_shown": {
+    "sister": "Ivy, red scarf, green jacket, braids",
+    "ropes": "both with a hand on the rope"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ivy",
+      "milo"
+     ],
+     "size": "medium",
+     "az": -55,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "ivy",
+     "size": "close",
+     "az": -60,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "\"Count the knots,\" she said.",
+   "place": {
+    "ivy": [
+     -6.0,
+     1.6,
+     -70
+    ],
+    "milo": [
+     -3.6,
+     -2.0,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true,
+     "face": "happy"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_blind",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ]
+   },
+   "signs": [
+    {
+     "text": "1, 2, 3...",
+     "pos": [
+      -5.6,
+      0.6,
+      4.4
+     ],
+     "show": 0.2,
+     "color": "#facc15",
+     "size": 1.2
+    }
+   ],
+   "not_shown": {
+    "knots": "big knots tied along the rope",
+    "Count": "her hand on a knot"
+   },
+   "frames": [
+    {
+     "name": "knots",
+     "pos": [
+      -3.5,
+      0.5,
+      3.5
+     ],
+     "size": [
+      12,
+      4,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:knots",
+     "size": "medium",
+     "az": 25,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "ivy",
+     "size": "close",
+     "az": -60,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "\"Ten knots to the well.\"",
+   "place": {
+    "ivy": [
+     -6.0,
+     1.6,
+     -70
+    ],
+    "milo": [
+     -3.6,
+     -2.0,
+     -70
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "point",
+     "at": 0.1,
+     "xy": [
+      0,
+      0
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_blind",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ]
+   },
+   "signs": [
+    {
+     "text": "10 KNOTS",
+     "pos": [
+      -3,
+      1,
+      7
+     ],
+     "show": 0,
+     "color": "#facc15",
+     "size": 1.8
+    }
+   ],
+   "not_shown": {
+    "Ten": "the rope's ten knots run to the well",
+    "well": "the stone well with its little roof"
+   },
+   "frames": [
+    {
+     "name": "tw",
+     "pos": [
+      -3.5,
+      0.5,
+      3.5
+     ],
+     "size": [
+      12,
+      4,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tw",
+     "size": "medium",
+     "az": 25,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "She carved us bird whistles.",
+   "place": {
+    "ivy": [
+     -17.5,
+     3.0,
+     0
+    ],
+    "milo": [
+     -13.3,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_neck",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "turkeys": [
+    {
+     "id": "pk_whistle_-158_49",
+     "style": "pk:whistle",
+     "at": [
+      -15.8,
+      4.9,
+      0
+     ],
+     "scale": 0.8,
+     "z": 3.0
+    }
+   ],
+   "not_shown": {
+    "carved": "a carved wooden bird whistle",
+    "whistles": "each of them wears one on a string",
+    "bird": "the whistle is shaped like a little bird"
+   },
+   "frames": [
+    {
+     "name": "wh",
+     "pos": [
+      -15.8,
+      4.9,
+      2.5100000000000002
+     ],
+     "size": [
+      1.8,
+      1.5,
+      1.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ivy",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 66,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "ivy",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "Two whistles means \"I'm safe.\"",
+   "place": {
+    "ivy": [
+     -17.5,
+     3.0,
+     0
+    ],
+    "milo": [
+     -13.3,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120,
+      "head.nod": -4
+     },
+     "keep": true,
+     "face": "happy"
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": "w1"
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": "w3"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_neck",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "signs": [
+    {
+     "text": "TWEET!",
+     "over": "ivy",
+     "show": 0.1,
+     "hide": 0.7,
+     "color": "#facc15"
+    },
+    {
+     "text": "TWEET!",
+     "over": "ivy",
+     "show": 0.75,
+     "color": "#facc15"
+    },
+    {
+     "text": "SAFE",
+     "pos": [
+      -17.2,
+      4.0,
+      6.6
+     ],
+     "show": "w3",
+     "color": "#a3e635",
+     "size": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "whistle",
+     0.1,
+     0.5
+    ],
+    [
+     "whistle",
+     0.75,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "Two": "two TWEETs",
+    "safe": "SAFE"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "ivy",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "One morning, Ivy went for water.",
+   "place": {
+    "ivy": [
+     -7.6,
+     1.1,
+     -90
+    ],
+    "milo": [
+     -10.4,
+     2.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "hold",
+     "at": 0,
+     "item": "water_bucket",
+     "arm": "down"
+    },
+    {
+     "who": "ivy",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3.6,
+      1.1
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_blind",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "not_shown": {
+    "morning": "morning mist",
+    "water": "she carries the wooden water bucket along the rope"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "ivy",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": -70,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "I heard one whistle.",
+   "place": {
+    "milo": [
+     -10.4,
+     2.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w2",
+     "turn": -20
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "signs": [
+    {
+     "text": "tweet...",
+     "pos": [
+      0,
+      0,
+      7
+     ],
+     "show": "w2",
+     "color": "#facc15",
+     "size": 1.4
+    }
+   ],
+   "sfx": [
+    [
+     "whistle",
+     "w2",
+     0.35
+    ]
+   ],
+   "not_shown": {
+    "one": "a single faint tweet from the fog",
+    "whistle": "tweet...",
+    "heard": "Milo listens"
+   },
+   "frames": [
+    {
+     "name": "fogw",
+     "pos": [
+      0,
+      0,
+      4
+     ],
+     "size": [
+      10,
+      6,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -70,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:fogw",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Then nothing.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_bucket_15_34",
+     "style": "pk:bucket",
+     "at": [
+      1.5,
+      3.4,
+      20
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "nothing": "the empty well in the fog, her bucket left on the ground"
+   },
+   "frames": [
+    {
+     "name": "emp",
+     "pos": [
+      0.5,
+      1.5,
+      3
+     ],
+     "size": [
+      10,
+      6,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:emp",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Next day, there was a new tree by the well, with her red scarf in its branches.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "signs": [
+    {
+     "text": "NEXT DAY",
+     "pos": [
+      2,
+      4,
+      12
+     ],
+     "show": 0,
+     "hide": "w2",
+     "color": "#7dd3fc",
+     "size": 2.0
+    }
+   ],
+   "not_shown": {
+    "tree": "a new person-shaped tree beside the well",
+    "well": "the well beside it",
+    "scarf": "Ivy's red striped scarf round the trunk",
+    "branches": "a scarf tail caught in a branch"
+   },
+   "frames": [
+    {
+     "name": "nt",
+     "pos": [
+      4.0,
+      3.0,
+      6
+     ],
+     "size": [
+      12,
+      6,
+      12
+     ]
+    },
+    {
+     "name": "scarf",
+     "pos": [
+      7.0,
+      5.8,
+      5.609999999999999
+     ],
+     "size": [
+      3.0,
+      2,
+      3.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:nt",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:scarf",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 42,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Everyone said she was gone.",
+   "place": {
+    "gp": [
+     3.6,
+     9.4,
+     10
+    ],
+    "v1": [
+     10.2,
+     9.2,
+     -10
+    ],
+    "v2": [
+     6.9,
+     10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 24
+     },
+     "keep": true,
+     "face": "sad"
+    },
+    {
+     "who": "v1",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 24
+     },
+     "keep": true,
+     "face": "sad"
+    },
+    {
+     "who": "v2",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 24
+     },
+     "keep": true,
+     "face": "sad"
+    }
+   ],
+   "wear": {
+    "gp": [
+     "pk_blind"
+    ],
+    "v1": [
+     "pk_blind"
+    ],
+    "v2": [
+     "pk_blind"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "Everyone": "Grandpa and the neighbours, heads bowed by her tree",
+    "gone": "sad faces"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "gp",
+      "v1",
+      "v2"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "gp",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "But I had to see what did it.",
+   "place": {
+    "milo": [
+     -13.8,
+     4.2,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "see": "Milo, determined, by the painted-black window"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -15,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "So I put a bucket of water outside, and watched its reflection from the window.",
+   "place": {
+    "milo": [
+     -8.6,
+     4.4,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "water_bucket",
+     "until": "w4",
+     "arm": "down"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -7.6,
+      4.6
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "torso.pitch": 20,
+      "rarm.swing": 50
+     }
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "pk_bucket_-56_28",
+     "style": "pk:bucket",
+     "at": [
+      -5.6,
+      2.8,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "show": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w4",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "bucket": "the wooden bucket set down on the porch step",
+    "water": "water in it",
+    "reflection": "the water mirrors the sky",
+    "window": "the black window with a little scraped hole",
+    "watched": "Milo's eye at the peephole"
+   },
+   "frames": [
+    {
+     "name": "bk",
+     "pos": [
+      -5.6,
+      2.8,
+      1.0
+     ],
+     "size": [
+      2.5,
+      2.5,
+      2.2
+     ]
+    },
+    {
+     "name": "peep",
+     "pos": [
+      -11.9,
+      5.3,
+      2.66
+     ],
+     "size": [
+      2,
+      3,
+      2.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:bk",
+     "size": "close",
+     "az": -20,
+     "height": "high",
+     "el": 55,
+     "fov": 45,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "prop:bk",
+     "size": "close",
+     "az": -60,
+     "height": "high",
+     "el": 60,
+     "fov": 40,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "The birds went quiet.",
+   "place": {},
+   "do": [],
+   "sfx": [
+    [
+     "bird",
+     0.0,
+     0.5
+    ],
+    [
+     "bird",
+     0.35,
+     0.35
+    ]
+   ],
+   "not_shown": {
+    "birds": "birds over the treetops fly off",
+    "quiet": "the forest goes still in the fog"
+   },
+   "frames": [
+    {
+     "name": "tops",
+     "pos": [
+      0,
+      -30,
+      16
+     ],
+     "size": [
+      40,
+      10,
+      18
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tops",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "el": 8,
+     "fov": 62,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Something stepped out of the fog.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watcherin_30_-320",
+     "style": "pk:watcher",
+     "at": [
+      3.0,
+      -32.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "walk": [
+      [
+       "w0",
+       3.0,
+       -30.0
+      ],
+      [
+       "w5",
+       4.5,
+       -20.0
+      ]
+     ],
+     "speed": 4.0
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.1,
+     0.4
+    ],
+    [
+     "step_grass",
+     "w2",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "Something": "a huge shape with glowing eyes",
+    "fog": "it walks out of the thick mist"
+   },
+   "frames": [
+    {
+     "name": "in",
+     "pos": [
+      3.5,
+      -24,
+      10
+     ],
+     "size": [
+      16,
+      8,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:in",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "el": 6,
+     "fov": 60,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Taller than the cabins.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watchertall_45_-200",
+     "style": "pk:watcher",
+     "at": [
+      4.5,
+      -20.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "Taller": "it towers over cabin D",
+    "cabins": "the cabin roofs below it"
+   },
+   "frames": [
+    {
+     "name": "tall",
+     "pos": [
+      7,
+      -18,
+      10
+     ],
+     "size": [
+      20,
+      8,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tall",
+     "size": "wide",
+     "az": -20,
+     "height": "ground",
+     "el": -8,
+     "fov": 66,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Made of branches.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watcherbr_45_-180",
+     "style": "pk:watcher",
+     "at": [
+      4.5,
+      -18.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "branches": "legs, arms and twig fingers made of branches"
+   },
+   "frames": [
+    {
+     "name": "legs",
+     "pos": [
+      4.5,
+      -15.5,
+      7
+     ],
+     "size": [
+      9,
+      4,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:legs",
+     "size": "medium",
+     "az": 20,
+     "height": "chest",
+     "fov": 52,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Covered in eyes, all blinking.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watchereyes_45_-170",
+     "style": "pk:watcher",
+     "at": [
+      4.5,
+      -17.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    },
+    {
+     "id": "pk_bigeyeb0_45_-60",
+     "style": "pk:bigeye",
+     "at": [
+      4.5,
+      -6.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 12.0,
+     "show": 0.0,
+     "hide": 0.35
+    },
+    {
+     "id": "pk_bigeye_shutb1_45_-60",
+     "style": "pk:bigeye:shut",
+     "at": [
+      4.5,
+      -6.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 12.0,
+     "show": 0.35,
+     "hide": 0.5
+    },
+    {
+     "id": "pk_bigeyeb2_45_-60",
+     "style": "pk:bigeye",
+     "at": [
+      4.5,
+      -6.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 12.0,
+     "show": 0.5,
+     "hide": 0.9
+    },
+    {
+     "id": "pk_bigeye_shutb3_45_-60",
+     "style": "pk:bigeye:shut",
+     "at": [
+      4.5,
+      -6.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 12.0,
+     "show": 0.9,
+     "hide": 1.05
+    },
+    {
+     "id": "pk_bigeyeb4_45_-60",
+     "style": "pk:bigeye",
+     "at": [
+      4.5,
+      -6.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 12.0,
+     "show": 1.05,
+     "hide": 9.0
+    }
+   ],
+   "sfx": [
+    [
+     "squeak",
+     "w3",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "eyes": "dozens of glowing yellow eyes all over it",
+    "blinking": "a huge eye blinks shut and open"
+   },
+   "frames": [
+    {
+     "name": "eyes",
+     "pos": [
+      4.5,
+      -14.5,
+      13
+     ],
+     "size": [
+      6,
+      4,
+      9
+     ]
+    },
+    {
+     "name": "big",
+     "pos": [
+      4.5,
+      -5.6,
+      12
+     ],
+     "size": [
+      4,
+      3,
+      4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:eyes",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:big",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 45,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "It walked to Ivy's tree...",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watcherwalk_55_-120",
+     "style": "pk:watcher",
+     "at": [
+      5.5,
+      -12.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "walk": [
+      [
+       "w0",
+       5.5,
+       -12.0
+      ],
+      [
+       "w4",
+       7.0,
+       -1.8
+      ]
+     ],
+     "speed": 4.0
+    },
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass",
+     0.2,
+     0.9
+    ],
+    [
+     "step_grass",
+     0.7,
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "walked": "it stalks across the clearing past the well",
+    "tree": "to the tree with the red scarf"
+   },
+   "frames": [
+    {
+     "name": "wk",
+     "pos": [
+      6,
+      -3,
+      9
+     ],
+     "size": [
+      18,
+      10,
+      20
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:wk",
+     "size": "wide",
+     "az": -30,
+     "height": "chest",
+     "fov": 62,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "and watered it.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_watcher_waterwat_70_-18",
+     "style": "pk:watcher:water",
+     "at": [
+      7.0,
+      -1.8,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    },
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.1,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "watered": "it tips a tin watering can over her tree"
+   },
+   "frames": [
+    {
+     "name": "wat",
+     "pos": [
+      8.5,
+      3.5,
+      8
+     ],
+     "size": [
+      9,
+      5,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:wat",
+     "size": "medium",
+     "az": -40,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Then I heard two whistles.",
+   "place": {
+    "milo": [
+     -13.6,
+     4.6,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w3"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "frames": [
+    {
+     "name": "peep2",
+     "pos": [
+      -11.9,
+      5.3,
+      2.66
+     ],
+     "size": [
+      2,
+      3,
+      2.4
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "TWEET!",
+     "over": "milo",
+     "show": "w3",
+     "hide": "w3+0.35",
+     "color": "#facc15"
+    },
+    {
+     "text": "TWEET!",
+     "over": "milo",
+     "show": "w3+0.4",
+     "color": "#facc15"
+    }
+   ],
+   "sfx": [
+    [
+     "whistle",
+     "w3",
+     0.35
+    ],
+    [
+     "whistle",
+     "w3+0.4",
+     0.35
+    ]
+   ],
+   "not_shown": {
+    "two": "two TWEETs",
+    "heard": "Milo hears them, shocked",
+    "whistles": "TWEET! TWEET!"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "From inside the tree.",
+   "place": {},
+   "do": [],
+   "turkeys": [
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "signs": [
+    {
+     "text": "TWEET TWEET",
+     "pos": [
+      7.0,
+      6.5,
+      6.5
+     ],
+     "show": 0.1,
+     "color": "#facc15",
+     "size": 1.2
+    }
+   ],
+   "not_shown": {
+    "inside": "the sound comes from the trunk",
+    "tree": "Ivy's tree with the scarf"
+   },
+   "frames": [
+    {
+     "name": "tr",
+     "pos": [
+      7.0,
+      5.8,
+      4.45
+     ],
+     "size": [
+      3.5,
+      2,
+      5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tr",
+     "size": "close",
+     "az": -10,
+     "height": "chest",
+     "fov": 45,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist",
+   "set": "peek_woods"
+  },
+  {
+   "text": "Ivy was alive.",
+   "place": {
+    "milo": [
+     -14.0,
+     4.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w2"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "signs": [
+    {
+     "text": "ALIVE",
+     "over": "milo",
+     "show": "w2",
+     "color": "#a3e635"
+    }
+   ],
+   "not_shown": {
+    "alive": "ALIVE: Milo's teary joy"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -10,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "I grabbed my blindfold.",
+   "place": {
+    "milo": [
+     -13.3,
+     4.2,
+     -10
+    ],
+    "gp": [
+     -17.3,
+     4.2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 150,
+      "rarm.swing": 150,
+      "head.nod": -6
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "blindfold": "Milo pulls the cloth up from his neck, ready to go"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -5,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "Grandpa grabbed my arm.",
+   "place": {
+    "milo": [
+     -13.3,
+     4.2,
+     -10
+    ],
+    "gp": [
+     -17.3,
+     4.2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "rarm.swing": 80,
+      "head.nod": 6
+     },
+     "keep": true,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 150,
+      "rarm.swing": 150,
+      "head.nod": -6
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "sfx": [
+    [
+     "cloth",
+     "w2",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "Grandpa": "Grandpa, white beard",
+    "arm": "his hand shoots out to Milo's arm"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "gp",
+      "milo"
+     ],
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "fov": 80,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "\"Don't. It wants you to look.\"",
+   "place": {
+    "milo": [
+     -13.3,
+     4.2,
+     -10
+    ],
+    "gp": [
+     -17.3,
+     4.2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 80,
+      "head.nod": 6
+     },
+     "keep": true,
+     "face": "angry"
+    },
+    {
+     "who": "gp",
+     "do": "nod",
+     "at": "w1"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "look": "Grandpa warns him, stern"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "gp",
+     "size": "close",
+     "az": -20,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "\"You knew she was alive?\"",
+   "place": {
+    "milo": [
+     -13.3,
+     4.2,
+     -10
+    ],
+    "gp": [
+     -17.3,
+     4.2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w1"
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "alive": "Milo, shocked, turns on him"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -5,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "\"They're all alive.\"",
+   "place": {
+    "milo": [
+     -13.3,
+     4.2,
+     -10
+    ],
+    "gp": [
+     -17.3,
+     4.2,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 24
+     },
+     "keep": true,
+     "face": "sad"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "alive": "all the people-trees out in the woods",
+    "all": "every person-shaped tree"
+   },
+   "frames": [
+    {
+     "name": "pts",
+     "pos": [
+      31,
+      -9,
+      8
+     ],
+     "size": [
+      10,
+      6,
+      14
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "gp",
+     "size": "close",
+     "az": -20,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:pts",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "\"When I was your age, my mirror fell in the snow.",
+   "place": {
+    "yg": [
+     2.0,
+     9.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "yg",
+     "do": "hold",
+     "at": 0,
+     "item": "peek_mirror",
+     "until": "w6"
+    },
+    {
+     "who": "yg",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "yg",
+     "do": "fall",
+     "at": "w5",
+     "direction": -1
+    }
+   ],
+   "wear": {
+    "yg": [
+     "pk_blind"
+    ]
+   },
+   "set": "peek_woods_snow",
+   "look": "peek_sepia",
+   "life": [
+    0,
+    0
+   ],
+   "turkeys": [
+    {
+     "id": "pk_mirror_36_100",
+     "style": "pk:mirror",
+     "at": [
+      3.6,
+      10.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "show": "w6"
+    }
+   ],
+   "signs": [
+    {
+     "text": "LONG AGO",
+     "pos": [
+      2.0,
+      10.0,
+      8
+     ],
+     "show": 0,
+     "hide": "w4",
+     "color": "#facc15",
+     "size": 1.6
+    }
+   ],
+   "sfx": [
+    [
+     "bodyfall",
+     "w6",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "age": "young Grandpa, a kid, blindfolded in the snow, old-photo colours",
+    "mirror": "a framed mirror slips from his hands",
+    "snow": "snowy village, snow on the roofs",
+    "fell": "he slips and falls"
+   },
+   "frames": [
+    {
+     "name": "ym",
+     "pos": [
+      3.6,
+      10.0,
+      1.0
+     ],
+     "size": [
+      3.0,
+      2.5,
+      2.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "yg",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "prop:ym",
+     "size": "close",
+     "az": 10,
+     "height": "high",
+     "el": 35,
+     "fov": 45,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "The Watcher saw its own eyes, screamed, and ran.",
+   "place": {
+    "yg": [
+     2.0,
+     9.0,
+     20,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "yg",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "wear": {
+    "yg": [
+     "pk_blind"
+    ]
+   },
+   "set": "peek_woods_snow",
+   "look": "peek_sepia",
+   "turkeys": [
+    {
+     "id": "pk_mirror_54_84",
+     "style": "pk:mirror",
+     "at": [
+      5.4,
+      8.4,
+      180
+     ],
+     "scale": 1.6,
+     "z": 0.0
+    },
+    {
+     "id": "pk_bigeyerefl_54_81",
+     "style": "pk:bigeye",
+     "at": [
+      5.4,
+      8.15,
+      180
+     ],
+     "scale": 0.28,
+     "z": 1.4,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_watcherfbsee_36_0",
+     "style": "pk:watcher",
+     "at": [
+      3.6,
+      0.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_watcher_screamfbscr_36_0",
+     "style": "pk:watcher:scream",
+     "at": [
+      3.6,
+      0.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w5",
+     "hide": "w8"
+    },
+    {
+     "id": "pk_watcher_shutfbrun_36_0",
+     "style": "pk:watcher:shut",
+     "at": [
+      3.6,
+      0.0,
+      180
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w8",
+     "walk": [
+      [
+       "w8",
+       3.6,
+       0.0
+      ],
+      [
+       "w8+1.2",
+       5.6,
+       -16.0
+      ]
+     ],
+     "speed": 12.0
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     "w5",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "Watcher": "the eye-covered tree monster in the snow",
+    "eyes": "its eye reflected in the fallen mirror",
+    "own": "its own eye in the glass",
+    "screamed": "mouth wide, every eye shut",
+    "ran": "it turns and runs off into the trees"
+   },
+   "frames": [
+    {
+     "name": "fbm",
+     "pos": [
+      5.4,
+      8.4,
+      0.42000000000000004
+     ],
+     "size": [
+      2.6,
+      2,
+      2.8
+     ]
+    },
+    {
+     "name": "fbw",
+     "pos": [
+      3.6,
+      2.0,
+      11
+     ],
+     "size": [
+      16,
+      6,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fbm",
+     "size": "medium",
+     "az": 200,
+     "height": "chest",
+     "el": 10,
+     "fov": 50,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:fbw",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "fov": 62,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And three trees turned back into people.\"",
+   "place": {
+    "p1": [
+     -8.0,
+     14.4,
+     10
+    ],
+    "p2": [
+     0.0,
+     16.9,
+     0
+    ],
+    "p3": [
+     8.0,
+     14.4,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "p1",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "p2",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "p3",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "p1",
+     "do": "show",
+     "at": "w4+0.15"
+    },
+    {
+     "who": "p2",
+     "do": "show",
+     "at": "w4+0.15"
+    },
+    {
+     "who": "p3",
+     "do": "show",
+     "at": "w4+0.15"
+    },
+    {
+     "who": "p1",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "p2",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "p3",
+     "do": "hop",
+     "at": "w5"
+    },
+    {
+     "who": "p1",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "p2",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "p3",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "set": "peek_woods_snow",
+   "look": "peek_sepia",
+   "wear": {
+    "p1": [
+     "pk_neck"
+    ],
+    "p2": [
+     "pk_neck"
+    ],
+    "p3": [
+     "pk_neck"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "pk_ptreec0_-80_120",
+     "style": "pk:ptree",
+     "at": [
+      -8.0,
+      12.0,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w4"
+    },
+    {
+     "id": "pk_ptreec1_0_145",
+     "style": "pk:ptree",
+     "at": [
+      0.0,
+      14.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w4"
+    },
+    {
+     "id": "pk_ptreec2_80_120",
+     "style": "pk:ptree",
+     "at": [
+      8.0,
+      12.0,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w4"
+    },
+    {
+     "id": "pk_ptree_openo0_-80_120",
+     "style": "pk:ptree:open",
+     "at": [
+      -8.0,
+      12.0,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w4"
+    },
+    {
+     "id": "pk_ptree_openo1_0_145",
+     "style": "pk:ptree:open",
+     "at": [
+      0.0,
+      14.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w4"
+    },
+    {
+     "id": "pk_ptree_openo2_80_120",
+     "style": "pk:ptree:open",
+     "at": [
+      8.0,
+      12.0,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w4"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w4",
+     0.9
+    ],
+    [
+     "ui_pop",
+     "w4+0.15",
+     0.6
+    ]
+   ],
+   "signs": [
+    {
+     "text": "x3",
+     "pos": [
+      0,
+      13,
+      9
+     ],
+     "show": "w1",
+     "color": "#facc15",
+     "size": 1.8
+    }
+   ],
+   "not_shown": {
+    "three": "three people-trees",
+    "trees": "people-trees",
+    "people": "people step out of the split trunks",
+    "turned": "the trunks crack open with light inside"
+   },
+   "frames": [
+    {
+     "name": "tb",
+     "pos": [
+      0,
+      13.0,
+      4.0
+     ],
+     "size": [
+      22,
+      5,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tb",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"So it's scared of itself,\" I said.",
+   "place": {
+    "milo": [
+     -14.9,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "nod",
+     "at": "w3"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "set": "peek_woods_cut",
+   "signs": [
+    {
+     "text": "SCARED OF ITSELF",
+     "over": "milo",
+     "show": "w2",
+     "color": "#facc15"
+    }
+   ],
+   "not_shown": {
+    "scared": "Milo works it out: SCARED OF ITSELF",
+    "itself": "the idea in big letters"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_mist"
+  },
+  {
+   "text": "That night, the whole village gave me their mirrors.",
+   "place": {
+    "milo": [
+     -8.5,
+     2.0,
+     -60
+    ],
+    "v1": [
+     -10.9,
+     6.0,
+     -60
+    ],
+    "v2": [
+     -6.7,
+     -1.1,
+     -60
+    ],
+    "v3": [
+     -4.9,
+     -4.2,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "peek_mirror"
+    },
+    {
+     "who": "v3",
+     "do": "hold",
+     "at": 0,
+     "item": "peek_mirror"
+    },
+    {
+     "who": "v2",
+     "do": "hold",
+     "at": 0,
+     "item": "peek_mirror"
+    },
+    {
+     "who": "v1",
+     "do": "hold",
+     "at": 0,
+     "item": "peek_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "v1",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "v2",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "v3",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "wear": {
+    "v1": [
+     "pk_blind"
+    ],
+    "v2": [
+     "pk_blind"
+    ],
+    "v3": [
+     "pk_blind"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "signs": [
+    {
+     "text": "THAT NIGHT",
+     "pos": [
+      -7,
+      2,
+      9
+     ],
+     "show": 0,
+     "hide": "w3",
+     "color": "#7dd3fc",
+     "size": 1.8
+    }
+   ],
+   "not_shown": {
+    "night": "night, lanterns lit",
+    "village": "the neighbours at Milo's porch, blindfolded",
+    "mirrors": "each hands Milo a framed mirror",
+    "gave": "holding their mirrors out to him"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "v1",
+      "v2"
+     ],
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "fov": 76,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "close",
+     "az": -60,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "peek_woods"
+  },
+  {
+   "text": "We hung them around the well, counting knots, and waited.",
+   "place": {
+    "milo": [
+     -4.2,
+     1.5,
+     -90
+    ],
+    "v1": [
+     5.0,
+     5.0,
+     135
+    ],
+    "v2": [
+     -2.0,
+     -5.5,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3.0,
+      1.5
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "v1",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "v2",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "worried"
+    },
+    {
+     "who": "v1",
+     "do": "face",
+     "at": "w9",
+     "face": "worried"
+    },
+    {
+     "who": "v2",
+     "do": "face",
+     "at": "w9",
+     "face": "worried"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ],
+    "v1": [
+     "pk_blind"
+    ],
+    "v2": [
+     "pk_blind"
+    ]
+   },
+   "set": "peek_woods_mirrors",
+   "look": "peek_night",
+   "signs": [
+    {
+     "text": "8, 9, 10...",
+     "over": "milo",
+     "show": "w5",
+     "hide": "w8",
+     "color": "#facc15"
+    }
+   ],
+   "not_shown": {
+    "hung": "mirrors on posts all round the well",
+    "well": "the well in the middle",
+    "counting": "Milo's hand on the rope knots",
+    "knots": "the knots on the rope",
+    "waited": "they wait, tense"
+   },
+   "frames": [
+    {
+     "name": "ring",
+     "pos": [
+      0,
+      0,
+      3.5
+     ],
+     "size": [
+      16,
+      14,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ring",
+     "size": "wide",
+     "az": 15,
+     "height": "high",
+     "el": 25,
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "medium",
+     "az": -40,
+     "height": "chest",
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The Watcher came.",
+   "place": {},
+   "do": [],
+   "set": "peek_woods_mirrors",
+   "look": "peek_night",
+   "turkeys": [
+    {
+     "id": "pk_watchercame_0_-240",
+     "style": "pk:watcher",
+     "at": [
+      0.0,
+      -24.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "walk": [
+      [
+       "w0",
+       0.0,
+       -24.0
+      ],
+      [
+       "w3+0.6",
+       0.0,
+       -13.0
+      ]
+     ],
+     "speed": 6.0
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.1,
+     0.7
+    ],
+    [
+     "step_grass",
+     0.5,
+     1.0
+    ]
+   ],
+   "not_shown": {
+    "Watcher": "the eye-tree strides out of the night fog toward the well"
+   },
+   "frames": [
+    {
+     "name": "came",
+     "pos": [
+      0,
+      -14,
+      10
+     ],
+     "size": [
+      18,
+      8,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:came",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "el": 4,
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It pulled down every mirror, one by one, with its eyes shut.",
+   "place": {},
+   "do": [],
+   "set": "peek_woods_mirrors",
+   "look": "peek_night",
+   "turkeys": [
+    {
+     "id": "pk_watcher_reachpull_0_-110",
+     "style": "pk:watcher:reach",
+     "at": [
+      0.0,
+      -11.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "hide": "w8"
+    },
+    {
+     "id": "pk_watcher_shutpshut_0_-110",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -11.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w2",
+     0.6
+    ],
+    [
+     "wood_knock",
+     "w4",
+     0.6
+    ],
+    [
+     "wood_knock",
+     "w6",
+     0.6
+    ],
+    [
+     "metal",
+     "w3",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "pulled": "branch hands reach down to the mirrors on their posts",
+    "mirror": "the hung mirrors",
+    "one": "one after another",
+    "shut": "every one of its eyes shut tight",
+    "eyes": "shut eyes"
+   },
+   "frames": [
+    {
+     "name": "pull",
+     "pos": [
+      0,
+      -5,
+      6
+     ],
+     "size": [
+      16,
+      8,
+      12
+     ]
+    },
+    {
+     "name": "hshut",
+     "pos": [
+      0.0,
+      -9.16,
+      12.88
+     ],
+     "size": [
+      7,
+      3,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pull",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "prop:hshut",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 45,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It was too smart.",
+   "place": {},
+   "do": [],
+   "set": "peek_woods_down",
+   "look": "peek_night",
+   "turkeys": [
+    {
+     "id": "pk_watcher_shutsmart_0_-90",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "smart": "mirrors lie face-down in the dirt, the monster's eyes still shut"
+   },
+   "frames": [
+    {
+     "name": "dn",
+     "pos": [
+      0,
+      -4,
+      6
+     ],
+     "size": [
+      10,
+      8,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dn",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "el": 15,
+     "fov": 64,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I had one mirror left.",
+   "place": {
+    "milo": [
+     -14.9,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_cut",
+   "signs": [
+    {
+     "text": "ONE LEFT",
+     "over": "milo",
+     "show": "w2",
+     "color": "#facc15"
+    }
+   ],
+   "not_shown": {
+    "one": "ONE LEFT",
+    "mirror": "a little mirror in his hand"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My little pocket one.",
+   "place": {
+    "milo": [
+     -14.9,
+     3.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_cut",
+   "not_shown": {
+    "pocket": "the small round brass pocket mirror held up by his face",
+    "little": "small, in his hand"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 25,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I did the one thing you never do.",
+   "place": {
+    "milo": [
+     -9.6,
+     2.4,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -4.0,
+      3.5
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_blind",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_watcher_shutnever_0_-90",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "never": "Milo walks out toward the monster",
+    "thing": "he steps out into the night alone"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -60,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "fov": 70,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I took off my blindfold.",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 150,
+      "rarm.swing": 150,
+      "head.nod": -6
+     }
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.swing": 30
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "sfx": [
+    [
+     "cloth",
+     "w2",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "blindfold": "the cloth pulled down off his eyes",
+    "took": "eyes open, outside"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -100,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It turned, and opened every eye.",
+   "place": {},
+   "do": [],
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_watcher_shutturn_0_-90",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "hide": "w3"
+    },
+    {
+     "id": "pk_watcheropen_0_-90",
+     "style": "pk:watcher",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     "w3",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "turned": "the giant head turns toward Milo",
+    "opened": "every eye snaps open, glowing",
+    "eye": "dozens of glowing eyes"
+   },
+   "frames": [
+    {
+     "name": "hopen",
+     "pos": [
+      0.0,
+      -7.16,
+      12.88
+     ],
+     "size": [
+      7,
+      3,
+      7
+     ]
+    },
+    {
+     "name": "body",
+     "pos": [
+      0,
+      -7,
+      12
+     ],
+     "size": [
+      12,
+      5,
+      16
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hopen",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:body",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My feet turned to bark.",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": 24
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_1_-40_35",
+     "style": "pk:bark:1",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w2",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "feet": "his feet",
+    "bark": "rough bark grows over his shoes, roots grip the ground"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -60,
+     "height": "ground",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then my knees.",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_2_-40_35",
+     "style": "pk:bark:2",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     0.2,
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "knees": "the bark climbs past his knees"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Hey!\"",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120,
+      "head.nod": -10
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_2_-40_35",
+     "style": "pk:bark:2",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "Hey": "Milo yells"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -110,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I yelled, holding up the mirror.",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120,
+      "head.nod": -10
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_2_-40_35",
+     "style": "pk:bark:2",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "yelled": "mouth wide",
+    "mirror": "the pocket mirror held high toward the monster",
+    "holding": "arm up"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Look at YOU!\"",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -120
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120,
+      "head.nod": -10
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_2_-40_35",
+     "style": "pk:bark:2",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0
+    },
+    {
+     "id": "pk_watcherlook_0_-90",
+     "style": "pk:watcher",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "signs": [
+    {
+     "text": "LOOK!",
+     "over": "milo",
+     "show": 0,
+     "color": "#ef4444"
+    }
+   ],
+   "not_shown": {
+    "YOU": "the monster towering over him, all eyes on the mirror"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": -100,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It saw a hundred eyes staring back.",
+   "place": {},
+   "do": [],
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_mirroreyes_45_90",
+     "style": "pk:mirroreyes",
+     "at": [
+      4.5,
+      9.0,
+      180
+     ],
+     "scale": 0.9,
+     "z": 3.0
+    }
+   ],
+   "sfx": [
+    [
+     "ui_glitch",
+     "w3",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "hundred": "the mirror full of glowing eyes",
+    "eyes": "its own eyes reflected",
+    "staring": "all staring back"
+   },
+   "frames": [
+    {
+     "name": "mir",
+     "pos": [
+      4.5,
+      8.9,
+      0.9000000000000004
+     ],
+     "size": [
+      6,
+      2,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mir",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 45,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It screamed.",
+   "place": {},
+   "do": [],
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_watcher_screamscr_0_-90",
+     "style": "pk:watcher:scream",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.0,
+     1.0
+    ],
+    [
+     "boom",
+     0.1,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "screamed": "jaws wide, splinter teeth, arms flung up"
+   },
+   "frames": [
+    {
+     "name": "scr",
+     "pos": [
+      0.0,
+      -7.16,
+      12.88
+     ],
+     "size": [
+      7,
+      3,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:scr",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 52,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Every eye slammed shut.",
+   "place": {},
+   "do": [],
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bigeyeslam_45_90",
+     "style": "pk:bigeye",
+     "at": [
+      4.5,
+      9.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 4.0,
+     "hide": "w2"
+    },
+    {
+     "id": "pk_bigeye_shutslamS_45_90",
+     "style": "pk:bigeye:shut",
+     "at": [
+      4.5,
+      9.0,
+      0
+     ],
+     "scale": 0.7,
+     "z": 4.0,
+     "show": "w2"
+    },
+    {
+     "id": "pk_watcher_shutslam2_0_-90",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "punch",
+     "w2",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "eye": "a giant eye",
+    "slammed": "it SLAMS shut",
+    "shut": "bark lids clamped closed",
+    "Every": "every eye on its body shut"
+   },
+   "frames": [
+    {
+     "name": "slam",
+     "pos": [
+      4.5,
+      9.3,
+      2.425
+     ],
+     "size": [
+      4.5,
+      3,
+      4.5
+     ]
+    },
+    {
+     "name": "shutb",
+     "pos": [
+      0,
+      -6.5,
+      12
+     ],
+     "size": [
+      12,
+      5,
+      16
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:slam",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 45,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:shutb",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And it shrank, and shrank, into a tiny seed.",
+   "place": {},
+   "do": [],
+   "look": "peek_night",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_watcher_shutshrink_0_-90",
+     "style": "pk:watcher:shut",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "hide": "w7",
+     "scale_keys": [
+      [
+       0,
+       1.0
+      ],
+      [
+       "w2",
+       0.55
+      ],
+      [
+       "w4",
+       0.2
+      ],
+      [
+       "w6+0.3",
+       0.02
+      ]
+     ]
+    },
+    {
+     "id": "pk_seed_0_-90",
+     "style": "pk:seed",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 1.4,
+     "z": 0.0,
+     "show": "w6+0.2"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w1",
+     0.6
+    ],
+    [
+     "whoosh",
+     "w3",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w7",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "shrank": "it shrinks smaller and smaller",
+    "tiny": "down to a tiny seed",
+    "seed": "a little acorn-seed"
+   },
+   "frames": [
+    {
+     "name": "shr",
+     "pos": [
+      0,
+      -7,
+      6
+     ],
+     "size": [
+      14,
+      6,
+      14
+     ]
+    },
+    {
+     "name": "sd",
+     "pos": [
+      0,
+      -8.6,
+      0.17000000000000004
+     ],
+     "size": [
+      2.4,
+      2,
+      1.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:shr",
+     "size": "medium",
+     "az": 20,
+     "height": "high",
+     "el": 12,
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:sd",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 25,
+     "fov": 40,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The bark fell off my legs.",
+   "place": {
+    "milo": [
+     -4.0,
+     3.5,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "pocket_mirror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w4"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_bark_2_-40_35",
+     "style": "pk:bark:2",
+     "at": [
+      -4.0,
+      3.5,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w2",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "bark": "the bark cracks and drops away",
+    "legs": "his legs free again",
+    "fell": "falls off"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -40,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then the whole forest cracked open, and people stepped out of every trunk.",
+   "place": {
+    "s0": [
+     -12.0,
+     12.0,
+     20
+    ],
+    "s1": [
+     12.0,
+     10.0,
+     -20
+    ],
+    "s2": [
+     -14.0,
+     -8.0,
+     40
+    ],
+    "s3": [
+     14.0,
+     -10.0,
+     -40
+    ],
+    "s4": [
+     0.0,
+     14.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "s0",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "s1",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "s2",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "s3",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "s4",
+     "do": "hide",
+     "at": 0
+    },
+    {
+     "who": "s0",
+     "do": "show",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "s1",
+     "do": "show",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "s2",
+     "do": "show",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "s3",
+     "do": "show",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "s4",
+     "do": "show",
+     "at": "w8+0.1"
+    },
+    {
+     "who": "s0",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "s1",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "s2",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "s3",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "s4",
+     "do": "hop",
+     "at": "w9"
+    },
+    {
+     "who": "s0",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "s1",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "s2",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "s3",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "s4",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "wear": {
+    "s0": [
+     "pk_neck"
+    ],
+    "s1": [
+     "pk_neck"
+    ],
+    "s2": [
+     "pk_neck"
+    ],
+    "s3": [
+     "pk_neck"
+    ],
+    "s4": [
+     "pk_neck"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "pk_ptreesc0_-120_94",
+     "style": "pk:ptree",
+     "at": [
+      -12.0,
+      9.4,
+      20
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_ptreesc1_120_74",
+     "style": "pk:ptree",
+     "at": [
+      12.0,
+      7.4,
+      -20
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_ptreesc2_-140_-106",
+     "style": "pk:ptree",
+     "at": [
+      -14.0,
+      -10.6,
+      40
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_ptreesc3_140_-126",
+     "style": "pk:ptree",
+     "at": [
+      14.0,
+      -12.6,
+      -40
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_ptreesc4_0_114",
+     "style": "pk:ptree",
+     "at": [
+      0.0,
+      11.4,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "pk_ptree_openso0_-120_94",
+     "style": "pk:ptree:open",
+     "at": [
+      -12.0,
+      9.4,
+      20
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w5"
+    },
+    {
+     "id": "pk_ptree_openso1_120_74",
+     "style": "pk:ptree:open",
+     "at": [
+      12.0,
+      7.4,
+      -20
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w5"
+    },
+    {
+     "id": "pk_ptree_openso2_-140_-106",
+     "style": "pk:ptree:open",
+     "at": [
+      -14.0,
+      -10.6,
+      40
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w5"
+    },
+    {
+     "id": "pk_ptree_openso3_140_-126",
+     "style": "pk:ptree:open",
+     "at": [
+      14.0,
+      -12.6,
+      -40
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w5"
+    },
+    {
+     "id": "pk_ptree_openso4_0_114",
+     "style": "pk:ptree:open",
+     "at": [
+      0.0,
+      11.4,
+      0
+     ],
+     "scale": 0.6,
+     "z": 0.0,
+     "show": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w5",
+     1.0
+    ],
+    [
+     "wood_knock",
+     "w5+0.2",
+     0.8
+    ],
+    [
+     "ui_pop",
+     "w8+0.1",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "forest": "the people-trees all round the village",
+    "cracked": "trunks split open with warm light",
+    "people": "villagers step out of the trunks, cheering",
+    "trunk": "split trunks",
+    "every": "everywhere you look"
+   },
+   "frames": [
+    {
+     "name": "open",
+     "pos": [
+      0,
+      2,
+      5
+     ],
+     "size": [
+      34,
+      26,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:open",
+     "size": "wide",
+     "az": 10,
+     "height": "high",
+     "el": 22,
+     "fov": 64,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "s4",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "From the tree by the well came two whistles.",
+   "place": {},
+   "do": [],
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_ptree_scarf_70_50",
+     "style": "pk:ptree:scarf",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0,
+     "hide": "w8+0.2"
+    },
+    {
+     "id": "pk_ptree_open_70_50",
+     "style": "pk:ptree:open",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0,
+     "show": "w8+0.2"
+    }
+   ],
+   "signs": [
+    {
+     "text": "TWEET!",
+     "pos": [
+      7.0,
+      6.5,
+      7
+     ],
+     "show": "w8",
+     "hide": "w8+0.3",
+     "color": "#facc15",
+     "size": 1.3
+    },
+    {
+     "text": "TWEET!",
+     "pos": [
+      7.0,
+      6.5,
+      7
+     ],
+     "show": "w8+0.35",
+     "color": "#facc15",
+     "size": 1.3
+    }
+   ],
+   "sfx": [
+    [
+     "whistle",
+     "w8",
+     0.5
+    ],
+    [
+     "whistle",
+     "w8+0.35",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "tree": "Ivy's tree with the red scarf",
+    "well": "beside the well",
+    "whistles": "TWEET! TWEET!",
+    "two": "two whistles"
+   },
+   "frames": [
+    {
+     "name": "wt",
+     "pos": [
+      5.5,
+      5.0,
+      6
+     ],
+     "size": [
+      10,
+      5,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:wt",
+     "size": "medium",
+     "az": -15,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Ivy.",
+   "place": {
+    "ivy": [
+     7.0,
+     7.0,
+     20
+    ],
+    "milo": [
+     3.0,
+     7.5,
+     -50
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      3.4,
+      7.4
+     ]
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": 0.15
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_neck",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ]
+   },
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_ptree_open_70_50",
+     "style": "pk:ptree:open",
+     "at": [
+      7.0,
+      5.0,
+      -20
+     ],
+     "scale": 0.9,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "Ivy": "Ivy steps out of her tree, Milo runs to her"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ivy",
+      "milo"
+     ],
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Now every tree in these woods is just a tree.",
+   "place": {
+    "ivy": [
+     -2.2,
+     8.0,
+     10
+    ],
+    "milo": [
+     2.0,
+     8.0,
+     -10
+    ],
+    "gp": [
+     -6.4,
+     9.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "ivy",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w3"
+    },
+    {
+     "who": "ivy",
+     "do": "hop",
+     "at": "w5"
+    }
+   ],
+   "wear": {
+    "ivy": [
+     "pk_neck",
+     "pk_scarf",
+     "pk_whistle"
+    ],
+    "milo": [
+     "pk_neck",
+     "pk_whistle"
+    ],
+    "gp": [
+     "pk_neck"
+    ]
+   },
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "life": [
+    2,
+    1
+   ],
+   "not_shown": {
+    "tree": "ordinary trees, people free, everyone's eyes open",
+    "woods": "the village in the woods at sunset",
+    "just": "nobody blindfolded any more"
+   },
+   "frames": [
+    {
+     "name": "end",
+     "pos": [
+      0,
+      6,
+      6
+     ],
+     "size": [
+      24,
+      10,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "ivy",
+      "milo",
+      "gp"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 66,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:end",
+     "size": "wide",
+     "az": 10,
+     "height": "high",
+     "el": 18,
+     "fov": 62,
+     "world_az": true
+    }
+   ]
+  },
+  {
+   "text": "Well... almost every tree.",
+   "place": {},
+   "do": [],
+   "look": "peek_sunset",
+   "set": "peek_woods_down",
+   "turkeys": [
+    {
+     "id": "pk_seedend_0_-90",
+     "style": "pk:seed",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 1.4,
+     "z": 0.0,
+     "hide": "w2"
+    },
+    {
+     "id": "pk_seed_openendo_0_-90",
+     "style": "pk:seed:open",
+     "at": [
+      0.0,
+      -9.0,
+      0
+     ],
+     "scale": 1.4,
+     "z": 0.0,
+     "show": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_question",
+     "w2",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "almost": "the tiny seed in the dirt",
+    "tree": "...its one eye OPENS"
+   },
+   "frames": [
+    {
+     "name": "sdend",
+     "pos": [
+      0,
+      -8.5,
+      0.17000000000000004
+     ],
+     "size": [
+      2.4,
+      2,
+      1.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sdend",
+     "size": "close",
+     "az": 160,
+     "height": "chest",
+     "el": 8,
+     "fov": 40,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
 }

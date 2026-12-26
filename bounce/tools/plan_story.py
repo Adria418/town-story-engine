@@ -315,7 +315,7 @@ def add_turkeys(S, b, at, actors):
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
                             speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
-                            waddle=not str(tk.get("style", "")).startswith(("listener", "lu:", "cloud")),
+                            waddle=not str(tk.get("style", "")).startswith(("listener", "lu:", "cloud", "pk:")),
                             drive=bool(tk.get("drive")))
         if tk.get("suck"):                           # sucked up into the sky (LOOK UP's Cloud): shake, lift, spiral
             keys = _suck_keys(S, keys, tk["suck"], at, tk.get("scale", 1.0))

@@ -294,12 +294,20 @@ def cloth(k):
     k.box((0.8, 0.25, 0.05), (-1.3, -0.25, 0.03), "#7a1f2b", rot=(0, 0, -30), rough=0.95)
 
 
-def bigeye(k):
-    eye(k, (0, 0, 0), 2.0, (0, 1, 0), glow=2.6)
+def bigeye(k, pose=None):
+    eye(k, (0, 0, 0), 2.0, (0, 1, 0), shut=(pose == "shut"), glow=2.6)
     k.sphere(2.5, (0, -0.5, -2.1), BARK, scale=(1.3, 1, 0.55), rough=0.95)
     for t in range(9):
         a = math.pi * t / 8
         branch(k, (math.cos(a) * 2.2, 0.2, math.sin(a) * 2.2 + 0.4), (math.cos(a) * 3.6, -0.4, math.sin(a) * 3.6 + 0.6), 0.3, 0.1)
+
+
+def mirror(k):
+    """a square wooden-framed mirror standing up (glass toward +y)."""
+    k.box((1.3, 0.12, 1.7), (0, 0, 0.85), "#8a5a2a", rough=0.6)
+    k.box((1.05, 0.05, 1.45), (0, 0.07, 0.85), "#9fc4d8", rough=0.02, emit=0.05)
+    k.box((0.6, 0.01, 0.06), (0.1, 0.1, 1.15), "#e8f6ff", rot=(0, 35, 0), emit=0.8, bevel=0.0)
+    k.box((0.2, 0.6, 0.08), (0, -0.3, 0.04), "#8a5a2a")
 
 
 def pk(k, arg):
@@ -307,7 +315,7 @@ def pk(k, arg):
     fn = dict(watcher=lambda: watcher(k, pose or "idle"), ptree=lambda: ptree(k, pose or None),
               bark=lambda: bark(k, pose or "1"), hmirror=lambda: hmirror(k), mirroreyes=lambda: mirroreyes(k),
               bucket=lambda: bucket(k, pose or None), seed=lambda: seed(k, pose or None), whistle=lambda: whistle(k),
-              cloth=lambda: cloth(k), bigeye=lambda: bigeye(k))
+              cloth=lambda: cloth(k), mirror=lambda: mirror(k), bigeye=lambda: bigeye(k, pose or None))
     if what not in fn:
         raise ValueError("unknown pk prop %r" % arg)
     fn[what]()

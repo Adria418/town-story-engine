@@ -26,7 +26,7 @@ def wear_peek(aname, rig, item, bsets, to_rig):
     tcx, tcy = (tlo.x + thi.x) / 2, (tlo.y + thi.y) / 2
     col = "#7a1f2b" if aname == "milo" else CLOTH[sum(map(ord, aname)) % len(CLOTH)]
     if item == "pk_blind":
-        z = lo.z + hh * 0.6                                                # the eye line
+        z = lo.z + hh * (0.47 if aname == "milo" else 0.6)                 # the eye line (Milo: under the cap)
         k.box("Head", (cx, cy, z), (w * 1.06, d * 1.06, hh * 0.24), col, bevel=0.03, rough=0.95)
         for j in range(3):                                                 # cloth folds across the front
             k.box("Head", (cx, hi.y + d * 0.035, z + (j - 1) * hh * 0.07), (w * 1.0, 0.015, 0.02),

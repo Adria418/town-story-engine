@@ -100,6 +100,8 @@ def _creatures(S, t):
     for p in S.props:
         if p.get("kind") != "turkey":
             continue
+        if str(p.get("style", "")).startswith("pk:bark"):     # bark grown round a person's legs on purpose
+            continue
         vis = True
         for tv, on in p.get("vis", [[0.0, True]]):
             if t >= tv:

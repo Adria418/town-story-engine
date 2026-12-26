@@ -1,0 +1,11 @@
+{
+  "use": "DON'T PEEK: a misty village in the woods where nobody may open their eyes outside: log cabins with black-painted windows round a stone well, knotted guide ropes from every door to the well, people-trees (trees shaped like people, with a cap/scarf/glasses caught on them), woodpiles, vegetable patch, laundry line, bell, KEEP YOUR EYES SHUT sign; Milo's cabin (-16,2) facing +x is open with a lived-in room inside; thick forest all round",
+  "look": "peek_sepia",
+  "surface": "dirt",
+  "ambience": null,
+  "stage": [-9, -8, 9, 9],
+  "lanes": [[-9, 6, 9, 6], [-9, -6, 9, -6]],
+  "spots": [[-8, 4, 20], [8, 4, -20], [-6, -8, 10], [6, -8, -10]],
+  "extras": ["grandpa", "farmer", "lady", "dad", "mom", "oldwoman", "blacksmith"],
+  "extra_items": [null, null, null, null, null, null, null]
+}

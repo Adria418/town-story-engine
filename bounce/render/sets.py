@@ -190,6 +190,22 @@ LOOKS["laugh_night"] = dict(LOOKS["vane_night"], exposure=0.3, sat=1.15,
                             haze=dict(color="#2c2c58", start=40.0, scale=110.0, max=0.75),
                             sun=dict(energy=0.6, elev=35.0, az=-40.0, color="#9fb4ff", angle=3.0),
                             ambient=dict(color="#5a62b8", strength=0.8))
+# ---- DON'T PEEK (2026-12-26): the woods. Misty morning, foggy moonlit night, sepia snowy flashback, sunset ending
+LOOKS["peek_mist"] = dict(LOOKS["toon_day"], exposure=0.08, sat=1.12, contrast=0.06, lift=(0.0, 0.006, 0.008),
+                          bloom=0.45, bloom_threshold=0.85, bloom_size=0.6,
+                          haze=dict(color="#b7c9c4", start=24.0, scale=90.0, max=0.8),
+                          dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)),
+                          sun=dict(energy=2.2, elev=38.0, az=-35.0, color="#fff0dc", angle=4.0),
+                          ambient=dict(color="#a8c4d6", strength=0.85),
+                          sky=[(0.0, "#d9e6e2"), (0.2, "#b9d2d6"), (0.6, "#8fb4c8"), (1.0, "#6c96b8")],
+                          clouds=[(0.5, "#cfdcdc"), (0.75, "#eef4f2")])
+LOOKS["peek_night"] = dict(LOOKS["vane_night"], exposure=0.32, sat=1.12,
+                           haze=dict(color="#263a4e", start=12.0, scale=48.0, max=0.9),
+                           sun=dict(energy=0.6, elev=40.0, az=-40.0, color="#a9c4ff", angle=3.0),
+                           ambient=dict(color="#4f6aa8", strength=0.85),
+                           sky=[(0.0, "#2c4058"), (0.1, "#1e2e48"), (0.4, "#121c34"), (1.0, "#070b1c")])
+LOOKS["peek_sepia"] = dict(LOOKS["laugh_sepia"], haze=dict(color="#e2d2b4", start=20.0, scale=80.0, max=0.8))
+LOOKS["peek_sunset"] = dict(LOOKS["laugh_gold"], haze=dict(color="#ffc49a", start=30.0, scale=110.0, max=0.65))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,
                        dof=((18.0, 0.0), (10.0, 0.0), (5.5, 0.0)))     # high aerials: no haze wash, no blur
 SET_LOOK = {"baseplate": "day", "baseplate_night": "night", "driveway": "day", "interior": "interior",

@@ -321,7 +321,7 @@ beat("and nobody laughed.", IN2, [D(r, "face", 0, face="neutral") for r in IN],
      shots=[S(0, "prop:faces", "medium", 0, "chest", fov=78)])
 beat("They forgot how.", IN2, [D(r, "face", 0, face="worried") for r in ("t0", "t1", "t2")],
      look=NIGHT, set=OPEN, wear_all=["shh"],
-     shots=[S(0, ["t0", "t1", "t2"], "medium", 20, "chest")])
+     shots=[S(0, ["t0", "t1", "t2"], "medium", 20, "chest", fov=74)])
 beat("Fake laughs don't count.", IN2,
      [D("t1", "pose", 0, pose={"head.nod": -10}, face="grin"), D("t2", "face", 0, face="smug")],
      look=NIGHT, set=OPEN, wear_all=["shh"],
@@ -440,8 +440,9 @@ beat("Max landed right next to me, holding my silly ball.", EN,
      signs=[{"text": "MAX!", "over": "max", "show": "w2", "hide": "w6", "color": GOLD}],
      not_shown={"Max": "Max drops down beside Milo", "ball": "the silly-face ball in Max's hand",
                 "landed": "Max drops and lands"},
-     frames=[box("ball", RING[0] + 3.6, RING[1] + 7.0, 2.0, 2.5, 2, 2)],
-     shots=[S(0, ["milo", "max"], "medium", 0, "chest"), S("w6", "prop:ball", "close", -10, "chest", fov=42)])
+     frames=[box("ball", RING[0] + 3.6, RING[1] + 7.0, 2.0, 2.5, 2, 2),
+             box("land", RING[0], RING[1] + 3, 3.0, 8.0, 3.0, 6.0)],
+     shots=[S(0, "prop:land", "medium", 0, "chest", fov=74), S("w6", "prop:ball", "close", -10, "chest", fov=42)])
 beat('"You dropped this," he said.', EN,
      [D("max", "face", 0, face="grin"), D("max", "pose", 0.2, pose={"rarm.swing": 70}, keep=True)],
      look=NIGHT, set=TORN, wear_all=[],

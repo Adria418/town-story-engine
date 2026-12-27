@@ -78,6 +78,19 @@ def skyeye(k, pose=None):
     for sz in (-1, 1):                                                      # heavy black lids, glowing red rims
         k.sphere(20.0, (0, 2.0, sz * 12.5), "#3a0408", scale=(1.4, 0.5, 0.36), rough=0.8, emit=1.0)
         k.box((46, 0.8, 0.8), (0, 8.8, sz * 9.6), "#ff2a1a", emit=8.0, bevel=0.2)
+    for i in range(7):                                                      # red lightning forking out of the rift
+        a = rng.uniform(0, 2 * math.pi)
+        x, z = math.cos(a) * 44, math.sin(a) * 23
+        for j in range(5):
+            dx, dz = math.cos(a) * rng.uniform(3, 6) + rng.uniform(-3, 3), math.sin(a) * rng.uniform(2, 4) + rng.uniform(-3, 3)
+            L = math.hypot(dx, dz)
+            k.box((L, 0.4, 0.45), (x + dx / 2, -2, z + dz / 2), "#ff5a3a",
+                  rot=(0, -math.degrees(math.atan2(dz, dx)), 0), emit=12.0, bevel=0.0)
+            x, z = x + dx, z + dz
+    for i in range(14):                                                     # rocks pulled up into the rift
+        a = rng.uniform(0, 2 * math.pi)
+        k.box((rng.uniform(1.0, 2.6),) * 3, (math.cos(a) * rng.uniform(30, 52), 6, math.sin(a) * rng.uniform(16, 30)),
+              "#1a1418", rot=(rng.uniform(0, 90), rng.uniform(0, 90), 0), emit=0.3, bevel=0.2)
     for i in range(18):                                                     # black storm wisps round the rift
         a = rng.uniform(0, 2 * math.pi)
         k.sphere(rng.uniform(4, 8), (math.cos(a) * 50, -2, math.sin(a) * 27), "#2a0410",

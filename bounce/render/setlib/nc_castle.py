@@ -67,6 +67,10 @@ def build(rng, lk):
         redeye=emit_mat("nc_redeye", "#ff1a1a", 30.0), moonwin=emit_mat("nc_moonwin", "#9ab8e8", 3.0),
         shade=mat("nc_shade", "#141418", 0.9), shade2=mat("nc_shade2", "#0e0e12", 0.9),
         haze=emit_mat("nc_haze", "#5a0a10", 0.6, alpha=0.06),
+        flame=emit_mat("nc_flame", "#ff9a2a", 12.0), flame2=emit_mat("nc_flame2", "#ffd84a", 18.0),
+        mortar=mat("nc_mortar", "#1a1a20", 0.95), ivy=mat("nc_ivy", "#14281a", 0.9),
+        rune=emit_mat("nc_rune", "#ff3a2a", 8.0), carpet=LT.fabric_mat("nc_carpet", "#4a0a12"),
+        lantern_r=emit_mat("nc_lantern_r", "#ff2a1a", 6.0), bone=mat("nc_bone", "#b8b0a0", 0.8),
     )
     B = Batch("nc_main")
     Bf = Batch("nc_far")
@@ -120,6 +124,47 @@ def build(rng, lk):
     B.box((6, 17.2, 100), (2.4, 0.4, 5), M["red"])                            # the red window, high up
     for (x, z) in ((-8, 50), (0, 50), (8, 50), (-8, 64), (8, 64)):
         B.box((x, 4.8, z), (2.2, 0.4, 4), M["dark"])
+    # outside details: mortar lines on the walls, lit torches by the gate, flags, ivy, snow on the battlements,
+    # lanterns along the path, gargoyles, a raven-topped sign, lit windows in the keep
+    for sx in (-1, 1):
+        for j in range(12):
+            B.box((sx * 19, -0.05, 2.0 + j * 2.4), (30, 0.1, 0.12), M["mortar"])
+        for j in range(14):
+            for r_ in range(0, 12, 2):
+                B.box((sx * (5 + j * 2.1 + (r_ % 4) * 0.5), -0.06, 1.0 + r_ * 2.4 + 1.2), (0.12, 0.1, 2.4), M["mortar"])
+        for k in range(8):                                                        # snow on the battlements
+            B.box((sx * (6 + k * 3.8), 0.0, 32.25), (1.9, 1.1, 0.3), M["snow"])
+        tx = sx * 5.6                                                             # torches either side of the gate
+        B.box((tx, -0.7, 9.0), (0.25, 1.2, 0.25), M["iron"])
+        B.cone((tx, -1.3, 9.2), 0.35, 0.5, 0.6, M["iron"], sides=8)
+        B.cone((tx, -1.3, 9.8), 0.4, 0.0, 1.2, M["flame"], sides=8)
+        B.cone((tx, -1.3, 9.9), 0.22, 0.0, 0.8, M["flame2"], sides=8)
+        point((tx, -2.4, 10.2), "#ff8a2a", 900.0, 0.5)
+        B.cone((sx * 34, 2, 58), 0.15, 0.15, 7, M["iron"], sides=5)              # flags on the towers
+        Bfl = Batch("nc_flag_%d" % sx)
+        Bfl.box((sx * 34 + sx * 1.8, 2, 63.5), (3.4, 0.08, 2.0), M["banner"])
+        LT.sway("nc_flag_p_%d" % sx, Bfl, (sx * 34, 2, 64), deg=6.0, period=50 + sx * 6, axis=2)
+        for k in range(10):                                                       # ivy creeping up the towers
+            a2 = rng.uniform(-1.2, 1.2)
+            B.sphere((sx * 34 + math.sin(a2) * 7.1, 2 - math.cos(a2) * 7.1, rng.uniform(1, 22)), rng.uniform(0.6, 1.4),
+                     M["ivy"], seg=6, rings=4, scale=(1, 0.4, 1.6))
+        B.box((sx * 9.0, -0.8, 30.0), (1.4, 1.6, 1.4), M["stone2"])                # gargoyles on the wall top
+        B.box((sx * 9.0, -1.8, 30.4), (0.9, 1.0, 0.9), M["stone2"])
+        for sz in (-1, 1):
+            B.sphere((sx * 9.0 + sz * 0.25, -2.32, 30.55), 0.12, M["red"], seg=5, rings=3)
+    for k in range(8):                                                            # lanterns along the path
+        for sx in (-1, 1):
+            y = -60 + k * 7.5
+            post(B, M["iron"], sx * 4.2, y, 0, 3.0, 0.08)
+            B.box((sx * 4.2, y, 3.25), (0.45, 0.45, 0.55), M["lantern_r"])
+            B.cone((sx * 4.2, y, 3.5), 0.35, 0.0, 0.35, M["iron"], sides=4)
+    for (x, z) in ((-8, 50), (0, 50), (8, 50), (-8, 64), (8, 64)):
+        B.box((x, 4.7, z - 0.6), (1.6, 0.3, 1.4), M["lantern_r"])                  # faint red light in the keep windows
+    for k in range(6):
+        B.box((-15 + k * 6, 4.9, 34), (0.8, 0.5, 2.0), M["dark"])                 # arrow slits on the keep
+    # inside the hall: lit torches and a long red carpet
+    for k in range(28):
+        B.box((0, 6 + k * 0.9, 0.04), (3.2, 0.92, 0.04), M["carpet"])
     # ---------------- HALL
     plane("nc_hall_floor", -14, 4, 14, 46, 0.02, M["flag"])
     for sx in (-1, 1):
@@ -139,6 +184,7 @@ def build(rng, lk):
                 LT.sway("nc_banner_p_%d_%d" % (sx, k), Bb, (sx * 6.6, y, 14.6), deg=3.0, period=90 + k * 7, axis=1)
             post(B, M["iron"], sx * 7.1, y - 0.5, 8.0, 9.6, 0.08)             # cold torch
             B.cone((sx * 7.1, y - 0.5, 9.6), 0.25, 0.4, 0.4, M["iron"], sides=8)
+            B.cone((sx * 7.1, y - 0.5, 10.0), 0.28, 0.0, 0.8, M["flame"], sides=7)
         for k in range(10):                                                   # cobwebs in the corners
             B.box((sx * 13.7, 5 + k * 4, 26 + (k % 3)), (0.05, 2.5, 2.5), M["web"])
     B.box((0, 25, 30.5), (30, 44, 1.0), M["stone2"])                           # ceiling
@@ -192,6 +238,29 @@ def build(rng, lk):
         x, y = TX + rng.uniform(-5, 5), rng.uniform(2, 15)
         for j in range(14):
             B.box((x, y, 20 - j * 0.5), (0.12, 0.3 if j % 2 else 0.12, 0.45), M["iron"])
+    for sx in (-1, 1):                                                         # braziers burning by the door
+        bx = TX + sx * 7.5
+        B.cone((bx, 16.5, 0), 0.5, 0.3, 2.6, M["iron"], sides=10)
+        B.cone((bx, 16.5, 2.6), 0.6, 1.2, 0.8, M["iron"], sides=10)
+        B.cone((bx, 16.5, 3.3), 0.9, 0.0, 2.0, M["flame"], sides=9)
+        B.cone((bx, 16.5, 3.4), 0.5, 0.0, 1.3, M["flame2"], sides=9)
+        point((bx, 15.5, 4.5), "#ff7a2a", 600.0, 0.6)
+        B.cone((TX + sx * 5.4, 18.6, 3.0), 0.12, 0.0, 0.35, M["flame2"], sides=6)  # the candle stands now lit
+        for j in range(5):                                                    # glowing runes up the wall by the door
+            B.box((TX + sx * 4.9, 20.0, 1.5 + j * 1.9), (0.7, 0.1, 0.7), M["rune"], yaw=45)
+            B.box((TX + sx * 4.9, 20.0, 1.5 + j * 1.9), (0.12, 0.12, 1.1), M["rune"])
+        for j in range(10):                                                   # big chains hanging beside the door
+            B.box((TX + sx * 9.0, 19.9, 13.0 - j * 0.7), (0.2, 0.35 if j % 2 else 0.15, 0.6), M["iron"])
+        for j in range(4):                                                    # old bones and skull-like stones
+            B.box((TX + sx * rng.uniform(9, 13), rng.uniform(6, 16), 0.15), (rng.uniform(0.8, 1.4), 0.16, 0.16),
+                  M["bone"], yaw=rng.uniform(0, 180))
+    for k in range(18):                                                       # carpet up to the red door
+        B.box((TX, 2 + k * 1.0, 0.04), (2.6, 1.02, 0.04), M["carpet"])
+    for k in range(14):                                                       # candles on the floor in a ring
+        a = 2 * math.pi * k / 14
+        x, y = TX + math.cos(a) * 9.0, 7 + math.sin(a) * 6.0
+        B.cone((x, y, 0), 0.14, 0.14, 0.5 + (k % 3) * 0.2, M["candle"], sides=6)
+        B.cone((x, y, 0.5 + (k % 3) * 0.2), 0.08, 0.0, 0.22, M["flame2"], sides=5)
     # ---------------- DARK room behind the door
     plane("nc_dark_floor", TX - 60, 21.2, TX + 60, 180, 0.01, M["floor_dk"])
     for sx in (-1, 1):
@@ -204,6 +273,13 @@ def build(rng, lk):
             noob(Bf, M, x, y, TOP, 180.0 if eyes else 0.0, eyes)
     for k in range(5):
         B.box((TX, 34 + k * 18, 8), (120, 0.2, 16), M["haze"])
+    for k in range(16):                                                       # red lanterns hanging in the dark
+        x, y = TX + rng.uniform(-40, 40), rng.uniform(30, 120)
+        B.box((x, y, 30 - (k % 4) * 3), (0.03, 0.03, 20), M["iron"])
+        B.box((x, y, 18 - (k % 4) * 3), (0.7, 0.7, 1.0), M["lantern_r"])
+    for k in range(10):                                                       # huge pillars fading back
+        for sx in (-1, 1):
+            B.cone((TX + sx * 30, 40 + k * 13, 0), 2.2, 2.0, 40, M["shade"], sides=10)
     B.build()
     Bf.build(shadows=False)
     S.ground_fog("nc_fog", lk, "#2a3448", strength=1.3, layers=((0.4, 0.24, 0.05), (1.6, 0.16, 0.04), (3.5, 0.1, 0.03)))

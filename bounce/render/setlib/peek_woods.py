@@ -785,14 +785,110 @@ def frost_extras(B, M, rng, night):
             continue
         B.sphere((x, y, 0.0), rng.uniform(0.8, 2.0), M["snowg"], seg=8, rings=4, scale=(1.4, 1.0, 0.45), jitter=rng)
     castle(B, M, rng, CASTLE[0], CASTLE[1], 1.0, red=night)
-    # birds frozen in mid-flap over the square (frost_still) / a few on the roofs (frost)
-    for k in range(9 if VARIANT == "frost_still" else 0):
-        x, y, z = rng.uniform(-8, 8), rng.uniform(-5, 8), rng.uniform(6.5, 10)
-        yaw = rng.uniform(0, 180)
-        B.box((x, y, z), (1.4, 0.7, 0.6), M["bird"], yaw=yaw)
-        hx, hy = math.cos(math.radians(yaw)) * 0.9, math.sin(math.radians(yaw)) * 0.9
-        B.box((x + hx, y + hy, z + 0.25), (0.5, 0.5, 0.5), M["bird"], yaw=yaw)
-        B.box((x + hx * 1.5, y + hy * 1.5, z + 0.2), (0.3, 0.16, 0.14), M["pumpkin"], yaw=yaw)
-        for sx in (-1, 1):
-            ox, oy = -math.sin(math.radians(yaw)) * sx * 1.6, math.cos(math.radians(yaw)) * sx * 1.6
-            B.box((x + ox, y + oy, z + 0.9), (1.0, 2.6, 0.12), M["bird"], yaw=yaw)
+    town_more(B, M, rng, night)
+
+
+
+def town_more(B, M, rng, night):
+    """NO COUNTDOWN extra life for Frostvale: string lights over the square, lamp posts, a market cart, barrels and
+    crates, firewood stacks, a bench, a mailbox, footprints in the snow, wreaths, and rounder birds."""
+    M.setdefault("bulb_w", emit_mat("pw_bulb_w", "#ffcf6a", 6.0 if night else 1.5))
+    M.setdefault("bulb_r", emit_mat("pw_bulb_r", "#ff5a4a", 6.0 if night else 1.5))
+    M.setdefault("bulb_g", emit_mat("pw_bulb_g", "#6aff8a", 6.0 if night else 1.5))
+    M.setdefault("bulb_b", emit_mat("pw_bulb_b", "#6ab0ff", 6.0 if night else 1.5))
+    M.setdefault("lampglow", emit_mat("pw_lampglow", "#ffc06a", 8.0 if night else 2.0))
+    M.setdefault("apple", mat("pw_apple", "#c8302a", 0.4))
+    M.setdefault("wreath", mat("pw_wreath", "#1e5a2a", 0.8))
+    M.setdefault("ribbon", mat("pw_ribbon", "#d8202a", 0.5))
+    M.setdefault("track", mat("pw_track", "#a8b4c8", 0.9))
+    M.setdefault("barrel", mat("pw_barrel", "#6a4426", 0.8))
+    bulbs = ("bulb_w", "bulb_r", "bulb_g", "bulb_b")
+    # string lights across the square, on tall poles
+    for (p0, p1) in (((-11.5, 7.5), (11.5, 6.5)), ((-11.5, -5.0), (11.5, -6.5)), ((-11.5, 7.5), (-11.5, -5.0)),
+                     ((11.5, 6.5), (11.5, -6.5))):
+        n = 22
+        for i in range(n + 1):
+            t = i / n
+            x, y = p0[0] + (p1[0] - p0[0]) * t, p0[1] + (p1[1] - p0[1]) * t
+            z = 7.4 - math.sin(math.pi * t) * 1.2
+            if i < n:
+                t2 = (i + 1) / n
+                x2, y2 = p0[0] + (p1[0] - p0[0]) * t2, p0[1] + (p1[1] - p0[1]) * t2
+                tube(B, M["iron"], (x, y, z), (x2, y2, 7.4 - math.sin(math.pi * t2) * 1.2), 0.025, 4)
+            if 0 < i < n:
+                B.sphere((x, y, z - 0.18), 0.13, M[bulbs[i % 4]], seg=6, rings=4)
+    for (x, y) in ((-11.5, 7.5), (11.5, 6.5), (-11.5, -5.0), (11.5, -6.5)):
+        tube(B, M["post"], (x, y, 0), (x, y, 7.6), 0.14, 6)
+    # lamp posts with glowing lanterns
+    for (x, y) in ((-13.0, 11.0), (13.0, 11.0), (-13.0, -10.0), (13.0, -11.0), (0.0, 15.0)):
+        tube(B, M["iron"], (x, y, 0), (x, y, 4.4), 0.1, 6)
+        B.box((x, y, 4.75), (0.6, 0.6, 0.7), M["lampglow"])
+        B.cone((x, y, 5.1), 0.5, 0.0, 0.45, M["iron"], sides=4)
+        B.sphere((x, y, 5.6), 0.35, M["snowg"], seg=6, rings=4, scale=(1.2, 1.2, 0.5))
+    # market cart full of apples, with crates and barrels
+    cx, cy = -5.0, 13.0
+    B.box((cx, cy, 1.2), (3.6, 2.0, 0.9), M["plank"])
+    for sx in (-1, 1):
+        tube(B, M["plank2"], (cx + sx * 1.5, cy - 1.15, 0.6), (cx + sx * 1.5, cy - 1.05, 0.62), 0.6, 10)
+    tube(B, M["post"], (cx - 1.7, cy, 2.0), (cx - 1.7, cy, 4.0), 0.08, 5)
+    tube(B, M["post"], (cx + 1.7, cy, 2.0), (cx + 1.7, cy, 4.0), 0.08, 5)
+    B.box((cx, cy, 4.1), (4.2, 2.6, 0.12), M["coat"])
+    for k in range(18):
+        B.sphere((cx - 1.4 + (k % 6) * 0.55, cy - 0.6 + (k // 6) * 0.55, 1.8), 0.24, M["apple"], seg=6, rings=4)
+    for (x, y) in ((cx + 2.6, cy + 0.2), (cx + 3.4, cy - 0.6), (cx + 2.9, cy - 0.3)):
+        B.box((x, y, 0.45 if x != cx + 2.9 else 1.35), (0.9, 0.9, 0.9), M["plank2"], yaw=rng.uniform(-10, 10))
+    for (x, y) in ((12.5, 9.0), (13.6, 8.2), (12.8, 7.6)):
+        B.cone((x, y, 0), 0.55, 0.55, 1.4, M["barrel"], sides=12)
+        B.cone((x, y, 1.4), 0.57, 0.57, 0.08, M["iron"], sides=12)
+        B.sphere((x, y, 1.48), 0.5, M["snowg"], seg=6, rings=3, scale=(1, 1, 0.3))
+    # firewood stacks and a chopping block by the cabins
+    for (nm, c, th) in CABINS:
+        x, y = R(c, th, CW / 2 + 1.4, 0.0)
+        for j in range(3):
+            for i in range(5 - j):
+                B.cone((x, y - 1.0 + i * 0.45 + j * 0.22, 0.22 + j * 0.42), 0.21, 0.21, 0.0, M["plank3"], sides=6)
+                tube(B, M["plank3"], (x - 0.8, y - 1.0 + i * 0.45 + j * 0.22, 0.22 + j * 0.42),
+                     (x + 0.8, y - 1.0 + i * 0.45 + j * 0.22, 0.22 + j * 0.42), 0.2, 6)
+        B.sphere((x, y, 1.45), 0.9, M["snowg"], seg=6, rings=3, scale=(1, 1.4, 0.25))
+        # a holly wreath on the front wall
+        wx, wy = R(c, th, -CW / 4, CD / 2 + 0.12)
+        for i in range(10):
+            a = 2 * math.pi * i / 10
+            B.sphere((wx + math.cos(a) * 0.45 * math.cos(math.radians(th)), wy + math.cos(a) * 0.45 * math.sin(math.radians(th)),
+                      3.6 + math.sin(a) * 0.45), 0.16, M["wreath"], seg=5, rings=3)
+        B.sphere((wx, wy, 3.15), 0.12, M["ribbon"], seg=5, rings=3)
+    # bench and mailbox
+    B.box((4.0, 14.0, 0.9), (3.0, 0.8, 0.14), M["plank"])
+    B.box((4.0, 14.4, 1.5), (3.0, 0.12, 0.8), M["plank"])
+    for sx in (-1, 1):
+        B.box((4.0 + sx * 1.3, 14.0, 0.45), (0.14, 0.7, 0.9), M["iron"])
+    B.sphere((4.0, 14.0, 1.02), 0.5, M["snowg"], seg=6, rings=3, scale=(2.6, 0.7, 0.25))
+    tube(B, M["post"], (-12.0, 9.0, 0), (-12.0, 9.0, 1.6), 0.1, 5)
+    B.box((-12.0, 9.0, 1.85), (0.5, 0.9, 0.5), M["ribbon"])
+    # footprints criss-crossing the snow
+    for k in range(6):
+        x0, y0 = rng.uniform(-12, 12), rng.uniform(-12, 14)
+        ang = rng.uniform(0, 2 * math.pi)
+        for s in range(14):
+            x = x0 + math.cos(ang) * s * 0.7 + (-math.sin(ang)) * (0.18 if s % 2 else -0.18)
+            y = y0 + math.sin(ang) * s * 0.7 + math.cos(ang) * (0.18 if s % 2 else -0.18)
+            B.sphere((x, y, 0.01), 0.16, M["track"], seg=6, rings=3, scale=(1.6, 1.0, 0.05))
+    # rounder birds: perched on the roofs (frost) or frozen in mid-air (frost_still)
+    for k in range(9):
+        if VARIANT == "frost_still":
+            x, y, z = rng.uniform(-8, 8), rng.uniform(-5, 8), rng.uniform(6.5, 10)
+        else:
+            nm, c, th = CABINS[k % len(CABINS)]
+            x, y = R(c, th, rng.uniform(-3, 3), 0.0)
+            z = CH + 2.4
+        yaw = rng.uniform(0, 360)
+        hx, hy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        B.sphere((x, y, z), 0.45, M["bird"], seg=8, rings=5, scale=(1.5, 1.0, 0.9))
+        B.sphere((x + hx * 0.6, y + hy * 0.6, z + 0.35), 0.3, M["bird"], seg=8, rings=5)
+        B.cone((x + hx * 0.85, y + hy * 0.85, z + 0.33), 0.08, 0.0, 0.0, M["pumpkin"], sides=4)
+        tube(B, M["pumpkin"], (x + hx * 0.85, y + hy * 0.85, z + 0.33), (x + hx * 1.1, y + hy * 1.1, z + 0.3), 0.06, 4)
+        tube(B, M["bird"], (x - hx * 0.6, y - hy * 0.6, z), (x - hx * 1.1, y - hy * 1.1, z + 0.2), 0.12, 4)
+        if VARIANT == "frost_still":
+            for sx in (-1, 1):
+                ox, oy = -hy * sx, hx * sx
+                tube(B, M["bird"], (x + ox * 0.3, y + oy * 0.3, z + 0.2), (x + ox * 1.6, y + oy * 1.6, z + 0.9), 0.14, 4)

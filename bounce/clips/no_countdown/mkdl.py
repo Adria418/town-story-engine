@@ -24,7 +24,10 @@ def beat(text, place, do, **k):
     k.setdefault("look", NIGHT)
     k.setdefault("set", STILL)
     do = list(do)
-    for role, items in (k.pop("held", None) or {}).items():
+    held = k.pop("held", None) or {}
+    if "om" in (k.get("wear") or {}) and "om" not in held:
+        held["om"] = ["lantern_bright"]                     # the old man always carries a glowing lantern
+    for role, items in held.items():
         for it in items:
             do.insert(0, D(role, "hold", 0, item=it))
     B.append(dict(text=text, place=place, do=do, **k))
@@ -121,7 +124,7 @@ beat("But one night, I woke up and noticed something glowing above my bed.", {"m
      sfx=[["cloth", "w4", 0.5], ["ui_pop", "w8", 0.6]],
      not_shown={"night": "Milo's cabin at night, moonlight", "bed": "his bunk bed with its quilt",
                 "glowing": "a red glowing number floating over the bed"},
-     shots=[S(0, "milo", "medium", 0, "high", el=25, fov=60), S("w8", "milo", "medium", 0, "chest", el=-6, fov=60)])
+     shots=[S(0, "milo", "medium", 0, "chest", el=12, fov=60), S("w8", "milo", "medium", 0, "chest", el=-6, fov=60)])
 beat("It was a countdown.", {"milo": [ST[0], ST[1], 0]}, [D("milo", "look", 0, nod=-28), D("milo", "face", 0, face="shock")],
      set=ROOM, wear={"milo": [cd("00:00:10", True)]},
      not_shown={"countdown": "the red countdown plate over Milo's head"},

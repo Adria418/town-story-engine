@@ -187,6 +187,42 @@ def build(rng, lk):
     B.cone((X1 - 0.45, -2.0, 6.8), 0.9, 0.9, 0.2, M["beam"], sides=20)
     B.cone((X1 - 0.5, -2.0, 6.9), 0.75, 0.75, 0.12, M["paper"], sides=20)
     B.box((X1 - 0.58, -2.0, 7.25), (0.04, 0.06, 0.6), M["iron"])
+    # more life: curtains, a candle on the sill, picture frames, a hanging plant, a ceiling lantern, slippers,
+    # a toy noob doll on the shelf, a calendar with crossed-off days, quilt patches, cobweb-free cosy corners
+    for sx in (-1, 1):
+        for k in range(4):
+            B.box((sx * (x1 + 0.7 + k * 0.18), Y0 + 0.75, (z0 + z1) / 2 + 0.2), (0.22, 0.12, z1 - z0 + 1.4),
+                  M["red" if k % 2 else "coat"])
+    B.box((0, Y0 + 0.75, z1 + 0.95), (x1 - x0 + 2.6, 0.14, 0.12), M["brass"])
+    B.cone((1.4, Y0 + 0.55, z0 - 0.3), 0.14, 0.14, 0.5, M["paper"], sides=8)
+    B.sphere((1.4, Y0 + 0.55, z0 + 0.32), 0.08, M["glow"], seg=6, rings=4)
+    for (x, z, w, h, c) in ((-6.5, 6.4, 1.6, 1.2, "green"), (-4.0, 7.0, 1.0, 1.3, "blue"), (5.5, 6.6, 1.8, 1.2, "yellow")):
+        B.box((x, Y0 + 0.4, z), (w + 0.25, 0.1, h + 0.25), M["beam"])
+        B.box((x, Y0 + 0.46, z), (w, 0.06, h), M["paper"])
+        B.box((x, Y0 + 0.5, z - 0.1), (w * 0.55, 0.04, h * 0.45), M[c])
+        B.sphere((x + w * 0.25, Y0 + 0.5, z + h * 0.25), 0.12, M["yellow"], seg=5, rings=3)
+    px, py = -8.2, -2.0                                                                # hanging plant
+    tube_ = lambda a, b, r, m: B.cone(a, r, r, b[2] - a[2], m, sides=5)
+    tube_((px, py, H - 2.2), (px, py, H), 0.03, M["iron"])
+    B.cone((px, py, H - 2.9), 0.35, 0.5, 0.7, M["leather"], sides=10)
+    for k in range(9):
+        a = 2 * math.pi * k / 9
+        B.sphere((px + math.cos(a) * 0.45, py + math.sin(a) * 0.45, H - 2.3 - (k % 3) * 0.35), 0.22, M["green"], seg=5, rings=3)
+    lx, ly = 0.0, 1.0                                                                  # ceiling lantern (unlit)
+    B.cone((lx, ly, H - 1.4), 0.02, 0.02, 1.4, M["iron"], sides=4)
+    B.box((lx, ly, H - 1.8), (0.6, 0.6, 0.8), M["glass"])
+    B.cone((lx, ly, H - 1.4), 0.45, 0.0, 0.35, M["iron"], sides=4)
+    for k in range(2):
+        B.box((-1.8 + k * 0.6, -4.4, 0.18), (0.4, 0.9, 0.3), M["quilt2"])
+    B.box((X0 + 0.8, -3.6, 4.85), (0.5, 0.8, 0.6), M["yellow"])                            # toy noob doll
+    B.box((X0 + 0.8, -3.6, 5.45), (0.4, 0.4, 0.4), M["yellow"])
+    B.box((X0 + 0.8, -3.6, 4.6), (0.5, 0.8, 0.12), M["blue"])
+    B.box((X1 - 0.42, 2.0, 5.2), (0.05, 1.6, 2.0), M["paper"])                             # calendar, days crossed off
+    for k in range(12):
+        B.box((X1 - 0.46, 1.5 + (k % 4) * 0.33, 4.9 + (k // 4) * 0.4), (0.04, 0.22, 0.04), M["red"])
+    B.box((X1 - 0.46, 2.0, 5.95), (0.04, 1.5, 0.3), M["red"])
+    for k in range(8):                                                                 # quilt patches
+        B.box((bx - 0.9 + (k % 4) * 1.05, by - 0.7 + (k // 4) * 1.4, 1.47), (0.85, 1.1, 0.03), M["quilt2" if k % 3 else "rug2"])
     # front half of the room (seen in turnarounds): table, bench, door, bookcase
     B.box((-6.5, 10.0, 1.8), (3.6, 2.2, 0.2), M["plank"])
     for ax in (-1, 1):

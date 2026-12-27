@@ -668,8 +668,8 @@
      "on": "milo",
      "size": "medium",
      "az": 0,
-     "height": "high",
-     "el": 25,
+     "height": "chest",
+     "el": 12,
      "fov": 60,
      "world_az": true
     },
@@ -1542,6 +1542,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "fade",
      "at": 0,
      "dur": 0.01
@@ -1644,6 +1650,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "pose",
      "at": "w1",
      "pose": {
@@ -1715,6 +1727,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "pose",
      "at": 0,
      "pose": {
@@ -1776,6 +1794,12 @@
     ]
    },
    "do": [
+    {
+     "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
     {
      "who": "milo",
      "do": "face",
@@ -1859,6 +1883,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "look",
      "at": 0,
      "nod": -20
@@ -1935,6 +1965,12 @@
     ]
    },
    "do": [
+    {
+     "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
     {
      "who": "om",
      "do": "point",
@@ -2242,6 +2278,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "fade",
      "at": "w8",
      "dur": 2.5
@@ -2340,6 +2382,12 @@
    "do": [
     {
      "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
+    {
+     "who": "om",
      "do": "fade",
      "at": 0,
      "dur": 0.01,
@@ -2397,6 +2445,12 @@
     ]
    },
    "do": [
+    {
+     "who": "om",
+     "do": "hold",
+     "at": 0,
+     "item": "lantern_bright"
+    },
     {
      "who": "om",
      "do": "fade",

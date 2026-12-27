@@ -33,6 +33,12 @@ LT = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(LT)
 
 VARIANT = "base"
+SNOWY = ("snow", "frost", "frost_still", "frost_cut")
+
+
+def _fr():
+    """NO COUNTDOWN's frozen town (frost = alive, frost_still = everything stopped, frost_cut = Milo's room open)."""
+    return VARIANT.startswith("frost")
 WELL = (0.0, 0.0)
 CABINS = (("milo", (-16.0, 2.0), -90.0), ("b", (16.0, -2.0), 90.0), ("c", (-9.0, -18.0), -26.6),
           ("d", (10.0, -19.0), 28.0), ("e", (24.0, 14.0), 120.0))
@@ -94,10 +100,10 @@ def cabin(B, M, rng, name, c, th, snow, lights):
                 continue
             tube(B, lg, P(u0, v0) + (z + 0.27,), P(u1, v1) + (z + 0.27,), 0.3, 7)
         for (u0, v0, u1, v1) in ((-hw, -hd - 0.5, -hw, hd + 0.5), (hw, -hd - 0.5, hw, hd + 0.5)):
-            if name == "milo" and VARIANT == "cut" and u0 < 0:                        # the side wall taken away
+            if name == "milo" and VARIANT in ("cut", "frost_cut") and u0 < 0:                        # the side wall taken away
                 continue
             tube(B, lg, P(u0, v0) + (z,), P(u1, v1) + (z,), 0.3, 7)
-    for u in ((-hw, hw) if not (name == "milo" and VARIANT == "cut") else (hw,)):    # gable ends
+    for u in ((-hw, hw) if not (name == "milo" and VARIANT in ("cut", "frost_cut")) else (hw,)):    # gable ends
         for j in range(5):
             z = CH + 0.3 + j * 0.55
             half = hd * (1 - (j + 0.5) / 5.5)
@@ -155,7 +161,7 @@ def cabin(B, M, rng, name, c, th, snow, lights):
             B.box((x, y, z), (2.6, 0.1, 0.18), M["iron"], yaw=th)
         x, y = P(0.9, hd + 0.25)
         B.sphere((x, y, 2.0), 0.13, M["brass"], seg=6, rings=4)
-    for wu in ((-3.3, 3.1) if name != "milo" else (3.1,)):
+    for wu in ((-3.3, 3.1) if (name != "milo" or _fr()) else (3.1,)):
         x, y = P(wu, hd + 0.12)
         B.box((x, y, 2.7), (2.0, 0.12, 1.8), M["blackpaint"], yaw=th)
         for (fu, fz, sw, sh) in ((0, 1.75, 2.4, 0.22), (0, 3.65, 2.4, 0.22), (-1.1, 2.7, 0.22, 2.1), (1.1, 2.7, 0.22, 2.1),
@@ -167,7 +173,7 @@ def cabin(B, M, rng, name, c, th, snow, lights):
         for f in range(4):
             x, y = P(wu - 0.9 + f * 0.6, hd + 0.5)
             B.sphere((x, y, 1.85), 0.32, M["leaf%d" % (f % 3)], seg=7, rings=5, jitter=rng)
-    if name == "milo":                                                                # the peephole window
+    if name == "milo" and not _fr():                                                  # the peephole window
         wu = -3.3
         WZ = 3.5                                                                      # at Milo's eye height
         for (pu, pz, pw, ph) in ((-0.7, WZ, 0.6, 1.8), (0.7, WZ, 0.6, 1.8), (0, WZ + 0.65, 0.8, 0.5), (0, WZ - 0.65, 0.8, 0.5)):
@@ -183,7 +189,7 @@ def cabin(B, M, rng, name, c, th, snow, lights):
             x, y = P(wu + math.cos(a) * 0.48, hd + 0.16)
             B.box((x, y, WZ + math.sin(a) * 0.3), (0.16, 0.05, 0.12), M["blackpaint"], yaw=th + k * 17)
     # lived-in clutter round the cabin
-    x, y = P(-hw - 1.3, hd - 1.0) if not (name == "milo" and VARIANT == "cut") else P(hw + 1.3, hd - 1.0)
+    x, y = P(-hw - 1.3, hd - 1.0) if not (name == "milo" and VARIANT in ("cut", "frost_cut")) else P(hw + 1.3, hd - 1.0)
     B.cone((x, y, 0), 0.7, 0.75, 1.8, M["barrel"], sides=10)                          # rain barrel
     B.cone((x, y, 1.8), 0.76, 0.76, 0.08, M["iron"], sides=10)
     B.cone((x, y, 1.86), 0.62, 0.62, 0.02, M["water"], sides=10)
@@ -382,14 +388,14 @@ def well(B, M, rng):
             v0, v1 = sv * k * 0.7, sv * (k + 1) * 0.7 + sv * 0.1
             z0, z1 = 7.9 - k * 0.45, 7.9 - (k + 1) * 0.45
             pts = [(x - 3.2, y + v0, z0), (x + 3.2, y + v0, z0), (x + 3.2, y + v1, z1), (x - 3.2, y + v1, z1)]
-            LT.quad(B, M["snow"] if VARIANT == "snow" else M["shingle%d" % (k % 2)], pts if sv > 0 else pts[::-1])
+            LT.quad(B, M["snow"] if VARIANT in SNOWY else M["shingle%d" % (k % 2)], pts if sv > 0 else pts[::-1])
     tube(B, M["log2"], (x - 3.3, y, 7.95), (x + 3.3, y, 7.95), 0.18, 7)
 
 
 def build(rng, lk):
     name = str(lk.get("name", ""))
     night = bool(lk.get("night")) or "night" in name
-    snow = VARIANT == "snow"
+    snow = VARIANT in SNOWY
     lights = night or "sunset" in name
     M = dict(
         floor=_noise_mat("pw_floor", "#4a3a2a", "#6a5434", scale=60, rough=0.98, speck="#2a3a1e", bump=0.8, detail=8),
@@ -455,6 +461,8 @@ def build(rng, lk):
     M["peg"] = mat("pw_peg", "#c9a26a", 0.6)
     M["paper"] = mat("pw_paper", "#f4efe4", 0.8)
     M["string"] = M["rope"]
+    if _fr():
+        M["blackpaint"] = emit_mat("pw_winlit", "#ffc06a", 3.0 if lights else 0.6)
     Bt = Batch("pw_main")
     Bf = Batch("pw_forest")
     # ---------------- ground: forest floor, the packed-dirt clearing, moss, paths to the well
@@ -473,19 +481,21 @@ def build(rng, lk):
         tube(Bt, M["bark"], (math.cos(a) * r, math.sin(a) * r, 0.06),
              (math.cos(a) * r + rng.uniform(-1, 1), math.sin(a) * r + rng.uniform(-1, 1), 0.06), 0.05, 4)
     # ---------------- the well, the cabins, Milo's room
-    well(Bt, M, rng)
+    if not _fr():
+        well(Bt, M, rng)
     smoke_at = []
     for (nm, c, th) in CABINS:
         smoke_at.append(cabin(Bt, M, rng, nm, c, th, snow, lights))
     room_lamp = milo_room(Bt, M, rng, CABINS[0][1], CABINS[0][2], True)
     # ---------------- guide ropes from every door to the well (Milo's: ten knots)
-    for (nm, c, th) in CABINS:
+    for (nm, c, th) in (CABINS if not _fr() else ()):
         dx, dy = R(c, th, 1.8, CD / 2 + 3.6)
         dd = math.hypot(dx, dy)
         ex, ey = dx / dd * 3.4, dy / dd * 3.4
         knot_rope(Bt, M, (dx, dy), (ex, ey), 10 if nm == "milo" else rng.randrange(4, 8))
     # (no rope to the garden: it crossed the camera into the cut-away cabin)
-    knot_rope(Bt, M, (3.4, 1.2), (12.0, 22.0), 6)                                       # to the woodshed / creek path
+    if not _fr():
+        knot_rope(Bt, M, (3.4, 1.2), (12.0, 22.0), 6)                                       # to the woodshed / creek path
     # ---------------- around the clearing
     for (x, y) in ((-8.6, 8.2), (12.5, 6.5), (-24.0, -6.0), (22.0, -12.0), (2.0, -10.0)):   # lantern posts
         tube(Bt, M["post"], (x, y, 0), (x, y, 5.2), 0.18, 6)
@@ -505,8 +515,8 @@ def build(rng, lk):
     for sx in (-1, 1):
         tube(Bt, M["post"], (-5.0 + sx * 1.6, 9.5, 0), (-5.0 + sx * 1.6, 9.5, 3.4), 0.14, 6)
     Bt.box((-5.0, 9.5, 2.8), (3.8, 0.2, 1.3), M["plank"])
-    S_txt = LT._txt("KEEP YOUR", (-5.0, 9.62, 3.05), 0.38, "#f3e3c3")
-    S_txt2 = LT._txt("EYES SHUT", (-5.0, 9.62, 2.5), 0.44, "#f3e3c3")
+    S_txt = LT._txt("KEEP YOUR" if not _fr() else "FROSTVALE", (-5.0, 9.62, 3.05), 0.38 if not _fr() else 0.5, "#f3e3c3")
+    S_txt2 = LT._txt("EYES SHUT" if not _fr() else "est. 1 day", (-5.0, 9.62, 2.5), 0.44 if not _fr() else 0.3, "#f3e3c3")
     # woodshed + chopping stump with an axe stuck in it
     for (x, y) in ((11.0, 24.0), (16.0, 24.0), (11.0, 28.0), (16.0, 28.0)):
         tube(Bt, M["post"], (x, y, 0), (x, y, 4.0), 0.18, 6)
@@ -579,7 +589,7 @@ def build(rng, lk):
     pts = [(-27.0, 4.0), (-25.0, -18.0), (-14.0, -30.0), (2.0, -32.0), (21.0, -27.0), (31.0, -9.0), (32.0, 4.0),
            (-31.0, 22.0), (-18.0, 26.0), (30.0, 26.0), (-36.0, -8.0), (38.0, 16.0), (-6.0, -38.0), (14.0, -36.0),
            (-40.0, 10.0), (26.0, -38.0)]
-    for i, (x, y) in enumerate(pts):
+    for i, (x, y) in enumerate(pts if not _fr() else ()):
         face = math.degrees(math.atan2(-x, y)) if i % 3 else None                     # most stare at the well
         people_tree(Bf, M, rng, x, y, rng.uniform(0.85, 1.1), items[i % len(items)], yaw=face)
     # ---------------- the forest: thick ring of pines, oaks and bare trees out to the hills (no empty background)
@@ -587,7 +597,7 @@ def build(rng, lk):
         a = rng.uniform(0, 2 * math.pi)
         r = 36 + (rng.random() ** 0.7) * 170
         x, y = math.cos(a) * r, math.sin(a) * r
-        if math.hypot(x, y) < 36:
+        if math.hypot(x, y) < 36 or (_fr() and (_in_lake(x, y, 6) or _in_castle(x, y))):
             continue
         p = rng.random()
         s = rng.uniform(0.9, 1.6) * (1 + r / 260)
@@ -621,9 +631,17 @@ def build(rng, lk):
                 tube(Bt, M["post"], (x, y, 0), (x + 1.5, y + 0.5, 0.3), 0.15, 6)
                 Bt.box((x + 0.8, y - 0.6, 0.12), (1.4, 1.9, 0.1), M["frame"], yaw=math.degrees(a) + 30)
     # ---------------- life: chimney smoke, birds high over the trees, lights
+    if _fr():
+        frost_extras(Bt, M, rng, night)
     puff = emit_mat("pw_smoke", "#9a98a4" if night else "#f6f6f6", 0.3 if night else 0.9, alpha=0.09)
+    M["smoke_still"] = emit_mat("pw_smoke_still", "#8a8a98", 0.25, alpha=0.35)
     for (x, y, z) in smoke_at:
-        LT.smoke(x, y, z, rng, puff)
+        if VARIANT == "frost_still":                                                    # smoke stopped mid-air
+            for j in range(7):
+                Bt.sphere((x + j * 0.35, y + j * 0.15, z + 0.6 + j * 1.1), 0.5 + j * 0.22, M["smoke_still"], seg=8,
+                          rings=5, jitter=rng)
+        else:
+            LT.smoke(x, y, z, rng, puff)
     if not night:
         LT.birds(0.0, -10.0, 40.0, 30.0, 5, M["bird"], rng=rng)
     Bt.build()
@@ -643,3 +661,138 @@ def build(rng, lk):
     for ob in bpy.data.objects:
         if ob.type == "LIGHT" and ob.data.type == "POINT":
             ob.data.use_shadow = False
+
+
+# ---------------------------------------------------------------- NO COUNTDOWN: the frozen town's extras
+LAKE = (0.0, -64.0, 26.0, 15.0)                       # centre x, y, half-width, half-depth (behind cabins C and D)
+CASTLE = (70.0, 150.0)                                # the abandoned castle on the ridge, seen over the trees
+
+
+def _in_lake(x, y, pad=0.0):
+    cx, cy, a, b = LAKE
+    return ((x - cx) / (a + pad)) ** 2 + ((y - cy) / (b + pad)) ** 2 < 1.0
+
+
+def _in_castle(x, y):
+    return math.hypot(x - CASTLE[0], y - CASTLE[1]) < 34
+
+
+def castle(B, M, rng, cx, cy, s=1.0, red=True):
+    """A tall black abandoned castle: curtain wall with battlements, four round towers with pointed roofs, a keep
+    with one very tall tower; cracked stone, broken window holes, a red glow high up (the red door's room)."""
+    st, st2, dk = M["cstone"], M["cstone2"], M["cdark"]
+    B.sphere((cx, cy, -18 * s), 40 * s, M["snowg"], seg=16, rings=8, scale=(1.3, 1.0, 0.75), jitter=rng)    # the ridge
+    z0 = 9.0 * s
+    W, D, H = 34 * s, 26 * s, 14 * s
+    for (x0, y0, x1, y1) in ((-W, -D, W, -D), (-W, D, W, D), (-W, -D, -W, D), (W, -D, W, D)):
+        L = math.hypot(x1 - x0, y1 - y0)
+        mx, my = cx + (x0 + x1) / 4, cy + (y0 + y1) / 4
+        yaw = math.degrees(math.atan2(y1 - y0, x1 - x0))
+        B.box((mx, my, z0 + H / 2), (L / 2, 2.2 * s, H), st if x0 == x1 else st2, yaw=yaw)
+        n = int(L / 2 / (2.4 * s))
+        for k in range(n):                                                           # battlements
+            t = (k + 0.5) / n
+            bx, by = cx + x0 / 2 + (x1 - x0) / 2 * t, cy + y0 / 2 + (y1 - y0) / 2 * t
+            if k % 2 == 0 and rng.random() > 0.12:                                   # a few broken off
+                B.box((bx, by, z0 + H + 1.0 * s), (1.4 * s, 2.4 * s, 2.0 * s), st, yaw=yaw)
+    for sx in (-1, 1):
+        for sy in (-1, 1):                                                           # corner towers
+            tx, ty = cx + sx * W / 2, cy + sy * D / 2
+            h = (24 + rng.uniform(-3, 5)) * s
+            B.cone((tx, ty, z0), 5.0 * s, 4.6 * s, h, st2, sides=14)
+            B.cone((tx, ty, z0 + h), 5.6 * s, 0.0, 11 * s, M["croof"], sides=14)
+            for j in range(3):                                                       # arrow slits
+                a = math.atan2(cy - 1000 - ty, cx - tx) + (j - 1) * 0.6
+                B.box((tx + math.cos(a) * 4.7 * s, ty + math.sin(a) * 4.7 * s, z0 + h * (0.35 + j * 0.2)),
+                      (0.5 * s, 0.4 * s, 2.2 * s), dk, yaw=math.degrees(a) + 90)
+    # the keep and the tall tower (the red door is at its top)
+    B.box((cx, cy + 4 * s, z0 + 15 * s), (20 * s, 14 * s, 30 * s), st)
+    for k in range(6):
+        B.box((cx - 8 * s + k * 3.2 * s, cy - 3.1 * s, z0 + 31 * s), (1.6 * s, 1.4 * s, 2.4 * s), st)
+    tx, ty = cx + 4 * s, cy + 6 * s
+    B.cone((tx, ty, z0 + 30 * s), 6.0 * s, 5.2 * s, 30 * s, st2, sides=16)
+    B.cone((tx, ty, z0 + 60 * s), 6.8 * s, 0.0, 16 * s, M["croof"], sides=16)
+    win = M["cred"] if red else dk
+    B.box((tx, ty - 5.4 * s, z0 + 52 * s), (2.2 * s, 0.6 * s, 4.4 * s), win)                     # the red window
+    B.sphere((tx, ty - 5.4 * s, z0 + 54.2 * s), 1.1 * s, win, seg=10, rings=5, scale=(1, 0.3, 1))
+    for (wx, wz) in ((-6, 10), (0, 10), (6, 10), (-6, 20), (6, 20), (0, 20)):                      # dead windows
+        B.box((cx + wx * s, cy - 3.1 * s, z0 + wz * s), (1.8 * s, 0.4 * s, 3.4 * s), dk)
+    B.box((cx, cy - D / 2 - 0.3 * s, z0 + 4 * s), (6 * s, 1.0 * s, 8 * s), dk)                      # the gate
+    for k in range(30):                                                              # rubble and snow drifts
+        a, r = rng.uniform(0, 2 * math.pi), rng.uniform(W * 0.5, W * 0.9)
+        B.sphere((cx + math.cos(a) * r, cy + math.sin(a) * r * 0.8, z0 + 0.4), rng.uniform(0.8, 2.4) * s,
+                 st if k % 3 else M["snowg"], seg=7, rings=4, jitter=rng)
+
+
+def frost_extras(B, M, rng, night):
+    M.setdefault("cstone", _noise_mat("pw_cstone", "#2a2a30", "#3e3e46", scale=90, rough=0.95, speck="#16161a", bump=1.0, detail=8))
+    M.setdefault("cstone2", _noise_mat("pw_cstone2", "#24242a", "#36363e", scale=90, rough=0.95, speck="#121216", bump=1.0, detail=8))
+    M.setdefault("croof", _noise_mat("pw_croof", "#1a1a20", "#2a2a32", scale=200, rough=0.8, bump=0.5))
+    M.setdefault("cdark", mat("pw_cdark", "#050506", 1.0))
+    M.setdefault("cred", emit_mat("pw_cred", "#ff2a2a", 14.0))
+    M.setdefault("ice", mat("pw_ice", "#a8d4e6", 0.08, spec=1.0, emit=0.05))
+    M.setdefault("ice_crack", mat("pw_ice_crack", "#e8f6ff", 0.2, emit=0.2))
+    M.setdefault("icicle", mat("pw_icicle", "#d8eef8", 0.06, spec=1.0, emit=0.1))
+    # the frozen lake: smooth ice with cracks, snowy reeds, a dock and a rowing boat stuck in the ice
+    cx, cy, a, b = LAKE
+    B.sphere((cx, cy, 0.03), 1.0, M["ice"], seg=40, rings=4, scale=(a, b, 0.02))
+    for k in range(26):
+        x0, y0 = cx + rng.uniform(-a * 0.8, a * 0.8), cy + rng.uniform(-b * 0.7, b * 0.7)
+        if not _in_lake(x0, y0, -2):
+            continue
+        ang = rng.uniform(0, math.pi)
+        for j in range(3):
+            L = rng.uniform(1.5, 4.0)
+            B.box((x0, y0, 0.06), (L, 0.06, 0.02), M["ice_crack"], yaw=math.degrees(ang) + j * 37)
+    for k in range(70):
+        t = rng.uniform(0, 2 * math.pi)
+        x, y = cx + math.cos(t) * (a + rng.uniform(0, 2)), cy + math.sin(t) * (b + rng.uniform(0, 2))
+        for f in range(3):
+            tube(B, M["bark2"], (x + f * 0.2, y, 0), (x + f * 0.25 + 0.2, y + 0.1, rng.uniform(1.0, 2.2)), 0.05, 4)
+    dx, dy = cx - 6.0, cy + b - 1.0
+    for k in range(8):
+        B.box((dx, dy - k * 1.0, 0.7), (2.4, 0.85, 0.12), M["plank" if k % 2 else "plank2"])
+    for k in range(0, 8, 2):
+        for sx in (-1, 1):
+            tube(B, M["post"], (dx + sx * 1.1, dy - k, -0.5), (dx + sx * 1.1, dy - k, 1.3), 0.12, 6)
+    bx, by = dx + 4.0, dy - 8.0
+    B.sphere((bx, by, 0.25), 1.0, M["plank3"], seg=12, rings=6, scale=(1.1, 2.6, 0.55))
+    B.sphere((bx, by, 0.55), 1.0, M["plank2"], seg=12, rings=6, scale=(0.95, 2.4, 0.3))
+    tube(B, M["plank"], (bx + 0.6, by, 0.7), (bx + 2.6, by - 1.6, 0.2), 0.07, 5)                 # oar in the ice
+    # icicles along every cabin's eaves
+    for (nm, c, th) in CABINS:
+        for side in (-1, 1):
+            for k in range(14):
+                u = -CW / 2 - 0.4 + k * (CW + 0.8) / 13
+                x, y = R(c, th, u, side * (CD / 2 + 0.9))
+                B.cone((x, y, CH - 0.4), 0.09, 0.0, -rng.uniform(0.4, 1.2), M["icicle"], sides=5)
+    # snowman, sled, snow piles, a lamp-lit notice board of everyone's numbers
+    B.sphere((6.0, 12.0, 0.9), 1.1, M["snowg"], seg=12, rings=8)
+    B.sphere((6.0, 12.0, 2.5), 0.8, M["snowg"], seg=12, rings=8)
+    B.sphere((6.0, 12.0, 3.6), 0.55, M["snowg"], seg=12, rings=8)
+    B.box((6.0, 12.75, 3.62), (0.14, 0.5, 0.14), M["pumpkin"])
+    for sx in (-1, 1):
+        B.sphere((6.0 + sx * 0.2, 12.5, 3.8), 0.06, M["iron"], seg=6, rings=4)
+        tube(B, M["bark"], (6.0 + sx * 0.7, 12.0, 2.6), (6.0 + sx * 1.8, 12.2, 3.4), 0.06, 4)
+    tube(B, M["coat"], (6.0, 12.0, 3.15), (6.0, 12.0, 3.2), 0.6, 10)                              # scarf
+    B.box((9.5, 13.5, 0.35), (1.0, 2.4, 0.12), M["plank"], yaw=20)
+    for sx in (-1, 1):
+        B.box((9.5 + sx * 0.4, 13.5, 0.15), (0.08, 2.6, 0.12), M["iron"], yaw=20)
+    for k in range(40):
+        a2, r = rng.uniform(0, 2 * math.pi), rng.uniform(10, 34)
+        x, y = math.cos(a2) * r, math.sin(a2) * r
+        if min(math.hypot(x - c[0], y - c[1]) for (_, c, _) in CABINS) < 7.5:
+            continue
+        B.sphere((x, y, 0.0), rng.uniform(0.8, 2.0), M["snowg"], seg=8, rings=4, scale=(1.4, 1.0, 0.45), jitter=rng)
+    castle(B, M, rng, CASTLE[0], CASTLE[1], 1.0, red=night)
+    # birds frozen in mid-flap over the square (frost_still) / a few on the roofs (frost)
+    for k in range(9 if VARIANT == "frost_still" else 0):
+        x, y, z = rng.uniform(-8, 8), rng.uniform(-5, 8), rng.uniform(6.5, 10)
+        yaw = rng.uniform(0, 180)
+        B.box((x, y, z), (1.4, 0.7, 0.6), M["bird"], yaw=yaw)
+        hx, hy = math.cos(math.radians(yaw)) * 0.9, math.sin(math.radians(yaw)) * 0.9
+        B.box((x + hx, y + hy, z + 0.25), (0.5, 0.5, 0.5), M["bird"], yaw=yaw)
+        B.box((x + hx * 1.5, y + hy * 1.5, z + 0.2), (0.3, 0.16, 0.14), M["pumpkin"], yaw=yaw)
+        for sx in (-1, 1):
+            ox, oy = -math.sin(math.radians(yaw)) * sx * 1.6, math.cos(math.radians(yaw)) * sx * 1.6
+            B.box((x + ox, y + oy, z + 0.9), (1.0, 2.6, 0.12), M["bird"], yaw=yaw)

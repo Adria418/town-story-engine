@@ -360,6 +360,9 @@ for aname, rig in rigs.items():
         elif it.startswith("pk_"):
             import peek_wear
             peek_wear.wear_peek(aname, rig, it, bsets, _to_rig)
+        elif it.startswith("nc_"):
+            import nc_wear
+            nc_wear.wear_nc(aname, rig, it, bsets, _to_rig)
     if items:
         _wear(aname, rig, items)
 

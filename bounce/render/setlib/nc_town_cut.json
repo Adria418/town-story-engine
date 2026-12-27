@@ -1,0 +1,68 @@
+{
+  "use": "NO COUNTDOWN: Milo's cabin with the side wall open, his bed inside, the snowy town at night",
+  "look": "peek_night",
+  "surface": "dirt",
+  "ambience": null,
+  "stage": [
+    -9,
+    -8,
+    9,
+    9
+  ],
+  "lanes": [
+    [
+      -9,
+      6,
+      9,
+      6
+    ],
+    [
+      -9,
+      -6,
+      9,
+      -6
+    ]
+  ],
+  "spots": [
+    [
+      -8,
+      4,
+      20
+    ],
+    [
+      8,
+      4,
+      -20
+    ],
+    [
+      -6,
+      -8,
+      10
+    ],
+    [
+      6,
+      -8,
+      -10
+    ]
+  ],
+  "extras": [
+    "farmer",
+    "lady",
+    "dad",
+    "mom",
+    "oldwoman",
+    "blacksmith",
+    "newkid",
+    "bandkid"
+  ],
+  "extra_items": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

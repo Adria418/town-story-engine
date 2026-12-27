@@ -315,7 +315,7 @@ def add_turkeys(S, b, at, actors):
         legs = [(at(w[0]), w[1], w[2]) for w in tk.get("walk", [])]
         keys = _turkey_keys((0.0, x, y, yaw), legs, [at(p) for p in tk.get("pecks", [])], S.duration,
                             speed=tk.get("speed", 5.5), z0=tk.get("z", 0.0),
-                            waddle=not str(tk.get("style", "")).startswith(("listener", "lu:", "cloud", "pk:")),
+                            waddle=not str(tk.get("style", "")).startswith(("listener", "lu:", "cloud", "pk:", "nc:")),
                             drive=bool(tk.get("drive")))
         if tk.get("suck"):                           # sucked up into the sky (LOOK UP's Cloud): shake, lift, spiral
             keys = _suck_keys(S, keys, tk["suck"], at, tk.get("scale", 1.0))
@@ -789,7 +789,7 @@ def build_beat(plan, i):
             else:
                 lx, ly = d.get("x", a.value("root.x", t)), d.get("y", a.value("root.y", t))
                 lz, lyaw = d.get("z", 0.0), d.get("yaw", 0.0)
-            done = U.lie(a, t, lx, ly, lz, lyaw, face="sleep" if verb == "sleep" else d.get("face"))
+            done = U.lie(a, t, lx, ly, lz, lyaw, dur=d.get("dur", 0.45), face="sleep" if verb == "sleep" else d.get("face"))
             if verb == "sleep":
                 U.sleep_layer(a, done, dur)
         elif verb == "eat":                          # pair with "hold" of a cookie / pizza_slice

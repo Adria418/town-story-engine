@@ -1,0 +1,29 @@
+{
+  "use": "NO COUNTDOWN: Milo's cozy log-cabin bedroom at night, closed on every side (camera stays inside). Bed along the back wall centre (0,-6.6), pillow at -x, mattress top z 1.6; frosty moonlit window over it; nightstand, toy chest, shelves, stove, rug. Open floor y -4..6.",
+  "look": "peek_night",
+  "surface": "wood",
+  "ambience": null,
+  "stage": [
+    -6,
+    -4,
+    6,
+    8
+  ],
+  "lanes": [
+    [
+      -6,
+      0,
+      6,
+      0
+    ]
+  ],
+  "spots": [
+    [
+      0,
+      0,
+      0
+    ]
+  ],
+  "extras": [],
+  "extra_items": []
+}

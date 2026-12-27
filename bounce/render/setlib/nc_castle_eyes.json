@@ -1,0 +1,29 @@
+{
+  "use": "NO COUNTDOWN: the abandoned black castle. Outside y<0: snowy slope, dead trees, broken fence, crows, gate at (0,0). Hall y 4-30 (pillars, torn banners, fallen chandelier). Stairs y 30-46 up to z 12. Landing at z 12, the red door prop at (0,52,12). Dark room y 54+ at z 12 with rows of silhouette Milos far back, ALL FACING the door with red eyes.",
+  "look": "peek_night",
+  "surface": "stone",
+  "ambience": null,
+  "stage": [
+    -6,
+    -20,
+    6,
+    -4
+  ],
+  "lanes": [
+    [
+      0,
+      -30,
+      0,
+      -4
+    ]
+  ],
+  "spots": [
+    [
+      0,
+      -10,
+      0
+    ]
+  ],
+  "extras": [],
+  "extra_items": []
+}

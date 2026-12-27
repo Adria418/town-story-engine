@@ -1,0 +1,3946 @@
+{
+ "cast": {
+  "milo": "noob",
+  "om": "grandpa",
+  "a": "lady",
+  "b": "farmer",
+  "c": "blacksmith",
+  "d": "oldwoman",
+  "e": "newkid",
+  "f": "bandkid",
+  "dad": "dad",
+  "mom": "mom",
+  "k0": "noob",
+  "k1": "noob",
+  "k2": "noob",
+  "k3": "noob",
+  "k4": "noob",
+  "k5": "noob",
+  "k6": "noob",
+  "k7": "noob",
+  "k8": "noob",
+  "k9": "noob",
+  "k10": "noob",
+  "k11": "noob",
+  "k12": "noob"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In my world, everyone has a countdown above their head showing exactly how many days they have left before disappearing.",
+   "place": {
+    "a": [
+     -4.5,
+     1.0,
+     0
+    ],
+    "b": [
+     4.5,
+     0.5,
+     0
+    ],
+    "c": [
+     -6.5,
+     -2.0,
+     40
+    ],
+    "d": [
+     9.5,
+     -0.5,
+     30
+    ],
+    "e": [
+     0.0,
+     -3.5,
+     0
+    ],
+    "f": [
+     -10.0,
+     7.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "a",
+     "do": "walk",
+     "at": "w4",
+     "to": [
+      -3.5,
+      6.0
+     ]
+    },
+    {
+     "who": "b",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      3.5,
+      6.0
+     ]
+    },
+    {
+     "who": "c",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3.5,
+      -7.0
+     ]
+    },
+    {
+     "who": "e",
+     "do": "walk",
+     "at": "w4",
+     "to": [
+      0.0,
+      3.0
+     ]
+    },
+    {
+     "who": "f",
+     "do": "wave",
+     "at": "w8"
+    },
+    {
+     "who": "d",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "d",
+     "do": "fade",
+     "at": "w17",
+     "dur": 1.0
+    }
+   ],
+   "set": "nc_town",
+   "look": "peek_mist",
+   "wear": {
+    "a": [
+     "nc_cd:312 DAYS"
+    ],
+    "b": [
+     "nc_cd:41 DAYS"
+    ],
+    "c": [
+     "nc_cd:7 DAYS"
+    ],
+    "d": [
+     "nc_cd:1 DAY"
+    ],
+    "e": [
+     "nc_cd:2,190 DAYS"
+    ],
+    "f": [
+     "nc_cd:88 DAYS"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_pop",
+     0.2,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.4
+    ],
+    [
+     "ui_glitch",
+     "w17",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "countdown": "a glowing number floating over every head (312 DAYS, 41 DAYS...)",
+    "disappearing": "a man whose number reads 1 DAY fades away to nothing",
+    "world": "the snowy village by the frozen lake, the castle on the ridge"
+   },
+   "frames": [
+    {
+     "name": "acount",
+     "pos": [
+      -4.5,
+      1.2,
+      5.5600000000000005
+     ],
+     "size": [
+      3,
+      2,
+      2.4
+     ]
+    },
+    {
+     "name": "town",
+     "pos": [
+      0,
+      2,
+      4
+     ],
+     "size": [
+      26,
+      18,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "a",
+     "size": "medium",
+     "az": -25,
+     "height": "chest",
+     "el": -10,
+     "fov": 50,
+     "move": "pull",
+     "amount": 0.4,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": [
+      "a",
+      "b",
+      "e"
+     ],
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 62,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "prop:town",
+     "size": "wide",
+     "az": 15,
+     "height": "high",
+     "el": 26,
+     "fov": 62,
+     "world_az": true
+    },
+    {
+     "at": "w16",
+     "on": "d",
+     "size": "medium",
+     "az": 35,
+     "height": "chest",
+     "fov": 54,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But I was born with something nobody had ever seen before...",
+   "place": {
+    "milo": [
+     0.0,
+     -2.0,
+     0
+    ],
+    "a": [
+     -4.5,
+     0.0,
+     -60
+    ],
+    "b": [
+     4.5,
+     0.0,
+     60
+    ],
+    "e": [
+     2.5,
+     -5.0,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.0,
+      2.5
+     ]
+    },
+    {
+     "who": "a",
+     "do": "point",
+     "at": "w5",
+     "xy": [
+      0.0,
+      2.5
+     ]
+    },
+    {
+     "who": "b",
+     "do": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "e",
+     "do": "look",
+     "at": "w8",
+     "turn": -20
+    }
+   ],
+   "set": "nc_town",
+   "look": "peek_mist",
+   "wear": {
+    "a": [
+     "nc_cd:312 DAYS"
+    ],
+    "b": [
+     "nc_cd:41 DAYS"
+    ],
+    "e": [
+     "nc_cd:2,190 DAYS"
+    ]
+   },
+   "not_shown": {
+    "born": "Milo, the classic noob, walking through the square",
+    "nobody": "the villagers staring at him",
+    "seen": "a woman points at the empty air over Milo's head"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "a",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "No countdown.",
+   "place": {
+    "milo": [
+     0.0,
+     2.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -25
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "set": "nc_town",
+   "look": "peek_mist",
+   "sfx": [
+    [
+     "ui_question",
+     0.1,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "countdown": "the empty air over Milo's head where everyone else has a number"
+   },
+   "frames": [
+    {
+     "name": "empty",
+     "pos": [
+      0.0,
+      2.5,
+      5.640000000000001
+     ],
+     "size": [
+      3,
+      2,
+      3.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -12,
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "People thought I was cursed, and even my own parents refused to talk about it.",
+   "place": {
+    "milo": [
+     0.0,
+     2.5,
+     0
+    ],
+    "a": [
+     -4.5,
+     0.5,
+     -40
+    ],
+    "b": [
+     4.5,
+     0.5,
+     40
+    ],
+    "c": [
+     -8.0,
+     4.0,
+     -60
+    ],
+    "dad": [
+     -2.0,
+     -2.5,
+     20
+    ],
+    "mom": [
+     2.0,
+     -2.5,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "a",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0.0,
+      2.5
+     ]
+    },
+    {
+     "who": "c",
+     "do": "point",
+     "at": "w1",
+     "xy": [
+      0.0,
+      2.5
+     ]
+    },
+    {
+     "who": "b",
+     "do": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w7",
+     "yaw": 180
+    },
+    {
+     "who": "dad",
+     "do": "turn",
+     "at": "w10",
+     "yaw": 180
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w10",
+     "yaw": 180
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": "w11",
+     "to": [
+      -6.0,
+      -8.0
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": "w11",
+     "to": [
+      6.0,
+      -8.0
+     ]
+    }
+   ],
+   "set": "nc_town",
+   "look": "peek_mist",
+   "wear": {
+    "a": [
+     "nc_cd:312 DAYS"
+    ],
+    "b": [
+     "nc_cd:41 DAYS"
+    ],
+    "c": [
+     "nc_cd:7 DAYS"
+    ],
+    "dad": [
+     "nc_cd:903 DAYS"
+    ],
+    "mom": [
+     "nc_cd:1,204 DAYS"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_glitch",
+     "w4",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "cursed": "villagers pointing at Milo",
+    "parents": "Milo's mom and dad",
+    "refused": "they turn their backs on him and walk away"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "a",
+      "b",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 64,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "dad",
+      "mom"
+     ],
+     "size": "medium",
+     "az": 10,
+     "height": "high",
+     "el": 22,
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w11",
+     "on": "milo",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But one night, I woke up and noticed something glowing above my bed.",
+   "place": {
+    "milo": [
+     0.0,
+     -6.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sleep",
+     "at": 0,
+     "x": 0.0,
+     "y": -6.6,
+     "z": 1.65,
+     "yaw": 90,
+     "dur": 0.02
+    },
+    {
+     "who": "milo",
+     "do": "get_up",
+     "at": "w5"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": "w6",
+     "to": [
+      1.2,
+      -2.6
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w8",
+     "yaw": 0
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w9",
+     "nod": -20
+    }
+   ],
+   "set": "nc_room",
+   "look": "peek_night",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:10"
+    ]
+   },
+   "sfx": [
+    [
+     "cloth",
+     "w4",
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w8",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "night": "Milo's cabin at night, moonlight",
+    "bed": "his bunk bed with its quilt",
+    "glowing": "a red glowing number floating over the bed"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "high",
+     "el": 25,
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -6,
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "It was a countdown.",
+   "place": {
+    "milo": [
+     1.2,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -28
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "nc_room",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:10"
+    ]
+   },
+   "not_shown": {
+    "countdown": "the red countdown plate over Milo's head"
+   },
+   "frames": [
+    {
+     "name": "mcount",
+     "pos": [
+      1.2,
+      -2.6,
+      4.85
+     ],
+     "size": [
+      4,
+      2,
+      2.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -14,
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "00:00:10.",
+   "place": {
+    "milo": [
+     1.2,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "nc_room",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:10"
+    ]
+   },
+   "sfx": [
+    [
+     "bell",
+     0.05,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "00:00:10.": "the plate reads 00:00:10"
+   },
+   "frames": [
+    {
+     "name": "mcount2",
+     "pos": [
+      1.2,
+      -2.6,
+      4.94
+     ],
+     "size": [
+      3,
+      2,
+      1.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -16,
+     "fov": 46,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "I finally had a number... but instead of counting down days, it was counting down seconds.",
+   "place": {
+    "milo": [
+     1.2,
+     -2.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": "w2"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w13"
+    }
+   ],
+   "set": "nc_room",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:09"
+    ]
+   },
+   "sfx": [
+    [
+     "bell",
+     "w6",
+     0.3
+    ],
+    [
+     "bell",
+     "w13",
+     0.35
+    ]
+   ],
+   "not_shown": {
+    "number": "the red countdown over his head",
+    "seconds": "it ticks 00:00:09... seconds, not days"
+   },
+   "frames": [
+    {
+     "name": "mcount3",
+     "pos": [
+      1.2,
+      -2.6,
+      4.85
+     ],
+     "size": [
+      4,
+      2,
+      2.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:mcount3",
+     "size": "close",
+     "az": -10,
+     "height": "chest",
+     "el": -8,
+     "fov": 44,
+     "world_az": true
+    },
+    {
+     "at": "w12",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "I ran outside to warn everyone, but the entire town had frozen.",
+   "place": {
+    "a": [
+     -2.0,
+     6.0,
+     -20,
+     0
+    ],
+    "b": [
+     4.0,
+     4.0,
+     30
+    ],
+    "c": [
+     -6.0,
+     -2.0,
+     50
+    ],
+    "e": [
+     2.0,
+     9.5,
+     0
+    ],
+    "f": [
+     -9.0,
+     7.0,
+     60
+    ],
+    "milo": [
+     -10.2,
+     2.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -4.0,
+      2.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "a",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": 30,
+      "rleg.swing": -30,
+      "larm.swing": -30,
+      "rarm.swing": 30
+     },
+     "keep": true
+    },
+    {
+     "who": "b",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120
+     },
+     "keep": true
+    },
+    {
+     "who": "c",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": -25,
+      "rleg.swing": 25,
+      "head.nod": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "e",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 90,
+      "rarm.swing": 90
+     },
+     "keep": true
+    },
+    {
+     "who": "f",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 160
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "a": [
+     "nc_cd:312 DAYS"
+    ],
+    "b": [
+     "nc_cd:41 DAYS"
+    ],
+    "c": [
+     "nc_cd:7 DAYS"
+    ],
+    "e": [
+     "nc_cd:2,190 DAYS"
+    ],
+    "f": [
+     "nc_cd:88 DAYS"
+    ],
+    "milo": [
+     "nc_cd_red:00:00:08"
+    ]
+   },
+   "sfx": [
+    [
+     "step_grass",
+     0.2,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w9",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "outside": "Milo bursts out of his cabin door into the snowy square at night",
+    "frozen": "everyone stopped dead mid-step, mid-wave, chimney smoke stuck in the air"
+   },
+   "frames": [
+    {
+     "name": "square",
+     "pos": [
+      0,
+      4,
+      4
+     ],
+     "size": [
+      22,
+      14,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:square",
+     "size": "wide",
+     "az": 20,
+     "height": "high",
+     "el": 20,
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Nobody was moving.",
+   "place": {
+    "a": [
+     -2.0,
+     6.0,
+     -20,
+     0
+    ],
+    "b": [
+     4.0,
+     4.0,
+     30
+    ],
+    "c": [
+     -6.0,
+     -2.0,
+     50
+    ],
+    "e": [
+     2.0,
+     9.5,
+     0
+    ],
+    "f": [
+     -9.0,
+     7.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "a",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": 30,
+      "rleg.swing": -30,
+      "larm.swing": -30,
+      "rarm.swing": 30
+     },
+     "keep": true
+    },
+    {
+     "who": "b",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 120
+     },
+     "keep": true
+    },
+    {
+     "who": "c",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": -25,
+      "rleg.swing": 25,
+      "head.nod": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "e",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 90,
+      "rarm.swing": 90
+     },
+     "keep": true
+    },
+    {
+     "who": "f",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 160
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "a": [
+     "nc_cd:312 DAYS"
+    ],
+    "b": [
+     "nc_cd:41 DAYS"
+    ],
+    "c": [
+     "nc_cd:7 DAYS"
+    ],
+    "e": [
+     "nc_cd:2,190 DAYS"
+    ],
+    "f": [
+     "nc_cd:88 DAYS"
+    ]
+   },
+   "not_shown": {
+    "Nobody": "villagers frozen like statues, countdowns still glowing"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "a",
+      "e"
+     ],
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "fov": 55,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Not even the birds.",
+   "place": {},
+   "do": [],
+   "sfx": [
+    [
+     "bird",
+     0.1,
+     0.2
+    ]
+   ],
+   "not_shown": {
+    "birds": "birds stuck in mid-air over the square, wings out, not moving"
+   },
+   "frames": [
+    {
+     "name": "birds",
+     "pos": [
+      0,
+      1,
+      10
+     ],
+     "size": [
+      24,
+      22,
+      6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:birds",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 8,
+     "fov": 62,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Then I looked up.",
+   "place": {
+    "milo": [
+     -2.0,
+     1.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w1",
+     "nod": -34
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:07"
+    ]
+   },
+   "not_shown": {
+    "looked": "Milo tilts his head right back to the sky"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 180,
+     "height": "ground",
+     "el": -22,
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "The moon was cracking, and something HUGE was staring at me through the sky.",
+   "place": {
+    "milo": [
+     -2.0,
+     1.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "head.nod": -30
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "backwards",
+     "at": "w6",
+     "dist": 1.5,
+     "dur": 0.8
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:06"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_moon_-550_-2000",
+     "style": "nc:moon",
+     "at": [
+      -55.0,
+      -200.0,
+      0
+     ],
+     "scale": 1.6,
+     "z": 95.0,
+     "hide": "w1+0.4"
+    },
+    {
+     "id": "nc_moon_crackc_-550_-2000",
+     "style": "nc:moon:crack",
+     "at": [
+      -55.0,
+      -200.0,
+      0
+     ],
+     "scale": 1.6,
+     "z": 95.0,
+     "show": "w1+0.4",
+     "hide": "w6"
+    },
+    {
+     "id": "nc_moon_brokenb_-550_-2000",
+     "style": "nc:moon:broken",
+     "at": [
+      -55.0,
+      -200.0,
+      0
+     ],
+     "scale": 1.6,
+     "z": 95.0,
+     "show": "w6"
+    },
+    {
+     "id": "nc_skyeye_100_-780",
+     "style": "nc:skyeye",
+     "at": [
+      10.0,
+      -78.0,
+      0
+     ],
+     "scale": 0.75,
+     "z": 50.0,
+     "show": "w6"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w2",
+     0.5
+    ],
+    [
+     "boom",
+     "w6",
+     0.8
+    ],
+    [
+     "growl",
+     "w7",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "moon": "the huge moon over the lake",
+    "cracking": "glowing cracks split across it",
+    "HUGE": "one ENORMOUS orange eye opens in a rift in the sky",
+    "sky": "the night sky over the frozen town"
+   },
+   "frames": [
+    {
+     "name": "moon",
+     "pos": [
+      -55.0,
+      -200.0,
+      95.0
+     ],
+     "size": [
+      34,
+      10,
+      34
+     ]
+    },
+    {
+     "name": "eye",
+     "pos": [
+      10.0,
+      -78.0,
+      40.0
+     ],
+     "size": [
+      32,
+      6,
+      20
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:moon",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:eye",
+     "size": "wide",
+     "az": 0,
+     "height": "ground",
+     "el": -14,
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "milo",
+     "size": "medium",
+     "az": 180,
+     "height": "ground",
+     "el": -30,
+     "fov": 70,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Suddenly, a strange old man appeared behind me.",
+   "place": {
+    "milo": [
+     -1.0,
+     2.0,
+     0
+    ],
+    "om": [
+     -4.4,
+     -1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "fade",
+     "at": 0,
+     "dur": 0.01
+    },
+    {
+     "who": "om",
+     "do": "unfade",
+     "at": "w1",
+     "dur": 1.0
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w6",
+     "yaw": 135
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:05"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "w1",
+     0.5
+    ],
+    [
+     "ui_glitch",
+     "w2",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "old": "an old man with a long white beard and a hooded starry cloak",
+    "behind": "he fades in behind Milo",
+    "strange": "his countdown reads ??????"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "om"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "om",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "He grabbed my shoulder and said...",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "rarm.swing": 95
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w1"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "sfx": [
+    [
+     "cloth",
+     "w1",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "shoulder": "the old man's hand on Milo's shoulder"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "om",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "\"You finally came back.\"",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 95
+     },
+     "keep": true
+    },
+    {
+     "who": "om",
+     "do": "nod",
+     "at": "w2"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "not_shown": {
+    "came": "the old man speaks, his eyes warm"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "om",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 46,
+     "move": "push",
+     "amount": 0.15,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "I had never seen this man before, so I asked him who he was.",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "point",
+     "at": "w8",
+     "xy": [
+      -4.6,
+      1.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w4",
+     "turn": 10
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "not_shown": {
+    "man": "Milo looks at the stranger, confused",
+    "asked": "Milo points at him"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 30,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": [
+      "milo",
+      "om"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "He looked at my countdown and whispered...",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "look",
+     "at": 0,
+     "nod": -20
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "not_shown": {
+    "countdown": "the old man stares at Milo's red countdown"
+   },
+   "frames": [
+    {
+     "name": "mcount4",
+     "pos": [
+      -0.4,
+      1.0,
+      4.85
+     ],
+     "size": [
+      4,
+      2,
+      2.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "om",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:mcount4",
+     "size": "close",
+     "az": 20,
+     "height": "chest",
+     "el": -8,
+     "fov": 44,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "\"You don't remember? You're the reason this world exists.\"",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      -0.4,
+      1.0
+     ]
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_glitch",
+     "w6",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "remember": "the old man leans in",
+    "world": "the whole frozen world from above: town, lake, castle"
+   },
+   "frames": [
+    {
+     "name": "world",
+     "pos": [
+      10,
+      10,
+      10
+     ],
+     "size": [
+      60,
+      40,
+      20
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "om",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:world",
+     "size": "wide",
+     "az": 30,
+     "height": "high",
+     "el": 30,
+     "fov": 70,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Suddenly, I remembered everything.",
+   "place": {
+    "milo": [
+     -2.0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w2",
+     "nod": -15
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_glitch",
+     0.05,
+     0.7
+    ],
+    [
+     "whoosh",
+     "w2",
+     0.5
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w2",
+     [
+      -2.0,
+      1.0,
+      5
+     ],
+     {
+      "n": 20,
+      "spread": 3
+     }
+    ]
+   ],
+   "not_shown": {
+    "remembered": "light bursts round Milo's head, memories flooding back"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "I wasn't actually born here.",
+   "place": {
+    "milo": [
+     -2.0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w1",
+     "turn": -25
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ]
+   },
+   "not_shown": {
+    "here": "Milo alone in the frozen square, the town around him"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 30,
+     "height": "high",
+     "el": 16,
+     "fov": 62,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "I was a player from another universe, and years ago, I had created this entire world.",
+   "place": {
+    "milo": [
+     -2.0,
+     1.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "controller"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_pop",
+     "w3",
+     0.5
+    ],
+    [
+     "whoosh",
+     "w13",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "player": "Milo holding a game controller",
+    "universe": "stars glitter round him",
+    "created": "the whole world below, like a map he built",
+    "world": "the town, lake and castle from far above"
+   },
+   "frames": [
+    {
+     "name": "world2",
+     "pos": [
+      0,
+      -10,
+      10
+     ],
+     "size": [
+      80,
+      60,
+      20
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:world2",
+     "size": "wide",
+     "az": 0,
+     "height": "high",
+     "el": 45,
+     "fov": 72,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "But before I could finish remembering, the old man started disappearing.",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "fade",
+     "at": "w8",
+     "dur": 2.5
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "sfx": [
+    [
+     "ui_glitch",
+     "w8",
+     0.6
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w8",
+     [
+      -4.6,
+      1.0,
+      3
+     ],
+     {
+      "n": 24,
+      "spread": 2
+     }
+    ]
+   ],
+   "not_shown": {
+    "disappearing": "the old man fading away in sparks"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "om",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "om",
+     "size": "medium",
+     "az": -30,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "He screamed...",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0.5
+    },
+    {
+     "who": "om",
+     "do": "shock",
+     "at": 0
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "not_shown": {
+    "screamed": "the half-faded old man shouts, arms up"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "om",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "\"WHATEVER YOU DO, DON'T OPEN THE RED DOOR!\"",
+   "place": {
+    "milo": [
+     -0.4,
+     1.0,
+     45
+    ],
+    "om": [
+     -4.6,
+     1.0,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "om",
+     "do": "fade",
+     "at": 0,
+     "dur": 0.01,
+     "to": 0.4
+    },
+    {
+     "who": "om",
+     "do": "fade",
+     "at": "w5",
+     "dur": 0.8
+    },
+    {
+     "who": "om",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 150,
+      "larm.swing": 150
+     },
+     "keep": true
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ],
+    "om": [
+     "nc_beard",
+     "nc_cloak",
+     "nc_cd:??????"
+    ]
+   },
+   "sfx": [
+    [
+     "boom",
+     "w6",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "RED": "far away on the ridge, the castle's one red window glows",
+    "DOOR": "the red window high in the castle tower"
+   },
+   "frames": [
+    {
+     "name": "castle",
+     "pos": [
+      74,
+      156,
+      60
+     ],
+     "size": [
+      20,
+      10,
+      20
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "om",
+     "size": "close",
+     "az": -30,
+     "height": "chest",
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:castle",
+     "size": "medium",
+     "az": 200,
+     "height": "chest",
+     "fov": 40,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "Of course, I wanted to know what was behind it.",
+   "place": {
+    "milo": [
+     -2.0,
+     4.0,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": "w4",
+     "to": [
+      2.0,
+      10.0
+     ]
+    }
+   ],
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ]
+   },
+   "not_shown": {
+    "behind": "Milo stares at the far castle with the red window, then sets off"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -20,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "medium",
+     "az": -40,
+     "height": "chest",
+     "fov": 62,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night",
+   "set": "nc_town_still"
+  },
+  {
+   "text": "So I followed a glowing red trail into an abandoned castle.",
+   "place": {
+    "milo": [
+     1.0,
+     -36.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      1.0,
+      -4.0
+     ]
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:04"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_trail_-22_-400",
+     "style": "nc:trail",
+     "at": [
+      -2.2,
+      -40.0,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    },
+    {
+     "id": "nc_trail_-22_-300",
+     "style": "nc:trail",
+     "at": [
+      -2.2,
+      -30.0,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    },
+    {
+     "id": "nc_trail_-22_-200",
+     "style": "nc:trail",
+     "at": [
+      -2.2,
+      -20.0,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    },
+    {
+     "id": "nc_trail_-22_-100",
+     "style": "nc:trail",
+     "at": [
+      -2.2,
+      -10.0,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass",
+     0.2,
+     0.4
+    ],
+    [
+     "growl",
+     "w8",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "trail": "glowing red footprints up the snowy path",
+    "castle": "the huge black castle, gate open",
+    "abandoned": "dead trees, a broken fence, crows on the posts"
+   },
+   "frames": [
+    {
+     "name": "gate",
+     "pos": [
+      0,
+      0,
+      14
+     ],
+     "size": [
+      30,
+      6,
+      28
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 30,
+     "height": "chest",
+     "fov": 58,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:gate",
+     "size": "wide",
+     "az": 180,
+     "height": "ground",
+     "el": -10,
+     "fov": 62,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "At the very top, I found a giant red door.",
+   "place": {
+    "milo": [
+     80.5,
+     6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      80.5,
+      13.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w7",
+     "nod": -20
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_door_800_200",
+     "style": "nc:door",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    },
+    {
+     "id": "nc_trailt_788_30",
+     "style": "nc:trail",
+     "at": [
+      78.8,
+      3.0,
+      0
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass",
+     0.1,
+     0.4
+    ],
+    [
+     "step_grass",
+     "w4",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "top": "the round room at the top of the tower, moonlit arrow windows",
+    "door": "a giant pointed red door with iron bands, glowing seams"
+   },
+   "frames": [
+    {
+     "name": "door",
+     "pos": [
+      80.0,
+      20.0,
+      5.5
+     ],
+     "size": [
+      8,
+      3,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 60,
+     "height": "chest",
+     "fov": 58,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "prop:door",
+     "size": "medium",
+     "az": 180,
+     "height": "ground",
+     "el": -12,
+     "fov": 56,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "But there was something strange...",
+   "place": {
+    "milo": [
+     80.5,
+     13.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "nod": -25
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_door_800_200",
+     "style": "nc:door",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass",
+     0.1,
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "strange": "Milo stops dead in front of the door"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "My countdown had stopped.",
+   "place": {
+    "milo": [
+     80.5,
+     13.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_door_800_200",
+     "style": "nc:door",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "countdown": "his red countdown, stuck at 00:00:03",
+    "stopped": "the number does not move"
+   },
+   "frames": [
+    {
+     "name": "mcount5",
+     "pos": [
+      80.5,
+      13.0,
+      5.640000000000001
+     ],
+     "size": [
+      3,
+      2,
+      1.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "el": -8,
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "And the door was slowly opening by itself.",
+   "place": {
+    "milo": [
+     80.5,
+     12.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "backwards",
+     "at": "w4",
+     "dist": 1.2,
+     "dur": 1.0
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_door_800_200",
+     "style": "nc:door",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "hide": "w2"
+    },
+    {
+     "id": "nc_door_halfh_800_200",
+     "style": "nc:door:half",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "show": "w2",
+     "hide": "w5"
+    },
+    {
+     "id": "nc_door_openo_800_200",
+     "style": "nc:door:open",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "show": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w2",
+     0.6
+    ],
+    [
+     "metal",
+     "w5",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "opening": "the two red door leaves creak inward on their own, red light pouring out",
+    "door": "the giant red door"
+   },
+   "frames": [
+    {
+     "name": "door",
+     "pos": [
+      80.0,
+      20.0,
+      5.5
+     ],
+     "size": [
+      8,
+      3,
+      10
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:door",
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "fov": 56,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "I stepped inside and saw hundreds of people standing in a dark room.",
+   "place": {
+    "milo": [
+     80.0,
+     24.0,
+     0
+    ],
+    "k0": [
+     72.0,
+     38.0,
+     0
+    ],
+    "k1": [
+     76.0,
+     38.0,
+     0
+    ],
+    "k2": [
+     80.0,
+     38.0,
+     0
+    ],
+    "k3": [
+     84.0,
+     38.0,
+     0
+    ],
+    "k4": [
+     88.0,
+     38.0,
+     0
+    ],
+    "k5": [
+     74.0,
+     42.5,
+     0
+    ],
+    "k6": [
+     78.0,
+     42.5,
+     0
+    ],
+    "k7": [
+     82.0,
+     42.5,
+     0
+    ],
+    "k8": [
+     86.0,
+     42.5,
+     0
+    ],
+    "k9": [
+     72.0,
+     47.0,
+     0
+    ],
+    "k10": [
+     76.0,
+     47.0,
+     0
+    ],
+    "k11": [
+     80.0,
+     47.0,
+     0
+    ],
+    "k12": [
+     84.0,
+     47.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      80.0,
+      31.0
+     ]
+    }
+   ],
+   "set": "nc_castle",
+   "wear": {
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "turkeys": [
+    {
+     "id": "nc_door_open_800_200",
+     "style": "nc:door:open",
+     "at": [
+      80.0,
+      20.0,
+      180
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "step_grass",
+     0.1,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "hundreds": "rows and rows of figures with their backs to him, fading into the dark",
+    "dark": "a huge black room lit faintly red",
+    "room": "the endless dark room behind the red door"
+   },
+   "frames": [
+    {
+     "name": "crowd",
+     "pos": [
+      80,
+      50,
+      4
+     ],
+     "size": [
+      30,
+      30,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 55,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:crowd",
+     "size": "medium",
+     "az": 160,
+     "height": "chest",
+     "el": 8,
+     "fov": 66,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "Then every single one of them turned around.",
+   "place": {
+    "milo": [
+     80.0,
+     24.0,
+     0
+    ],
+    "k0": [
+     72.0,
+     38.0,
+     0
+    ],
+    "k1": [
+     76.0,
+     38.0,
+     0
+    ],
+    "k2": [
+     80.0,
+     38.0,
+     0
+    ],
+    "k3": [
+     84.0,
+     38.0,
+     0
+    ],
+    "k4": [
+     88.0,
+     38.0,
+     0
+    ],
+    "k5": [
+     74.0,
+     42.5,
+     0
+    ],
+    "k6": [
+     78.0,
+     42.5,
+     0
+    ],
+    "k7": [
+     82.0,
+     42.5,
+     0
+    ],
+    "k8": [
+     86.0,
+     42.5,
+     0
+    ],
+    "k9": [
+     72.0,
+     47.0,
+     0
+    ],
+    "k10": [
+     76.0,
+     47.0,
+     0
+    ],
+    "k11": [
+     80.0,
+     47.0,
+     0
+    ],
+    "k12": [
+     84.0,
+     47.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k0",
+     "do": "turn",
+     "at": "w4+0.00",
+     "yaw": 180
+    },
+    {
+     "who": "k1",
+     "do": "turn",
+     "at": "w4+0.05",
+     "yaw": 180
+    },
+    {
+     "who": "k2",
+     "do": "turn",
+     "at": "w4+0.10",
+     "yaw": 180
+    },
+    {
+     "who": "k3",
+     "do": "turn",
+     "at": "w4+0.15",
+     "yaw": 180
+    },
+    {
+     "who": "k4",
+     "do": "turn",
+     "at": "w4+0.20",
+     "yaw": 180
+    },
+    {
+     "who": "k5",
+     "do": "turn",
+     "at": "w4+0.25",
+     "yaw": 180
+    },
+    {
+     "who": "k6",
+     "do": "turn",
+     "at": "w4+0.30",
+     "yaw": 180
+    },
+    {
+     "who": "k7",
+     "do": "turn",
+     "at": "w4+0.35",
+     "yaw": 180
+    },
+    {
+     "who": "k8",
+     "do": "turn",
+     "at": "w4+0.40",
+     "yaw": 180
+    },
+    {
+     "who": "k9",
+     "do": "turn",
+     "at": "w4+0.45",
+     "yaw": 180
+    },
+    {
+     "who": "k10",
+     "do": "turn",
+     "at": "w4+0.50",
+     "yaw": 180
+    },
+    {
+     "who": "k11",
+     "do": "turn",
+     "at": "w4+0.55",
+     "yaw": 180
+    },
+    {
+     "who": "k12",
+     "do": "turn",
+     "at": "w4+0.60",
+     "yaw": 180
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w5"
+    }
+   ],
+   "set": "nc_castle_eyes",
+   "wear": {
+    "k0": [
+     "nc_redeyes"
+    ],
+    "k1": [
+     "nc_redeyes"
+    ],
+    "k2": [
+     "nc_redeyes"
+    ],
+    "k3": [
+     "nc_redeyes"
+    ],
+    "k4": [
+     "nc_redeyes"
+    ],
+    "k5": [
+     "nc_redeyes"
+    ],
+    "k6": [
+     "nc_redeyes"
+    ],
+    "k7": [
+     "nc_redeyes"
+    ],
+    "k8": [
+     "nc_redeyes"
+    ],
+    "k9": [
+     "nc_redeyes"
+    ],
+    "k10": [
+     "nc_redeyes"
+    ],
+    "k11": [
+     "nc_redeyes"
+    ],
+    "k12": [
+     "nc_redeyes"
+    ],
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "sfx": [
+    [
+     "whoosh",
+     "w4",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "turned": "all of them spin round at once, red eyes glowing"
+   },
+   "frames": [
+    {
+     "name": "crowd2",
+     "pos": [
+      80,
+      42,
+      4
+     ],
+     "size": [
+      16,
+      10,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:crowd2",
+     "size": "medium",
+     "az": 150,
+     "height": "chest",
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "They all had MY FACE.",
+   "place": {
+    "k0": [
+     72.0,
+     38.0,
+     180
+    ],
+    "k1": [
+     76.0,
+     38.0,
+     180
+    ],
+    "k2": [
+     80.0,
+     38.0,
+     180
+    ],
+    "k3": [
+     84.0,
+     38.0,
+     180
+    ],
+    "k4": [
+     88.0,
+     38.0,
+     180
+    ],
+    "k5": [
+     74.0,
+     42.5,
+     180
+    ],
+    "k6": [
+     78.0,
+     42.5,
+     180
+    ],
+    "k7": [
+     82.0,
+     42.5,
+     180
+    ],
+    "k8": [
+     86.0,
+     42.5,
+     180
+    ],
+    "k9": [
+     72.0,
+     47.0,
+     180
+    ],
+    "k10": [
+     76.0,
+     47.0,
+     180
+    ],
+    "k11": [
+     80.0,
+     47.0,
+     180
+    ],
+    "k12": [
+     84.0,
+     47.0,
+     180
+    ],
+    "milo": [
+     80.0,
+     31.0,
+     0
+    ]
+   },
+   "do": [],
+   "set": "nc_castle_eyes",
+   "wear": {
+    "k0": [
+     "nc_redeyes"
+    ],
+    "k1": [
+     "nc_redeyes"
+    ],
+    "k2": [
+     "nc_redeyes"
+    ],
+    "k3": [
+     "nc_redeyes"
+    ],
+    "k4": [
+     "nc_redeyes"
+    ],
+    "k5": [
+     "nc_redeyes"
+    ],
+    "k6": [
+     "nc_redeyes"
+    ],
+    "k7": [
+     "nc_redeyes"
+    ],
+    "k8": [
+     "nc_redeyes"
+    ],
+    "k9": [
+     "nc_redeyes"
+    ],
+    "k10": [
+     "nc_redeyes"
+    ],
+    "k11": [
+     "nc_redeyes"
+    ],
+    "k12": [
+     "nc_redeyes"
+    ],
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "sfx": [
+    [
+     "boom",
+     "w3",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "FACE": "every one of them is a noob with Milo's face, propeller hat and all, red eyes"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "fov": 52,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "k2",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "One of them walked toward me and whispered...",
+   "place": {
+    "k0": [
+     72.0,
+     38.0,
+     180
+    ],
+    "k1": [
+     76.0,
+     38.0,
+     180
+    ],
+    "k2": [
+     80.0,
+     38.0,
+     180
+    ],
+    "k3": [
+     84.0,
+     38.0,
+     180
+    ],
+    "k4": [
+     88.0,
+     38.0,
+     180
+    ],
+    "k5": [
+     74.0,
+     42.5,
+     180
+    ],
+    "k6": [
+     78.0,
+     42.5,
+     180
+    ],
+    "k7": [
+     82.0,
+     42.5,
+     180
+    ],
+    "k8": [
+     86.0,
+     42.5,
+     180
+    ],
+    "k9": [
+     72.0,
+     47.0,
+     180
+    ],
+    "k10": [
+     76.0,
+     47.0,
+     180
+    ],
+    "k11": [
+     80.0,
+     47.0,
+     180
+    ],
+    "k12": [
+     84.0,
+     47.0,
+     180
+    ],
+    "milo": [
+     80.0,
+     31.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k2",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      81.6,
+      35.6
+     ]
+    }
+   ],
+   "set": "nc_castle_eyes",
+   "wear": {
+    "k0": [
+     "nc_redeyes"
+    ],
+    "k1": [
+     "nc_redeyes"
+    ],
+    "k2": [
+     "nc_redeyes"
+    ],
+    "k3": [
+     "nc_redeyes"
+    ],
+    "k4": [
+     "nc_redeyes"
+    ],
+    "k5": [
+     "nc_redeyes"
+    ],
+    "k6": [
+     "nc_redeyes"
+    ],
+    "k7": [
+     "nc_redeyes"
+    ],
+    "k8": [
+     "nc_redeyes"
+    ],
+    "k9": [
+     "nc_redeyes"
+    ],
+    "k10": [
+     "nc_redeyes"
+    ],
+    "k11": [
+     "nc_redeyes"
+    ],
+    "k12": [
+     "nc_redeyes"
+    ],
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "sfx": [
+    [
+     "step_grass",
+     0.3,
+     0.4
+    ],
+    [
+     "step_grass",
+     "w2",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "walked": "one clone steps out of the crowd toward Milo"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "k2",
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "fov": 54,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  },
+  {
+   "text": "\"Milo... you're the only version that escaped.\"",
+   "place": {
+    "k0": [
+     72.0,
+     38.0,
+     180
+    ],
+    "k1": [
+     76.0,
+     38.0,
+     180
+    ],
+    "k2": [
+     81.6,
+     35.6,
+     160
+    ],
+    "k3": [
+     84.0,
+     38.0,
+     180
+    ],
+    "k4": [
+     88.0,
+     38.0,
+     180
+    ],
+    "k5": [
+     74.0,
+     42.5,
+     180
+    ],
+    "k6": [
+     78.0,
+     42.5,
+     180
+    ],
+    "k7": [
+     82.0,
+     42.5,
+     180
+    ],
+    "k8": [
+     86.0,
+     42.5,
+     180
+    ],
+    "k9": [
+     72.0,
+     47.0,
+     180
+    ],
+    "k10": [
+     76.0,
+     47.0,
+     180
+    ],
+    "k11": [
+     80.0,
+     47.0,
+     180
+    ],
+    "k12": [
+     84.0,
+     47.0,
+     180
+    ],
+    "milo": [
+     80.0,
+     31.0,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "nc_castle_eyes",
+   "wear": {
+    "k0": [
+     "nc_redeyes"
+    ],
+    "k1": [
+     "nc_redeyes"
+    ],
+    "k2": [
+     "nc_redeyes"
+    ],
+    "k3": [
+     "nc_redeyes"
+    ],
+    "k4": [
+     "nc_redeyes"
+    ],
+    "k5": [
+     "nc_redeyes"
+    ],
+    "k6": [
+     "nc_redeyes"
+    ],
+    "k7": [
+     "nc_redeyes"
+    ],
+    "k8": [
+     "nc_redeyes"
+    ],
+    "k9": [
+     "nc_redeyes"
+    ],
+    "k10": [
+     "nc_redeyes"
+    ],
+    "k11": [
+     "nc_redeyes"
+    ],
+    "k12": [
+     "nc_redeyes"
+    ],
+    "milo": [
+     "nc_cd_red:00:00:03"
+    ]
+   },
+   "sfx": [
+    [
+     "growl",
+     "w5",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "escaped": "the clone's red eyes, close, whispering"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "k2",
+     "size": "close",
+     "az": 200,
+     "height": "chest",
+     "fov": 42,
+     "move": "push",
+     "amount": 0.35,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "k2",
+     "size": "xclose",
+     "az": 200,
+     "height": "chest",
+     "fov": 40,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "peek_night"
+  }
+ ]
+}

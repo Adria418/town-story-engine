@@ -1,0 +1,68 @@
+{
+  "use": "NO COUNTDOWN: snowy village by a frozen lake, lit cabin windows, a black castle on the ridge; everyone has a countdown over their head",
+  "look": "peek_mist",
+  "surface": "dirt",
+  "ambience": null,
+  "stage": [
+    -9,
+    -8,
+    9,
+    9
+  ],
+  "lanes": [
+    [
+      -9,
+      6,
+      9,
+      6
+    ],
+    [
+      -9,
+      -6,
+      9,
+      -6
+    ]
+  ],
+  "spots": [
+    [
+      -8,
+      4,
+      20
+    ],
+    [
+      8,
+      4,
+      -20
+    ],
+    [
+      -6,
+      -8,
+      10
+    ],
+    [
+      6,
+      -8,
+      -10
+    ]
+  ],
+  "extras": [
+    "farmer",
+    "lady",
+    "dad",
+    "mom",
+    "oldwoman",
+    "blacksmith",
+    "newkid",
+    "bandkid"
+  ],
+  "extra_items": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]
+}

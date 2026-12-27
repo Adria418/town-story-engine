@@ -32,6 +32,105 @@ TOP = 0.0
 TX = 80.0                                             # the tower-top room and the dark room
 
 
+def tube(B, m, p0, p1, r, sides=6):
+    """A round branch between two points (r or (r0, r1))."""
+    vs, fs = B.parts.setdefault(m, ([], []))
+    dx, dy, dz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+    L = math.sqrt(dx * dx + dy * dy + dz * dz) or 1.0
+    d = (dx / L, dy / L, dz / L)
+    up = (0, 0, 1) if abs(d[2]) < 0.9 else (1, 0, 0)
+    a = (d[1] * up[2] - d[2] * up[1], d[2] * up[0] - d[0] * up[2], d[0] * up[1] - d[1] * up[0])
+    la = math.sqrt(sum(c * c for c in a)) or 1.0
+    a = tuple(c / la for c in a)
+    b = (d[1] * a[2] - d[2] * a[1], d[2] * a[0] - d[0] * a[2], d[0] * a[1] - d[1] * a[0])
+    o = len(vs)
+    r0, r1 = (r, r) if not isinstance(r, tuple) else r
+    for p, rr in ((p0, r0), (p1, r1)):
+        for k in range(sides):
+            t = 2 * math.pi * k / sides
+            ca, sa = math.cos(t) * rr, math.sin(t) * rr
+            vs.append((p[0] + a[0] * ca + b[0] * sa, p[1] + a[1] * ca + b[1] * sa, p[2] + a[2] * ca + b[2] * sa))
+    for k in range(sides):
+        k2 = (k + 1) % sides
+        fs.append((o + k, o + k2, o + sides + k2, o + sides + k))
+
+
+def dead_tree(B, M, rng, x, y, s=1.0):
+    """A gnarled dead tree: a crooked trunk in segments, roots, forked branches with twigs, snow on the forks."""
+    pts = [(x, y, 0.0)]
+    lean = rng.uniform(0, 2 * math.pi)
+    for j in range(5):
+        px, py, pz = pts[-1]
+        pts.append((px + math.cos(lean) * rng.uniform(0.2, 0.9) * s + rng.uniform(-0.4, 0.4) * s,
+                    py + math.sin(lean) * rng.uniform(0.2, 0.9) * s + rng.uniform(-0.4, 0.4) * s, pz + rng.uniform(2.2, 3.2) * s))
+    for j in range(5):
+        tube(B, M["bark"], pts[j], pts[j + 1], (0.75 * s * (1 - j * 0.16), 0.75 * s * (1 - (j + 1) * 0.16)), 7)
+    for j in range(5):                                                         # roots
+        a = 2 * math.pi * j / 5 + rng.uniform(-0.3, 0.3)
+        tube(B, M["bark"], (x, y, 0.5 * s), (x + math.cos(a) * 2.2 * s, y + math.sin(a) * 2.2 * s, -0.2), (0.35 * s, 0.08 * s), 5)
+    def branch(p, a, el, L, r, depth):
+        q = (p[0] + math.cos(a) * math.cos(el) * L, p[1] + math.sin(a) * math.cos(el) * L, p[2] + math.sin(el) * L)
+        tube(B, M["bark"], p, q, (r, r * 0.55), 5)
+        if depth > 0:
+            for t in range(2 if depth > 1 else 3):
+                branch(q, a + rng.uniform(-0.9, 0.9), el + rng.uniform(-0.3, 0.5), L * rng.uniform(0.5, 0.7), r * 0.55, depth - 1)
+        elif rng.random() < 0.3:
+            B.sphere(q, 0.18 * s, M["snow"], seg=5, rings=3, scale=(1.6, 1.6, 0.5))
+    for j in range(2, 6):
+        for t in range(2):
+            branch(pts[j], rng.uniform(0, 2 * math.pi), rng.uniform(0.1, 0.8), rng.uniform(2.0, 3.6) * s,
+                   0.32 * s * (1 - j * 0.1), 2)
+    if rng.random() < 0.35:                                                   # a crow in the branches
+        px, py, pz = pts[4]
+        B.sphere((px, py, pz + 0.3), 0.35, M["crow"], seg=6, rings=4, scale=(1.4, 1, 0.9))
+        B.sphere((px + 0.45, py, pz + 0.6), 0.24, M["crow"], seg=6, rings=4)
+        B.sphere((px + 0.58, py - 0.08, pz + 0.65), 0.05, M["red"], seg=4, rings=3)
+
+
+def storm(M, rng):
+    """Rain falling over the outside (streaks that slide down forever) and lightning: a forked bolt in the sky and
+    a white-blue flash that strikes about every 4 s (frames 8-14 of each 96-frame cycle)."""
+    Br = Batch("nc_rain")
+    for k in range(2600):
+        x, y, z = rng.uniform(-45, 45), rng.uniform(-80, -1), rng.uniform(0, 60)
+        Br.box((x, y, z), (0.035, 0.035, rng.uniform(0.9, 1.6)), M["rainm"])
+    obs = Br.build(shadows=False)
+    p = LT._pivot("nc_rain_p", (0, 0, 0), obs)
+    LT._cyclic(p, "location", [(0, (0.0, 0.0, 0.0)), (12, (0.6, 0.0, -30.0))])
+    for ob in obs:                                                             # a second copy, 30 higher, so it loops
+        c = ob.copy(); c.location = (ob.location[0], ob.location[1], ob.location[2] + 30.0)
+        bpy.context.scene.collection.objects.link(c); c.parent = p
+    Bb = Batch("nc_bolt")
+    x, z = -40.0, 150.0
+    for j in range(9):                                                          # the forked bolt
+        nx, nz = x + rng.uniform(-6, 6), z - rng.uniform(8, 12)
+        L = math.hypot(nx - x, nz - z)
+        Bb.box(((x + nx) / 2, 150, (z + nz) / 2), (1.6, 1.6, L), M["bolt"], yaw=0)
+        if j in (3, 6):
+            Bb.box((nx + 4, 150, nz - 4), (1.0, 1.0, 9), M["bolt"])
+        x, z = nx, nz
+    bobs = Bb.build(shadows=False)
+    bp = LT._pivot("nc_bolt_p", (0, 0, 0), bobs)
+    LT._cyclic(bp, "scale", [(0, (0, 0, 0)), (7, (0, 0, 0)), (8, (1, 1, 1)), (10, (1, 1, 1)), (11, (0, 0, 0)),
+                             (12, (1, 1, 1)), (14, (0, 0, 0)), (96, (0, 0, 0))])
+    lo = point((-20, -60, 90), "#cfe0ff", 0.0, 30.0)
+    lo.name = "nc_flash"
+    d = lo.data
+    for f, e in ((0, 0), (7, 0), (8, 3.0e6), (10, 1.2e6), (11, 0), (12, 2.0e6), (14, 0), (96, 0)):
+        d.energy = e
+        d.keyframe_insert("energy", frame=f)
+    act = d.animation_data.action if d.animation_data else None
+    if act:
+        try:
+            curves = act.fcurves
+        except AttributeError:
+            curves = [c for l in act.layers for s_ in l.strips for cb in s_.channelbags for c in cb.fcurves]
+        for fc in curves:
+            fc.modifiers.new("CYCLES")
+            for kp in fc.keyframe_points:
+                kp.interpolation = "CONSTANT"
+
+
 def post(B, m, x, y, z0, z1, r):
     B.cone((x, y, z0), r, r, z1 - z0, m, sides=8)
 
@@ -71,6 +170,8 @@ def build(rng, lk):
         mortar=mat("nc_mortar", "#1a1a20", 0.95), ivy=mat("nc_ivy", "#14281a", 0.9),
         rune=emit_mat("nc_rune", "#ff3a2a", 8.0), carpet=LT.fabric_mat("nc_carpet", "#4a0a12"),
         lantern_r=emit_mat("nc_lantern_r", "#ff2a1a", 6.0), bone=mat("nc_bone", "#b8b0a0", 0.8),
+        rainm=emit_mat("nc_rain", "#a8c0e8", 0.6, alpha=0.35), bolt=emit_mat("nc_bolt", "#e8f0ff", 40.0),
+        puddle=mat("nc_puddle", "#0a0e18", 0.02, spec=1.0),
     )
     B = Batch("nc_main")
     Bf = Batch("nc_far")
@@ -82,16 +183,14 @@ def build(rng, lk):
             continue
         B.sphere((x, y, 0.2), rng.uniform(0.8, 2.6), M["stone" if k % 2 else "snow"], seg=8, rings=5,
                  scale=(1.3, 1.0, 0.6), jitter=rng)
-    for k in range(26):                                                       # dead trees, bare and twisted
-        x, y = rng.choice((-1, 1)) * rng.uniform(8, 50), rng.uniform(-80, -8)
-        h = rng.uniform(8, 16)
-        B.cone((x, y, 0), 0.6, 0.15, h, M["bark"], sides=7)
-        for j in range(5):
-            a = rng.uniform(0, 2 * math.pi)
-            z = h * rng.uniform(0.4, 0.9)
-            B.cone((x, y, z), 0.18, 0.02, rng.uniform(2, 4), M["bark"], sides=5)
-            B.box((x + math.cos(a) * 1.4, y + math.sin(a) * 1.4, z + 1.0), (2.8, 0.14, 0.14), M["bark"],
-                  yaw=math.degrees(a))
+    for k in range(34):                                                       # gnarled dead trees
+        x, y = rng.choice((-1, 1)) * rng.uniform(8, 52), rng.uniform(-84, -6)
+        dead_tree(B, M, rng, x, y, rng.uniform(0.8, 1.4))
+    for k in range(8):                                                        # a few right by the path, looming over it
+        dead_tree(B, M, rng, rng.choice((-1, 1)) * rng.uniform(6.5, 8.0), -66 + k * 8.0, rng.uniform(1.0, 1.3))
+    for k in range(40):                                                       # puddles on the path and the snow (rain)
+        B.sphere((rng.uniform(-3, 3) if k % 2 else rng.uniform(-30, 30), rng.uniform(-70, -12), 0.09),
+                 rng.uniform(0.4, 1.2), M["puddle"], seg=10, rings=3, scale=(1.6, 1.0, 0.02))
     for k in range(14):                                                       # broken fence along the path
         for sx in (-1, 1):
             y = -66 + k * 4.6
@@ -152,16 +251,152 @@ def build(rng, lk):
         B.box((sx * 9.0, -1.8, 30.4), (0.9, 1.0, 0.9), M["stone2"])
         for sz in (-1, 1):
             B.sphere((sx * 9.0 + sz * 0.25, -2.32, 30.55), 0.12, M["red"], seg=5, rings=3)
-    for k in range(8):                                                            # lanterns along the path
+    # the path up to the gate: worn cobblestones, a raised stone kerb, snow drifts on the edges, and proper
+    # iron lanterns on stone bases (flame inside a caged glass box, a pool of light on the snow)
+    pave = (M["stone"], M["stone2"], M["flag"])
+    for r_ in range(int(60 / 0.9)):
+        y = -71 + r_ * 0.9
+        for c in range(6):
+            x = -3.0 + c * 1.2 + (0.6 if r_ % 2 else 0) + rng.uniform(-0.08, 0.08)
+            if abs(x) > 3.2 or rng.random() < 0.07:
+                continue
+            B.box((x, y, 0.04), (1.05 + rng.uniform(-0.1, 0.1), 0.78, 0.08), rng.choice(pave), yaw=rng.uniform(-6, 6))
+        if r_ % 5 == 0:
+            B.sphere((rng.uniform(-2.8, 2.8), y, 0.06), rng.uniform(0.3, 0.6), M["snow"], seg=6, rings=3,
+                     scale=(1.4, 1, 0.15))                                        # snow patches on the cobbles
+    for sx in (-1, 1):
+        for r_ in range(40):                                                      # kerb stones
+            y = -71 + r_ * 1.5
+            B.box((sx * 3.7, y, 0.2), (0.6, 1.4, 0.4), M["stone2" if r_ % 2 else "stone"], yaw=rng.uniform(-3, 3))
+        for r_ in range(24):                                                      # snow drifts banked on the edges
+            B.sphere((sx * rng.uniform(4.4, 5.2), -70 + r_ * 2.5, 0.0), rng.uniform(0.8, 1.4), M["snow"], seg=8,
+                     rings=4, scale=(1.0, 1.8, 0.45), jitter=rng)
+    for k in range(8):
         for sx in (-1, 1):
-            y = -60 + k * 7.5
-            post(B, M["iron"], sx * 4.2, y, 0, 3.0, 0.08)
-            B.box((sx * 4.2, y, 3.25), (0.45, 0.45, 0.55), M["lantern_r"])
-            B.cone((sx * 4.2, y, 3.5), 0.35, 0.0, 0.35, M["iron"], sides=4)
+            x, y = sx * 4.6, -60 + k * 7.5
+            B.box((x, y, 0.4), (1.0, 1.0, 0.8), M["stone"])                       # stone base
+            B.box((x, y, 0.85), (1.2, 1.2, 0.12), M["stone2"])
+            post(B, M["iron"], x, y, 0.9, 3.4, 0.09)
+            B.box((x - sx * 0.35, y, 3.35), (0.7, 0.08, 0.08), M["iron"])         # bracket arm
+            lx = x - sx * 0.65
+            B.box((lx, y, 3.1), (0.07, 0.07, 0.35), M["iron"])                     # hook
+            B.box((lx, y, 2.55), (0.5, 0.5, 0.7), M["lantern_r"])                  # glowing glass
+            for (ox, oy) in ((-0.26, -0.26), (0.26, -0.26), (-0.26, 0.26), (0.26, 0.26)):
+                B.box((lx + ox, y + oy, 2.55), (0.06, 0.06, 0.8), M["iron"])       # cage bars
+            B.box((lx, y, 2.15), (0.62, 0.62, 0.08), M["iron"])
+            B.cone((lx, y, 2.92), 0.45, 0.0, 0.4, M["iron"], sides=4, rot=45)      # little roof
+            B.sphere((lx, y, 3.25), 0.3, M["snow"], seg=6, rings=3, scale=(1.2, 1.2, 0.35))
+            B.cone((lx, y, 2.35), 0.1, 0.0, 0.3, M["flame2"], sides=5)
+            B.sphere((lx, y, 0.03), 1.6, M["haze"], seg=12, rings=3, scale=(1, 1, 0.02))   # light pool on the snow
+            if k % 2 == 0:
+                point((lx, y, 2.5), "#ff5a3a", 140.0, 0.3)
+    for k in range(5):                                                            # a low wall and gate posts at the start
+        pass
+    for sx in (-1, 1):
+        B.box((sx * 4.6, -72.5, 2.0), (1.6, 1.6, 4.0), M["stone"])
+        B.box((sx * 4.6, -72.5, 4.2), (2.0, 2.0, 0.4), M["stone2"])
+        B.sphere((sx * 4.6, -72.5, 4.8), 0.6, M["stone2"], seg=8, rings=5)
+        B.box((sx * 9.0, -72.5, 0.9), (7.0, 1.0, 1.8), M["stone2"])
+        B.sphere((sx * 9.0, -72.5, 1.85), 0.6, M["snow"], seg=8, rings=3, scale=(6.0, 1.0, 0.4))
     for (x, z) in ((-8, 50), (0, 50), (8, 50), (-8, 64), (8, 64)):
         B.box((x, 4.7, z - 0.6), (1.6, 0.3, 1.4), M["lantern_r"])                  # faint red light in the keep windows
     for k in range(6):
         B.box((-15 + k * 6, 4.9, 34), (0.8, 0.5, 2.0), M["dark"])                 # arrow slits on the keep
+    # ---- MORE CASTLE: stone blocks, buttresses, turrets, battlements, arched red windows, banners, moat + drawbridge
+    stones = (M["stone"], M["stone2"], M["flag"])
+    for r_ in range(52):                                                       # stone blocks standing out on the keep
+        z = 1.0 + r_ * 1.5
+        for c in range(10):
+            if rng.random() < 0.45:
+                continue
+            x = -13.5 + c * 3.0 + (1.5 if r_ % 2 else 0)
+            if abs(x) > 14:
+                continue
+            B.box((x, 4.85, z), (2.8, 0.35, 1.35), rng.choice(stones))
+    for r_ in range(19):                                                       # ...and on the front wall
+        z = 0.8 + r_ * 1.6
+        for c in range(16):
+            if rng.random() < 0.5:
+                continue
+            for sx in (-1, 1):
+                x = sx * (5.5 + c * 1.8 + (0.9 if r_ % 2 else 0))
+                if abs(x) > 32 or (abs(x) < 6.2 and z < 14):
+                    continue
+                B.box((x, -0.15, z), (1.7, 0.3, 1.45), rng.choice(stones))
+    for sx in (-1, 1):
+        for bx in (sx * 9.5, sx * 15.0):                                       # buttresses on the keep
+            B.box((bx, 4.0, 14), (2.2, 2.4, 28), M["stone"])
+            B.box((bx, 3.4, 30), (1.6, 1.4, 6), M["stone2"])
+        B.box((sx * 34, -5.2, 42.6), (14, 0.6, 1.2), M["stone"])               # tower crowns: merlons all round
+        for k in range(12):
+            a2 = 2 * math.pi * k / 12
+            B.box((sx * 34 + math.cos(a2) * 7.2, 2 + math.sin(a2) * 7.2, 43.2), (1.8, 1.4, 2.4), M["stone2"],
+                  yaw=math.degrees(a2))
+        for j in range(3):                                                     # stone bands round the towers
+            B.cone((sx * 34, 2, 12 + j * 12), 7.2, 7.2, 0.8, M["stone"], sides=16)
+        for j in range(3):                                                     # arched red windows in the towers
+            wz = 14 + j * 10
+            B.box((sx * 34, -5.15, wz), (1.6, 0.5, 2.6), M["lantern_r"])
+            B.box((sx * 34, -5.3, wz + 1.5), (2.2, 0.5, 0.5), M["stone2"])
+            B.box((sx * 34, -5.3, wz - 1.5), (2.4, 0.6, 0.4), M["stone2"])
+        tx, ty = sx * 15.0, 5.0                                                # corner turrets on the keep
+        B.cone((tx, ty, 72), 3.2, 3.2, 14, M["stone2"], sides=12)
+        B.cone((tx, ty, 86), 3.8, 0.0, 9, M["iron"], sides=12)
+        B.cone((tx, ty, 95), 0.08, 0.08, 3, M["iron"], sides=4)
+        B.box((tx, ty - 3.25, 79), (0.9, 0.3, 1.8), M["lantern_r"])
+        for k in range(4):                                                     # small banners hanging on the wall
+            bx = sx * (10 + k * 5.5)
+            Bb = Batch("nc_wb_%d_%d" % (sx, k))
+            Bb.box((bx, -0.45, 24), (2.2, 0.08, 7.0), M["banner"])
+            Bb.box((bx, -0.5, 25.5), (1.0, 0.1, 1.0), M["gold"])
+            Bb.cone((bx, -0.5, 20.4), 1.1, 0.0, -1.2, M["banner"], sides=3)
+            LT.sway("nc_wb_p_%d_%d" % (sx, k), Bb, (bx, -0.45, 27.5), deg=2.5, period=80 + k * 9, axis=0)
+        B.box((sx * 26, 20, 15), (4, 36, 30), M["stone2"])                     # side walls back to the keep
+        for k in range(8):
+            B.box((sx * 28.3, 6 + k * 4.2, 31), (1.2, 1.8, 2.2), M["stone"])
+    for k in range(10):                                                        # battlements along the keep top
+        B.box((-13.5 + k * 3.0, 5.2, 81.2), (1.8, 1.2, 2.4), M["stone2"])
+    for j in range(4):                                                         # tall arched windows up the keep
+        for x in (-8, 8):
+            z = 18 + j * 14
+            B.box((x, 4.7, z), (2.0, 0.4, 4.2), M["lantern_r"] if (j + (x > 0)) % 2 else M["dark"])
+            for jj in range(5):
+                a2 = math.pi * jj / 4
+                B.box((x - math.cos(a2) * 1.3, 4.55, z + 2.1 + math.sin(a2) * 1.0), (0.6, 0.5, 0.6), M["stone2"])
+            B.box((x, 4.4, z - 2.3), (2.8, 0.8, 0.4), M["stone"])                # sill
+            B.box((x, 4.5, z), (0.14, 0.3, 4.2), M["iron"])                    # iron bars
+            B.box((x, 4.5, z), (2.0, 0.3, 0.14), M["iron"])
+    B.box((0, 4.3, 46), (10, 2.4, 0.6), M["stone"])                            # a balcony over the gate
+    for k in range(6):
+        B.box((-4.2 + k * 1.7, 3.3, 47.0), (0.3, 0.3, 1.4), M["stone2"])
+    B.box((0, 3.3, 47.8), (10, 0.4, 0.3), M["stone2"])
+    for j in range(3):
+        B.box((-2.5 + j * 2.5, 4.5, 44.6), (1.2, 1.6, 0.6), M["stone2"])     # corbels
+    B.box((0, -0.7, 14.2), (1.6, 1.0, 1.6), M["stone"])                        # keystone with a red gem
+    B.sphere((0, -1.25, 14.2), 0.35, M["red"], seg=6, rings=4)
+    for sx in (-1, 1):                                                         # gate doors, swung half open, studded
+        B.box((sx * 3.0, 1.6, 6.5), (2.8, 0.4, 12.0), M["wood"], yaw=sx * 35)
+        for j in range(6):
+            B.box((sx * 2.4, 0.9 + 0.1, 1.5 + j * 2.0), (2.6, 0.12, 0.25), M["iron"], yaw=sx * 35)
+    for k in range(9):                                                         # moat of black ice in front of the gate
+        B.box((-30 + k * 7.5, -7.0, -0.05), (7.6, 8.0, 0.12), M["floor_dk"])
+    for k in range(7):                                                         # the drawbridge planks over it
+        B.box((0, -2.8 - k * 1.25, 0.25), (6.0, 1.2, 0.3), M["wood" if k % 2 else "bark"])
+    for sx in (-1, 1):
+        for j in range(14):                                                    # drawbridge chains up to the wall
+            t = j / 13
+            B.box((sx * 2.8, -10.5 + t * 10.0, 0.6 + t * 15.0), (0.16, 0.5, 0.16 if j % 2 else 0.35), M["iron"])
+    for k in range(30):                                                        # rocks along the base of the walls
+        x = rng.uniform(-40, 40)
+        if abs(x) < 4:
+            continue
+        B.sphere((x, rng.uniform(-3.5, -1.0), 0.3), rng.uniform(0.5, 1.4), rng.choice(stones), seg=6, rings=4,
+                 scale=(1.3, 1, 0.7), jitter=rng)
+    for k in range(16):                                                        # dead vines hanging off the wall
+        x = rng.choice((-1, 1)) * rng.uniform(6, 30)
+        z0 = rng.uniform(18, 30)
+        for j in range(int(rng.uniform(3, 7))):
+            B.box((x + rng.uniform(-0.2, 0.2), -0.35, z0 - j * 1.1), (0.12, 0.12, 1.2), M["ivy"])
     # inside the hall: lit torches and a long red carpet
     for k in range(28):
         B.box((0, 6 + k * 0.9, 0.04), (3.2, 0.92, 0.04), M["carpet"])
@@ -254,6 +489,11 @@ def build(rng, lk):
         for j in range(4):                                                    # old bones and skull-like stones
             B.box((TX + sx * rng.uniform(9, 13), rng.uniform(6, 16), 0.15), (rng.uniform(0.8, 1.4), 0.16, 0.16),
                   M["bone"], yaw=rng.uniform(0, 180))
+    for k in range(7):                                                        # red mist creeping out under the door
+        B.sphere((TX + rng.uniform(-3, 3), 18.5 - k * 1.6, 0.15 + (k % 3) * 0.12), 2.6 + k * 0.4, M["haze"], seg=10,
+                 rings=3, scale=(1.5, 1.0, 0.08))
+    for k in range(3):
+        B.box((TX, 12 - k * 4, 1.2 + k * 0.8), (24, 0.1, 2.4), M["haze"])
     for k in range(18):                                                       # carpet up to the red door
         B.box((TX, 2 + k * 1.0, 0.04), (2.6, 1.02, 0.04), M["carpet"])
     for k in range(14):                                                       # candles on the floor in a ring
@@ -282,10 +522,17 @@ def build(rng, lk):
             B.cone((TX + sx * 30, 40 + k * 13, 0), 2.2, 2.0, 40, M["shade"], sides=10)
     B.build()
     Bf.build(shadows=False)
-    S.ground_fog("nc_fog", lk, "#2a3448", strength=1.3, layers=((0.4, 0.24, 0.05), (1.6, 0.16, 0.04), (3.5, 0.1, 0.03)))
-    for (x, y, z, c, e) in ((0, -2, 6, "#ff3a2a", 500), (TX, 17, 4, "#ff3a2a", 700), (TX, 6, 14, "#6a8ac8", 700), (0, 20, 12, "#6a8ac8", 900),
+    storm(M, rng)
+    S.ground_fog("nc_fog", lk, "#2a3448", strength=1.4, layers=((0.4, 0.24, 0.05), (1.6, 0.16, 0.04), (3.5, 0.1, 0.03)))
+    for (x, y, z, c, e) in ((0, -2, 6, "#ff3a2a", 500), (TX, 17, 4, "#ff3a2a", 220), (TX, 6, 14, "#6a8ac8", 700), (0, 20, 12, "#6a8ac8", 900),
                             (-10, 14, 14, "#5a7ab8", 600), (10, 22, 14, "#5a7ab8", 600), (TX, 70, 10, "#ff2a2a", 2500), (TX, 40, 6, "#ff2a2a", 800)):
         point((x, y, z), c, e, 1.0)
+    for (x, y, z, c, e) in ((-30, -40, 25, "#7a9ad8", 9000), (30, -40, 25, "#7a9ad8", 9000), (0, -20, 60, "#8aa8e8", 12000),
+                            (0, -6, 4, "#ff6a3a", 1200), (-34, -14, 30, "#ff3a2a", 2500), (34, -14, 30, "#ff3a2a", 2500)):
+        point((x, y, z), c, e, 3.0)                                          # light on the castle front
     for ob in bpy.data.objects:
         if ob.type == "LIGHT" and ob.data.type == "POINT":
-            ob.data.use_shadow = False
+            ob.data.use_shadow = ob.name.startswith("nc_flash")        # walls keep the lightning outside
+    for ob in bpy.data.objects:
+        if ob.type == "LIGHT" and ob.location.y < -10 and ob.data.energy > 5000:
+            ob.data.use_shadow = True

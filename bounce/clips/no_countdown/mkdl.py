@@ -21,8 +21,8 @@ RED, GOLD, WHITE, BLUE = "#ef4444", "#facc15", "#ffffff", "#7dd3fc"
 
 def beat(text, place, do, **k):
     k.setdefault("life", [0, 0])
-    k.setdefault("look", NIGHT)
     k.setdefault("set", STILL)
+    k.setdefault("look", "nc_castle_night" if k["set"] in (CASTLE, EYES) else NIGHT)
     do = list(do)
     held = k.pop("held", None) or {}
     if "om" in (k.get("wear") or {}) and "om" not in held:
@@ -265,7 +265,7 @@ beat("So I followed a glowing red trail into an abandoned castle.", {"milo": [1.
      [D("milo", "walk", 0, to=[1.0, -4.0])], set=CASTLE, wear={"milo": [cd("00:00:04", True)]},
      turkeys=[T("trail", -2.2, -40.0, 0, 1.0), T("trail", -2.2, -30.0, 0, 1.0), T("trail", -2.2, -20.0, 0, 1.0),
               T("trail", -2.2, -10.0, 0, 1.0)],
-     sfx=[["step_grass", 0.2, 0.4], ["growl", "w8", 0.3]],
+     sfx=[["amb_rain", 0.0, 0.5], ["thunder", 0.45, 0.9], ["step_grass", 0.2, 0.4], ["growl", "w8", 0.3]],
      not_shown={"trail": "glowing red footprints up the snowy path", "castle": "the huge black castle, gate open",
                 "abandoned": "dead trees, a broken fence, crows on the posts"},
      frames=[box("gate", 0, 0, 14, 30, 6, 28)],

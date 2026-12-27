@@ -4,3 +4,4 @@
 - `bodyfall_*`, `whoosh_*`, `bird_*`, `fire_alarm`, `bus_pass`, `amb_*`: BigSoundBank.com (Joseph Sardin), royalty-free, free for commercial use. Do not resell the raw sounds.
 
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
+- thunder_0.wav, thunder_1.wav, amb_rain.wav: generated in this repo with ffmpeg noise sources (no third-party material).

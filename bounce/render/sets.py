@@ -204,6 +204,9 @@ LOOKS["peek_night"] = dict(LOOKS["vane_night"], exposure=0.32, sat=1.12,
                            sun=dict(energy=0.6, elev=40.0, az=-40.0, color="#a9c4ff", angle=3.0),
                            ambient=dict(color="#4f6aa8", strength=0.85),
                            sky=[(0.0, "#2c4058"), (0.1, "#1e2e48"), (0.4, "#121c34"), (1.0, "#070b1c")])
+LOOKS["nc_castle_night"] = dict(LOOKS["peek_night"], exposure=0.36,
+                                haze=dict(color="#22304a", start=45.0, scale=160.0, max=0.55),
+                                sun=dict(energy=1.1, elev=35.0, az=-20.0, color="#b0c8ff", angle=2.0))
 LOOKS["peek_sepia"] = dict(LOOKS["laugh_sepia"], haze=dict(color="#e2d2b4", start=20.0, scale=80.0, max=0.8))
 LOOKS["peek_sunset"] = dict(LOOKS["laugh_gold"], haze=dict(color="#ffc49a", start=30.0, scale=110.0, max=0.65))
 LOOKS["aerial"] = dict(LOOKS["day"], haze=None,

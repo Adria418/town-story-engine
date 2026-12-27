@@ -1114,8 +1114,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Nobody was moving.",
@@ -1240,8 +1240,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Not even the birds.",
@@ -1290,8 +1290,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Then I looked up.",
@@ -1340,8 +1340,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "The moon was cracking, and something HUGE was staring at me through the sky.",
@@ -1522,8 +1522,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Suddenly, a strange old man appeared behind me.",
@@ -1630,8 +1630,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "He grabbed my shoulder and said...",
@@ -1707,8 +1707,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "\"You finally came back.\"",
@@ -1776,8 +1776,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "I had never seen this man before, so I asked him who he was.",
@@ -1863,8 +1863,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "He looked at my countdown and whispered...",
@@ -1947,8 +1947,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "\"You don't remember? You're the reason this world exists.\"",
@@ -2042,8 +2042,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Suddenly, I remembered everything.",
@@ -2125,8 +2125,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "I wasn't actually born here.",
@@ -2169,8 +2169,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "I was a player from another universe, and years ago, I had created this entire world.",
@@ -2258,8 +2258,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "But before I could finish remembering, the old man started disappearing.",
@@ -2362,8 +2362,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "He screamed...",
@@ -2427,8 +2427,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "\"WHATEVER YOU DO, DON'T OPEN THE RED DOOR!\"",
@@ -2539,8 +2539,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "Of course, I wanted to know what was behind it.",
@@ -2601,8 +2601,8 @@
     0,
     0
    ],
-   "look": "peek_night",
-   "set": "nc_town_still"
+   "set": "nc_town_still",
+   "look": "peek_night"
   },
   {
    "text": "So I followed a glowing red trail into an abandoned castle.",
@@ -2678,6 +2678,16 @@
    ],
    "sfx": [
     [
+     "amb_rain",
+     0.0,
+     0.5
+    ],
+    [
+     "thunder",
+     0.45,
+     0.9
+    ],
+    [
      "step_grass",
      0.2,
      0.4
@@ -2734,7 +2744,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "At the very top, I found a giant red door.",
@@ -2849,7 +2859,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "But there was something strange...",
@@ -2912,7 +2922,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "My countdown had stopped.",
@@ -2987,7 +2997,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "And the door was slowly opening by itself.",
@@ -3100,7 +3110,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "I stepped inside and saw hundreds of people standing in a dark room.",
@@ -3258,7 +3268,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "Then every single one of them turned around.",
@@ -3504,7 +3514,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "They all had MY FACE.",
@@ -3666,7 +3676,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "One of them walked toward me and whispered...",
@@ -3829,7 +3839,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   },
   {
    "text": "\"Milo... you're the only version that escaped.\"",
@@ -3994,7 +4004,7 @@
     0,
     0
    ],
-   "look": "peek_night"
+   "look": "nc_castle_night"
   }
  ]
 }

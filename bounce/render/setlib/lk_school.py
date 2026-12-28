@@ -669,6 +669,110 @@ def office_more(B, M, rng, OX=300.0):
     B.cone((OX + 2.4, -7.4, 3.1), 0.18, 0.18, 0.4, M["white"], sides=12)
 
 
+def _more_mats2(M):
+    M.update(
+        emerg=emit_mat("lk_emerg", "#ff3a2a", 2.0), smoke=mat("lk_smoke", "#f2f0ea", 0.5), vent=mat("lk_vent", "#c8ccd0", 0.5),
+        tape=mat("lk_tape", "#f5cd30", 0.6), chain0=mat("lk_ch0", "#e84a3a", 0.8), chain1=mat("lk_ch1", "#3ba55c", 0.8),
+        chain2=mat("lk_ch2", "#2f7fd1", 0.8), chain3=mat("lk_ch3", "#f5cd30", 0.8), plaque=mat("lk_plaque", "#c9a24a", 0.3, spec=0.7),
+        balloon0=mat("lk_bal0", "#e84a3a", 0.25, spec=0.8), balloon1=mat("lk_bal1", "#2f7fd1", 0.25, spec=0.8),
+        balloon2=mat("lk_bal2", "#f5cd30", 0.25, spec=0.8), clockface=mat("lk_clockface", "#fbfaf4", 0.5),
+        hand=mat("lk_hand", "#1a1a1a", 0.5), vest=mat("lk_vest", "#ff8a1a", 0.6),
+    )
+
+
+def _wall_clock(B, M, p, facing, r=0.8):
+    x, y, z = p
+    if facing in ("+y", "-y"):
+        B.box((x, y, z), (2 * r, 0.12, 2 * r), M["hand"])
+        B.box((x, y + (0.07 if facing == "+y" else -0.07), z), (1.8 * r, 0.04, 1.8 * r), M["clockface"])
+        d = 0.1 if facing == "+y" else -0.1
+        B.box((x, y + d, z + 0.3 * r), (0.08, 0.02, 0.6 * r), M["hand"])
+        B.box((x + 0.25 * r, y + d, z), (0.5 * r, 0.02, 0.08), M["hand"])
+    else:
+        d = 0.07 if facing == "+x" else -0.07
+        B.box((x, y, z), (0.12, 2 * r, 2 * r), M["hand"])
+        B.box((x + d, y, z), (0.04, 1.8 * r, 1.8 * r), M["clockface"])
+        B.box((x + 1.5 * d, y, z + 0.3 * r), (0.02, 0.08, 0.6 * r), M["hand"])
+        B.box((x + 1.5 * d, y + 0.25 * r, z), (0.02, 0.5 * r, 0.08), M["hand"])
+
+
+def hallway_more2(B, M, rng, OX=100.0):
+    X0, X1, Y0, Y1, H = OX - 7.0, OX + 7.0, -60.0, 14.0, 12.0
+    # ceiling: smoke detectors, air vents, red emergency lights (they glow in the dark scenes), a hanging OFFICE sign
+    for y in range(-54, 12, 12):
+        B.cone((OX - 2.5, y, H - 0.25), 0.35, 0.3, 0.2, M["smoke"], sides=14)
+        B.box((OX + 2.5, y + 6.0, H - 0.05), (1.6, 1.6, 0.1), M["vent"])
+        for k in range(4):
+            B.box((OX + 2.5, y + 5.4 + k * 0.4, H - 0.12), (1.4, 0.06, 0.04), M["seam"])
+    for y in (-50.0, -26.0, -2.0):
+        for sx in (-1, 1):
+            B.box((OX + sx * 4.9, y, 11.4), (0.5, 0.3, 0.25), M["emerg"])
+    # the far end wall (behind the janitor in the dark): a spirit banner, posters, a clock, a trophy shelf, an EXIT sign
+    wall_img("lk_spirit.png", OX, Y1 - 0.36, 10.2, 7.0, 1.15, facing="+y", strength=0.12)
+    for (tex, x, z) in (("lk_poster5.png", OX - 4.6, 6.0), ("lk_poster2.png", OX + 4.6, 6.0), ("lk_map.png", OX, 5.8)):
+        w, h = (1.6, 2.1) if "poster" in tex else (3.0, 2.0)
+        wall_img(tex, x, Y1 - 0.36, z, w, h, facing="+y", strength=0.1, tilt=rng.uniform(-3, 3))
+    wall_img("lk_exit.png", OX + 4.6, Y1 - 0.36, 8.6, 1.6, 0.64, facing="+y", strength=1.2)
+    _wall_clock(B, M, (OX - 4.6, Y1 - 0.32, 8.8), "-y", r=0.7)
+    B.box((OX, Y1 - 0.7, 3.6), (4.0, 0.6, 0.15), M["wood"])
+    for k in range(3):
+        B.cone((OX - 1.2 + k * 1.2, Y1 - 0.7, 3.7), 0.3, 0.12, 1.0, M["brass"], sides=10)
+    # wall clocks above the lockers
+    _wall_clock(B, M, (X0 + 0.32, -38.0, 10.0), "+x")
+    _wall_clock(B, M, (X1 - 0.32, -4.0, 10.0), "-x")
+    # paper chains along the tops of the lockers
+    for side, xw in ((-1, X0 + 1.9), (1, X1 - 1.9)):
+        y = Y0 + 4.0
+        k = 0
+        while y < Y1 - 4.0:
+            z = 8.0 - 0.35 * abs(math.sin(y * 0.4))
+            B.box((xw, y, z), (0.08, 0.5, 0.22), M["chain%d" % (k % 4)], yaw=(k % 2) * 25)
+            y += 0.55; k += 1
+    # yellow floor tape lane lines + a "line up here" footprint row near the doors
+    for sx in (-1, 1):
+        B.box((OX + sx * 4.6, -23.0, 0.015), (0.18, 70.0, 0.01), M["tape"])
+    for k in range(6):
+        for sx in (-0.35, 0.35):
+            B.box((OX + sx, -56.0 + k * 1.6, 0.016), (0.35, 0.6, 0.01), M["tape"])
+
+
+def stairwell_more2(B, M, rng, OX=200.0):
+    X0, X1, Y0, Y1, H = OX - 8.0, OX + 8.0, -20.0, 14.0, 18.0
+    # the back wall around the office door (it's behind the brother): a clock, posters, award plaques, an alarm
+    _wall_clock(B, M, (OX + 0.6, Y0 + 0.32, 10.6), "+y", r=0.7)
+    for (tex, x, z) in (("lk_poster2.png", OX + 4.6, 5.6), ("lk_poster4.png", OX - 3.4, 6.2), ("lk_class1.png", OX + 4.6, 9.0)):
+        w, h = (1.6, 2.1) if "poster" in tex else (2.2, 1.5)
+        wall_img(tex, x, Y0 + 0.36, z, w, h, facing="-y", strength=0.1, tilt=rng.uniform(-3, 3))
+    for k in range(3):
+        B.box((OX + 6.8, Y0 + 0.36, 4.0 + k * 1.3), (1.0, 0.08, 0.8), M["plaque"])
+    B.box((OX + 2.9, Y0 + 0.4, 4.0), (0.6, 0.25, 0.8), M["alarm"])
+    B.box((OX + 3.2, Y0 + 0.4, 1.0), (0.5, 0.25, 1.4), M["ext"])
+    for x in (OX - 2.4, OX + 4.2):
+        B.box((x, Y0 + 0.36, 11.7), (0.4, 0.2, 0.25), M["emerg"])
+
+
+def office_more2(B, M, rng, OX=300.0):
+    X0, X1, Y0, Y1, H = OX - 8.0, OX + 8.0, -16.0, 12.0, 11.0
+    # the wall behind the principal: a clock, gold plaques, a school photo, a pennant
+    _wall_clock(B, M, (OX + 5.0, Y0 + 0.32, 8.4), "+y", r=0.7)
+    for k in range(4):
+        B.box((OX - 6.4 + (k % 2) * 1.4, Y0 + 0.34, 7.4 - (k // 2) * 1.3), (1.1, 0.08, 0.9), M["plaque"])
+    wall_img("lk_class2.png", OX + 5.0, Y0 + 0.36, 5.8, 2.4, 1.7, facing="-y", strength=0.08)
+    # desk: a stack of books and a stapler
+    for k in range(3):
+        B.box((OX + 1.6, -9.0, 3.25 + k * 0.28), (1.0, 0.7, 0.26), M[("chain0", "chain2", "chain1")[k]])
+    B.box((OX - 0.4, -9.2, 3.2), (0.8, 0.25, 0.2), M["hand"])
+
+
+def front_more2(B, T, M, rng):
+    # a bunch of "last day before the weekend" balloons tied to the sign board, a crossing guard's vest + sign on a post
+    for k in range(5):
+        x, y, z = -19.8 + k * 0.35, 12.0 + (k % 2) * 0.4, 7.2 + (k % 3) * 0.6
+        B.box((-19.8 + k * 0.1, 12.0, 6.0 + (z - 6.4) / 2), (0.02, 0.02, z - 6.0), M["string"])
+        B.sphere((x, y, z), 0.5, M["balloon%d" % (k % 3)], scale=(1, 1, 1.2))
+    B.box((12.4, 21.0, 3.4), (0.7, 0.2, 1.2), M["vest"])
+
+
 # ================================================================== build
 def build(rng, lk):
     N = _noise_mat
@@ -762,6 +866,11 @@ def build(rng, lk):
     hallway_more(B, M, rng, 100.0)
     stairwell_more(B, M, rng, 200.0)
     office_more(B, M, rng, 300.0)
+    _more_mats2(M)
+    front_more2(B, T, M, rng)
+    hallway_more2(B, M, rng, 100.0)
+    stairwell_more2(B, M, rng, 200.0)
+    office_more2(B, M, rng, 300.0)
     B.build()
     T.build(shadows=False)
     for ob in bpy.data.objects:

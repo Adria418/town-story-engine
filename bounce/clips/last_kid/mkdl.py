@@ -275,14 +275,14 @@ beat("I found my brother under the stairs, hugging his bear.", ST,
                 "hugging": "holding it tight"},
      shots=[S(0, "bro", "medium", 20, "chest", fov=60), S("w4", "bro", "close", 30, "chest", fov=44)])
 # 18 the principal's office right behind him
-beat("And right behind him... the principal's office.", {"bro": [197.4, -13.5, 30], "milo": [201.4, -9.5, 0]},
+beat("And right behind him... the principal's office.", {"bro": [197.2, -12.6, 30], "milo": [204.0, -10.6, 20]},
      [D("milo", "point", "w4", xy=[200.6, -20.0]), D("milo", "face", "w4", face="shock"), D("bro", "face", 0, face="worried")],
      held={"bro": ["teddy"]}, look=DARK, props=[OFFICE_DOOR_STAIRS],
      sfx=[["ui_question", "w4", 0.5]],
      not_shown={"behind": "the door behind the stairs", "office": "PRINCIPAL on the door", "principal": "the sign"},
      frames=[box("odoor", 200.6, -20.0, 0.0, 4.0, 1.0, 7.6)],
-     shots=[S(0, ["bro", "milo"], "medium", 0, "chest", fov=56), S("w4", "prop:odoor", "medium", 0, "chest", fov=50,
-                                                                 move="push", amount=0.3)])
+     shots=[S(0, ["bro", "milo"], "medium", 0, "chest", fov=56), S("w4", "prop:odoor", "medium", 0, "chest", fov=54,
+                                                                 move="push", amount=0.12, lock=True)])
 # 19 grabbed his hand and ran
 beat("I grabbed his hand and ran.", {"bro": [197.0, -11.0, 180], "milo": [201.6, -10.0, 180]},
      [D("milo", "run", "w4", to=[201.7, -11.4]), D("bro", "run", "w4", to=[197.2, -12.2]),

@@ -3040,14 +3040,14 @@
    "text": "And right behind him... the principal's office.",
    "place": {
     "bro": [
-     197.4,
-     -13.5,
+     197.2,
+     -12.6,
      30
     ],
     "milo": [
-     201.4,
-     -9.5,
-     0
+     204.0,
+     -10.6,
+     20
     ]
    },
    "do": [
@@ -3126,9 +3126,10 @@
      "size": "medium",
      "az": 0,
      "height": "chest",
-     "fov": 50,
+     "fov": 54,
      "move": "push",
-     "amount": 0.3,
+     "amount": 0.12,
+     "lock": true,
      "world_az": true
     }
    ],

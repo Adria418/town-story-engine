@@ -103,7 +103,7 @@ def photo(k, tex, up=False, x=0.0, y=0.0, z=0.0, yaw=0.0, w=1.6, h=2.0):
         cy = y + c * 0.02
         pts = []
         for (u, v) in ((-pw / 2, -ph / 2), (pw / 2, -ph / 2), (pw / 2, ph / 2), (-pw / 2, ph / 2)):
-            pts.append((cx + u * c, cy + u * s, cz + v))
+            pts.append((cx - u * c, cy - u * s, cz + v))       # read from the +y side, not mirrored
         _quad(k, "sus_photo_%s.png" % tex, pts, 0.15)
     else:
         k.box((w, h, 0.03), (x, y, z + 0.015), "#ecebe4", rot=(0, 0, yaw), rough=0.7, bevel=0.0)

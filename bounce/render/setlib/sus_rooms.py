@@ -67,10 +67,12 @@ def wall_img(tex, x, y, z, w, h, facing="+y", strength=0.2, tilt=0.0):
         uu, vv = u * math.cos(t) - v * math.sin(t), u * math.sin(t) + v * math.cos(t)
         if facing == "+y":
             pts.append((x + uu, y, z + vv))
-        elif facing == "+x":
-            pts.append((x, y - uu, z + vv))
-        else:
+        elif facing == "-y":                                   # a picture on a y-min wall, read from +y
+            pts.append((x - uu, y, z + vv))
+        elif facing == "+x":                                   # read from +x: left-to-right runs toward +y
             pts.append((x, y + uu, z + vv))
+        else:
+            pts.append((x, y - uu, z + vv))
     return img("sr_img", tex, pts, strength)
 
 
@@ -287,7 +289,7 @@ def interrogation(B, M, rng, OX=0.0):
 
 def office(B, M, rng, OX=90.0):
     X0, X1, Y0, Y1, H = OX - 13, OX + 13, -10.0, 14.0, 11.0
-    glow((OX, -6.0, 7.5), "#ffd8a8", 1600.0, 3.0)
+    glow((OX, -3.0, 8.5), "#ffd8a8", 600.0, 3.0)
     spot((OX, -1.0, 10.4), "#ffe2b0", 9000.0, size_deg=75, blend=0.6, radius=0.4, rot=(math.radians(-68), 0, 0))  # lamp on the board
     room_shell(B, M, X0, X1, Y0, Y1, H, "panel", "plaster_grey", band=3.2, floor="floor_wood_dk", ceil="ceil_dk",
                holes=[("left", -7.0, -1.0, 3.6, 9.2)])
@@ -307,7 +309,7 @@ def office(B, M, rng, OX=90.0):
                                  ("sus_news1.png", 5.6, 5.4, 2.2, 2.6, -5), ("sus_news2.png", -3.4, 5.0, 2.0, 2.2, 4),
                                  ("sus_note_friday.png", 2.6, 4.2, 1.2, 1.0, -8), ("sus_note_10y.png", -1.0, 9.3, 1.4, 0.9, 6),
                                  ("sus_photo_school.png", 3.0, 9.3, 1.8, 1.3, -2)):
-        wall_img(tex, OX + x, yb, z, w, h, strength=0.06, tilt=t)
+        wall_img(tex, OX + x, yb, z, w, h, facing="-y", strength=0.06, tilt=t)
         pins.append((OX + x, z + h * 0.42))
     for (px, pz) in pins:
         B.sphere((px, yb + 0.08, pz), 0.11, M["pin"], seg=8, rings=5)
@@ -408,7 +410,7 @@ def hallway(B, M, rng, OX=180.0):
             wall_img(tex, X0 + 2.06, y, z, 1.6, 2.0, facing="+x", strength=0.08, tilt=t)
         else:
             wall_img(tex, X1 - 2.06, y, z, 1.6, 2.0, facing="-x", strength=0.08, tilt=t)
-    wall_img("sus_banner.png", OX, Y0 + 0.32, 9.2, 9.0, 1.6, strength=0.1)
+    wall_img("sus_banner.png", OX, Y0 + 0.32, 9.2, 9.0, 1.6, facing="-y", strength=0.1)
     # high windows with rain over the lockers, flickering ceiling lights, exit sign, trophy case at the end
     for yy in range(-60, 8, 12):
         B.box((X0 + 0.32, yy, 9.6), (0.05, 5.0, 1.6), M["glass"])
@@ -468,7 +470,7 @@ def bedroom(B, M, rng, OX=270.0):
               yaw=rng.uniform(0, 90))
     # posters, a shelf with toys, a rug, dirty clothes
     wall_img("sus_poster1.png", X0 + 0.32, -2.0, 6.0, 2.4, 3.2, facing="+x", strength=0.05)
-    wall_img("sus_poster2.png", OX - 7.0, Y0 + 0.32, 6.4, 2.2, 2.8, facing="+y", strength=0.05)
+    wall_img("sus_poster2.png", OX - 7.0, Y0 + 0.32, 6.4, 2.2, 2.8, facing="-y", strength=0.05)
     B.box((OX + 7.0, Y0 + 0.8, 6.0), (5.0, 1.2, 0.2), M["wood"])
     for k in range(5):
         B.box((OX + 5.0 + k * 1.0, Y0 + 0.8, 6.5), (0.6, 0.6, 0.8), M["toy%d" % (k % 3)])
@@ -500,8 +502,8 @@ def kitchen(B, M, rng, OX=360.0):
     # fridge with magnets and a family photo, a calendar
     B.box((X1 - 1.8, Y0 + 1.6, 4.0), (3.2, 3.0, 8.0), M["fridge"])
     B.box((X1 - 3.42, Y0 + 1.6, 5.3), (0.05, 2.8, 0.06), M["steel_dk"])
-    wall_img("sus_family.png", X1 - 1.8, Y0 + 3.12, 6.5, 1.4, 1.1, strength=0.05)
-    wall_img("sus_calendar.png", OX - 10.5, Y0 + 0.32, 6.6, 1.8, 2.2, strength=0.05)
+    wall_img("sus_family.png", X1 - 1.8, Y0 + 3.12, 6.5, 1.4, 1.1, facing="-y", strength=0.05)
+    wall_img("sus_calendar.png", OX - 10.5, Y0 + 0.32, 6.6, 1.8, 2.2, facing="-y", strength=0.05)
     # the table with Dad's chair and his coffee
     B.box((OX + 2.0, -3.0, 3.0), (5.6, 4.0, 0.2), M["wood"])
     for sx in (-2.5, 2.5):

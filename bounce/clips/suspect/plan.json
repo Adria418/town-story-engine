@@ -245,15 +245,15 @@
     {
      "at": 0,
      "on": "prop:photo",
-     "size": "xclose",
+     "size": "close",
      "az": 10,
      "height": "high",
-     "el": 62,
+     "el": 40,
      "fov": 36,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.2,
      "world_az": true,
-     "drift": 0.25
+     "drift": 0.15
     },
     {
      "at": "w8",
@@ -457,15 +457,15 @@
     {
      "at": "w4",
      "on": "prop:cam",
-     "size": "close",
+     "size": "medium",
      "az": 160,
      "height": "chest",
-     "el": -18,
+     "el": -6,
      "fov": 37,
      "world_az": true,
      "move": "push",
-     "amount": 0.45,
-     "drift": 0.25
+     "amount": 0.12,
+     "drift": 0.16
     }
    ],
    "life": [
@@ -741,9 +741,9 @@
    "text": "Of ME.",
    "place": {
     "milo": [
-     176.6,
-     -2.0,
-     90
+     177.3,
+     -2.6,
+     160
     ]
    },
    "do": [
@@ -801,17 +801,17 @@
    "shots": [
     {
      "at": 0,
-     "on": "prop:mphoto",
-     "size": "xclose",
-     "az": 90,
+     "on": "milo",
+     "size": "close",
+     "az": 195,
      "height": "chest",
      "fov": 34,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.3,
      "world_az": true,
-     "dutch": 8,
-     "drift": 0.25,
-     "el": 55
+     "el": 6,
+     "dutch": 6,
+     "drift": 0.2
     }
    ],
    "life": [
@@ -1260,16 +1260,16 @@
     {
      "at": 0,
      "on": "prop:bphoto",
-     "size": "xclose",
+     "size": "close",
      "az": 90,
      "height": "chest",
      "fov": 32,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.3,
      "world_az": true,
-     "dutch": -9,
-     "drift": 0.25,
-     "el": 30
+     "el": 65,
+     "dutch": -8,
+     "drift": 0.2
     }
    ],
    "life": [
@@ -1492,24 +1492,23 @@
      "height": "chest",
      "fov": 39,
      "world_az": true,
-     "el": -12,
+     "el": -4,
      "dutch": -6,
      "move": "push",
-     "amount": 0.45,
-     "drift": 0.25
+     "amount": 0.12,
+     "drift": 0.16
     },
     {
      "at": "w4",
      "on": "prop:board",
-     "size": "wide",
+     "size": "medium",
      "az": 0,
      "height": "chest",
      "fov": 53,
-     "move": "orbit",
-     "amount": 0.06,
+     "move": "push",
+     "amount": 0.12,
      "world_az": true,
-     "orbit": 14,
-     "orbit_drift": 0.15
+     "drift": 0.16
     }
    ],
    "life": [
@@ -1700,14 +1699,14 @@
     {
      "name": "board_c",
      "pos": [
-      91.5,
+      90.0,
       -9.4,
-      9.2
+      5.4
      ],
      "size": [
-      3.6,
+      5.0,
       1,
-      2.0
+      3.0
      ]
     }
    ],
@@ -1715,14 +1714,14 @@
     {
      "at": 0,
      "on": "prop:board_c",
-     "size": "xclose",
+     "size": "medium",
      "az": 0,
      "height": "chest",
      "fov": 37,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.25,
      "world_az": true,
-     "drift": 0.25
+     "drift": 0.15
     }
    ],
    "life": [
@@ -1796,7 +1795,7 @@
      "height": "chest",
      "fov": 57,
      "world_az": true,
-     "el": 38,
+     "el": 14,
      "move": "push",
      "amount": 0.12,
      "drift": 0.16
@@ -2002,15 +2001,15 @@
     {
      "at": 0,
      "on": "prop:ydad",
-     "size": "xclose",
+     "size": "close",
      "az": 0,
      "height": "high",
      "el": 72,
      "fov": 36,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.25,
      "world_az": true,
-     "drift": 0.25
+     "drift": 0.15
     }
    ],
    "life": [
@@ -2079,16 +2078,16 @@
     {
      "at": 0,
      "on": "prop:ydad2",
-     "size": "xclose",
+     "size": "close",
      "az": 0,
      "height": "high",
      "el": 75,
      "fov": 31,
      "move": "push",
-     "amount": 0.6,
+     "amount": 0.35,
      "world_az": true,
      "dutch": 8,
-     "drift": 0.3
+     "drift": 0.2
     }
    ],
    "life": [
@@ -2273,7 +2272,7 @@
      "height": "chest",
      "fov": 48,
      "world_az": true,
-     "el": -12,
+     "el": -4,
      "move": "push",
      "amount": 0.12,
      "drift": 0.16
@@ -2509,7 +2508,7 @@
      "height": "chest",
      "fov": 50,
      "world_az": true,
-     "el": 38,
+     "el": 14,
      "move": "push",
      "amount": 0.12,
      "drift": 0.16
@@ -2823,15 +2822,15 @@
     {
      "at": "w8",
      "on": "prop:ycrow",
-     "size": "xclose",
+     "size": "close",
      "az": 0,
      "height": "high",
      "el": 75,
      "fov": 31,
      "move": "push",
-     "amount": 0.45,
+     "amount": 0.25,
      "world_az": true,
-     "drift": 0.25
+     "drift": 0.15
     }
    ],
    "life": [

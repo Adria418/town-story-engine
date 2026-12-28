@@ -136,8 +136,8 @@ beat("You see, at 3:00 the doors slam shut on their own. And that kid is never s
      sfx=[["bell", "w3", 0.6], ["door_close", "w6", 0.9], ["boom", "w6+0.05", 0.6], ["whoosh", "w13", 0.4]],
      not_shown={"3:00": "the big school clock hits 3:00", "doors": "the front doors", "slam": "they swing shut by themselves",
                 "own": "nobody touches them", "kid": "a kid in the doorway", "never": "he fades away", "seen": "gone"},
-     frames=[box("clock", 0.0, -13.4, 13.5, 4.0, 1.0, 4.0), box("doors", 0.0, -14.0, 0.0, 8.0, 1.0, 8.4)],
-     shots=[S(0, "prop:clock", "close", 0, "chest", el=-18, fov=44, move="push", amount=0.25),
+     frames=[box("clock", 0.0, -13.4, 11.3, 4.4, 1.0, 4.4), box("doors", 0.0, -14.0, 0.0, 8.0, 1.0, 8.4)],
+     shots=[S(0, "prop:clock", "close", 0, "chest", el=-12, fov=54, move="push", amount=0.08, lock=True),
             S("w5", "prop:doors", "medium", 15, "chest", fov=56),
             S("w10", "k6", "medium", 0, "chest", fov=50, move="push", amount=0.2)])
 # 3 2:59, the line-up race (inside, looking at the front doors)
@@ -150,8 +150,8 @@ beat("So every day at 2:59, we line up like it's a race.", LINE,
      sfx=[["amb_school_hall", 0.0, 0.4], ["ui_toggle", "w4", 0.4], ["whistle", "w9", 0.4]],
      not_shown={"2:59": "the hallway clock at 2:59", "line": "kids lined up at the front doors", "race": "ready to run",
                 "day": "every afternoon"},
-     frames=[box("clock", 94.8, -59.3, 7.85, 2.4, 1.0, 2.4)],
-     shots=[S(0, "prop:clock", "close", 0, "chest", fov=42, move="push", amount=0.2),
+     frames=[box("clock", 94.8, -59.3, 6.45, 2.8, 1.0, 2.8)],
+     shots=[S(0, "prop:clock", "close", -15, "chest", fov=48),
             S("w5", ["k1", "k2", "k3"], "wide", 180, "chest", el=8, fov=60)])
 # 4 me, the slowest
 beat("Me? I'm the slowest kid in school.", dict(LINE, milo=[100.0, -38.0, 180]),
@@ -161,13 +161,13 @@ beat("Me? I'm the slowest kid in school.", dict(LINE, milo=[100.0, -38.0, 180]),
      not_shown={"slowest": "Milo stuck at the very back of the line", "school": "the hallway"},
      shots=[S(0, "milo", "medium", 0, "chest", fov=50, move="push", amount=0.25)])
 # 5 one rule nobody talks about
-beat("But there's one rule nobody talks about.", {"milo": [97.0, -55.5, 20], "k1": [100.8, -53.2, -40]},
+beat("But there's one rule nobody talks about.", {"milo": [99.6, -53.4, 20], "k1": [103.4, -52.6, -40]},
      [D("milo", "pose", 0, pose="shh"), D("milo", "face", 0, face="sus"), D("k1", "face", 0, face="worried")],
      look=HALL, props=hall_doors("open") + tubes() + [CLOCK_IN("259")],
      sfx=[["amb_school_hall", 0.0, 0.3], ["ui_question", "w3", 0.5]],
      not_shown={"rule": "the SCHOOL RULES poster: NEVER BE LAST OUT", "nobody": "Milo whispers, finger to his lips"},
-     frames=[box("rules", 94.6, -59.6, 4.4, 2.0, 1.0, 2.6)],
-     shots=[S(0, "milo", "close", 10, "chest", fov=46), S("w3", "prop:rules", "close", 0, "chest", fov=42)])
+     frames=[box("rules", 106.6, -33.0, 2.6, 1.0, 2.0, 2.8)],
+     shots=[S(0, "milo", "close", 10, "chest", fov=46), S("w3", "prop:rules", "close", 90, "chest", fov=48, lock=True)])
 # 6 the hall pass stops the doors
 beat("The doors can't close on anyone holding a hall pass.", {"k2": [0.0, -12.2, 0]},
      [D("k2", "face", 0, face="smug"), D("k2", "pose", "w6", pose="hold_forward")],
@@ -180,26 +180,26 @@ beat("The doors can't close on anyone holding a hall pass.", {"k2": [0.0, -12.2,
      frames=[box("passdoor", 0.0, -13.0, 0.0, 8.0, 3.0, 8.4)],
      shots=[S(0, "prop:passdoor", "medium", 0, "chest", el=4, fov=58), S("w6", "k2", "close", 10, "chest", fov=42)])
 # 7 the principal locks them in his office
-beat("And the principal keeps them all locked in his office.", {"pr": [300.0, -10.6, 0]},
+beat("And the principal keeps them all locked in his office.", {"pr": [299.4, -10.6, 0]},
      [D("pr", "face", 0, face="smug"), D("pr", "pose", "w6", pose="hold_forward")],
      held={"pr": ["lk_keys"]}, look=HALL,
-     props=[P("lk_pass_drawer", 302.0, -6.1, z=0.5, name="drawer passes",
-              path=[[0.0, 302.0, -6.1, 0, 0.5], ["w5", 302.0, -6.1, 0, 0.5], ["w6", 302.0, -7.7, 0, 0.5]])],
+     props=[P("lk_pass_drawer", 302.6, -10.6, z=0.5, yaw=180, name="drawer passes",
+              path=[[0.0, 302.6, -10.6, 180, 0.5], ["w5", 302.6, -10.6, 180, 0.5], ["w6", 302.6, -8.9, 180, 0.5]])],
      sfx=[["cloth", 0.2, 0.3], ["metal", "w6", 0.5], ["click", "w6+0.2", 0.6]],
      not_shown={"principal": "the principal behind his big desk", "them": "the drawer stuffed with hall passes",
                 "locked": "he slides the drawer shut and turns the key", "office": "his office"},
-     frames=[box("drawer", 302.0, -6.4, 0.6, 4.0, 3.0, 2.6)],
-     shots=[S(0, "prop:drawer", "close", 0, "high", el=40, fov=46), S("w4", "pr", "medium", 25, "chest", fov=62)])
+     frames=[box("drawer", 302.6, -10.8, 0.0, 4.0, 2.4, 1.6)],
+     shots=[S(0, "prop:drawer", "close", 180, "high", el=42, fov=54, lock=True), S("w4", "pr", "medium", 10, "chest", el=12, fov=60, lock=True)])
 # 8 Friday: the bell, little brother missing
-L8 = dict(LINE, milo=[95.6, -44.0, 180])
+L8 = dict(LINE, milo=[97.4, -41.0, 0])
 beat("Then on Friday, the bell rang... and my little brother wasn't next to me.", L8,
-     [D("milo", "turn", "w8", yaw=-60), D("milo", "face", "w8", face="shock"), D("milo", "look", "w11", turn=30)],
+     [D("milo", "turn", "w8", yaw=-30), D("milo", "face", "w8", face="shock"), D("milo", "look", "w11", turn=30)],
      look=HALL, props=hall_doors("open") + tubes() + [CLOCK_IN("300")],
      sfx=[["bell", "w4", 0.8], ["fire_alarm", "w4", 0.25], ["uhoh", "w11", 0.5]],
      not_shown={"Friday": "the line at the doors", "bell": "the bell rings", "brother": "the empty spot beside Milo",
                 "next": "nobody next to him"},
-     frames=[box("empty", 98.2, -44.0, 0.0, 2.0, 2.0, 5.0)],
-     shots=[S(0, "milo", "medium", 160, "chest", fov=58), S("w8", "milo", "medium", -60, "chest", fov=48,
+     frames=[box("empty", 99.8, -41.0, 0.0, 2.0, 2.0, 5.0)],
+     shots=[S(0, "milo", "medium", 0, "chest", fov=58), S("w8", "milo", "medium", -25, "chest", fov=48,
                                                                       move="push", amount=0.25)])
 # 9 he went back for his teddy bear
 beat("He went back for his teddy bear.", {"bro": [100.0, -26.0, 0]},
@@ -232,15 +232,15 @@ beat("The lights went out, one by one.", {"milo": [100.0, -40.0, 180]},
      sfx=[["ui_toggle", "w2", 0.5], ["ui_toggle", "w2+0.44", 0.5], ["ui_toggle", "w2+0.88", 0.5],
           ["ui_toggle", "w2+1.32", 0.5]],
      not_shown={"lights": "the ceiling lights", "out": "switching off one after another down the hall"},
-     shots=[S(0, "milo", "wide", 180, "chest", el=10, fov=60)])
+     shots=[S(0, "milo", "medium", 180, "chest", el=10, fov=62, lock=True)])
 # 13 BOOM: the doors slam behind him
-beat("BOOM. The doors slammed shut.", {"milo": [96.8, -54.0, 180]},
+beat("BOOM. The doors slammed shut.", {"milo": [96.4, -51.0, 0]},
      [D("milo", "face", "w0", face="shock"), D("milo", "shock", "w0")],
      look=DARK, props=hall_doors(slam="w0") + [CLOCK_IN("300")],
      sfx=[["boom", "w0", 0.9], ["door_close", "w0", 0.9], ["metal_heavy", "w0+0.05", 0.6]],
      not_shown={"BOOM": "the doors bang shut", "doors": "the front doors", "shut": "closed"},
      frames=[box("doors", 100.0, -60.0, 0.0, 8.0, 1.0, 8.4)],
-     shots=[S(0, "prop:doors", "medium", 0, "chest", fov=58), S("w2", "milo", "close", 200, "chest", fov=44)])
+     shots=[S(0, "prop:doors", "medium", -15, "chest", fov=62, lock=True), S("w2", "milo", "medium", 0, "chest", fov=56, lock=True)])
 # 14 keys jingling
 beat("Then I heard keys jingling.", {"milo": [100.0, -44.0, 180], "jan": [100.0, 6.0, 180]},
      [D("milo", "face", 0, face="terror"), D("milo", "look", "w2", turn=40), D("jan", "pose", "w3", pose="hold_forward")],
@@ -284,44 +284,44 @@ beat("And right behind him... the principal's office.", {"bro": [197.4, -13.5, 3
      shots=[S(0, ["bro", "milo"], "medium", 0, "chest", fov=56), S("w4", "prop:odoor", "medium", 0, "chest", fov=50,
                                                                  move="push", amount=0.3)])
 # 19 grabbed his hand and ran
-beat("I grabbed his hand and ran.", {"bro": [197.6, -13.0, 0], "milo": [201.6, -11.0, -90]},
-     [D("milo", "run", "w4", to=[202.2, -18.0]), D("bro", "run", "w4", to=[198.0, -16.8]),
+beat("I grabbed his hand and ran.", {"bro": [197.0, -11.0, 180], "milo": [201.6, -10.0, 180]},
+     [D("milo", "run", "w4", to=[201.7, -11.4]), D("bro", "run", "w4", to=[197.2, -12.2]),
       D("milo", "face", 0, face="worried")],
      held={"bro": ["teddy"]}, look=DARK, props=[OFFICE_DOOR_STAIRS],
      sfx=[["cloth", "w1", 0.4], ["step_tile", "w4", 0.5]],
      not_shown={"grabbed": "Milo takes his brother's hand", "ran": "they run for the office door"},
-     shots=[S(0, "milo", "medium", -95, "chest", fov=54, follow=True)])
+     shots=[S(0, "milo", "medium", 195, "chest", el=8, fov=70)])
 # 20 the janitor ran faster
-beat("The janitor ran faster.", {"jan": [100.0, -10.0, 0]},
-     [D("jan", "run", 0, to=[100.0, 10.0]), D("jan", "face", 0, face="angry")],
+beat("The janitor ran faster.", {"jan": [100.0, -30.0, 0]},
+     [D("jan", "run", 0, to=[100.0, -17.0]), D("jan", "face", 0, face="angry")],
      held={"jan": ["lk_keys"]}, look=DARK, props=hall_doors("shut"),
      sfx=[["step_tile", 0.0, 0.7], ["metal", 0.3, 0.4]],
      not_shown={"faster": "the janitor charging down the hall"},
-     shots=[S(0, "jan", "medium", 0, "chest", el=-8, fov=54, follow=True)])
+     shots=[S(0, "jan", "wide", 0, "chest", el=-6, fov=56)])
 # 21 kicked open the door; the drawer of passes
 OD = [[0.0, 308.0, -2.0, 90], ["w1", 308.0, -2.0, 90], ["w2", 308.0, -2.0, 178]]
 beat("I kicked open the door. A whole drawer of hall passes.", {"milo": [309.5, -0.4, 90], "bro": [312.2, 0.6, 90]},
-     [D("milo", "run", "w2", to=[303.4, -3.6]), D("bro", "run", "w2+0.2", to=[305.6, -1.0]),
+     [D("milo", "run", "w2", to=[305.6, -10.6]), D("bro", "run", "w2+0.2", to=[305.8, -3.6]),
       D("milo", "face", "w5", face="shock"), D("bro", "face", "w5", face="shock")],
      held={"bro": ["teddy"]}, look=DARK,
      props=[P("lk_door_office", 308.0, -2.0, yaw=90, name="door", path=OD),
-            P("lk_pass_drawer", 302.0, -6.1, z=0.5, name="drawer passes hall")],
-     fx=[["sparkle", "w7", [302.0, -5.6, 2.4], {"n": 8, "spread": 2.2}]],
+            P("lk_pass_drawer", 302.6, -10.6, z=0.5, yaw=180, name="drawer passes hall")],
+     fx=[["sparkle", "w7", [302.6, -11.0, 2.4], {"n": 8, "spread": 2.2}]],
      sfx=[["wood_knock", "w1", 0.8], ["door_open", "w2", 0.8], ["ui_maximize", "w7", 0.6]],
      not_shown={"kicked": "the office door bursts open", "drawer": "the drawer full of yellow passes",
                 "passes": "dozens of HALL PASS cards", "whole": "stuffed full", "hall": "hall passes"},
-     frames=[box("drawer", 302.0, -6.2, 0.6, 3.8, 2.6, 2.0)],
-     shots=[S(0, "milo", "medium", 60, "chest", fov=56), S("w4", "prop:drawer", "close", 25, "high", el=35, fov=46,
+     frames=[box("drawer", 302.6, -10.8, 0.0, 3.8, 2.4, 1.6)],
+     shots=[S(0, "milo", "medium", 60, "chest", fov=56), S("w4", "prop:drawer", "close", 180, "high", el=35, fov=50,
                                                          move="push", amount=0.3)])
 # 22 I held one up
-beat("I held one up.", {"milo": [301.6, -3.6, 0], "bro": [305.0, -1.4, -30]},
+beat("I held one up.", {"milo": [305.4, -11.2, 0], "bro": [300.0, -2.6, -30]},
      [D("milo", "pose", 0, pose="hold_forward"), D("milo", "face", 0, face="joy"), D("bro", "face", 0, face="joy")],
      held={"milo": ["lk_pass_held"], "bro": ["teddy"]}, look=DARK,
-     props=[P("lk_pass_drawer", 302.0, -6.1, z=0.5, name="drawer")],
-     fx=[["sparkle", "w1", [301.4, -2.4, 5.0], {"n": 18, "spread": 1.4}]],
+     props=[P("lk_pass_drawer", 302.6, -10.6, z=0.5, yaw=180, name="drawer")],
+     fx=[["sparkle", "w1", [305.2, -10.0, 5.0], {"n": 18, "spread": 1.4}]],
      sfx=[["ui_confirm", "w1", 0.7]],
      not_shown={"held": "Milo holds up a HALL PASS", "one": "the pass"},
-     shots=[S(0, "milo", "close", 0, "chest", fov=44, move="push", amount=0.2)])
+     shots=[S(0, "milo", "medium", 0, "chest", fov=54, move="push", amount=0.1, lock=True)])
 # 23 the front doors flew open
 FO = {"milo": [98.0, -46.0, 180], "bro": [102.0, -45.0, 180], "jan": [104.6, -26.0, 180]}
 beat("The front doors flew open.", FO,

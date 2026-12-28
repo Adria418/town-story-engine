@@ -1140,7 +1140,7 @@ def build_beat(plan, i):
                     except Exception:
                         pass
                 base_az = None
-            for daz in (() if base_az is None else (0, 45, -45, 90, -90, 135, -135)):      # auto-rotate until no cast member blocks the lens
+            for daz in (() if base_az is None else ((0,) if sh.get("lock") else (0, 45, -45, 90, -90, 135, -135))):      # auto-rotate until no cast member blocks the lens
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,

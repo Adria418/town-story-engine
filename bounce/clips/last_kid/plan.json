@@ -338,12 +338,12 @@
      "pos": [
       0.0,
       -13.4,
-      13.5
+      11.3
      ],
      "size": [
-      4.0,
+      4.4,
       1.0,
-      4.0
+      4.4
      ]
     },
     {
@@ -367,10 +367,11 @@
      "size": "close",
      "az": 0,
      "height": "chest",
-     "el": -18,
-     "fov": 44,
+     "el": -12,
+     "fov": 54,
      "move": "push",
-     "amount": 0.25,
+     "amount": 0.08,
+     "lock": true,
      "world_az": true
     },
     {
@@ -571,12 +572,12 @@
      "pos": [
       94.8,
       -59.3,
-      7.85
+      6.45
      ],
      "size": [
-      2.4,
+      2.8,
       1.0,
-      2.4
+      2.8
      ]
     }
    ],
@@ -585,11 +586,9 @@
      "at": 0,
      "on": "prop:clock",
      "size": "close",
-     "az": 0,
+     "az": -15,
      "height": "chest",
-     "fov": 42,
-     "move": "push",
-     "amount": 0.2,
+     "fov": 48,
      "world_az": true
     },
     {
@@ -936,13 +935,13 @@
    "text": "But there's one rule nobody talks about.",
    "place": {
     "milo": [
-     97.0,
-     -55.5,
+     99.6,
+     -53.4,
      20
     ],
     "k1": [
-     100.8,
-     -53.2,
+     103.4,
+     -52.6,
      -40
     ]
    },
@@ -987,14 +986,14 @@
     {
      "name": "rules",
      "pos": [
-      94.6,
-      -59.6,
-      4.4
+      106.6,
+      -33.0,
+      2.6
      ],
      "size": [
-      2.0,
       1.0,
-      2.6
+      2.0,
+      2.8
      ]
     }
    ],
@@ -1012,9 +1011,10 @@
      "at": "w3",
      "on": "prop:rules",
      "size": "close",
-     "az": 0,
+     "az": 90,
      "height": "chest",
-     "fov": 42,
+     "fov": 48,
+     "lock": true,
      "world_az": true
     }
    ],
@@ -1339,7 +1339,7 @@
    "text": "And the principal keeps them all locked in his office.",
    "place": {
     "pr": [
-     300.0,
+     299.4,
      -10.6,
      0
     ]
@@ -1392,14 +1392,14 @@
     {
      "name": "drawer",
      "pos": [
-      302.0,
-      -6.4,
-      0.6
+      302.6,
+      -10.8,
+      0.0
      ],
      "size": [
       4.0,
-      3.0,
-      2.6
+      2.4,
+      1.6
      ]
     }
    ],
@@ -1408,19 +1408,22 @@
      "at": 0,
      "on": "prop:drawer",
      "size": "close",
-     "az": 0,
+     "az": 180,
      "height": "high",
-     "el": 40,
-     "fov": 46,
+     "el": 42,
+     "fov": 54,
+     "lock": true,
      "world_az": true
     },
     {
      "at": "w4",
      "on": "pr",
      "size": "medium",
-     "az": 25,
+     "az": 10,
      "height": "chest",
-     "fov": 62,
+     "el": 12,
+     "fov": 60,
+     "lock": true,
      "world_az": true
     }
    ],
@@ -1433,33 +1436,33 @@
     {
      "prop": "lk_pass_drawer",
      "pos": [
-      302.0,
-      -6.1,
+      302.6,
+      -10.6,
       0.5
      ],
-     "yaw": 0,
+     "yaw": 180,
      "scale": 1.0,
      "name": "drawer passes",
      "path": [
       [
        0.0,
-       302.0,
-       -6.1,
-       0,
+       302.6,
+       -10.6,
+       180,
        0.5
       ],
       [
        "w5",
-       302.0,
-       -6.1,
-       0,
+       302.6,
+       -10.6,
+       180,
        0.5
       ],
       [
        "w6",
-       302.0,
-       -7.7,
-       0,
+       302.6,
+       -8.9,
+       180,
        0.5
       ]
      ]
@@ -1500,9 +1503,9 @@
      180
     ],
     "milo": [
-     95.6,
-     -44.0,
-     180
+     97.4,
+     -41.0,
+     0
     ]
    },
    "do": [
@@ -1510,7 +1513,7 @@
      "who": "milo",
      "do": "turn",
      "at": "w8",
-     "yaw": -60
+     "yaw": -30
     },
     {
      "who": "milo",
@@ -1553,8 +1556,8 @@
     {
      "name": "empty",
      "pos": [
-      98.2,
-      -44.0,
+      99.8,
+      -41.0,
       0.0
      ],
      "size": [
@@ -1569,7 +1572,7 @@
      "at": 0,
      "on": "milo",
      "size": "medium",
-     "az": 160,
+     "az": 0,
      "height": "chest",
      "fov": 58,
      "world_az": true
@@ -1578,7 +1581,7 @@
      "at": "w8",
      "on": "milo",
      "size": "medium",
-     "az": -60,
+     "az": -25,
      "height": "chest",
      "fov": 48,
      "move": "push",
@@ -2312,11 +2315,12 @@
     {
      "at": 0,
      "on": "milo",
-     "size": "wide",
+     "size": "medium",
      "az": 180,
      "height": "chest",
      "el": 10,
-     "fov": 60,
+     "fov": 62,
+     "lock": true,
      "world_az": true
     }
    ],
@@ -2438,9 +2442,9 @@
    "text": "BOOM. The doors slammed shut.",
    "place": {
     "milo": [
-     96.8,
-     -54.0,
-     180
+     96.4,
+     -51.0,
+     0
     ]
    },
    "do": [
@@ -2499,18 +2503,20 @@
      "at": 0,
      "on": "prop:doors",
      "size": "medium",
-     "az": 0,
+     "az": -15,
      "height": "chest",
-     "fov": 58,
+     "fov": 62,
+     "lock": true,
      "world_az": true
     },
     {
      "at": "w2",
      "on": "milo",
-     "size": "close",
-     "az": 200,
+     "size": "medium",
+     "az": 0,
      "height": "chest",
-     "fov": 44,
+     "fov": 56,
+     "lock": true,
      "world_az": true
     }
    ],
@@ -3149,14 +3155,14 @@
    "text": "I grabbed his hand and ran.",
    "place": {
     "bro": [
-     197.6,
-     -13.0,
-     0
+     197.0,
+     -11.0,
+     180
     ],
     "milo": [
      201.6,
-     -11.0,
-     -90
+     -10.0,
+     180
     ]
    },
    "do": [
@@ -3171,8 +3177,8 @@
      "do": "run",
      "at": "w4",
      "to": [
-      202.2,
-      -18.0
+      201.7,
+      -11.4
      ]
     },
     {
@@ -3180,8 +3186,8 @@
      "do": "run",
      "at": "w4",
      "to": [
-      198.0,
-      -16.8
+      197.2,
+      -12.2
      ]
     },
     {
@@ -3213,10 +3219,10 @@
      "at": 0,
      "on": "milo",
      "size": "medium",
-     "az": -95,
+     "az": 195,
      "height": "chest",
-     "fov": 54,
-     "follow": true,
+     "el": 8,
+     "fov": 70,
      "world_az": true
     }
    ],
@@ -3244,7 +3250,7 @@
    "place": {
     "jan": [
      100.0,
-     -10.0,
+     -30.0,
      0
     ]
    },
@@ -3261,7 +3267,7 @@
      "at": 0,
      "to": [
       100.0,
-      10.0
+      -17.0
      ]
     },
     {
@@ -3291,12 +3297,11 @@
     {
      "at": 0,
      "on": "jan",
-     "size": "medium",
+     "size": "wide",
      "az": 0,
      "height": "chest",
-     "el": -8,
-     "fov": 54,
-     "follow": true,
+     "el": -6,
+     "fov": 56,
      "world_az": true
     }
    ],
@@ -3356,8 +3361,8 @@
      "do": "run",
      "at": "w2",
      "to": [
-      303.4,
-      -3.6
+      305.6,
+      -10.6
      ]
     },
     {
@@ -3365,8 +3370,8 @@
      "do": "run",
      "at": "w2+0.2",
      "to": [
-      305.6,
-      -1.0
+      305.8,
+      -3.6
      ]
     },
     {
@@ -3388,8 +3393,8 @@
      "sparkle",
      "w7",
      [
-      302.0,
-      -5.6,
+      302.6,
+      -11.0,
       2.4
      ],
      {
@@ -3426,14 +3431,14 @@
     {
      "name": "drawer",
      "pos": [
-      302.0,
-      -6.2,
-      0.6
+      302.6,
+      -10.8,
+      0.0
      ],
      "size": [
       3.8,
-      2.6,
-      2.0
+      2.4,
+      1.6
      ]
     }
    ],
@@ -3451,10 +3456,10 @@
      "at": "w4",
      "on": "prop:drawer",
      "size": "close",
-     "az": 25,
+     "az": 180,
      "height": "high",
      "el": 35,
-     "fov": 46,
+     "fov": 50,
      "move": "push",
      "amount": 0.3,
      "world_az": true
@@ -3500,11 +3505,11 @@
     {
      "prop": "lk_pass_drawer",
      "pos": [
-      302.0,
-      -6.1,
+      302.6,
+      -10.6,
       0.5
      ],
-     "yaw": 0,
+     "yaw": 180,
      "scale": 1.0,
      "name": "drawer passes hall"
     }
@@ -3514,13 +3519,13 @@
    "text": "I held one up.",
    "place": {
     "milo": [
-     301.6,
-     -3.6,
+     305.4,
+     -11.2,
      0
     ],
     "bro": [
-     305.0,
-     -1.4,
+     300.0,
+     -2.6,
      -30
     ]
    },
@@ -3562,8 +3567,8 @@
      "sparkle",
      "w1",
      [
-      301.4,
-      -2.4,
+      305.2,
+      -10.0,
       5.0
      ],
      {
@@ -3587,12 +3592,13 @@
     {
      "at": 0,
      "on": "milo",
-     "size": "close",
+     "size": "medium",
      "az": 0,
      "height": "chest",
-     "fov": 44,
+     "fov": 54,
      "move": "push",
-     "amount": 0.2,
+     "amount": 0.1,
+     "lock": true,
      "world_az": true
     }
    ],
@@ -3605,11 +3611,11 @@
     {
      "prop": "lk_pass_drawer",
      "pos": [
-      302.0,
-      -6.1,
+      302.6,
+      -10.6,
       0.5
      ],
-     "yaw": 0,
+     "yaw": 180,
      "scale": 1.0,
      "name": "drawer"
     }

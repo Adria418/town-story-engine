@@ -88,8 +88,8 @@ def front(B, T, M, rng, dark):
     B.box((0, FY - 6.0, 0.02), (7.2, 12.0, 0.04), M["floor_tile"])
     B.box((0, FY - 12.0, 4.5), (7.2, 0.3, 9.0), M["hall_in"])
     for sx in (-1, 1):
-        B.box((sx * 3.9, FY - 4.0, 4.3), (0.6, 8.0, 8.6), M["brick"])
-        B.box((sx * 2.6, FY - 10.0, 3.8), (2.0, 1.4, 7.6), M["locker_r" if sx < 0 else "locker_b"])
+        B.box((sx * 3.9, FY - 6.0, 1.8), (0.6, 12.0, 3.6), M["wall_lo"])
+        B.box((sx * 3.9, FY - 6.0, 6.1), (0.6, 12.0, 5.0), M["wall_hi"])
     B.box((0, FY - 4.0, 8.4), (7.2, 8.0, 0.4), M["white"])
     B.box((0, FY + 0.1, 8.25), (8.0, 0.5, 0.5), M["white"])                          # door head
     for sx in (-1, 1):
@@ -233,8 +233,8 @@ def hallway(B, M, rng, OX=100.0):
                 B.box((xw - side * 1.04, y + rng.uniform(-0.6, 0.6), rng.uniform(2.0, 6.0)), (0.03, 0.4, 0.4),
                       M[rng.choice(("chalk_p", "chalk_b", "chalk_y", "flag_g"))])           # stickers
             y += 2.3; k += 1
-        B.box((xw, (Y0 + Y1) / 2, 7.85), (2.0, Y1 - Y0, 0.3), M["seam"])
-        B.box((xw - side * 1.0, (Y0 + Y1) / 2, 0.15), (0.1, Y1 - Y0, 0.3), M["seam"])
+        B.box((xw, (Y0 + Y1) / 2, 7.85), (2.0, Y1 - Y0 - 5.8, 0.3), M["seam"])
+        B.box((xw - side * 1.0, (Y0 + Y1) / 2, 0.15), (0.1, Y1 - Y0 - 5.8, 0.3), M["seam"])
     # bulletin board of drawings (left wall), water fountain (right wall)
     B.box((X0 + 0.35, -18.0, 5.2), (0.2, 7.0, 4.0), M["cork"])
     B.box((X0 + 0.3, -18.0, 5.2), (0.15, 7.4, 4.4), M["frame_w"])
@@ -244,6 +244,7 @@ def hallway(B, M, rng, OX=100.0):
     B.box((X1 - 0.6, -33.0, 2.6), (0.9, 2.2, 0.5), M["steel"])
     B.box((X1 - 0.6, -33.0, 1.2), (0.5, 1.2, 2.4), M["steel"])
     B.box((X1 - 0.9, -33.0, 2.9), (0.4, 1.4, 0.1), M["water"])
+    wall_img("lk_rules.png", X1 - 0.34, -33.0, 5.6, 1.8, 2.4, facing="-x", strength=0.12)
     # posters on the walls above the lockers and on the end walls
     for j, (side, y) in enumerate(((-1, -44), (1, -48), (-1, -6), (1, -12), (-1, 6), (1, 2), (1, -24), (-1, -30))):
         tex = "lk_poster%d.png" % (1 + j % 5)
@@ -253,7 +254,7 @@ def hallway(B, M, rng, OX=100.0):
             wall_img(tex, X1 - 2.06, y, 9.8, 1.6, 2.1, facing="-x", strength=0.1, tilt=rng.uniform(-3, 3))
     wall_img("lk_banner.png", OX, Y0 + 0.36, 10.6, 9.0, 1.5, facing="-y", strength=0.12)
     wall_img("lk_exit.png", OX + 5.2, Y0 + 0.36, 8.8, 1.6, 0.64, facing="-y", strength=1.2)
-    wall_img("lk_rules.png", OX - 5.4, Y0 + 0.36, 5.6, 1.8, 2.4, facing="-y", strength=0.1)
+    wall_img("lk_rules.png", OX - 5.4, Y0 + 0.36, 3.4, 1.8, 2.4, facing="-y", strength=0.1)
     B.box((OX + 5.4, Y0 + 0.9, 3.4), (2.6, 1.4, 6.8), M["wood_dk"])                    # trophy case by the doors
     B.box((OX + 5.4, Y0 + 1.62, 3.6), (2.3, 0.05, 6.0), M["glass"])
     for k in range(4):
@@ -359,27 +360,25 @@ def office(B, M, rng, OX=300.0):
     B.box((OX - 3.0, -8.0, 1.45), (2.2, 3.2, 2.9), M["desk"])
     B.box((OX + 2.0, -8.0, 1.45), (3.8, 3.2, 2.9), M["desk"])
     B.box((OX, -9.5, 1.6), (8.2, 0.2, 2.6), M["desk"])
-    for z in (0.8, 2.2):
-        B.box((OX - 3.0, -6.38, z), (1.9, 0.06, 1.1), M["desk_dk"])
-        B.sphere((OX - 3.0, -6.3, z + 0.1), 0.1, M["brass"])
-    B.box((OX + 2.0, -6.36, 1.4), (3.5, 0.08, 1.4), M["drawer_hole"])                     # where the drawer slides out
+    B.box((OX, -6.38, 1.45), (8.4, 0.12, 2.9), M["desk"])                                   # plain wooden front
+    B.box((OX + 2.6, -9.66, 1.1), (3.5, 0.08, 1.2), M["drawer_hole"])                      # drawer slot, sitter's side
     # on the desk: nameplate, phone, papers, a pen cup, apple, framed photo, lamp, in-tray
-    B.box((OX - 1.0, -6.8, 3.32), (2.4, 0.4, 0.4), M["wood_dk"])
-    B.box((OX - 1.0, -6.6, 3.35), (2.1, 0.05, 0.26), M["brass"])
+    B.box((OX - 2.2, -6.8, 3.36), (2.0, 0.4, 0.52), M["wood_dk"])
+    B.box((OX - 2.2, -6.6, 3.4), (1.86, 0.05, 0.46), M["brass"])
     B.box((OX + 3.0, -8.4, 3.3), (1.2, 1.0, 0.36), M["phone"])
     B.box((OX + 0.6, -8.2, 3.14), (1.6, 1.2, 0.06), M["paper"])
     B.box((OX + 0.8, -8.0, 3.2), (1.6, 1.2, 0.06), M["paper"], yaw=8)
     B.cone((OX - 3.4, -8.6, 3.1), 0.28, 0.3, 0.7, M["chalk_b"], sides=10)
-    B.sphere((OX - 2.6, -7.4, 3.4), 0.3, M["apple"])
+    B.sphere((OX - 3.4, -7.6, 3.4), 0.3, M["apple"])
     B.box((OX + 3.2, -9.2, 3.8), (1.2, 0.12, 1.0), M["wood_dk"])
     B.cone((OX - 3.6, -9.2, 3.1), 0.45, 0.2, 1.6, M["brass"], sides=12)
     B.cone((OX - 3.6, -9.2, 4.6), 0.9, 0.55, 0.9, M["lamp_shade"], sides=16)
     # big leather chair behind the desk
-    B.box((OX, -11.0, 1.9), (2.6, 2.4, 0.6), M["leather"])
-    B.box((OX, -12.1, 3.8), (2.6, 0.6, 3.6), M["leather"])
+    B.box((OX - 0.6, -11.0, 1.9), (2.6, 2.4, 0.6), M["leather"])
+    B.box((OX - 0.6, -12.1, 3.8), (2.6, 0.6, 3.6), M["leather"])
     for sx in (-1.4, 1.4):
-        B.box((OX + sx, -11.0, 2.6), (0.4, 2.2, 0.8), M["leather"])
-    B.box((OX, -11.0, 0.8), (0.3, 0.3, 1.4), M["steel"])
+        B.box((OX - 0.6 + sx, -11.0, 2.6), (0.4, 2.2, 0.8), M["leather"])
+    B.box((OX - 0.6, -11.0, 0.8), (0.3, 0.3, 1.4), M["steel"])
     # bookshelves on the back wall (left part), flags, certificates, filing cabinets, globe, plant, trophies
     for sx in (X0 + 2.2, X0 + 6.2):
         B.box((sx, Y0 + 0.9, 4.0), (3.8, 1.6, 8.0), M["wood_dk"])
@@ -426,7 +425,7 @@ def office(B, M, rng, OX=300.0):
     for k in range(10):                                                                  # light stripes through blinds
         B.box((OX + 4.0 + k * 0.05, -10.0 + k * 0.9, 0.02), (5.0, 0.35, 0.01), M["sunstripe"])
     # rug, door frame on the right wall, the door is a prop
-    B.box((OX, -2.0, 0.02), (9.0, 7.0, 0.04), M["rug"])
+    B.box((OX - 0.6, -2.0, 0.02), (9.0, 7.0, 0.04), M["rug"])
     B.box((X1 - 0.1, -0.4, 7.6), (0.4, 3.8, 0.4), M["wood_dk"])
     glow((OX, 4.0, 8.0), "#a8b4d8", 350.0, 3.0)
 
@@ -754,10 +753,9 @@ def stairwell_more2(B, M, rng, OX=200.0):
 def office_more2(B, M, rng, OX=300.0):
     X0, X1, Y0, Y1, H = OX - 8.0, OX + 8.0, -16.0, 12.0, 11.0
     # the wall behind the principal: a clock, gold plaques, a school photo, a pennant
-    _wall_clock(B, M, (OX + 5.0, Y0 + 0.32, 8.4), "+y", r=0.7)
-    for k in range(4):
-        B.box((OX - 6.4 + (k % 2) * 1.4, Y0 + 0.34, 7.4 - (k // 2) * 1.3), (1.1, 0.08, 0.9), M["plaque"])
-    wall_img("lk_class2.png", OX + 5.0, Y0 + 0.36, 5.8, 2.4, 1.7, facing="-y", strength=0.08)
+    _wall_clock(B, M, (OX + 4.0, Y0 + 0.32, 9.85), "+y", r=0.55)
+    wall_img("lk_class2.png", X0 + 0.36, 1.2, 7.2, 2.4, 1.7, facing="+x", strength=0.08)
+    B.box((X0 + 0.32, 1.2, 7.2), (0.08, 2.7, 2.0), M["wood_dk"])
     # desk: a stack of books and a stapler
     for k in range(3):
         B.box((OX + 1.6, -9.0, 3.25 + k * 0.28), (1.0, 0.7, 0.26), M[("chain0", "chain2", "chain1")[k]])
@@ -771,6 +769,133 @@ def front_more2(B, T, M, rng):
         B.box((-19.8 + k * 0.1, 12.0, 6.0 + (z - 6.4) / 2), (0.02, 0.02, z - 6.0), M["string"])
         B.sphere((x, y, z), 0.5, M["balloon%d" % (k % 3)], scale=(1, 1, 1.2))
     B.box((12.4, 21.0, 3.4), (0.7, 0.2, 1.2), M["vest"])
+
+
+def stairwell_more3(B, M, rng, OX=200.0):
+    X0, X1, Y0, Y1, H = OX - 8.0, OX + 8.0, -20.0, 14.0, 18.0
+    SX0, SX1 = X0, X0 + 5.0
+    # painted rainbow risers + step numbers strip, rubber anti-slip on each tread
+    cols = ("chain0", "pennant1", "chain1", "chain2", "pennant0", "chain3")
+    for i in range(18):
+        y = 10.0 - i * 1.0
+        z = (i + 1) * 0.5
+        B.box(((SX0 + SX1) / 2 + 0.3, y + 0.03, z - 0.36), (SX1 - SX0 - 0.8, 0.02, 0.42), M[cols[i % 6]])
+        B.box(((SX0 + SX1) / 2, y - 0.5, z + 0.005), (SX1 - SX0 - 1.0, 0.5, 0.02), M["seam"])
+    # the wall above the stairs: a big painted mural band climbing with the steps, posters, a sign to the 2nd floor
+    for i in range(0, 18, 1):
+        y = 10.0 - i * 1.0 - 0.5
+        z = (i + 1) * 0.5
+        B.box((X0 + 0.31, y, z + 4.6), (0.03, 1.02, 0.5), M[cols[(i // 3) % 6]])
+    for k, (tex, y) in enumerate((("lk_poster1.png", 6.0), ("lk_poster3.png", 1.0), ("lk_poster5.png", -4.0))):
+        z = (10.0 - y) * 0.5 + 8.4
+        wall_img(tex, X0 + 0.36, y, z, 1.6, 2.1, facing="+x", strength=0.1, tilt=rng.uniform(-4, 4))
+    wall_img("lk_spirit.png", X0 + 0.36, -12.0, 14.4, 6.0, 1.0, facing="+x", strength=0.12)
+    for k in range(3):                                                                    # "2ND FLOOR" arrow sign
+        B.box((X0 + 0.35, -1.0 + k * 0.6, 13.6 - k * 0.3), (0.06, 0.6, 0.25), M["sign_y"])
+    # the far wall (Y1): a classroom door with a window, a big bulletin board, a clock, EXIT sign, lockers, a fountain
+    B.box((OX + 0.5, Y1 - 0.35, 3.6), (3.4, 0.3, 7.2), M["wood"])
+    B.box((OX + 0.5, Y1 - 0.52, 5.2), (1.4, 0.06, 1.8), M["glass_class"])
+    B.box((OX + 1.8, Y1 - 0.6, 3.5), (0.3, 0.2, 0.3), M["brass"])
+    for x in (OX - 1.35, OX + 2.35):
+        B.box((x, Y1 - 0.4, 3.7), (0.3, 0.4, 7.4), M["wood_dk"])
+    B.box((OX + 0.5, Y1 - 0.4, 7.45), (4.0, 0.4, 0.3), M["wood_dk"])
+    wall_img("lk_room.png", OX + 0.5, Y1 - 0.36, 8.4, 1.4, 0.93, facing="+y", strength=0.12)
+    wall_img("lk_exit.png", OX + 0.5, Y1 - 0.36, 9.6, 1.6, 0.64, facing="+y", strength=1.2)
+    B.box((OX + 5.2, Y1 - 0.35, 6.2), (4.2, 0.2, 3.4), M["cork"])
+    B.box((OX + 5.2, Y1 - 0.3, 6.2), (4.6, 0.15, 3.8), M["frame_w"])
+    for j, (dx, dz) in enumerate(((-1.4, 0.8), (0.0, 0.9), (1.4, 0.7), (-0.8, -0.7), (0.8, -0.8))):
+        wall_img("lk_draw%d.png" % (j % 4), OX + 5.2 + dx, Y1 - 0.47, 6.2 + dz, 1.1, 1.1, facing="+y", strength=0.1,
+                 tilt=rng.uniform(-8, 8))
+    _wall_clock(B, M, (OX + 5.2, Y1 - 0.32, 9.6), "-y", r=0.7)
+    for k in range(3):                                                                    # short locker bank
+        x = OX - 2.2 - k * 1.1
+        B.box((x, Y1 - 1.0, 3.9), (1.05, 1.6, 7.6), M[("locker_r", "locker_b")[k % 2]])
+        for j in range(4):
+            B.box((x, Y1 - 1.82, 6.9 - j * 0.24), (0.7, 0.03, 0.08), M["seam"])
+        B.box((x + 0.3, Y1 - 1.85, 3.1), (0.2, 0.08, 0.3), M["lock"])
+    B.box((OX + 3.4, Y1 - 0.7, 2.6), (1.4, 0.8, 0.4), M["steel"])                          # water fountain
+    B.box((OX + 3.4, Y1 - 0.5, 1.3), (0.8, 0.4, 2.2), M["steel"])
+    # a high window on the far wall with moonlight, a paper-chain garland under the ceiling, a doormat
+    B.box((OX + 3.0, Y1 - 0.32, 14.2), (6.0, 0.05, 3.0), M["glass"])
+    for (bx, bz, bw, bh) in ((OX + 3.0, 12.65, 6.4, 0.2), (OX + 3.0, 15.75, 6.4, 0.2), (OX, 14.2, 0.2, 3.3),
+                             (OX + 6.0, 14.2, 0.2, 3.3), (OX + 3.0, 14.2, 0.15, 3.0)):
+        B.box((bx, Y1 - 0.42, bz), (bw, 0.2, bh), M["frame_w"])
+    for k in range(26):
+        x = SX1 + 0.4 + k * 0.4
+        z = 16.6 - 0.8 * math.sin(math.pi * k / 25)
+        B.box((x, Y1 - 3.0, z), (0.4, 0.06, 0.24), M["chain%d" % (k % 4)], yaw=(k % 2) * 30)
+    B.box((OX + 0.5, Y1 - 2.0, 0.02), (3.0, 1.8, 0.03), M["gym_mat"])
+
+def _tex_mat(name, c1, c2, mortar, scale, bump=0.5, rough=0.7, width=1.1, row=0.42, msize=0.035, offset=0.5):
+    """painted block / tile / stripe walls: the brick pattern + a real bump at the mortar lines"""
+    m = S._brick_mat(name, c1, c2, mortar, scale=scale)
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    br = [n for n in nt.nodes if n.type == "TEX_BRICK"][0]
+    br.inputs["Brick Width"].default_value = width
+    br.inputs["Row Height"].default_value = row
+    br.inputs["Mortar Size"].default_value = msize
+    br.offset = offset
+    b.inputs["Roughness"].default_value = rough
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.invert = True
+    bp.inputs["Strength"].default_value = bump
+    bp.inputs["Distance"].default_value = 0.05
+    nt.links.new(br.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs["Normal"], b.inputs["Normal"])
+    return m
+
+
+def office_desk_more(B, M, rng, OX=300.0):
+    FY = -6.3                                                     # the desk's front face (toward the camera)
+    B.box((OX, FY + 0.02, 2.78), (8.6, 0.16, 0.22), M["desk_dk"])                    # top edge trim
+    B.box((OX, FY + 0.02, 0.12), (8.6, 0.16, 0.24), M["desk_dk"])                    # base trim
+    B.box((OX - 0.8, -8.2, 3.125), (3.0, 1.8, 0.02), M["leather"])                   # leather blotter
+    wall_img("lk_principal.png", OX - 2.2, -6.57, 3.4, 1.35, 0.45, facing="-y", strength=0.15)
+    B.box((OX - 3.4, -7.6, 3.75), (0.05, 0.05, 0.25), M["wood_dk"])                  # apple stem + leaf
+    B.box((OX - 3.3, -7.6, 3.8), (0.22, 0.04, 0.1), M["stem"], yaw=0)
+
+
+def front_more3(B, T, M, rng):
+    FY = -14.0
+    # the entry hall seen through the open doors: lockers both sides, a glowing ceiling light, a banner, posters
+    for sx in (-1, 1):
+        for k in range(4):
+            y = FY - 4.2 - k * 1.9
+            B.box((sx * 3.05, y, 3.6), (1.1, 1.8, 7.2), M[("locker_r", "locker_b")[(k + (sx > 0)) % 2]])
+            for j in range(4):
+                B.box((sx * 2.48, y, 6.6 - j * 0.24), (0.03, 1.0, 0.08), M["seam"])
+            B.box((sx * 2.47, y + 0.55, 3.2), (0.06, 0.25, 0.35), M["lock"])
+        wall_img("lk_poster%d.png" % (2 if sx < 0 else 4), sx * 3.58, FY - 2.4, 5.2, 1.3, 1.7,
+                 facing="+x" if sx < 0 else "-x", strength=0.1)
+    wall_img("lk_banner.png", 0, FY - 11.82, 6.6, 6.0, 1.0, facing="-y", strength=0.15)
+    B.box((0, FY - 6.0, 8.15), (2.4, 1.2, 0.1), M["lamp_glass"])
+    glow((0, FY - 6.0, 7.0), "#fff4dc", 140.0, 2.0)
+    for k in range(6):
+        B.box((0, FY - 1.0 - k * 1.8, 0.05), (6.6, 0.06, 0.01), M["seam"])
+    # a welcome mat, porch lanterns beside the doors, flower pots, column bases + tops
+    B.box((0, FY + 1.6, 0.06), (5.0, 2.0, 0.08), M["gym_mat"])
+    for sx in (-1, 1):
+        x = sx * 4.6
+        B.box((x, FY + 0.3, 6.6), (0.25, 0.6, 0.25), M["lamp_post"])
+        B.box((x, FY + 0.7, 6.0), (0.7, 0.7, 1.0), M["lamp_glass"])
+        B.box((x, FY + 0.7, 6.6), (0.9, 0.9, 0.2), M["lamp_post"])
+        B.cone((sx * 4.9, FY + 2.6, 0.0), 0.75, 0.95, 1.5, M["pot"], sides=14)
+        for j in range(7):
+            T.sphere((sx * 4.9 + rng.uniform(-0.5, 0.5), FY + 2.6 + rng.uniform(-0.5, 0.5), 1.7 + rng.uniform(0, 0.6)),
+                     0.32, M[("tulip_r", "tulip_y", "tulip_p", "hedge")[j % 4]])
+        for x in (sx * 6.0, sx * 9.5):
+            B.cone((x, -9.0, 0.6), 0.95, 0.8, 0.4, M["white"], sides=16)
+            B.cone((x, -9.0, 9.4), 0.66, 0.9, 0.5, M["white"], sides=16)
+            for f in range(8):                                                    # fluting
+                a = f * math.pi / 4
+                B.box((x + 0.7 * math.cos(a), -9.0 + 0.7 * math.sin(a), 5.0), (0.08, 0.08, 8.4), M["stone"],
+                      yaw=math.degrees(a))
+    # the portico ceiling: beadboard strips and a hanging lantern
+    for k in range(10):
+        B.box((0, -13.6 + k * 0.6, 10.38), (21.0, 0.08, 0.04), M["stone"])
+    B.box((0, -10.4, 9.4), (0.08, 0.08, 1.0), M["lamp_post"])
+    B.box((0, -10.4, 8.6), (0.9, 0.9, 1.1), M["lamp_glass"])
 
 
 # ================================================================== build
@@ -819,9 +944,9 @@ def build(rng, lk):
         chalk_p=mat("lk_chalk_p", "#f29ac4", 0.9), chalk_b=mat("lk_chalk_b", "#7ab8f2", 0.9),
         chalk_y=mat("lk_chalk_y", "#f8e070", 0.9),
         # inside
-        wall_lo=S._brick_mat("lk_wall_lo", "#3e7a8a", "#367080", "#2a5560", scale=0.9),
-        wall_hi=N("lk_wall_hi", "#ece6d6", "#f6f2e6", scale=24, rough=0.95, speck="#d8d2c2", bump=0.3, detail=6),
-        ceil_tile=S._brick_mat("lk_ceil_tile", "#eeeeea", "#e6e6e2", "#b8b8b4", scale=0.4),
+        wall_lo=_tex_mat("lk_wall_lo", "#3e7a8a", "#367c8c", "#e8e4d8", scale=1.1, bump=0.4, rough=0.22, width=0.8, row=0.4, msize=0.04),
+        wall_hi=_tex_mat("lk_wall_hi", "#efe9d9", "#e6dfcc", "#cfc6b0", scale=0.55, bump=0.7, rough=0.8, width=1.0, row=0.5, msize=0.045),
+        ceil_tile=_tex_mat("lk_ceil_tile", "#f2f1ec", "#e9e8e2", "#a8a8a2", scale=0.5, bump=0.5, rough=0.95, width=1.0, row=1.0, msize=0.03, offset=0.0),
         frame_g=mat("lk_frame_g", "#2e6a4a", 0.4), frame_w=mat("lk_frame_w", "#f2efe6", 0.6),
         sky_out=emit_mat("lk_sky_out", "#bfe2ff", 2.2), cork=N("lk_cork", "#b48a58", "#c89c68", scale=120, rough=0.95,
                                                               speck="#7a5a3a", bump=0.9, detail=8),
@@ -840,10 +965,10 @@ def build(rng, lk):
         radiator=mat("lk_radiator", "#d8d4c8", 0.5), pot=mat("lk_pot", "#b8603a", 0.7),
         glass_day=emit_mat("lk_glass_day", "#fff2d0", 3.0), dust=emit_mat("lk_dust", "#fff0c8", 1.0),
         panel=S._brick_mat("lk_panel", "#6a4228", "#5e3a22", "#3a2416", scale=0.3),
-        wall_off=N("lk_wall_off", "#d8cfb4", "#e6dec4", scale=24, rough=0.95, speck="#c4bba0", bump=0.3, detail=6),
+        wall_off=_tex_mat("lk_wall_off", "#e2d8bc", "#e2d8bc", "#cbbf9c", scale=1.0, bump=0.15, rough=0.9, width=0.55, row=60.0, msize=0.18),
         carpet=N("lk_carpet", "#2e4a6a", "#365478", scale=200, rough=1.0, bump=0.6, detail=8),
-        desk_top=QS.wood_mat("lk_desk_top", "#5e3a22", "#704630", rough=0.35),
-        desk=QS.wood_mat("lk_desk", "#4e3020", "#5e3a26", rough=0.5), desk_dk=mat("lk_desk_dk", "#3a2416", 0.5),
+        desk_top=QS.wood_mat("lk_desk_top", "#5a361e", "#7a4c2e", scale=3.2, rough=0.3),
+        desk=QS.wood_mat("lk_desk", "#4a2c1a", "#66402a", scale=3.2, rough=0.45), desk_dk=mat("lk_desk_dk", "#3a2416", 0.5),
         drawer_hole=mat("lk_drawer_hole", "#120c08", 0.9),
         phone=mat("lk_phone", "#2a2e34", 0.4), apple=mat("lk_apple", "#d0281e", 0.3, spec=0.6),
         lamp_shade=mat("lk_lamp_shade", "#2e6a4a", 0.4, spec=0.6),
@@ -868,9 +993,12 @@ def build(rng, lk):
     office_more(B, M, rng, 300.0)
     _more_mats2(M)
     front_more2(B, T, M, rng)
+    front_more3(B, T, M, rng)
     hallway_more2(B, M, rng, 100.0)
     stairwell_more2(B, M, rng, 200.0)
+    stairwell_more3(B, M, rng, 200.0)
     office_more2(B, M, rng, 300.0)
+    office_desk_more(B, M, rng, 300.0)
     B.build()
     T.build(shadows=False)
     for ob in bpy.data.objects:

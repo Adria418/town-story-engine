@@ -1418,9 +1418,9 @@
      "at": "w4",
      "on": "pr",
      "size": "medium",
-     "az": 0,
+     "az": 25,
      "height": "chest",
-     "fov": 50,
+     "fov": 62,
      "world_az": true
     }
    ],
@@ -1986,10 +1986,11 @@
     {
      "at": 0,
      "on": "milo",
-     "size": "medium",
+     "size": "wide",
      "az": 0,
      "height": "chest",
-     "fov": 56,
+     "el": 8,
+     "fov": 62,
      "world_az": true
     }
    ],
@@ -2997,7 +2998,7 @@
      "size": "medium",
      "az": 20,
      "height": "chest",
-     "fov": 56,
+     "fov": 60,
      "world_az": true
     },
     {
@@ -4096,10 +4097,11 @@
     {
      "at": 0,
      "on": "milo",
-     "size": "medium",
+     "size": "wide",
      "az": -35,
      "height": "chest",
-     "fov": 60,
+     "el": 8,
+     "fov": 64,
      "follow": true,
      "world_az": true
     }

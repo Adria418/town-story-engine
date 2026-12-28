@@ -64,3 +64,32 @@ for k in range(4):
         x = rng.randint(40, 340); d.ellipse([x, 300, x + 30, 330], fill="#ffcf9a")
     im.save(os.path.join(T, "lk_draw%d.png" % k))
 print("ok")
+
+# ---- more detail (user 2026-12-28: "Add more detail to each set")
+card("lk_marquee.png", 1400, 600, "#1e2a5a", [("HAVE A GREAT", 110, "#ffffff", F9), ("WEEKEND!", 130, "#ffd84a", F9),
+                                              ("DISMISSAL 3:00 SHARP", 70, "#ff8a7a", F9)], border="#c9a24a")
+card("lk_spirit.png", 1600, 260, "#e84a3a", [("SPIRIT WEEK!", 150, "#ffffff", F9)], border="#ffd84a")
+card("lk_room.png", 300, 200, "#f4f1e6", [("ROOM 7", 90, "#1e2a5a", F9)], border="#1e2a5a")
+card("lk_bell.png", 500, 300, "#2a2e34", [("BELL", 110, "#ffd84a", F9), ("SYSTEM", 70, "#ffffff", F9)], border="#c9a24a")
+card("lk_detention.png", 400, 300, "#f2b8b8", [("DETENTION", 64, "#8a1e1e", F9), ("SLIP", 64, "#8a1e1e", F9)])
+for k in range(3):                                      # class photos: rows of blocky smiling heads
+    im = Image.new("RGB", (600, 420), "#d8d2c0"); d = ImageDraw.Draw(im)
+    d.rectangle([20, 20, 580, 360], fill="#6a8ab0")
+    cols = ["#f5cd30", "#e6b48e", "#8a5a3a", "#c88a5a", "#f2d0a0"]
+    for row in range(3):
+        for c in range(7):
+            x, y = 50 + c * 75, 60 + row * 95
+            d.rectangle([x, y + 40, x + 50, y + 85], fill=["#e84a3a", "#2f7fd1", "#3ba55c", "#f2b632"][(c + row + k) % 4])
+            d.rectangle([x + 8, y, x + 42, y + 38], fill=cols[(c * 3 + row + k) % 5])
+            d.ellipse([x + 15, y + 12, x + 19, y + 16], fill="#000"); d.ellipse([x + 31, y + 12, x + 35, y + 16], fill="#000")
+            d.arc([x + 15, y + 18, x + 35, y + 32], 0, 180, fill="#000", width=3)
+    f = font(F9, 30); t = "CLASS OF %d" % (2019 + k * 2)
+    d.text(((600 - d.textlength(t, font=f)) / 2, 370), t, font=f, fill="#2a1e16")
+    im.save(os.path.join(T, "lk_class%d.png" % k))
+im = Image.new("RGB", (900, 600), "#7ab8e8"); d = ImageDraw.Draw(im)       # a friendly world map
+for (x, y, w, h, c) in ((80, 120, 240, 200, "#6ac46a"), (180, 330, 120, 200, "#5ab45a"), (380, 90, 160, 140, "#8ad46a"),
+                        (400, 250, 150, 230, "#d8b46a"), (560, 100, 280, 220, "#6ac46a"), (700, 400, 140, 110, "#d8a45a")):
+    d.ellipse([x, y, x + w, y + h], fill=c)
+d.rectangle([0, 0, 899, 599], outline="#8a6a2a", width=14)
+im.save(os.path.join(T, "lk_map.png"))
+print("more ok")

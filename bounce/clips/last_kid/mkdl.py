@@ -189,7 +189,7 @@ beat("And the principal keeps them all locked in his office.", {"pr": [300.0, -1
      not_shown={"principal": "the principal behind his big desk", "them": "the drawer stuffed with hall passes",
                 "locked": "he slides the drawer shut and turns the key", "office": "his office"},
      frames=[box("drawer", 302.0, -6.4, 0.6, 4.0, 3.0, 2.6)],
-     shots=[S(0, "prop:drawer", "close", 0, "high", el=40, fov=46), S("w4", "pr", "medium", 0, "chest", fov=50)])
+     shots=[S(0, "prop:drawer", "close", 0, "high", el=40, fov=46), S("w4", "pr", "medium", 25, "chest", fov=62)])
 # 8 Friday: the bell, little brother missing
 L8 = dict(LINE, milo=[95.6, -44.0, 180])
 beat("Then on Friday, the bell rang... and my little brother wasn't next to me.", L8,
@@ -217,7 +217,7 @@ beat("Everyone ran past me. Nobody stopped.", R10,
      look=HALL, props=hall_doors("open") + tubes(),
      sfx=[["step_tile", 0.0, 0.6], ["whoosh", 0.3, 0.4], ["whoosh", 0.8, 0.4]],
      not_shown={"Everyone": "every kid running for the doors", "Nobody": "nobody looks back"},
-     shots=[S(0, "milo", "medium", 0, "chest", fov=56)])
+     shots=[S(0, "milo", "wide", 0, "chest", el=8, fov=62)])
 # 11 the wrong way, back inside
 beat("So I ran the wrong way. Back inside.", {"milo": [100.0, -46.0, 0]},
      [D("milo", "run", 0, to=[100.0, -16.0]), D("milo", "face", 0, face="worried")],
@@ -273,7 +273,7 @@ beat("I found my brother under the stairs, hugging his bear.", ST,
      sfx=[["step_tile", 0.0, 0.4], ["hum", "w4", 0.3]],
      not_shown={"brother": "his little brother", "stairs": "the dark space under the stairs", "bear": "his teddy bear",
                 "hugging": "holding it tight"},
-     shots=[S(0, "bro", "medium", 20, "chest", fov=56), S("w4", "bro", "close", 30, "chest", fov=44)])
+     shots=[S(0, "bro", "medium", 20, "chest", fov=60), S("w4", "bro", "close", 30, "chest", fov=44)])
 # 18 the principal's office right behind him
 beat("And right behind him... the principal's office.", {"bro": [197.4, -13.5, 30], "milo": [201.4, -9.5, 0]},
      [D("milo", "point", "w4", xy=[200.6, -20.0]), D("milo", "face", "w4", face="shock"), D("bro", "face", 0, face="worried")],
@@ -353,7 +353,7 @@ beat("Now I'm still the slowest kid in school.", R25,
      look=DAY, props=front_doors("open") + [CLOCK_OUT("259")],
      sfx=[["bell", 0.0, 0.5], ["step_concrete", 0.0, 0.5]],
      not_shown={"slowest": "everyone races past, Milo strolls out last", "school": "the school front"},
-     shots=[S(0, "milo", "medium", -35, "chest", fov=60, follow=True)])
+     shots=[S(0, "milo", "wide", -35, "chest", el=8, fov=64, follow=True)])
 # 26 the only one with a hall pass (the doors try to close and bounce off)
 beat("But I'm the only one with a hall pass.", {"milo": [0.0, -12.6, 0]},
      [D("milo", "pose", "w5", pose="hold_forward"), D("milo", "face", 0, face="joy")],

@@ -431,6 +431,7 @@ def hallway(B, M, rng, OX=180.0):
     for k in range(8):                                                                       # puddle by the door
         B.box((OX + rng.uniform(-5, 5), rng.uniform(-60, 10), 0.012), (rng.uniform(1.0, 2.6), rng.uniform(0.8, 2.0),
               0.01), M["puddle"])
+    hallway_extra(B, rng, OX, X0, X1, Y0, Y1, H)
     glow((OX, 8.0, 7.0), "#6a7c94", 500.0, 3.0)
 
 
@@ -877,4 +878,87 @@ def yard_extra(Y, rng, OX):
     Y.box((OX, -14.6, 0.25), (5.0, 2.0, 0.5), m["step"])
     for k in range(5):
         Y.box((OX - 40 + k * 20 + 4.0, -57.8, 3.0), (0.6, 0.1, 0.6), m["porch"])
+
+
+def hallway_extra(B, rng, OX, X0, X1, Y0, Y1, H):
+    """user 2026-12-28 "Add detail into the locker scene": a real school hall after hours."""
+    m = dict(
+        dial=mat("srh_dial", "#15171b", 0.35, spec=0.7), dial_w=mat("srh_dial_w", "#d8dade", 0.4),
+        bag_r=mat("srh_bag_r", "#7a2224", 0.7), bag_b=mat("srh_bag_b", "#22406e", 0.7), bag_g=mat("srh_bag_g", "#2e5a36", 0.7),
+        strap=mat("srh_strap", "#1a1b1e", 0.7), sticker_y=mat("srh_sticker_y", "#e0c02a", 0.5),
+        sticker_p=mat("srh_sticker_p", "#c04a8a", 0.5), sticker_c=mat("srh_sticker_c", "#2aa8c0", 0.5),
+        wood=_noise_mat("srh_wood", "#6a4a2c", "#5a3e24", scale=10, rough=0.6), metal=mat("srh_metal", "#8a9096", 0.3, spec=0.7),
+        yellow=mat("srh_yellow", "#e6c21e", 0.45), black=mat("srh_black", "#131417", 0.5), white=mat("srh_white", "#e2e2dc", 0.6),
+        red=mat("srh_red", "#b4202a", 0.4), mop=mat("srh_mop", "#bcb6a4", 0.95), water=mat("srh_water", "#2a3a44", 0.05, spec=1.0),
+        cork=_noise_mat("srh_cork", "#7a5632", "#946a40", scale=30, rough=0.9), clock=mat("srh_clock", "#e8e6de", 0.5),
+        scuff=mat("srh_scuff", "#2a2e2c", 0.9), shoe=mat("srh_shoe", "#d8d8d8", 0.6), red_led=emit_mat("srh_alarm", "#ff2a2a", 3.0),
+        book=mat("srh_book", "#3a5a8a", 0.6), book2=mat("srh_book2", "#8a6a2a", 0.6), lean=mat("srh_paint", "#7d8a7a", 0.8),
+    )
+    # combination locks + stickers on every locker, a few doors left a crack open
+    for side, xw in ((-1, X0 + 1.0), (1, X1 - 1.0)):
+        face = xw - side * 1.07
+        y = Y0 + 2.0
+        k = 0
+        while y < Y1 - 6.0:
+            if side == -1 and abs(y - (-2.0)) < 1.2:
+                y += 2.3; k += 1; continue
+            B.cone((face, y + 0.6, 4.25), 0.16, 0.16, 0.08, m["dial"], sides=14, rot=90 if side == 1 else -90)
+            B.box((face, y + 0.6, 4.25), (0.02, 0.04, 0.2), m["dial_w"])
+            if rng.random() < 0.35:
+                B.box((face, y + rng.uniform(-0.5, 0.5), rng.uniform(5.0, 6.2)), (0.02, rng.uniform(0.3, 0.6),
+                      rng.uniform(0.3, 0.5)), m[rng.choice(["sticker_y", "sticker_p", "sticker_c"])], yaw=0)
+            if rng.random() < 0.25:
+                B.box((face, y, rng.uniform(0.6, 2.5)), (0.02, rng.uniform(0.6, 1.4), 0.05), m["scuff"])   # kick marks
+            y += 2.3; k += 1
+    # a bench down the middle, backpacks on and under it, a dropped book and a single sneaker
+    by = 6.0
+    B.box((OX + 2.6, by, 1.6), (1.6, 7.0, 0.3), m["wood"])
+    for yy in (by - 3.0, by + 3.0):
+        B.box((OX + 2.6, yy, 0.75), (1.2, 0.2, 1.5), m["metal"])
+    for (dy, mm, z) in ((-2.0, "bag_r", 2.4), (1.2, "bag_b", 2.4), (4.5, "bag_g", 0.7)):
+        B.box((OX + 2.6, by + dy, z), (1.1, 0.9, 1.3), m[mm], yaw=rng.uniform(-15, 15))
+        B.box((OX + 2.6, by + dy - 0.5, z - 0.1), (0.8, 0.2, 0.7), m[mm])
+        B.box((OX + 3.15, by + dy, z + 0.2), (0.06, 0.15, 1.0), m["strap"])
+    B.box((OX - 1.5, -6.0, 0.08), (1.2, 0.9, 0.15), m["book"], yaw=33)
+    B.box((OX - 1.4, -6.4, 0.06), (1.0, 0.8, 0.02), m["white"], yaw=12)
+    B.box((OX + 0.8, -9.5, 0.25), (0.6, 1.2, 0.5), m["shoe"], yaw=-25)
+    for k in range(10):                                                                     # papers blown along
+        B.box((OX + rng.uniform(-4, 4), rng.uniform(-30, 12), 0.02), (0.9, 1.15, 0.01), m["white"],
+              yaw=rng.uniform(0, 180))
+    # a backpack hanging from a hook on the right lockers; a locker left open with books
+    B.box((X1 - 2.3, -9.0, 4.2), (0.9, 1.2, 1.6), m["bag_b"])
+    B.box((X1 - 2.1, -9.0, 5.1), (0.3, 0.3, 0.3), m["metal"])
+    oy = -13.6
+    B.box((X1 - 1.0, oy, 3.9), (1.9, 2.0, 7.4), m["black"])                                 # dark open locker inside
+    B.box((X1 - 2.6, oy - 1.5, 3.9), (0.06, 2.0, 7.4), M_["locker"], yaw=-50)               # its door swung open
+    for (dz, mm) in ((1.0, "book"), (1.0, "book2"), (4.6, "book")):
+        B.box((X1 - 1.2, oy + rng.uniform(-0.6, 0.6), dz + 0.6), (1.0, 0.3, 1.2), m[mm])
+    B.box((X1 - 1.4, oy, 5.6), (0.1, 1.6, 0.1), m["metal"])
+    # water fountain, trash can, mop bucket with a WET FLOOR sign near Milo's locker
+    B.box((X0 + 0.5, 10.5, 3.0), (0.9, 1.6, 0.8), m["metal"])
+    B.box((X0 + 0.9, 10.5, 3.45), (0.3, 1.0, 0.1), m["dial"])
+    B.cone((X1 - 1.0, 9.5, 0.0), 0.9, 1.0, 3.0, m["lean"], sides=16)
+    B.cone((X1 - 1.0, 9.5, 3.0), 1.0, 1.0, 0.12, m["black"], sides=16)
+    B.cone((OX - 3.2, 8.0, 0.0), 0.9, 1.0, 1.6, m["yellow"], sides=14)
+    B.cone((OX - 3.2, 8.0, 1.5), 0.82, 0.82, 0.04, m["water"], sides=14)
+    B.box((OX - 3.2, 8.6, 2.8), (0.08, 0.08, 3.4), m["wood"], yaw=0)
+    B.box((OX - 3.2, 8.6, 0.9), (0.6, 0.6, 0.8), m["mop"])
+    for sx in (-1, 1):                                                                       # the A-frame sign
+        B.box((OX - 2.0, 3.6 + sx * 0.35, 1.3), (1.1, 0.06, 2.6), m["yellow"], yaw=0)
+    B.box((OX - 2.0, 3.22, 1.6), (0.9, 0.02, 0.35), m["black"])
+    B.box((OX - 2.0, 3.22, 1.1), (0.5, 0.02, 0.5), m["black"])
+    B.cone((OX - 1.0, 4.6, 0.011), 2.2, 1.6, 0.01, m["water"], sides=20)
+    # bulletin board, a wall clock stopped at 11:52, a fire alarm, school posters
+    B.box((X1 - 0.12, 2.5, 9.0), (0.1, 3.0, 1.0), m["cork"])
+    for k in range(4):
+        B.box((X1 - 0.2, 1.4 + k * 0.75, 9.0 + rng.uniform(-0.2, 0.2)), (0.02, 0.55, 0.6), m["white"])
+    B.cone((OX, Y1 - 0.35, 9.4), 0.8, 0.8, 0.12, m["clock"], sides=24, rot=90)
+    B.box((OX - 0.12, Y1 - 0.45, 9.55), (0.06, 0.02, 0.4), m["black"], yaw=0)
+    B.box((OX + 0.12, Y1 - 0.45, 9.6), (0.04, 0.02, 0.55), m["black"])
+    for yy in (-30.0, 4.0):
+        B.box((X0 + 0.35, yy, 8.3), (0.15, 0.5, 0.7), m["red"])
+        B.sphere((X0 + 0.45, yy, 8.5), 0.06, m["red_led"], seg=6, rings=4)
+    wall_img("sus_poster1.png", X0 + 2.06, -14.0, 5.7, 1.4, 1.9, facing="+x", strength=0.08, tilt=2)
+    wall_img("sus_poster2.png", X1 - 2.06, 0.5, 5.6, 1.4, 1.9, facing="-x", strength=0.08, tilt=-3)
+    wall_img("sus_calendar.png", X0 + 2.06, 2.8, 5.5, 1.2, 1.5, facing="+x", strength=0.06)
 

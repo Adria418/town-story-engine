@@ -71,8 +71,8 @@ if FR:
 ee = scene.eevee
 ee.taa_render_samples = SAMPLES
 final = QUALITY == "final"
-for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 2),
-                  ("shadow_step_count", 12 if final else 8), ("use_fast_gi", True),
+for attr, val in (("use_shadows", True), ("use_raytracing", final), ("shadow_ray_count", 3 if final else 1),
+                  ("shadow_step_count", 12 if final else 6), ("use_fast_gi", True),
                   ("fast_gi_distance", 6.0), ("shadow_resolution_scale", 1.0),
                   ("use_shadow_jitter_viewport", False), ("clamp_surface_indirect", 2.0),
                   ("bokeh_max_size", 60.0), ("gi_diffuse_bounces", 2)):

@@ -18,7 +18,7 @@ import math
 
 import proplib
 
-STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt", "cloud", "lu", "jar", "dl", "pk", "nc")
+STYLES = ("beetle", "ladybug", "firefly", "cootie", "queen", "dog", "gatekeeper", "cat", "hush", "listener", "babysitter", "bt", "cloud", "lu", "jar", "dl", "pk", "nc", "sus")
 
 
 def _eyes(k, x0, y, z, r=0.32, angry=False):
@@ -2031,6 +2031,9 @@ def build(style_spec, loc=(0, 0, 0), yaw=0.0, scale=1.0):
     elif style == "nc":                              # NO COUNTDOWN: "nc:moon:crack", "nc:skyeye", "nc:door:open", ...
         import creatures_nc
         creatures_nc.nc(k, arg)
+    elif style == "sus":                             # EVERYONE IS A SUSPECT: "sus:photo:me", "sus:locker:open", ...
+        import creatures_sus
+        creatures_sus.sus(k, arg)
     elif style == "cloud":                           # LOOK UP: "cloud", "cloud:slurp|scared|sneeze|hat"
         cloud(k, pose=arg or "idle")
     elif style == "babysitter":                      # "babysitter", "babysitter:reach", "babysitter:bag"

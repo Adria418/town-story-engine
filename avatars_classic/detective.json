@@ -1,0 +1,18 @@
+{
+  "name": "detective",
+  "role": "the detective (SUSPECT): brown tweed blazer, grey shirt, tie, fedora, monocle",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#E6B48E",
+    "torso": "#E6B48E",
+    "left_arm": "#E6B48E",
+    "right_arm": "#E6B48E",
+    "left_leg": "#E6B48E",
+    "right_leg": "#E6B48E"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

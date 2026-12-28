@@ -1583,6 +1583,69 @@ def build(name, spec):
     print("built", name)
 
 
+
+# ---------------------------------------------------------------- SUSPECT (2026-12-27): the detective
+def detective_extra(part, pos, nrm, col):
+    """the user's reference (2026-12-27): a worn brown tweed blazer with notch lapels, flap pockets and three
+    buttons over a grey shirt and a dark tie, a brown belt, dark grey trousers, brown shoes."""
+    n = len(pos)
+    f = FRONT(nrm)
+    rng = np.random.default_rng(4)
+    if part == "Torso" or "Arm" in part:
+        tw = (np.sin(pos[:, 0] * 60) * np.sin(pos[:, 1] * 60) > .55) | (np.sin((pos[:, 0] + pos[:, 1]) * 90) > .93)
+        col = where(tw, fill(n, "#4A3C30"), col)                                             # tweed weave
+    if part == "Torso":
+        vw = .1 + np.clip(pos[:, 1] + .05, 0, 2) * .3
+        v = f & (np.abs(pos[:, 0]) < vw) & (pos[:, 1] > -.05)
+        col = where(v, fill(n, "#8C9096"), col)                                               # grey shirt
+        col = where(f & (pos[:, 1] > .8) & (np.abs(pos[:, 0]) < .3), fill(n, "#9EA2A8"), col)   # collar
+        col = where(f & (np.abs(pos[:, 0]) < .07 + (pos[:, 1] + .5) * .02) & (pos[:, 1] > -.5), fill(n, "#24272D"), col)
+        col = where(f & (np.abs(pos[:, 0]) < .12) & (pos[:, 1] > .7) & (pos[:, 1] < .88), fill(n, "#1A1C21"), col)  # knot
+        lap = f & (np.abs(np.abs(pos[:, 0]) - vw) < .1) & (pos[:, 1] > -.1)
+        col = where(lap, fill(n, "#2E241C"), col)                                             # lapels (darker)
+        col = where(f & (np.abs(np.abs(pos[:, 0]) - vw - .1) < .014) & (pos[:, 1] > -.1), fill(n, "#5A4A3C"), col)
+        for sx in (-1, 1):
+            col = where(f & (np.abs(pos[:, 0] - sx * .55) < .22) & (np.abs(pos[:, 1] + .45) < .04), fill(n, "#2E241C"), col)  # pockets
+        col = where(f & (np.abs(pos[:, 0] - .55) < .16) & (np.abs(pos[:, 1] - .42) < .03), fill(n, "#2E241C"), col)
+        for y in (-.2, -.45, -.7):
+            col = where(f & (np.hypot(pos[:, 0] + .22, pos[:, 1] - y) < .045), fill(n, "#1A1410"), col)  # buttons
+        col = where(np.abs(pos[:, 1] + .9) < .07, fill(n, "#3A2A1E"), col)                    # belt
+        col = where(f & (np.abs(pos[:, 0]) < .09) & (np.abs(pos[:, 1] + .9) < .06), fill(n, "#8A8070"), col)
+    if "Arm" in part:
+        col = where(np.abs(pos[:, 1] + .3) < .02, fill(n, "#2E241C"), col)                   # elbow crease
+        col = where(np.abs(pos[:, 1] + .78) < .03, fill(n, "#2E241C"), col)                  # cuff seam
+    if "Leg" in part:
+        col = where(f & (np.abs(pos[:, 0]) < .02), fill(n, "#1E2024"), col)
+        col = where(pos[:, 1] < -.8, fill(n, "#2A1E16"), col)                                # brown shoes
+    return col
+
+
+def fedora():
+    """a worn brown fedora: wide brim, pinched crown with a dent on top, dark band; plus a gold monocle."""
+    cols = ["#33271E", "#1A1410", "#C9A24A", "#2A2018"]
+    m = HatMesh(len(cols))
+    m.cyl([0, .56, 0], .98, .06, 3, seg=32)                    # brim
+    m.cyl([0, .6, 0], .7, .16, 1, seg=32)                      # band
+    m.cyl([0, .6, 0], .67, .46, 0, seg=32)                     # crown
+    m.box([0, 1.07, .02], [.36, .04, .9], 3)                   # the dent along the top
+    for sx in (1, -1):
+        m.box([sx * .4, .97, -.42], [.16, .16, .14], 3)         # front pinches
+    # the monocle over the character's left eye: a small gold square ring + a chain
+    ex, ey, ez = -.26, .17, -.635
+    for (dx, dy, w, h) in ((0, .13, .3, .04), (0, -.13, .3, .04), (.13, 0, .04, .3), (-.13, 0, .04, .3)):
+        m.box([ex + dx, ey + dy, ez], [w, h, .03], 2)
+    m.box([ex - .14, ey - .35, ez], [.025, .45, .025], 2)
+    return m, cols
+
+
+OUTFITS.update({
+    "detective": dict(like="dad", role="the detective (SUSPECT): brown tweed blazer, grey shirt, tie, fedora, monocle",
+                      height=1.2, skin="#E6B48E", bald=True,
+                      paint=lambda s: outfit("#3E3228", "#2A2C30", s, shoes="#2A1E16", extra=detective_extra),
+                      hat=fedora),
+})
+
+
 if __name__ == "__main__":
     for n in (sys.argv[1:] or OUTFITS):
         build(n, OUTFITS[n])

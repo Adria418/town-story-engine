@@ -1,0 +1,11 @@
+{
+  "use": "SUSPECT inside places (gloomy, rainy windows): interrogation room x 0 (steel table at (0,-2), seats m_chair/d_chair), detective's office with the evidence board x 90 (desk at (90,-3.2)), school hallway with lockers x 180 (Milo's locker spot (174,-2)), Milo's bedroom x 270 (desk (270,-6.2)), kitchen x 360 (table (362,-3), stairs at x 350), living room with the front window x 450 (detective outside at (450,-26))",
+  "look": "sus_room",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-8, -6, 8, 8],
+  "lanes": [],
+  "spots": [[0, 4, 0]],
+  "extras": [],
+  "extra_items": []
+}

@@ -1902,3 +1902,14 @@ def _listener_anim(r, p, fps):
             d += 5 * math.sin(2 * math.pi * 0.35 * t + j * 1.1 + seed) + 4 * la * math.sin(t * 38 + j * 2.3)
             o.rotation_euler = (R(d), 0, 0)
             o.keyframe_insert("rotation_euler", frame=i + 1)
+# ---- THE TOWN WHERE EVERYONE IS A SUSPECT (2026-12-27): grim, rainy, desaturated grey-blue; practical lights do
+# the work. sus_rain = outside in the storm, sus_room = gloomy rooms (one hard lamp each).
+LOOKS["sus_rain"] = dict(LOOKS["real_night"], exposure=0.3, sat=0.72, contrast=0.16, lift=(0.0, 0.008, 0.026),
+                         bloom=0.85, bloom_threshold=0.65, bloom_size=0.7,
+                         haze=dict(color="#28324a", start=26.0, scale=80.0, max=0.82),
+                         sun=dict(energy=0.9, elev=48.0, az=40.0, color="#9fb4ff", angle=2.0, shadow=True),   # user 12-28: shadows, not crazy
+                         ambient=dict(color="#34405e", strength=0.42),
+                         sky=[(0.0, "#2a3346"), (0.12, "#1c2434"), (0.45, "#10151f"), (1.0, "#06080d")])
+LOOKS["sus_room"] = dict(LOOKS["real_room"], exposure=0.7, sat=0.72, contrast=0.16, lift=(0.0, 0.006, 0.02),
+                         bloom=0.75, bloom_threshold=0.7, bloom_size=0.6,
+                         ambient=dict(color="#3e4866", strength=0.5))      # less fill so the lamp shadows read

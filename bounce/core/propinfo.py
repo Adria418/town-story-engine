@@ -30,6 +30,10 @@ PROPS = {
     "lantern_bright": dict(size=(0.92, 0.92, 1.55), hand=True),        # turned all the way up: a beam forward
     "candle":       dict(size=(0.72, 0.72, 1.35), hand=True),
     "brass_key":    dict(size=(0.8, 0.2, 2.1), hand=True),            # tiny wind-up key with a smiley face
+    "photo_me":     dict(size=(1.6, 0.05, 2.0), hand=True),           # SUSPECT: the photo of Milo, held up (picture +y)
+    "photo_back":   dict(size=(1.6, 0.05, 2.0), hand=True),           # ...turned over: YOU HAVE 3 DAYS
+    "yearbook_held": dict(size=(2.8, 0.2, 1.9), hand=True),           # the old yearbook held open, page facing +y
+    "flashlight":   dict(size=(0.4, 1.6, 0.4), hand=True),            # a police flashlight with a beam forward (+y)
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
     "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),
@@ -108,6 +112,8 @@ SURFACES = {
     "bedroom": {"desk": (8.7, -0.5, 11.6, 5.3, 3.15), "bed": (-11.4, -8.0, -5.4, 2.0, 2.5)},
     "cafeteria": {"caf_table_l": (-26.0, 3.8, -17.0, 6.2, 3.1), "caf_table_r": (17.0, 3.8, 26.0, 6.2, 3.1)},
     "map_room": {"desk": (-4.0, -4.4, 4.0, -1.6, 3.1)},
+    "sus_rooms": {"steel_table": (-3.0, -4.2, 3.0, 0.2, 3.08), "office_desk": (85.5, -5.2, 94.5, -1.2, 3.12),
+                  "milo_desk": (266.5, -7.9, 273.5, -4.5, 3.1), "kitchen_table": (359.2, -5.0, 364.8, -1.0, 3.1)},
 }
 
 
@@ -125,6 +131,7 @@ SEATS = {
     "bedtime_rooms": {"couch": (70.0, 7.4, 180.0, 2.65), "milo_bed": (-4.9, -2.0, -90.0, 3.0),
                       "armchair": (80.0, 3.0, 180.0, 2.3)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
+    "sus_rooms": {"m_chair": (3.6, -2.0, 62.0, 1.55), "d_chair": (-3.6, -2.0, -62.0, 1.55)},
     "theater": {"seat%d%d" % (r + 1, i + 1): (x, y, 0.0, 1.6 + rz)
                 for r, (y, rz) in enumerate(((-2.0, 0.0), (-6.0, 1.2)))
                 for i, x in enumerate((-7.5, -4.5, -1.5, 1.5, 4.5, 7.5))},

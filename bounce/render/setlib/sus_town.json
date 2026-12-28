@@ -1,0 +1,11 @@
+{
+  "use": "SUSPECT rainy night town: the quiet street in a storm, police cars flashing red/blue, police tape and cones at the principal's house (x -38), puddles, fog, lightning; Milo's house x 0",
+  "look": "sus_rain",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [-14, -2, 14, 10],
+  "lanes": [[-90, 1.5, 90, 1.5]],
+  "spots": [[-9, 1.5, 20], [9, 1.5, -20]],
+  "extras": [],
+  "extra_items": []
+}

@@ -5,3 +5,5 @@
 
 Rebuild with `python bounce/tools/build_sfx_lib.py <kenney_extract_dir> <bigsoundbank_mp3_dir>`.
 - thunder_0.wav, thunder_1.wav, amb_rain.wav: generated in this repo with ffmpeg noise sources (no third-party material).
+
+siren_0.wav, doorbell_0.wav, paper_0.wav, paper_1.wav, hum_0.wav: made for this project with ffmpeg tone and noise generators (2026-12-27, SUSPECT video). Free to use.

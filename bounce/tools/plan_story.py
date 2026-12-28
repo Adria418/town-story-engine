@@ -1124,7 +1124,23 @@ def build_beat(plan, i):
             others = [x for x in actors.values() if x not in subj_list]
             c = None
             base_az = sh.get("az", 0)
-            for daz in (0, 45, -45, 90, -90, 135, -135):      # auto-rotate until no cast member blocks the lens
+            if sh.get("over") in actors:                       # over-the-shoulder: {"over": "milo", "side": "right"}
+                _sj = subj if not isinstance(subj, list) else subj[0]
+                _ov = actors[sh["over"]]
+                _fv = sh.get("fov", 50.0)
+                _hs, _ho = _sj.bounds(t)["head"], _ov.bounds(t)["head"]
+                _so = math.hypot(_hs[0] - _ho[0], _hs[1] - _ho[1])          # camera ~2 studs behind the shoulder
+                _sz = sh.get("ots_size") or 5.6 / ((_so + 5.0) * 2 * math.tan(math.radians(_fv) / 2))
+                c = C.ots(S, t, _sj, _ov, height=_ho[2] + 0.9,             # ~5 studs back, just above the shoulder
+                          side=sh.get("side", "right"), size=_sz, fov=_fv,
+                          move=sh.get("move", "push"), amount=sh.get("amount", 0.12), drift=sh.get("drift"))
+                if sh.get("dutch"):
+                    try:
+                        c.info["frame"]["roll"] = sh["dutch"]
+                    except Exception:
+                        pass
+                base_az = None
+            for daz in (() if base_az is None else (0, 45, -45, 90, -90, 135, -135)):      # auto-rotate until no cast member blocks the lens
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az + daz, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), pose_t=at(sh["pose_at"]) if "pose_at" in sh else None,
@@ -1135,7 +1151,7 @@ def build_beat(plan, i):
                 c = None
             if c is None:
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
-                           az=base_az, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
+                           az=base_az or 0, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), world_az=sh.get("world_az", False), **_cine(sh))
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))

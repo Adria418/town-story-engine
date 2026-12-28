@@ -1025,12 +1025,42 @@ def peek_mirror(k):
     k.box((0.6, 0.01, 0.06), (0.1, 0.1, 1.3), "#e8f6ff", rot=(0, 35, 0), emit=0.8, bevel=0.0)
 
 
+def photo_me(k):
+    import creatures_sus
+    creatures_sus.photo(k, "me", up=True, y=0.05)
+
+
+def photo_back(k):
+    import creatures_sus
+    creatures_sus.photo(k, "back", up=True, y=0.05)
+
+
+def yearbook_held(k):
+    import creatures_sus
+    creatures_sus.yearbook(k, "up", sc=0.62)
+
+
+def flashlight(k):
+    """a black police flashlight pointing forward (+y), lit lens and a beam of light."""
+    k.cyl(0.16, 1.3, (0, 0.2, 0.2), "#1a1c20", rot=(90, 0, 0), sides=14, rough=0.4)
+    k.cyl(0.24, 0.35, (0, 0.95, 0.2), "#24272c", rot=(90, 0, 0), sides=16, rough=0.4)
+    k.cyl(0.2, 0.03, (0, 1.13, 0.2), "#fff8e0", rot=(90, 0, 0), sides=16, emit=12.0, bevel=0.0)
+    L = bpy.data.lights.new("flash_beam", "SPOT")
+    L.energy = 1800.0; L.color = (1.0, 0.97, 0.88); L.spot_size = math.radians(32); L.spot_blend = 0.4
+    L.shadow_soft_size = 0.1
+    ob = bpy.data.objects.new("flash_beam", L)
+    bpy.context.scene.collection.objects.link(ob)
+    ob.parent = k.root
+    ob.location = (0, 1.2, 0.2)
+    ob.rotation_euler = (math.radians(-90), 0, 0)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug briefcase teddy megaphone big_mirror mic_hand knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key pocket_mirror water_bucket peek_mirror").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key pocket_mirror water_bucket peek_mirror photo_me photo_back yearbook_held flashlight").split()}
 
 
 def build(name, parent=None):

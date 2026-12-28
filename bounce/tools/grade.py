@@ -23,7 +23,32 @@ PRESETS = {
                   sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
     "vivid_v1": dict(clarity=0.45, clarity_sigma=0.022, contrast=0.42, black=0.025, gamma=1.0, vibrance=0.75,
                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
+    # SUSPECT (user 2026-12-27 "Make this one cinematic"): film-noir teal shadows / amber highlights, muted colour,
+    # soft vignette, fine grain and thin black cinema bars top and bottom.
+    "noir": dict(clarity=0.30, clarity_sigma=0.02, contrast=0.34, black=0.02, gamma=0.95, vibrance=0.25,
+                 sat=0.82, warm=0.0, shadow_cool=0.0, green_damp=0.3, green_warm=0.0,
+                 teal=0.10, amber=0.08, vignette=0.42, grain=0.025, bars=0.075),
 }
+
+
+def _cine_finish(x, p):
+    h, w = x.shape[:2]
+    L = (x @ np.array([0.2126, 0.7152, 0.0722], np.float32))[..., None]
+    if p.get("teal"):                                     # split tone: shadows -> teal, highlights -> amber
+        lo = np.clip(1 - L * 2.2, 0, 1) * p["teal"]
+        hi = np.clip(L * 1.8 - 0.6, 0, 1) * p["amber"]
+        x = x + lo * np.array([-0.35, 0.15, 0.4], np.float32) + hi * np.array([0.45, 0.18, -0.35], np.float32)
+    if p.get("vignette"):
+        yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+        r = np.hypot((xx / w - 0.5) * 1.1, (yy / h - 0.5) * 0.75)
+        x = x * (1 - p["vignette"] * np.clip(r * 1.9 - 0.25, 0, 1) ** 1.6)[..., None]
+    if p.get("grain"):
+        x = x + np.random.default_rng().normal(0, p["grain"], (h, w, 1)).astype(np.float32)
+    if p.get("bars"):
+        b = int(h * p["bars"])
+        x[:b] = 0
+        x[h - b:] = 0
+    return np.clip(x, 0, 1)
 
 
 def grade(rgb, p):
@@ -56,7 +81,7 @@ def grade(rgb, p):
     x[..., 2] = b * (1 - w)
     sh = p["shadow_cool"] * np.clip(1 - L[..., 0] * 3, 0, 1)
     x[..., 2] += sh
-    return np.clip(x, 0, 1)
+    return _cine_finish(np.clip(x, 0, 1), p)
 
 
 def _one(job):

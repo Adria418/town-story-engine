@@ -1,0 +1,2911 @@
+{
+ "cast": {
+  "milo": "noob",
+  "det": "detective",
+  "dad": "dad",
+  "pr": "principal",
+  "o1": "officer",
+  "o2": "officer",
+  "o3": "officer",
+  "n1": "desmond",
+  "n2": "lady"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, every Friday night, someone vanishes.",
+   "place": {
+    "o1": [
+     -38.0,
+     -8.0,
+     160
+    ],
+    "o2": [
+     -34.0,
+     -6.0,
+     -30
+    ],
+    "o3": [
+     -46.0,
+     -2.0,
+     60
+    ],
+    "milo": [
+     -30.0,
+     8.5,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "o3",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o2",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o1",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o1",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -39.5,
+      -2.5
+     ]
+    },
+    {
+     "who": "o2",
+     "do": "look",
+     "at": "w3",
+     "turn": -40
+    },
+    {
+     "who": "o3",
+     "do": "walk",
+     "at": "w2",
+     "to": [
+      -47.0,
+      -6.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "siren",
+     0.0,
+     0.5
+    ],
+    [
+     "thunder",
+     "w5",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "town": "the rainy street at night, police cars flashing red and blue",
+    "Friday": "police tape",
+    "vanishes": "police with flashlights searching a dark house behind the tape"
+   },
+   "frames": [
+    {
+     "name": "scene",
+     "pos": [
+      -38,
+      -4,
+      4
+     ],
+     "size": [
+      22,
+      14,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:scene",
+     "size": "wide",
+     "az": -32,
+     "height": "ground",
+     "el": -4,
+     "fov": 53,
+     "move": "orbit",
+     "amount": 0.08,
+     "world_az": true,
+     "orbit": 12,
+     "orbit_drift": 0.12
+    },
+    {
+     "at": "w5",
+     "on": "o1",
+     "size": "medium",
+     "az": 25,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true,
+     "el": -12,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16,
+     "dutch": -5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "You see, the culprit always leaves a photo of the next person... the night before.",
+   "place": {
+    "o1": [
+     -38.0,
+     -8.0,
+     160
+    ],
+    "o2": [
+     -34.0,
+     -6.0,
+     -30
+    ],
+    "o3": [
+     -46.0,
+     -2.0,
+     60
+    ],
+    "milo": [
+     -30.0,
+     8.5,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "o3",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o3",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -39.6,
+      2.6
+     ]
+    },
+    {
+     "who": "o3",
+     "do": "look",
+     "at": "w6",
+     "nod": -35
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "thunder",
+     "w2",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "culprit": "a dark figure's photo trail",
+    "photo": "a wet photo lying on the pavement in the rain",
+    "night": "rain splashing on the photo, flashing police lights"
+   },
+   "frames": [
+    {
+     "name": "photo",
+     "pos": [
+      -38.4,
+      1.4,
+      0.4
+     ],
+     "size": [
+      2.2,
+      2.2,
+      0.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:photo",
+     "size": "xclose",
+     "az": 10,
+     "height": "high",
+     "el": 62,
+     "fov": 36,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "drift": 0.25
+    },
+    {
+     "at": "w8",
+     "on": "o3",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true,
+     "follow": true,
+     "move": "push",
+     "amount": 0.08,
+     "drift": 0.1,
+     "el": -8
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "Last Friday, it was our principal.",
+   "place": {
+    "pr": [
+     -38.0,
+     -6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pr",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "pr",
+     "do": "look",
+     "at": 0,
+     "turn": -35
+    },
+    {
+     "who": "pr",
+     "do": "fade",
+     "at": "w4",
+     "to": 1.0,
+     "dur": 1.2
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "ui_glitch",
+     "w4",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "principal": "the principal on his porch at night, looking over his shoulder",
+    "Last": "he fades away"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "pr",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 38,
+     "fov": 40,
+     "move": "push",
+     "amount": 0.12,
+     "world_az": true,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "Police searched every house. Checked every camera.",
+   "place": {
+    "o1": [
+     -3.4,
+     -12.4,
+     -70
+    ],
+    "o2": [
+     36.5,
+     -10.0,
+     180
+    ],
+    "n1": [
+     0.0,
+     -14.2,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "o2",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o1",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "o1",
+     "do": "point",
+     "at": 0,
+     "xy": [
+      0.0,
+      -14.2
+     ]
+    },
+    {
+     "who": "o2",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      37.0,
+      -13.0
+     ]
+    },
+    {
+     "who": "n1",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug"
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "wood_knock",
+     "w1",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "Police": "officers with flashlights at the front doors",
+    "house": "the row of houses in the rain",
+    "camera": "a security camera on a pole, red light blinking"
+   },
+   "frames": [
+    {
+     "name": "cam",
+     "pos": [
+      -54.0,
+      4.2,
+      9.6
+     ],
+     "size": [
+      2,
+      2,
+      2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "n1",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true,
+     "over": "o1",
+     "side": "right",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w4",
+     "on": "prop:cam",
+     "size": "close",
+     "az": 160,
+     "height": "chest",
+     "el": -18,
+     "fov": 37,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "Nobody saw a thing.",
+   "place": {
+    "o1": [
+     -6.0,
+     1.5,
+     30
+    ],
+    "n1": [
+     -2.0,
+     1.0,
+     -30
+    ],
+    "n2": [
+     3.0,
+     1.5,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "o1",
+     "do": "hold",
+     "at": 0,
+     "item": "flashlight"
+    },
+    {
+     "who": "n1",
+     "do": "pose",
+     "at": 0,
+     "pose": "shrug"
+    },
+    {
+     "who": "n2",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug"
+    },
+    {
+     "who": "o1",
+     "do": "look",
+     "at": "w2",
+     "nod": 15
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "thunder",
+     "w3",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "Nobody": "the neighbours shrug in the rain"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "o1",
+      "n1",
+      "n2"
+     ],
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "fov": 57,
+     "move": "pull",
+     "amount": 0.15,
+     "world_az": true,
+     "el": 42,
+     "drift": 0.12
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "Then on Monday, I opened my locker...",
+   "place": {
+    "milo": [
+     177.3,
+     -2.6,
+     130
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "point",
+     "at": "w3",
+     "xy": [
+      174.0,
+      -2.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_locker_1740_-20",
+     "style": "sus:locker",
+     "at": [
+      174.0,
+      -2.0,
+      -90
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "hide": "w5"
+    },
+    {
+     "id": "sus_locker_openo_1740_-20",
+     "style": "sus:locker:open",
+     "at": [
+      174.0,
+      -2.0,
+      -90
+     ],
+     "scale": 1.0,
+     "z": 0.0,
+     "show": "w5"
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood",
+     0.1,
+     0.3
+    ],
+    [
+     "door_open",
+     "w5",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "Monday": "the empty school hallway, flickering lights",
+    "locker": "Milo pulls his locker open"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 195,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true,
+     "el": -6,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 175,
+     "height": "chest",
+     "fov": 53,
+     "world_az": true,
+     "el": 12,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "and found a photo.",
+   "place": {
+    "milo": [
+     177.3,
+     -2.6,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "photo_me"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2",
+     "pose": "hold_forward"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_locker_openo_1740_-20",
+     "style": "sus:locker:open",
+     "at": [
+      174.0,
+      -2.0,
+      -90
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     0.2,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "photo": "Milo holds up the photo he found inside"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 190,
+     "height": "chest",
+     "fov": 48,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "el": 18,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Of ME.",
+   "place": {
+    "milo": [
+     176.6,
+     -2.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "photo_me"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_locker_openo_1740_-20",
+     "style": "sus:locker:open",
+     "at": [
+      174.0,
+      -2.0,
+      -90
+     ],
+     "scale": 1.0,
+     "z": 0.0
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "ME": "the photo is of Milo"
+   },
+   "frames": [
+    {
+     "name": "mphoto",
+     "pos": [
+      174.6,
+      -2.0,
+      4.4
+     ],
+     "size": [
+      1.6,
+      0.5,
+      2.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mphoto",
+     "size": "xclose",
+     "az": 90,
+     "height": "chest",
+     "fov": 34,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "dutch": 8,
+     "drift": 0.25,
+     "el": 55
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "I ran straight to the police station.",
+   "place": {
+    "milo": [
+     12.0,
+     1.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "photo_me"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -14.0,
+      1.5
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "set": "sus_town",
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "step_grass",
+     0.2,
+     0.5
+    ],
+    [
+     "siren",
+     "w4",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "ran": "Milo running down the wet sidewalk in the rain",
+    "station": "the police cars at the end of the street"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 60,
+     "height": "chest",
+     "fov": 53,
+     "follow": true,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.08,
+     "drift": 0.1,
+     "el": 10
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "sus_rain"
+  },
+  {
+   "text": "But when the detective saw the photo, he went completely silent.",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_photo_up_me_-4_-22",
+     "style": "sus:photo_up:me",
+     "at": [
+      -0.4,
+      -2.2,
+      90
+     ],
+     "scale": 0.9,
+     "z": 3.08
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     0.3,
+     0.4
+    ],
+    [
+     "hum",
+     "w6",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "detective": "the stern detective across the steel table",
+    "photo": "the photo standing on the table",
+    "silent": "he just stares, hard light from above"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 8,
+     "fov": 44,
+     "world_az": true,
+     "over": "milo",
+     "side": "left",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w7",
+     "on": "det",
+     "size": "close",
+     "az": -25,
+     "height": "chest",
+     "fov": 37,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "el": -12,
+     "drift": 0.25,
+     "dutch": 5
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "He flipped it over.",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "det",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_photo_up_me_-4_-22",
+     "style": "sus:photo_up:me",
+     "at": [
+      -0.4,
+      -2.2,
+      90
+     ],
+     "scale": 0.9,
+     "z": 3.08,
+     "hide": "w2"
+    },
+    {
+     "id": "sus_photo_up_backb_-4_-22",
+     "style": "sus:photo_up:back",
+     "at": [
+      -0.4,
+      -2.2,
+      90
+     ],
+     "scale": 0.9,
+     "z": 3.08,
+     "show": "w2"
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w2",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "flipped": "the photo turns over on the table"
+   },
+   "frames": [
+    {
+     "name": "tphoto",
+     "pos": [
+      -0.4,
+      -2.2,
+      4.0
+     ],
+     "size": [
+      2.0,
+      1.0,
+      2.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tphoto",
+     "size": "close",
+     "az": 60,
+     "height": "chest",
+     "el": 60,
+     "fov": 41,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "On the back, it said...",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_photo_up_backb_-4_-22",
+     "style": "sus:photo_up:back",
+     "at": [
+      -0.4,
+      -2.2,
+      90
+     ],
+     "scale": 0.9,
+     "z": 3.08
+    }
+   ],
+   "not_shown": {
+    "back": "the back of the photo"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "xclose",
+     "az": 60,
+     "height": "chest",
+     "fov": 39,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25,
+     "el": 6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "\"YOU HAVE 3 DAYS.\"",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_photo_up_backb_-4_-22",
+     "style": "sus:photo_up:back",
+     "at": [
+      -0.4,
+      -2.2,
+      90
+     ],
+     "scale": 0.9,
+     "z": 3.08
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "DAYS": "YOU HAVE 3 DAYS scrawled in red on the back"
+   },
+   "frames": [
+    {
+     "name": "bphoto",
+     "pos": [
+      -0.4,
+      -2.2,
+      4.0
+     ],
+     "size": [
+      1.6,
+      0.5,
+      1.9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bphoto",
+     "size": "xclose",
+     "az": 90,
+     "height": "chest",
+     "fov": 32,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "dutch": -9,
+     "drift": 0.25,
+     "el": 30
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "I asked how he knew about the others.",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "sfx": [
+    [
+     "hum",
+     0.0,
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "asked": "Milo asks him across the table",
+    "others": "the photo between them"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 10,
+     "fov": 44,
+     "world_az": true,
+     "over": "det",
+     "side": "right",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "He leaned in and said...",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "det",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "not_shown": {
+    "leaned": "the detective leans over the table"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "xclose",
+     "az": -22,
+     "height": "chest",
+     "fov": 39,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "el": -14,
+     "dutch": 6,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "\"Because I've been chasing this for ten years.\"",
+   "place": {
+    "det": [
+     89.0,
+     1.5,
+     180
+    ],
+    "milo": [
+     93.0,
+     3.0,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "det",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      90.0,
+      -9.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w3",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "chasing": "the detective's office: his evidence board, red string between photos",
+    "years": "old newspaper clippings, maps, notes pinned up"
+   },
+   "frames": [
+    {
+     "name": "board",
+     "pos": [
+      90.0,
+      -9.4,
+      6.7
+     ],
+     "size": [
+      16,
+      1,
+      7
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "close",
+     "az": 200,
+     "height": "chest",
+     "fov": 39,
+     "world_az": true,
+     "el": -12,
+     "dutch": -6,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    },
+    {
+     "at": "w4",
+     "on": "prop:board",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "fov": 53,
+     "move": "orbit",
+     "amount": 0.06,
+     "world_az": true,
+     "orbit": 14,
+     "orbit_drift": 0.15
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "He slid five photos across the table.",
+   "place": {
+    "milo": [
+     3.6,
+     -2.0,
+     62
+    ],
+    "det": [
+     -3.6,
+     -2.0,
+     -62
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "m_chair"
+    },
+    {
+     "who": "det",
+     "do": "sit",
+     "at": 0,
+     "on": "d_chair"
+    },
+    {
+     "who": "det",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_photos5_0_-22",
+     "style": "sus:photos5",
+     "at": [
+      0.0,
+      -2.2,
+      0
+     ],
+     "scale": 0.75,
+     "z": 3.08
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     0.2,
+     0.6
+    ],
+    [
+     "paper",
+     "w3",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "photos": "five photos fanned out on the steel table",
+    "table": "the scratched steel table"
+   },
+   "frames": [
+    {
+     "name": "five",
+     "pos": [
+      0.0,
+      -2.2,
+      3.4
+     ],
+     "size": [
+      7.0,
+      2.4,
+      0.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:five",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 72,
+     "fov": 44,
+     "move": "push",
+     "amount": 0.12,
+     "world_az": true,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Every single person who vanished...",
+   "place": {
+    "det": [
+     86.0,
+     1.0,
+     160
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "not_shown": {
+    "vanished": "the five victims' photos on the evidence board, red string between them"
+   },
+   "frames": [
+    {
+     "name": "board_l",
+     "pos": [
+      85.0,
+      -9.4,
+      5.6
+     ],
+     "size": [
+      7.0,
+      1,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:board_l",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 48,
+     "move": "orbit",
+     "amount": 0.05,
+     "world_az": true,
+     "orbit": 16,
+     "orbit_drift": 0.18
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "was in the same school class.",
+   "place": {
+    "det": [
+     86.0,
+     1.0,
+     160
+    ]
+   },
+   "do": [],
+   "sfx": [
+    [
+     "boom",
+     "w4",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "class": "an old school class photo pinned in the middle of the board, the note SAME CLASS?"
+   },
+   "frames": [
+    {
+     "name": "board_c",
+     "pos": [
+      91.5,
+      -9.4,
+      9.2
+     ],
+     "size": [
+      3.6,
+      1,
+      2.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:board_c",
+     "size": "xclose",
+     "az": 0,
+     "height": "chest",
+     "fov": 37,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "That night, I dug out my dad's old yearbook.",
+   "place": {
+    "milo": [
+     264.0,
+     -0.5,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      266.0,
+      0.5
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "sus"
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.1,
+     0.4
+    ],
+    [
+     "paper",
+     "w5",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "night": "Milo's dark bedroom, rain on the window",
+    "yearbook": "the old yearbook in his hands",
+    "dad's": "the OLD STUFF box spilling papers"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "fov": 57,
+     "world_az": true,
+     "el": 38,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "And there they were.",
+   "place": {
+    "milo": [
+     270.0,
+     -3.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_yearbook_open_2700_-62",
+     "style": "sus:yearbook:open",
+     "at": [
+      270.0,
+      -6.2,
+      0
+     ],
+     "scale": 1.0,
+     "z": 3.1
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     0.1,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "there": "the yearbook lying open on the desk under the lamp"
+   },
+   "frames": [
+    {
+     "name": "ybook",
+     "pos": [
+      270.0,
+      -6.2,
+      3.4
+     ],
+     "size": [
+      5.0,
+      3.2,
+      0.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ybook",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 58,
+     "fov": 42,
+     "move": "push",
+     "amount": 0.12,
+     "world_az": true,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Every missing person had their face scratched out...",
+   "place": {
+    "milo": [
+     270.0,
+     -3.0,
+     180
+    ]
+   },
+   "do": [],
+   "turkeys": [
+    {
+     "id": "sus_yearbook_open_2700_-62",
+     "style": "sus:yearbook:open",
+     "at": [
+      270.0,
+      -6.2,
+      0
+     ],
+     "scale": 1.0,
+     "z": 3.1
+    }
+   ],
+   "not_shown": {
+    "scratched": "faces on the class photo page scribbled out with black marker"
+   },
+   "frames": [
+    {
+     "name": "ypage",
+     "pos": [
+      269.6,
+      -6.4,
+      3.4
+     ],
+     "size": [
+      3.0,
+      2.2,
+      0.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ypage",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 50,
+     "fov": 37,
+     "move": "orbit",
+     "amount": 0.06,
+     "world_az": true,
+     "orbit": 10,
+     "orbit_drift": 0.1
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "except one.",
+   "place": {
+    "milo": [
+     270.0,
+     -3.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_yearbook_open_2700_-62",
+     "style": "sus:yearbook:open",
+     "at": [
+      270.0,
+      -6.2,
+      0
+     ],
+     "scale": 1.0,
+     "z": 3.1
+    }
+   ],
+   "not_shown": {
+    "one": "one clean face among the scratched ones"
+   },
+   "frames": [
+    {
+     "name": "ydad",
+     "pos": [
+      269.15,
+      -6.2,
+      3.4
+     ],
+     "size": [
+      1.2,
+      1.2,
+      0.3
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ydad",
+     "size": "xclose",
+     "az": 0,
+     "height": "high",
+     "el": 72,
+     "fov": 36,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "My dad.",
+   "place": {
+    "milo": [
+     270.0,
+     -3.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_yearbook_open_2700_-62",
+     "style": "sus:yearbook:open",
+     "at": [
+      270.0,
+      -6.2,
+      0
+     ],
+     "scale": 1.0,
+     "z": 3.1
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "dad": "his dad's young face in the class photo, R. WEST"
+   },
+   "frames": [
+    {
+     "name": "ydad2",
+     "pos": [
+      269.15,
+      -6.2,
+      3.4
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ydad2",
+     "size": "xclose",
+     "az": 0,
+     "height": "high",
+     "el": 75,
+     "fov": 31,
+     "move": "push",
+     "amount": 0.6,
+     "world_az": true,
+     "dutch": 8,
+     "drift": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "I ran downstairs and showed him.",
+   "place": {
+    "milo": [
+     351.0,
+     3.4,
+     0
+    ],
+    "dad": [
+     366.0,
+     -1.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "hold",
+     "at": 0,
+     "item": "mug"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      360.0,
+      1.8
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -60
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hold_forward"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood",
+     0.1,
+     0.5
+    ],
+    [
+     "step_wood",
+     "w2",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "downstairs": "Milo runs down the stairs into the kitchen",
+    "showed": "he holds up the yearbook to his dad"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -70,
+     "height": "chest",
+     "fov": 53,
+     "follow": true,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.08,
+     "drift": 0.1,
+     "el": 4
+    },
+    {
+     "at": "w4",
+     "on": "dad",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true,
+     "over": "milo",
+     "side": "right",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "He dropped his coffee.",
+   "place": {
+    "milo": [
+     360.0,
+     1.8,
+     -60
+    ],
+    "dad": [
+     366.0,
+     -1.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "hold",
+     "at": 0,
+     "item": "mug",
+     "until": "w2"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "shock",
+     "at": "w2"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_spill_3628_4",
+     "style": "sus:spill",
+     "at": [
+      362.8,
+      0.4,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0,
+     "show": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     "w3",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "coffee": "Dad's mug falls and smashes on the kitchen floor"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "medium",
+     "az": 60,
+     "height": "chest",
+     "fov": 48,
+     "world_az": true,
+     "el": -12,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w3",
+     "on": "prop:spill",
+     "size": "close",
+     "az": 40,
+     "height": "high",
+     "el": 62,
+     "fov": 39,
+     "world_az": true,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    }
+   ],
+   "frames": [
+    {
+     "name": "spill",
+     "pos": [
+      362.8,
+      0.4,
+      0.3
+     ],
+     "size": [
+      3.0,
+      3.0,
+      0.6
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Then he whispered...",
+   "place": {
+    "milo": [
+     360.0,
+     1.8,
+     -60
+    ],
+    "dad": [
+     366.0,
+     -1.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_spill_3628_4",
+     "style": "sus:spill",
+     "at": [
+      362.8,
+      0.4,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "whispered": "Dad's face, scared, leaning close"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "xclose",
+     "az": 95,
+     "height": "chest",
+     "fov": 37,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "el": -10,
+     "dutch": -6,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "\"Milo... you were never supposed to find that.\"",
+   "place": {
+    "milo": [
+     360.0,
+     1.8,
+     -60
+    ],
+    "dad": [
+     366.0,
+     -1.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "turkeys": [
+    {
+     "id": "sus_spill_3628_4",
+     "style": "sus:spill",
+     "at": [
+      362.8,
+      0.4,
+      0
+     ],
+     "scale": 0.8,
+     "z": 0.0
+    }
+   ],
+   "not_shown": {
+    "find": "the yearbook in Milo's hands, Dad staring at it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "dad",
+     "size": "close",
+     "az": 60,
+     "height": "chest",
+     "fov": 42,
+     "world_az": true,
+     "over": "milo",
+     "side": "right",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": -55,
+     "height": "chest",
+     "fov": 42,
+     "world_az": true,
+     "over": "dad",
+     "side": "left",
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Before I could ask why...",
+   "place": {
+    "milo": [
+     449.0,
+     -1.0,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -90
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "doorbell",
+     "w4+0.5",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "ask": "Milo in the dark living room; the doorbell rings and he spins to the door"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 25,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true,
+     "el": 38,
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "xclose",
+     "az": -45,
+     "height": "chest",
+     "fov": 39,
+     "world_az": true,
+     "dutch": -5,
+     "move": "push",
+     "amount": 0.45,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "I looked through the window.",
+   "place": {
+    "milo": [
+     450.0,
+     -3.0,
+     180
+    ],
+    "det": [
+     450.0,
+     -26.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      450.0,
+      -7.5
+     ]
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "step_wood",
+     0.2,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "window": "Milo walks up to the rainy front window, the dark yard outside"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "medium",
+     "az": 160,
+     "height": "chest",
+     "fov": 38,
+     "world_az": true,
+     "over": "milo",
+     "side": "right",
+     "move": "push",
+     "amount": 0.12,
+     "drift": 0.16
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "It was the detective.",
+   "place": {
+    "milo": [
+     450.0,
+     -7.5,
+     180
+    ],
+    "det": [
+     450.0,
+     -26.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ],
+    [
+     "thunder",
+     "w2",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "detective": "the detective standing in the rain under the streetlight, staring at the house"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -16,
+     "fov": 44,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "drift": 0.25,
+     "dutch": -7
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "Holding that same yearbook.",
+   "place": {
+    "milo": [
+     450.0,
+     -7.5,
+     180
+    ],
+    "det": [
+     450.0,
+     -26.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "det",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "sfx": [
+    [
+     "amb_rain",
+     0.0,
+     0.45
+    ]
+   ],
+   "not_shown": {
+    "yearbook": "the yearbook held up in his hand, open"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "fov": 40,
+     "move": "orbit",
+     "amount": 0.06,
+     "world_az": true,
+     "el": -12,
+     "orbit": 10,
+     "orbit_drift": 0.12,
+     "dutch": 6
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "And in the back row, there was one face I hadn't noticed before...",
+   "place": {
+    "milo": [
+     270.0,
+     -3.0,
+     180
+    ]
+   },
+   "do": [],
+   "turkeys": [
+    {
+     "id": "sus_yearbook_open_2700_-62",
+     "style": "sus:yearbook:open",
+     "at": [
+      270.0,
+      -6.2,
+      0
+     ],
+     "scale": 1.0,
+     "z": 3.1
+    }
+   ],
+   "sfx": [
+    [
+     "hum",
+     0.0,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "row": "the back row of the class photo",
+    "face": "the last face on the back row, half in shadow"
+   },
+   "frames": [
+    {
+     "name": "yrow",
+     "pos": [
+      269.6,
+      -5.4,
+      3.4
+     ],
+     "size": [
+      4.0,
+      0.9,
+      0.3
+     ]
+    },
+    {
+     "name": "ycrow",
+     "pos": [
+      271.85,
+      -5.4,
+      3.4
+     ],
+     "size": [
+      0.8,
+      0.8,
+      0.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:yrow",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 45,
+     "fov": 37,
+     "move": "push",
+     "amount": 0.12,
+     "world_az": true,
+     "drift": 0.16
+    },
+    {
+     "at": "w8",
+     "on": "prop:ycrow",
+     "size": "xclose",
+     "az": 0,
+     "height": "high",
+     "el": 75,
+     "fov": 31,
+     "move": "push",
+     "amount": 0.45,
+     "world_az": true,
+     "drift": 0.25
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  },
+  {
+   "text": "THE DETECTIVE'S.",
+   "place": {
+    "milo": [
+     450.0,
+     -7.5,
+     180
+    ],
+    "det": [
+     450.0,
+     -26.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "det",
+     "do": "hold",
+     "at": 0,
+     "item": "yearbook_held"
+    },
+    {
+     "who": "det",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.9
+    ],
+    [
+     "thunder",
+     0.1,
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "DETECTIVE'S": "the detective's face, close, in the rain"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "det",
+     "size": "xclose",
+     "az": 0,
+     "height": "chest",
+     "fov": 34,
+     "move": "push",
+     "amount": 0.6,
+     "world_az": true,
+     "el": -12,
+     "dutch": 9,
+     "drift": 0.3
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "sus_rooms",
+   "look": "sus_room"
+  }
+ ]
+}

@@ -147,7 +147,7 @@ beat("So every day at 2:59, we line up like it's a race.", LINE,
      [D(k, "pose", "w5+%.2f" % (0.1 * j), pose="point") for j, k in enumerate(KIDS) if j >= 3] +
      [D("k2", "face", 0, face="sus"), D("k4", "face", 0, face="sus")],
      look=HALL, props=hall_doors("open") + tubes() + [CLOCK_IN("259")],
-     sfx=[["amb_school_hall", 0.0, 0.4], ["ui_toggle", "w4", 0.4], ["whistle", "w9", 0.4]],
+     sfx=[["amb_school_hall", 0.0, 0.4], ["ui_toggle", "w4", 0.4]],
      not_shown={"2:59": "the hallway clock at 2:59", "line": "kids lined up at the front doors", "race": "ready to run",
                 "day": "every afternoon"},
      frames=[box("clock", 94.8, -59.3, 6.45, 2.8, 1.0, 2.8)],

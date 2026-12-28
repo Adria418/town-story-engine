@@ -88,8 +88,8 @@ def front(B, T, M, rng, dark):
     B.box((0, FY - 6.0, 0.02), (7.2, 12.0, 0.04), M["floor_tile"])
     B.box((0, FY - 12.0, 4.5), (7.2, 0.3, 9.0), M["hall_in"])
     for sx in (-1, 1):
-        B.box((sx * 3.9, FY - 6.0, 1.8), (0.6, 12.0, 3.6), M["wall_lo"])
-        B.box((sx * 3.9, FY - 6.0, 6.1), (0.6, 12.0, 5.0), M["wall_hi"])
+        B.box((sx * 3.97, FY - 6.05, 1.8), (0.5, 11.9, 3.6), M["wall_lo"])
+        B.box((sx * 3.97, FY - 6.05, 6.1), (0.5, 11.9, 5.0), M["wall_hi"])
     B.box((0, FY - 4.0, 8.4), (7.2, 8.0, 0.4), M["white"])
     B.box((0, FY + 0.1, 8.25), (8.0, 0.5, 0.5), M["white"])                          # door head
     for sx in (-1, 1):
@@ -381,10 +381,13 @@ def office(B, M, rng, OX=300.0):
     B.box((OX - 0.6, -11.0, 0.8), (0.3, 0.3, 1.4), M["steel"])
     # bookshelves on the back wall (left part), flags, certificates, filing cabinets, globe, plant, trophies
     for sx in (X0 + 2.2, X0 + 6.2):
-        B.box((sx, Y0 + 0.9, 4.0), (3.8, 1.6, 8.0), M["wood_dk"])
+        B.box((sx, Y0 + 0.2, 4.0), (3.8, 0.2, 8.0), M["wood_dk"])
+        for ex in (-1.82, 1.82):
+            B.box((sx + ex, Y0 + 0.9, 4.0), (0.16, 1.6, 8.0), M["wood_dk"])
+        B.box((sx, Y0 + 0.9, 7.92), (3.8, 1.6, 0.16), M["wood_dk"])
         for sh in range(5):
             z = 0.6 + sh * 1.55
-            B.box((sx, Y0 + 1.0, z), (3.6, 1.4, 0.12), M["wood"])
+            B.box((sx, Y0 + 0.95, z), (3.48, 1.3, 0.12), M["wood"])
             x = sx - 1.6
             while x < sx + 1.6:
                 w = rng.uniform(0.22, 0.4)
@@ -908,7 +911,7 @@ def build(rng, lk):
         curb=mat("lk_curb", "#b8b4ac", 0.8), asphalt=N("lk_asphalt", "#3a3c40", "#4a4c50", scale=200, rough=0.9,
                                                        speck="#2a2c30", bump=0.5, detail=8),
         yellow=mat("lk_yellow", "#f2c230", 0.7), white=N("lk_white", "#eeebe4", "#faf8f3", scale=80, rough=0.6, bump=0.2),
-        brick=S._brick_mat("lk_brick", "#a84a36", "#963e2c", "#d8cfc4", scale=2.0),
+        brick=S._brick_mat("lk_brick", "#a84a36", "#963e2c", "#d8cfc4", scale=1.1),
         stone=N("lk_stone", "#c4bcae", "#d8d0c2", scale=160, rough=0.9, speck="#9a9284", bump=0.6, detail=8),
         roof=N("lk_roof", "#3e3a3e", "#4e4a4e", scale=200, rough=0.95, bump=0.5),
         glass_class=emit_mat("lk_glass_class", "#9cc8e8", 0.55), glass_class2=emit_mat("lk_glass_class2", "#f4dca0", 0.6),
@@ -967,8 +970,8 @@ def build(rng, lk):
         panel=S._brick_mat("lk_panel", "#6a4228", "#5e3a22", "#3a2416", scale=0.3),
         wall_off=_tex_mat("lk_wall_off", "#e2d8bc", "#e2d8bc", "#cbbf9c", scale=1.0, bump=0.15, rough=0.9, width=0.55, row=60.0, msize=0.18),
         carpet=N("lk_carpet", "#2e4a6a", "#365478", scale=200, rough=1.0, bump=0.6, detail=8),
-        desk_top=QS.wood_mat("lk_desk_top", "#5a361e", "#7a4c2e", scale=3.2, rough=0.3),
-        desk=QS.wood_mat("lk_desk", "#4a2c1a", "#66402a", scale=3.2, rough=0.45), desk_dk=mat("lk_desk_dk", "#3a2416", 0.5),
+        desk_top=QS.wood_mat("lk_desk_top", "#5a361e", "#6e4428", scale=1.2, rough=0.3),
+        desk=QS.wood_mat("lk_desk", "#4a2c1a", "#5a3822", scale=1.2, rough=0.45), desk_dk=mat("lk_desk_dk", "#3a2416", 0.5),
         drawer_hole=mat("lk_drawer_hole", "#120c08", 0.9),
         phone=mat("lk_phone", "#2a2e34", 0.4), apple=mat("lk_apple", "#d0281e", 0.3, spec=0.6),
         lamp_shade=mat("lk_lamp_shade", "#2e6a4a", 0.4, spec=0.6),

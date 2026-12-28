@@ -1913,3 +1913,14 @@ LOOKS["sus_rain"] = dict(LOOKS["real_night"], exposure=0.3, sat=0.72, contrast=0
 LOOKS["sus_room"] = dict(LOOKS["real_room"], exposure=0.7, sat=0.72, contrast=0.16, lift=(0.0, 0.006, 0.02),
                          bloom=0.75, bloom_threshold=0.7, bloom_size=0.6,
                          ambient=dict(color="#3e4866", strength=0.5))      # less fill so the lamp shadows read
+
+# ---- THE LAST KID OUT (2026-12-28): sunny afternoon school, bright hallway, the school with the lights out, the
+# golden escape into the sunlight. The lit hallway's light comes from the lk_tube props.
+LOOKS["lk_day"] = dict(LOOKS["toon_day"], exposure=0.05)
+LOOKS["lk_hall"] = dict(LOOKS["hall"], exposure=0.15, sat=1.12, ambient=dict(color="#f2eee6", strength=0.45))
+LOOKS["lk_dark"] = dict(LOOKS["hall_night"], exposure=0.5, sat=1.05, contrast=0.1,
+                        ambient=dict(color="#4a58a0", strength=0.42), lights=1.0, night=True)
+LOOKS["lk_gold"] = dict(LOOKS["toon_day"], exposure=0.08, sat=1.2, bloom=0.6, bloom_threshold=0.8,
+                       sun=dict(energy=3.3, elev=28.0, az=-55.0, color="#ffdcae", angle=3.0),
+                       ambient=dict(color="#c8c8f0", strength=0.7),
+                       haze=dict(color="#ffe0b8", start=70.0, scale=200.0, max=0.5))

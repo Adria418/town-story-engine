@@ -1,0 +1,18 @@
+{
+  "name": "janitor",
+  "role": "the janitor (THE LAST KID OUT): grey-green coveralls, keys, cap, mustache",
+  "height": 1.22,
+  "body_colors": {
+    "head": "#D9A47C",
+    "torso": "#D9A47C",
+    "left_arm": "#D9A47C",
+    "right_arm": "#D9A47C",
+    "left_leg": "#D9A47C",
+    "right_leg": "#D9A47C"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

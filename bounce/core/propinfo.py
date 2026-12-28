@@ -34,6 +34,14 @@ PROPS = {
     "photo_back":   dict(size=(1.6, 0.05, 2.0), hand=True),           # ...turned over: YOU HAVE 3 DAYS
     "yearbook_held": dict(size=(2.8, 0.2, 1.9), hand=True),           # the old yearbook held open, page facing +y
     "flashlight":   dict(size=(0.4, 1.6, 0.4), hand=True),            # a police flashlight with a beam forward (+y)
+    "lk_pass_held": dict(size=(0.9, 0.1, 1.9), hand=True),            # LAST KID OUT: the HALL PASS held up (card +y)
+    "lk_keys":      dict(size=(1.0, 0.1, 1.4), hand=True),            # the janitor's ring of keys
+    "lk_door_front": dict(size=(3.6, 0.4, 8.0)),                      # school front door leaf, hinge at x 0
+    "lk_door_office": dict(size=(3.2, 0.4, 7.4)),                     # principal's door leaf, hinge at x 0
+    "lk_tube":      dict(size=(2.2, 5.2, 0.3)),                       # ceiling light with its own light
+    "lk_clock_259": dict(size=(2.2, 0.3, 2.2)),                       # wall clock at 2:59 (face +y)
+    "lk_clock_300": dict(size=(2.2, 0.3, 2.2)),                       # wall clock at 3:00 (face +y)
+    "lk_pass_drawer": dict(size=(3.7, 2.6, 1.4)),                     # open drawer full of hall passes
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
     "lamp_broken":  dict(size=(3.0, 2.4, 0.6)),

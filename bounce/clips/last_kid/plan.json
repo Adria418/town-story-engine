@@ -1,0 +1,4331 @@
+{
+ "cast": {
+  "milo": "noob",
+  "bro": "brother",
+  "jan": "janitor",
+  "pr": "principal",
+  "k1": "ben",
+  "k2": "jax",
+  "k3": "kai",
+  "k4": "dex",
+  "k5": "theo",
+  "k6": "remy"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, the last kid out of school gets locked inside. Forever.",
+   "place": {
+    "k1": [
+     -1.5,
+     -9.0,
+     0
+    ],
+    "k2": [
+     2.0,
+     -11.0,
+     0
+    ],
+    "k3": [
+     -2.5,
+     -13.5,
+     0
+    ],
+    "k4": [
+     1.5,
+     -15.0,
+     0
+    ],
+    "k5": [
+     0.0,
+     -19.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k1",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -7.0,
+      3.0
+     ]
+    },
+    {
+     "who": "k2",
+     "do": "run",
+     "at": 0,
+     "to": [
+      7.5,
+      4.0
+     ]
+    },
+    {
+     "who": "k3",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      -2.5,
+      6.0
+     ]
+    },
+    {
+     "who": "k4",
+     "do": "run",
+     "at": 0.2,
+     "to": [
+      3.5,
+      8.0
+     ]
+    },
+    {
+     "who": "k5",
+     "do": "run",
+     "at": 0.6,
+     "to": [
+      0.0,
+      -15.6
+     ]
+    },
+    {
+     "who": "k5",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "k5",
+     "do": "fade",
+     "at": "w12",
+     "to": 1.0,
+     "dur": 0.6
+    },
+    {
+     "who": "k1",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "k2",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "look": "lk_day",
+   "sfx": [
+    [
+     "bell",
+     0.0,
+     0.6
+    ],
+    [
+     "step_concrete",
+     0.1,
+     0.5
+    ],
+    [
+     "door_close",
+     "w10",
+     0.9
+    ],
+    [
+     "boom",
+     "w10+0.05",
+     0.6
+    ],
+    [
+     "ui_glitch",
+     "w12",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "town": "the school on a sunny afternoon",
+    "last": "one kid running behind the others",
+    "kid": "the last kid",
+    "locked": "the front doors bang shut on him",
+    "inside": "he is stuck behind the doors",
+    "Forever": "he is gone"
+   },
+   "frames": [
+    {
+     "name": "doors",
+     "pos": [
+      0.0,
+      -14.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      1.0,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:doors",
+     "size": "wide",
+     "az": 0,
+     "height": "chest",
+     "el": 4,
+     "fov": 62,
+     "world_az": true
+    },
+    {
+     "at": "w9",
+     "on": "prop:doors",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 58,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w10-0.35",
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w10",
+       -3.6,
+       -14.0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w10-0.35",
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w10",
+       3.6,
+       -14.0,
+       180
+      ]
+     ]
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "You see, at 3:00 the doors slam shut on their own. And that kid is never seen again.",
+   "place": {
+    "k6": [
+     0.0,
+     -15.8,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k6",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "k6",
+     "do": "pose",
+     "at": "w4",
+     "pose": "hands_on_face"
+    },
+    {
+     "who": "k6",
+     "do": "fade",
+     "at": "w13",
+     "to": 1.0,
+     "dur": 0.8
+    }
+   ],
+   "look": "lk_day",
+   "sfx": [
+    [
+     "bell",
+     "w3",
+     0.6
+    ],
+    [
+     "door_close",
+     "w6",
+     0.9
+    ],
+    [
+     "boom",
+     "w6+0.05",
+     0.6
+    ],
+    [
+     "whoosh",
+     "w13",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "3:00": "the big school clock hits 3:00",
+    "doors": "the front doors",
+    "slam": "they swing shut by themselves",
+    "own": "nobody touches them",
+    "kid": "a kid in the doorway",
+    "never": "he fades away",
+    "seen": "gone"
+   },
+   "frames": [
+    {
+     "name": "clock",
+     "pos": [
+      0.0,
+      -13.4,
+      13.5
+     ],
+     "size": [
+      4.0,
+      1.0,
+      4.0
+     ]
+    },
+    {
+     "name": "doors",
+     "pos": [
+      0.0,
+      -14.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      1.0,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:clock",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "el": -18,
+     "fov": 44,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:doors",
+     "size": "medium",
+     "az": 15,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    },
+    {
+     "at": "w10",
+     "on": "k6",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w6-0.35",
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w6",
+       -3.6,
+       -14.0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w6-0.35",
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w6",
+       3.6,
+       -14.0,
+       180
+      ]
+     ]
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "So every day at 2:59, we line up like it's a race.",
+   "place": {
+    "k1": [
+     95.8,
+     -53.0,
+     180
+    ],
+    "k2": [
+     100.0,
+     -53.0,
+     180
+    ],
+    "k3": [
+     104.2,
+     -53.0,
+     180
+    ],
+    "k4": [
+     97.9,
+     -49.0,
+     180
+    ],
+    "k5": [
+     102.1,
+     -49.0,
+     180
+    ],
+    "k6": [
+     100.0,
+     -45.5,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "k4",
+     "do": "pose",
+     "at": "w5+0.30",
+     "pose": "point"
+    },
+    {
+     "who": "k5",
+     "do": "pose",
+     "at": "w5+0.40",
+     "pose": "point"
+    },
+    {
+     "who": "k6",
+     "do": "pose",
+     "at": "w5+0.50",
+     "pose": "point"
+    },
+    {
+     "who": "k2",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "k4",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "amb_school_hall",
+     0.0,
+     0.4
+    ],
+    [
+     "ui_toggle",
+     "w4",
+     0.4
+    ],
+    [
+     "whistle",
+     "w9",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "2:59": "the hallway clock at 2:59",
+    "line": "kids lined up at the front doors",
+    "race": "ready to run",
+    "day": "every afternoon"
+   },
+   "frames": [
+    {
+     "name": "clock",
+     "pos": [
+      94.8,
+      -59.3,
+      7.85
+     ],
+     "size": [
+      2.4,
+      1.0,
+      2.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:clock",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 42,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": [
+      "k1",
+      "k2",
+      "k3"
+     ],
+     "size": "wide",
+     "az": 180,
+     "height": "chest",
+     "el": 8,
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_clock_259",
+     "pos": [
+      94.8,
+      -59.62,
+      7.85
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "Me? I'm the slowest kid in school.",
+   "place": {
+    "k1": [
+     95.8,
+     -53.0,
+     180
+    ],
+    "k2": [
+     100.0,
+     -53.0,
+     180
+    ],
+    "k3": [
+     104.2,
+     -53.0,
+     180
+    ],
+    "k4": [
+     97.9,
+     -49.0,
+     180
+    ],
+    "k5": [
+     102.1,
+     -49.0,
+     180
+    ],
+    "k6": [
+     100.0,
+     -45.5,
+     180
+    ],
+    "milo": [
+     100.0,
+     -38.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": 0,
+     "yaw": 0
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "amb_school_hall",
+     0.0,
+     0.4
+    ],
+    [
+     "uhoh",
+     "w2",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "slowest": "Milo stuck at the very back of the line",
+    "school": "the hallway"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_clock_259",
+     "pos": [
+      94.8,
+      -59.62,
+      7.85
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "But there's one rule nobody talks about.",
+   "place": {
+    "milo": [
+     97.0,
+     -55.5,
+     20
+    ],
+    "k1": [
+     100.8,
+     -53.2,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "shh"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "k1",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "amb_school_hall",
+     0.0,
+     0.3
+    ],
+    [
+     "ui_question",
+     "w3",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "rule": "the SCHOOL RULES poster: NEVER BE LAST OUT",
+    "nobody": "Milo whispers, finger to his lips"
+   },
+   "frames": [
+    {
+     "name": "rules",
+     "pos": [
+      94.6,
+      -59.6,
+      4.4
+     ],
+     "size": [
+      2.0,
+      1.0,
+      2.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "fov": 46,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:rules",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 42,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_clock_259",
+     "pos": [
+      94.8,
+      -59.62,
+      7.85
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "The doors can't close on anyone holding a hall pass.",
+   "place": {
+    "k2": [
+     0.0,
+     -12.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k2",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_pass_held"
+    },
+    {
+     "who": "k2",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "k2",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hold_forward"
+    }
+   ],
+   "look": "lk_day",
+   "fx": [
+    [
+     "sparkle",
+     "w7",
+     [
+      0.6,
+      -11.0,
+      4.0
+     ],
+     {
+      "n": 14,
+      "spread": 1.2
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "door_close",
+     "w3",
+     0.6
+    ],
+    [
+     "metal",
+     "w3+0.05",
+     0.5
+    ],
+    [
+     "ui_confirm",
+     "w7",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "doors": "the doors swing in",
+    "close": "and stop",
+    "anyone": "a kid in the doorway",
+    "holding": "holding up the pass",
+    "pass": "the yellow HALL PASS card",
+    "hall": "the pass"
+   },
+   "frames": [
+    {
+     "name": "passdoor",
+     "pos": [
+      0.0,
+      -13.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      3.0,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:passdoor",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 4,
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w6",
+     "on": "k2",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "fov": 42,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w1",
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w3",
+       -3.6,
+       -14.0,
+       38
+      ],
+      [
+       "w3+0.5",
+       -3.6,
+       -14.0,
+       90
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w1",
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w3",
+       3.6,
+       -14.0,
+       142
+      ],
+      [
+       "w3+0.5",
+       3.6,
+       -14.0,
+       90
+      ]
+     ]
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "And the principal keeps them all locked in his office.",
+   "place": {
+    "pr": [
+     300.0,
+     -10.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "pr",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "pr",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "pr",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hold_forward"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "cloth",
+     0.2,
+     0.3
+    ],
+    [
+     "metal",
+     "w6",
+     0.5
+    ],
+    [
+     "click",
+     "w6+0.2",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "principal": "the principal behind his big desk",
+    "them": "the drawer stuffed with hall passes",
+    "locked": "he slides the drawer shut and turns the key",
+    "office": "his office"
+   },
+   "frames": [
+    {
+     "name": "drawer",
+     "pos": [
+      302.0,
+      -6.4,
+      0.6
+     ],
+     "size": [
+      4.0,
+      3.0,
+      2.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:drawer",
+     "size": "close",
+     "az": 0,
+     "height": "high",
+     "el": 40,
+     "fov": 46,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "pr",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_pass_drawer",
+     "pos": [
+      302.0,
+      -6.1,
+      0.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "drawer passes",
+     "path": [
+      [
+       0.0,
+       302.0,
+       -6.1,
+       0,
+       0.5
+      ],
+      [
+       "w5",
+       302.0,
+       -6.1,
+       0,
+       0.5
+      ],
+      [
+       "w6",
+       302.0,
+       -7.7,
+       0,
+       0.5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Then on Friday, the bell rang... and my little brother wasn't next to me.",
+   "place": {
+    "k1": [
+     95.8,
+     -53.0,
+     180
+    ],
+    "k2": [
+     100.0,
+     -53.0,
+     180
+    ],
+    "k3": [
+     104.2,
+     -53.0,
+     180
+    ],
+    "k4": [
+     97.9,
+     -49.0,
+     180
+    ],
+    "k5": [
+     102.1,
+     -49.0,
+     180
+    ],
+    "k6": [
+     100.0,
+     -45.5,
+     180
+    ],
+    "milo": [
+     95.6,
+     -44.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w8",
+     "yaw": -60
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w11",
+     "turn": 30
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "bell",
+     "w4",
+     0.8
+    ],
+    [
+     "fire_alarm",
+     "w4",
+     0.25
+    ],
+    [
+     "uhoh",
+     "w11",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "Friday": "the line at the doors",
+    "bell": "the bell rings",
+    "brother": "the empty spot beside Milo",
+    "next": "nobody next to him"
+   },
+   "frames": [
+    {
+     "name": "empty",
+     "pos": [
+      98.2,
+      -44.0,
+      0.0
+     ],
+     "size": [
+      2.0,
+      2.0,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 160,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": "medium",
+     "az": -60,
+     "height": "chest",
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      94.8,
+      -59.62,
+      7.85
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "He went back for his teddy bear.",
+   "place": {
+    "bro": [
+     100.0,
+     -26.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "bro",
+     "do": "run",
+     "at": 0,
+     "to": [
+      100.0,
+      -6.0
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "teddy": "his teddy bear",
+    "back": "running back down the hall"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "bro",
+     "size": "medium",
+     "az": 20,
+     "height": "chest",
+     "fov": 52,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    }
+   ]
+  },
+  {
+   "text": "Everyone ran past me. Nobody stopped.",
+   "place": {
+    "milo": [
+     96.0,
+     -40.0,
+     0
+    ],
+    "k1": [
+     100.5,
+     -30.0,
+     180
+    ],
+    "k2": [
+     104.4,
+     -28.0,
+     180
+    ],
+    "k3": [
+     100.5,
+     -24.0,
+     180
+    ],
+    "k4": [
+     104.4,
+     -22.0,
+     180
+    ],
+    "k5": [
+     100.5,
+     -18.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "k1",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      100.5,
+      -62.0
+     ]
+    },
+    {
+     "who": "k2",
+     "do": "run",
+     "at": 0.05,
+     "to": [
+      104.4,
+      -59.0
+     ]
+    },
+    {
+     "who": "k3",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      100.5,
+      -56.0
+     ]
+    },
+    {
+     "who": "k4",
+     "do": "run",
+     "at": 0.15000000000000002,
+     "to": [
+      104.4,
+      -53.0
+     ]
+    },
+    {
+     "who": "k5",
+     "do": "run",
+     "at": 0.2,
+     "to": [
+      100.5,
+      -50.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4",
+     "pose": "wave"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.3,
+     0.4
+    ],
+    [
+     "whoosh",
+     0.8,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "Everyone": "every kid running for the doors",
+    "Nobody": "nobody looks back"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    }
+   ]
+  },
+  {
+   "text": "So I ran the wrong way. Back inside.",
+   "place": {
+    "milo": [
+     100.0,
+     -46.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      100.0,
+      -16.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "lk_hall",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "wrong": "Milo running deeper into the school, away from the doors",
+    "inside": "into the hallway"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 56,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights"
+    }
+   ]
+  },
+  {
+   "text": "The lights went out, one by one.",
+   "place": {
+    "milo": [
+     100.0,
+     -40.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w1",
+     "nod": 25
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "ui_toggle",
+     "w2",
+     0.5
+    ],
+    [
+     "ui_toggle",
+     "w2+0.44",
+     0.5
+    ],
+    [
+     "ui_toggle",
+     "w2+0.88",
+     0.5
+    ],
+    [
+     "ui_toggle",
+     "w2+1.32",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "lights": "the ceiling lights",
+    "out": "switching off one after another down the hall"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 180,
+     "height": "chest",
+     "el": 10,
+     "fov": 60,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+0.00"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -5.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+0.22"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -15.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+0.44"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -25.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+0.66"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -35.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+0.88"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -45.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+1.10"
+    },
+    {
+     "prop": "lk_tube",
+     "pos": [
+      100.0,
+      -55.0,
+      11.55
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lights",
+     "hide": "w2+1.32"
+    }
+   ]
+  },
+  {
+   "text": "BOOM. The doors slammed shut.",
+   "place": {
+    "milo": [
+     96.8,
+     -54.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w0",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "shock",
+     "at": "w0"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "boom",
+     "w0",
+     0.9
+    ],
+    [
+     "door_close",
+     "w0",
+     0.9
+    ],
+    [
+     "metal_heavy",
+     "w0+0.05",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "BOOM": "the doors bang shut",
+    "doors": "the front doors",
+    "shut": "closed"
+   },
+   "frames": [
+    {
+     "name": "doors",
+     "pos": [
+      100.0,
+      -60.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      1.0,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:doors",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 58,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "milo",
+     "size": "close",
+     "az": 200,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       96.4,
+       -60.0,
+       -90
+      ],
+      [
+       "w0-0.3",
+       96.4,
+       -60.0,
+       -90
+      ],
+      [
+       "w0",
+       96.4,
+       -60.0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 270,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       103.6,
+       -60.0,
+       270
+      ],
+      [
+       "w0-0.3",
+       103.6,
+       -60.0,
+       270
+      ],
+      [
+       "w0",
+       103.6,
+       -60.0,
+       180
+      ]
+     ]
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      94.8,
+      -59.62,
+      7.85
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "Then I heard keys jingling.",
+   "place": {
+    "milo": [
+     100.0,
+     -44.0,
+     180
+    ],
+    "jan": [
+     100.0,
+     6.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "jan",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w2",
+     "turn": 40
+    },
+    {
+     "who": "jan",
+     "do": "pose",
+     "at": "w3",
+     "pose": "hold_forward"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "metal",
+     "w3",
+     0.6
+    ],
+    [
+     "metal",
+     "w3+0.3",
+     0.5
+    ],
+    [
+     "metal",
+     "w3+0.55",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "keys": "a big ring of keys glinting in the dark",
+    "heard": "Milo turns toward the sound"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true
+    },
+    {
+     "at": "w3",
+     "on": "jan",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 40,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "door"
+    }
+   ]
+  },
+  {
+   "text": "The janitor. At the end of the hall. Smiling.",
+   "place": {
+    "jan": [
+     100.0,
+     6.0,
+     180
+    ],
+    "milo": [
+     100.0,
+     -40.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jan",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "jan",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "jan",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "hum",
+     0.0,
+     0.5
+    ],
+    [
+     "metal",
+     "w4",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "janitor": "the janitor in grey coveralls",
+    "end": "far down the dark hall",
+    "hall": "the hallway",
+    "Smiling": "a big creepy smile"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "jan",
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "fov": 54,
+     "world_az": true
+    },
+    {
+     "at": "w7",
+     "on": "jan",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 40,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "door"
+    }
+   ]
+  },
+  {
+   "text": "\"Last one out,\" he said, \"stays with me.\"",
+   "place": {
+    "jan": [
+     100.0,
+     6.0,
+     180
+    ],
+    "milo": [
+     100.0,
+     -36.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jan",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "jan",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      100.0,
+      -2.0
+     ]
+    },
+    {
+     "who": "jan",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.4
+    ],
+    [
+     "metal",
+     "w2",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "Last": "the janitor walks slowly toward Milo",
+    "stays": "Milo frozen"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "jan",
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "fov": 50,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "door"
+    }
+   ]
+  },
+  {
+   "text": "I found my brother under the stairs, hugging his bear.",
+   "place": {
+    "bro": [
+     197.4,
+     -13.5,
+     30
+    ],
+    "milo": [
+     202.5,
+     -4.0,
+     140
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": "carry"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      200.0,
+      -10.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "worried"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.4
+    ],
+    [
+     "hum",
+     "w4",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "brother": "his little brother",
+    "stairs": "the dark space under the stairs",
+    "bear": "his teddy bear",
+    "hugging": "holding it tight"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "bro",
+     "size": "medium",
+     "az": 20,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "bro",
+     "size": "close",
+     "az": 30,
+     "height": "chest",
+     "fov": 44,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_office",
+     "pos": [
+      199.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "office door"
+    }
+   ]
+  },
+  {
+   "text": "And right behind him... the principal's office.",
+   "place": {
+    "bro": [
+     197.4,
+     -13.5,
+     30
+    ],
+    "milo": [
+     201.4,
+     -9.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "point",
+     "at": "w4",
+     "xy": [
+      200.6,
+      -20.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "ui_question",
+     "w4",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "behind": "the door behind the stairs",
+    "office": "PRINCIPAL on the door",
+    "principal": "the sign"
+   },
+   "frames": [
+    {
+     "name": "odoor",
+     "pos": [
+      200.6,
+      -20.0,
+      0.0
+     ],
+     "size": [
+      4.0,
+      1.0,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "bro",
+      "milo"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:odoor",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 50,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_office",
+     "pos": [
+      199.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "office door"
+    }
+   ]
+  },
+  {
+   "text": "I grabbed his hand and ran.",
+   "place": {
+    "bro": [
+     197.6,
+     -13.0,
+     0
+    ],
+    "milo": [
+     201.6,
+     -11.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": "w4",
+     "to": [
+      202.2,
+      -18.0
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "run",
+     "at": "w4",
+     "to": [
+      198.0,
+      -16.8
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "cloth",
+     "w1",
+     0.4
+    ],
+    [
+     "step_tile",
+     "w4",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "grabbed": "Milo takes his brother's hand",
+    "ran": "they run for the office door"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -95,
+     "height": "chest",
+     "fov": 54,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_office",
+     "pos": [
+      199.0,
+      -20.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "office door"
+    }
+   ]
+  },
+  {
+   "text": "The janitor ran faster.",
+   "place": {
+    "jan": [
+     100.0,
+     -10.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "jan",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "jan",
+     "do": "run",
+     "at": 0,
+     "to": [
+      100.0,
+      10.0
+     ]
+    },
+    {
+     "who": "jan",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "step_tile",
+     0.0,
+     0.7
+    ],
+    [
+     "metal",
+     0.3,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "faster": "the janitor charging down the hall"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "jan",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -8,
+     "fov": 54,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "door"
+    }
+   ]
+  },
+  {
+   "text": "I kicked open the door. A whole drawer of hall passes.",
+   "place": {
+    "milo": [
+     309.5,
+     -0.4,
+     90
+    ],
+    "bro": [
+     312.2,
+     0.6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": "w2",
+     "to": [
+      303.4,
+      -3.6
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "run",
+     "at": "w2+0.2",
+     "to": [
+      305.6,
+      -1.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "look": "lk_dark",
+   "fx": [
+    [
+     "sparkle",
+     "w7",
+     [
+      302.0,
+      -5.6,
+      2.4
+     ],
+     {
+      "n": 8,
+      "spread": 2.2
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w1",
+     0.8
+    ],
+    [
+     "door_open",
+     "w2",
+     0.8
+    ],
+    [
+     "ui_maximize",
+     "w7",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "kicked": "the office door bursts open",
+    "drawer": "the drawer full of yellow passes",
+    "passes": "dozens of HALL PASS cards",
+    "whole": "stuffed full",
+    "hall": "hall passes"
+   },
+   "frames": [
+    {
+     "name": "drawer",
+     "pos": [
+      302.0,
+      -6.2,
+      0.6
+     ],
+     "size": [
+      3.8,
+      2.6,
+      2.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 60,
+     "height": "chest",
+     "fov": 56,
+     "world_az": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:drawer",
+     "size": "close",
+     "az": 25,
+     "height": "high",
+     "el": 35,
+     "fov": 46,
+     "move": "push",
+     "amount": 0.3,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_office",
+     "pos": [
+      308.0,
+      -2.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       308.0,
+       -2.0,
+       90
+      ],
+      [
+       "w1",
+       308.0,
+       -2.0,
+       90
+      ],
+      [
+       "w2",
+       308.0,
+       -2.0,
+       178
+      ]
+     ]
+    },
+    {
+     "prop": "lk_pass_drawer",
+     "pos": [
+      302.0,
+      -6.1,
+      0.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "drawer passes hall"
+    }
+   ]
+  },
+  {
+   "text": "I held one up.",
+   "place": {
+    "milo": [
+     301.6,
+     -3.6,
+     0
+    ],
+    "bro": [
+     305.0,
+     -1.4,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_pass_held"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "look": "lk_dark",
+   "fx": [
+    [
+     "sparkle",
+     "w1",
+     [
+      301.4,
+      -2.4,
+      5.0
+     ],
+     {
+      "n": 18,
+      "spread": 1.4
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "ui_confirm",
+     "w1",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "held": "Milo holds up a HALL PASS",
+    "one": "the pass"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 44,
+     "move": "push",
+     "amount": 0.2,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_pass_drawer",
+     "pos": [
+      302.0,
+      -6.1,
+      0.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "drawer"
+    }
+   ]
+  },
+  {
+   "text": "The front doors flew open.",
+   "place": {
+    "milo": [
+     98.0,
+     -46.0,
+     180
+    ],
+    "bro": [
+     102.0,
+     -45.0,
+     180
+    ],
+    "jan": [
+     104.6,
+     -26.0,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "jan",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_keys"
+    },
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_pass_held"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": "hold_forward"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": "w3",
+     "to": [
+      98.0,
+      -58.0
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "run",
+     "at": "w3",
+     "to": [
+      102.0,
+      -58.0
+     ]
+    },
+    {
+     "who": "jan",
+     "do": "run",
+     "at": 0,
+     "to": [
+      104.0,
+      -36.0
+     ]
+    },
+    {
+     "who": "jan",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    }
+   ],
+   "look": "lk_dark",
+   "sfx": [
+    [
+     "door_open",
+     "w2",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w2+0.1",
+     0.6
+    ],
+    [
+     "bird",
+     "w3",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "doors": "the front doors",
+    "flew": "they swing wide open, sunlight pouring in"
+   },
+   "frames": [
+    {
+     "name": "doors",
+     "pos": [
+      100.0,
+      -60.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      1.0,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 180,
+     "height": "chest",
+     "fov": 50,
+     "world_az": true
+    },
+    {
+     "at": "w2",
+     "on": "prop:doors",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 66,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      96.4,
+      -60.0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       96.4,
+       -60.0,
+       0
+      ],
+      [
+       "w2",
+       96.4,
+       -60.0,
+       0
+      ],
+      [
+       "w2+0.3",
+       96.4,
+       -60.0,
+       -95
+      ],
+      [
+       "w2+0.45",
+       96.4,
+       -60.0,
+       -88
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      103.6,
+      -60.0,
+      0.0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       103.6,
+       -60.0,
+       180
+      ],
+      [
+       "w2",
+       103.6,
+       -60.0,
+       180
+      ],
+      [
+       "w2+0.3",
+       103.6,
+       -60.0,
+       275
+      ],
+      [
+       "w2+0.45",
+       103.6,
+       -60.0,
+       268
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "text": "We ran into the sunlight. The janitor couldn't follow.",
+   "place": {
+    "milo": [
+     -1.8,
+     -15.0,
+     0
+    ],
+    "bro": [
+     1.8,
+     -15.5,
+     0
+    ],
+    "jan": [
+     0.0,
+     -20.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_pass_held"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -2.6,
+      4.0
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      2.4,
+      4.5
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "jan",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.0,
+      -16.2
+     ]
+    },
+    {
+     "who": "jan",
+     "do": "face",
+     "at": "w5",
+     "face": "angry"
+    },
+    {
+     "who": "jan",
+     "do": "pose",
+     "at": "w6",
+     "pose": "hands_on_head"
+    }
+   ],
+   "look": "lk_gold",
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ],
+    [
+     "bird",
+     0.3,
+     0.5
+    ],
+    [
+     "growl",
+     "w6",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "sunlight": "golden afternoon sun outside",
+    "ran": "Milo and his brother run out",
+    "janitor": "the janitor stuck in the doorway",
+    "follow": "he can't step outside"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "bro"
+     ],
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": -4,
+     "fov": 56,
+     "follow": true,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "jan",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 48,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "Now I'm still the slowest kid in school.",
+   "place": {
+    "milo": [
+     2.5,
+     -12.0,
+     0
+    ],
+    "k1": [
+     -1.6,
+     -13.0,
+     0
+    ],
+    "k2": [
+     -5.6,
+     -12.6,
+     0
+    ],
+    "k3": [
+     -1.6,
+     -17.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "k1",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -1.6,
+      14.0
+     ]
+    },
+    {
+     "who": "k2",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      -5.6,
+      14.0
+     ]
+    },
+    {
+     "who": "k3",
+     "do": "run",
+     "at": 0.2,
+     "to": [
+      -1.6,
+      9.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2.5,
+      -7.0
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "look": "lk_day",
+   "sfx": [
+    [
+     "bell",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "slowest": "everyone races past, Milo strolls out last",
+    "school": "the school front"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -35,
+     "height": "chest",
+     "fov": 60,
+     "follow": true,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "lk_clock_259",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  },
+  {
+   "text": "But I'm the only one with a hall pass.",
+   "place": {
+    "milo": [
+     0.0,
+     -12.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "lk_pass_held"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w5",
+     "pose": "hold_forward"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "look": "lk_day",
+   "fx": [
+    [
+     "sparkle",
+     "w6",
+     [
+      0.6,
+      -11.4,
+      4.6
+     ],
+     {
+      "n": 18,
+      "spread": 1.4
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "door_close",
+     "w4",
+     0.6
+    ],
+    [
+     "metal",
+     "w4+0.05",
+     0.5
+    ],
+    [
+     "ui_confirm",
+     "w6",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "only": "Milo alone in the doorway",
+    "pass": "the yellow HALL PASS",
+    "hall": "the pass"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "fov": 54,
+     "world_az": true
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "fov": 42,
+     "move": "push",
+     "amount": 0.25,
+     "world_az": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "lk_school",
+   "props": [
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      -3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w2",
+       -3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w4",
+       -3.6,
+       -14.0,
+       38
+      ],
+      [
+       "w4+0.5",
+       -3.6,
+       -14.0,
+       90
+      ]
+     ]
+    },
+    {
+     "prop": "lk_door_front",
+     "pos": [
+      3.6,
+      -14.0,
+      0.0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0.0,
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w2",
+       3.6,
+       -14.0,
+       90
+      ],
+      [
+       "w4",
+       3.6,
+       -14.0,
+       142
+      ],
+      [
+       "w4+0.5",
+       3.6,
+       -14.0,
+       90
+      ]
+     ]
+    },
+    {
+     "prop": "lk_clock_300",
+     "pos": [
+      0.0,
+      -13.62,
+      13.5
+     ],
+     "yaw": 0,
+     "scale": 2.0,
+     "name": "clock"
+    }
+   ]
+  }
+ ]
+}

@@ -1646,6 +1646,67 @@ OUTFITS.update({
 })
 
 
+
+# ---------------------------------------------------------------- THE LAST KID OUT (2026-12-28)
+def janitor_extra(part, pos, nrm, col):
+    """grey-green coveralls: chest pocket with a name patch, zip, tool belt with a big ring of keys, rolled cuffs,
+    knee patches and work boots."""
+    n = len(pos)
+    f = FRONT(nrm)
+    if part == "Torso":
+        col = where(f & (np.abs(pos[:, 0]) < .03), fill(n, "#3E473C"), col)                        # zip
+        col = where(f & (np.abs(pos[:, 0] + .5) < .26) & (np.abs(pos[:, 1] - .35) < .22), fill(n, "#4E594B"), col)
+        col = where(f & (np.abs(pos[:, 0] + .5) < .22) & (np.abs(pos[:, 1] - .6) < .08), fill(n, "#E8E4D6"), col)  # name patch
+        col = where(f & (np.abs(pos[:, 0] + .5) < .14) & (np.abs(pos[:, 1] - .6) < .025), fill(n, "#B3261E"), col)
+        col = where(np.abs(pos[:, 1] + .82) < .1, fill(n, "#2A1E16"), col)                          # tool belt
+        col = where(f & (np.abs(pos[:, 0]) < .1) & (np.abs(pos[:, 1] + .82) < .07), fill(n, "#B8B0A0"), col)
+        ring = f & (np.hypot(pos[:, 0] - .55, pos[:, 1] + .95) < .2) & (np.hypot(pos[:, 0] - .55, pos[:, 1] + .95) > .13)
+        col = where(ring, fill(n, "#C9B26A"), col)                                                  # key ring
+        for k in range(5):
+            col = where(f & (np.abs(pos[:, 0] - (.42 + k * .065)) < .02) & (pos[:, 1] < -1.0) & (pos[:, 1] > -1.22),
+                        fill(n, "#B8B8B8" if k % 2 else "#C9A24A"), col)                             # hanging keys
+        col = where(f & (np.abs(pos[:, 0] + .1) < .5) & (np.abs(pos[:, 1] - .12) < .015), fill(n, "#4E594B"), col)  # stain line
+    if "Arm" in part:
+        col = where(np.abs(pos[:, 1] + .6) < .12, fill(n, "#4E594B"), col)                          # rolled cuffs
+    if "Leg" in part:
+        col = where(f & (np.abs(pos[:, 1] + .25) < .2) & (np.abs(pos[:, 0]) < .3), fill(n, "#4E594B"), col)   # knee patch
+        col = where(pos[:, 1] < -.8, fill(n, "#3A2A1E"), col)                                         # boots
+    return col
+
+
+def janitor_cap():
+    """a worn grey-green work cap pulled low, plus a bushy grey mustache."""
+    m, cols = hat_cap("#4A5547", "#3A4438")
+    return m, cols
+
+
+def brother_extra(part, pos, nrm, col):
+    """Milo's little brother: green T-shirt with a yellow star, rolled jeans, red sneakers."""
+    n = len(pos)
+    f = FRONT(nrm)
+    if part == "Torso":
+        r = np.hypot(pos[:, 0], pos[:, 1] - .1)
+        a = np.arctan2(pos[:, 1] - .1, pos[:, 0])
+        star = r < .22 + .14 * np.cos(5 * (a - np.pi / 2))
+        col = where(f & star, fill(n, "#F5CD30"), col)
+        col = where(f & (np.abs(pos[:, 1] - .86) < .06) & (np.abs(pos[:, 0]) < .35), fill(n, "#2E8A4A"), col)   # collar
+    if "Leg" in part:
+        col = where(np.abs(pos[:, 1] + .62) < .08, fill(n, "#6E8FC4"), col)                         # rolled cuffs
+        col = where(pos[:, 1] < -.8, fill(n, "#D33A2C"), col)                                         # red sneakers
+    return col
+
+
+OUTFITS.update({
+    "janitor": dict(like="dad", role="the janitor (THE LAST KID OUT): grey-green coveralls, keys, cap, mustache",
+                    height=1.22, skin="#D9A47C", bald=True,
+                    paint=lambda s: outfit("#5E6B5A", "#5E6B5A", s, shoes="#3A2A1E", extra=janitor_extra),
+                    hat=janitor_cap, accs=[("Head", mustache)]),
+    "brother": dict(like="noob", role="Milo's little brother (THE LAST KID OUT): green star shirt, backwards red cap",
+                    height=.78, skin="yellow",
+                    paint=lambda s: outfit("#3BA55C", "#3B5A9A", s, sleeves="short", shoes="#D33A2C", extra=brother_extra),
+                    hat=cap_back("#D33A2C", "#B02A1E")),
+})
+
 if __name__ == "__main__":
     for n in (sys.argv[1:] or OUTFITS):
         build(n, OUTFITS[n])

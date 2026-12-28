@@ -1055,12 +1055,25 @@ def flashlight(k):
     ob.rotation_euler = (math.radians(-90), 0, 0)
 
 
+# ------------------------------------------------------------------ THE LAST KID OUT (2026-12-28)
+def _lk(name):
+    def fn(k):
+        import creatures_lk
+        getattr(creatures_lk, name)(k)
+    fn.__name__ = "lk_" + name
+    return fn
+
+
+for _n in ("door_front door_office tube clock_259 clock_300 pass_held keys pass_drawer").split():
+    globals()["lk_" + _n] = _lk(_n)
+
+
 BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name in (
     "controller mug briefcase teddy megaphone big_mirror mic_hand knife soda toothbrush ticket remote remote_floor cookie pizza_slice homework homework_desk lamp "
     "lamp_broken mud cookie_jar plates_broken plate_stack tray pizza_box nest night_light console skateboard bike "
     "swing_set bleachers stairs marker pool_noodle oven_mitt mailbag microphone soccer_ball cereal_bowl wedding_arch "
     "rocking_chair shelf_photo sandbox slide jungle_gym exam_bed medical_cabinet maze_door maze_slab door_leaf "
-    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key pocket_mirror water_bucket peek_mirror photo_me photo_back yearbook_held flashlight").split()}
+    "statue_broken puddle fallen_slab map_paper map_stack map_pile pizza_box_open finish_ribbon onion pepper_shaker flower_pot water_fountain big_screen old_film jar_dust jar_shelf film_reels drawings cake ice_cream glasses photo_wall car balloons lantern lantern_bright candle brass_key pocket_mirror water_bucket peek_mirror photo_me photo_back yearbook_held flashlight lk_door_front lk_door_office lk_tube lk_clock_259 lk_clock_300 lk_pass_held lk_keys lk_pass_drawer").split()}
 
 
 def build(name, parent=None):

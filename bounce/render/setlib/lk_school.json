@@ -1,0 +1,35 @@
+{
+  "use": "THE LAST KID OUT school: outside the front x 0 (front doors at y -14, hinges x +-3.6), main hallway x 100 (front doors at y -60), stairwell x 200 (nook under the stairs ~(197.5,-14), office door y -20 x 199..202.2), principal's office x 300 (desk (300,-8), drawer (302,-6.1))",
+  "look": "lk_day",
+  "surface": "concrete",
+  "ambience": null,
+  "stage": [
+    -10,
+    -10,
+    10,
+    14
+  ],
+  "lanes": [],
+  "spots": [
+    [
+      0,
+      4,
+      0
+    ]
+  ],
+  "extras": [
+    "ben",
+    "jax",
+    "kai",
+    "dex",
+    "theo",
+    "remy",
+    "newkid",
+    "gamer",
+    "nerd",
+    "bandkid",
+    "bookworm",
+    "skater"
+  ],
+  "extra_items": []
+}

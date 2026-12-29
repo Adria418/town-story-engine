@@ -580,6 +580,8 @@ for _fr in frames:
         if _l and -SHALLOW < _l[2] < 0.0:
             _st["loc"] = (_l[0], _l[1], 0.0)
 for aname in rigs:
+    if str(data.get("set", "")).startswith("lo_"):          # LEFT OUTSIDE: nobody sinks; sitting is not a pit
+        break
     if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
         _make_hole(aname)
 
@@ -1148,6 +1150,10 @@ os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
 _L = [o for o in bpy.data.objects if o.type == "LIGHT"]
+if SET_NAME.startswith("lo_"):       # LEFT OUTSIDE: 28 lamps with shadows overflow the shadow buffer (flicker) and
+    for o in _L:                     # double the render time; only the sun / moon casts them
+        if o.data.type != "SUN":
+            o.data.use_shadow = False
 print("LIGHTS", len(_L), "shadowed", sum(1 for o in _L if o.data.use_shadow),
       "by type", {t: sum(1 for o in _L if o.data.type == t) for t in ("POINT", "SPOT", "SUN", "AREA")},
       "shadowed>=2500", sorted(set((o.name.rstrip("0123456789."), int(o.data.energy)) for o in _L if o.data.use_shadow))[:40])

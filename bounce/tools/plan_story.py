@@ -634,6 +634,8 @@ def build_beat(plan, i):
     for d in b.get("do", []):
         verb = d["do"]
         t = at(d.get("at", 0.0))
+        if d.get("pre"):                             # "pre": true = already done when the shot opens (seated, lying down)
+            t = -1.5 if verb in ("sit", "lie", "sleep") else -0.5
         if verb == "sfx":
             S.effect(t, "sfx", name=d["name"], gain=d.get("gain", 0.8), dur=d.get("dur"))
             continue
@@ -776,7 +778,7 @@ def build_beat(plan, i):
             else:
                 st_ = propinfo.seat(b.get("set", "baseplate"), on, S.props)
             st_["box"] = False
-            done = SI.sit(a, t, seat=st_, scene=S, face=d.get("face"))
+            done = SI.sit(a, t, seat=st_, scene=None if d.get("pre") else S, face=d.get("face"))
             if on.startswith("swing"):
                 done = U.hold_ropes(a, done)
             SI.sit_idle(a, done, at(d["until"]) if "until" in d else dur)
@@ -1047,6 +1049,17 @@ def build_beat(plan, i):
                 px, py, pz = propinfo.place_on(b.get("set", "baseplate"), pr["on"], pr.get("x"), pr.get("y"))
             else:
                 px, py, pz = (list(pr["pos"]) + [0.0])[:3]
+            if pr.get("with"):          # {"with": "leo", "off": [right, forward, up], "yaw": relative}: pushed, pulled
+                wa, (ox_, oy_, oz_) = actors[pr["with"]], pr.get("off", [0, 2, 0])      # or carried along by an actor
+                pth, t_ = [], 0.0
+                while t_ <= dur + 0.05:
+                    r_ = math.radians(wa.value("root.yaw", t_))
+                    pth.append([t_, wa.value("root.x", t_) + math.cos(r_) * ox_ - math.sin(r_) * oy_,
+                                wa.value("root.y", t_) + math.sin(r_) * ox_ + math.cos(r_) * oy_,
+                                math.degrees(r_) + pr.get("yaw", 0), oz_ + pr.get("bob", 0.0) * abs(math.sin(t_ * 9.0))])
+                    t_ += 1 / 12.0
+                pr = dict(pr, path=pth, yaw=pth[0][3])
+                px, py, pz = pth[0][1], pth[0][2], pth[0][4]
             nm = pr.get("name", pr["prop"])
             said = any(w and re.search(r"\b%s" % re.escape(w), b["text"].lower()) for w in nm.lower().split())
             lp = dict(kind="lib", prop=pr["prop"], name=nm, said=said, pos=(px, py, pz),
@@ -1191,7 +1204,8 @@ def _cine(sh):
     """Cinematic shot options passed straight to the camera: fov (lens angle, deg: 18 = long telephoto, 75 = wide
     and dramatic), el (camera elevation, deg: negative = looking up), dutch (tilted horizon, deg), roll (slow roll
     creep, deg/fr), orbit (deg of swing around the subject while the shot settles), drift."""
-    return {k: sh[k] for k in ("fov", "el", "dutch", "roll", "orbit", "orbit_drift", "drift", "dolly") if k in sh}
+    return {k: sh[k] for k in ("fov", "el", "dutch", "roll", "orbit", "orbit_drift", "drift", "dolly", "decay", "side", "lead",
+                                "width", "face_y", "top_y") if k in sh}
 
 
 def _auto_shots(S, i, group, falls, walkers, reactions, dur):

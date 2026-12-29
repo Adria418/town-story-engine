@@ -702,7 +702,7 @@ def sky(scene, kind, lk):
     L(py, comb.inputs["Y"])
     dome = comb.outputs[0]
     if kind == "night":
-        col = ramp(z, [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
+        col = ramp(z, lk.get("night_sky") or [(0.0, "#0f2029"), (0.06, "#08141f"), (0.3, "#040c16"), (1.0, "#02060c")])
         # big sparse grey 4-point stars + a few small dots
         rot = nt.nodes.new("ShaderNodeVectorRotate")
         rot.rotation_type = "Z_AXIS"
@@ -1924,3 +1924,16 @@ LOOKS["lk_gold"] = dict(LOOKS["toon_day"], exposure=0.08, sat=1.2, bloom=0.6, bl
                        sun=dict(energy=3.3, elev=28.0, az=-55.0, color="#ffdcae", angle=3.0),
                        ambient=dict(color="#c8c8f0", strength=0.7),
                        haze=dict(color="#ffe0b8", start=70.0, scale=200.0, max=0.5))
+# ---- LEFT OUTSIDE (2026-12-29): vivid sunset, moonlit night with easy-to-see fog, golden morning, cosy rooms
+LOOKS["lo_dusk"] = dict(LOOKS["real_dusk"], exposure=0.3, sat=1.0, sun=dict(energy=2.4, elev=16.0, az=-50.0, color="#ffc890", angle=3.0), dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)),
+                        ambient=dict(color="#d0b4c4", strength=0.85))
+LOOKS["lo_night"] = dict(LOOKS["real_night"], exposure=0.55, sat=1.15, contrast=0.08,
+                         haze=dict(color="#4c5f9c", start=17.0, scale=52.0, max=0.8),
+                         dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)),
+                         sun=dict(energy=1.1, elev=42.0, az=35.0, color="#b4c6ff", angle=3.0),
+                         ambient=dict(color="#5062a8", strength=0.75),
+                         night_sky=[(0.0, "#4c5f9c"), (0.14, "#42548f"), (0.4, "#22306a"), (1.0, "#121b45")])
+LOOKS["lo_dawn"] = dict(LOOKS["real_dawn"], exposure=0.2, sat=1.0, ambient=dict(color="#d8ccd8", strength=0.8), dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)))
+LOOKS["lo_room"] = dict(LOOKS["room"], exposure=0.2, sat=1.12, dof=((16.0, 0.0), (10.0, 2.0), (5.5, 4.0)))
+LOOKS["lo_room_night"] = dict(LOOKS["real_room"], exposure=0.6, sat=1.12, dof=((16.0, 0.0), (10.0, 3.0), (5.5, 6.0)),
+                              ambient=dict(color="#5a66a8", strength=0.75))

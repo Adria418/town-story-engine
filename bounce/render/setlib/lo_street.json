@@ -1,0 +1,3 @@
+{"use": "LEFT OUTSIDE's town: residential street with NOTHING OUTSIDE AFTER DARK signs, notice board (LOST IT? CALL ITS NAME!), porch lamps, moon, stars and fog at night; vivid sunset; morning",
+ "look": "lo_night", "surface": "concrete", "ambience": null, "stage": [-14, -2, 14, 10],
+ "lanes": [[-90, 1.5, 90, 1.5]], "spots": [[-9, 1.5, 20], [9, 1.5, -20]]}

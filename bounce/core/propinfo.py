@@ -41,6 +41,18 @@ PROPS = {
     "lk_tube":      dict(size=(2.2, 5.2, 0.3)),                       # ceiling light with its own light
     "lk_clock_259": dict(size=(2.2, 0.3, 2.2)),                       # wall clock at 2:59 (face +y)
     "lk_clock_300": dict(size=(2.2, 0.3, 2.2)),                       # wall clock at 3:00 (face +y)
+    # LEFT OUTSIDE (2026-12-29)
+    "lo_finder_stand": dict(size=(18, 12, 34)), "lo_finder_flat": dict(size=(18, 12, 34)),
+    "lo_finder_walk": dict(size=(18, 12, 34)), "lo_finder_wiggle": dict(size=(18, 12, 34)),
+    "lo_finder_bend": dict(size=(18, 20, 20)), "lo_finder_bendflat": dict(size=(18, 20, 20)),
+    "lo_dog_stand": dict(size=(1.8, 4.0, 3.3)), "lo_dog_run": dict(size=(1.8, 4.0, 3.3)),
+    "lo_dog_sit": dict(size=(1.8, 3.2, 3.8), hand=True), "lo_dog_peek": dict(size=(2.6, 2.0, 2.0)),
+    "lo_dog_sleep": dict(size=(1.9, 4.5, 1.8)), "lo_bowl": dict(size=(2.5, 2.5, 1.0), hand=True),
+    "lo_gnome_a": dict(size=(1.3, 1.2, 2.7), hand=True), "lo_gnome_b": dict(size=(1.3, 1.2, 2.7), hand=True),
+    "lo_gnome_c": dict(size=(1.3, 1.2, 2.7), hand=True), "lo_hand": dict(size=(5, 5, 40)),
+    "lo_trampoline": dict(size=(7, 7, 2.2)), "lo_trashcan": dict(size=(2.5, 2.5, 3.2), hand=True),
+    "lo_wagon": dict(size=(2.6, 5.5, 3.0)), "lo_flamingo": dict(size=(1.2, 2.8, 4.6), hand=True),
+    "lo_leash": dict(size=(1.2, 0.4, 4.4)), "lo_lock": dict(size=(3.5, 2.0, 1.0)), "lo_boot": dict(size=(3.6, 6.4, 9.0)),
     "lk_pass_drawer": dict(size=(3.7, 2.6, 1.4)),                     # open drawer full of hall passes
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
@@ -138,6 +150,8 @@ SEATS = {
     "laugh_town_torn": {"roof": (18.0, -15.6, 0.0, 17.4)},
     "bedtime_rooms": {"couch": (70.0, 7.4, 180.0, 2.65), "milo_bed": (-4.9, -2.0, -90.0, 3.0),
                       "armchair": (80.0, 3.0, 180.0, 2.3)},
+    "lo_house": {"milo": (198.0, -4.6, 0.0, 1.75), "empty": (202.0, -4.6, 0.0, 1.75),
+                 "mom": (193.2, -1.2, -90.0, 1.75), "dad": (206.8, -1.2, 90.0, 1.75)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "sus_rooms": {"m_chair": (3.6, -2.0, 62.0, 1.55), "d_chair": (-3.6, -2.0, -62.0, 1.55)},
     "theater": {"seat%d%d" % (r + 1, i + 1): (x, y, 0.0, 1.6 + rz)

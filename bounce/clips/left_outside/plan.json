@@ -1,0 +1,4161 @@
+{
+ "cast": {
+  "milo": "noob",
+  "ben": "ben",
+  "kai": "kai",
+  "dex": "dex",
+  "jax": "jax",
+  "mom": "mom",
+  "dad": "dad",
+  "gary": "gary",
+  "gp": "grandpa"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, you never leave anything outside after dark.",
+   "place": {
+    "ben": [
+     3.7,
+     0.4,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": 0.35,
+     "pose": "hands_on_head",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": 0.2,
+     "nod": -14
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      -0.6,
+      1.6,
+      0.16
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "bike",
+     "path": [
+      [
+       0,
+       -0.6,
+       1.6,
+       90,
+       0.16
+      ],
+      [
+       0.75,
+       -0.6,
+       1.6,
+       90,
+       0.16
+      ],
+      [
+       1.0,
+       -0.6,
+       1.6,
+       86,
+       0.9
+      ],
+      [
+       2.1,
+       -0.6,
+       1.6,
+       70,
+       25.0
+      ]
+     ]
+    },
+    {
+     "prop": "lo_hand",
+     "pos": [
+      -0.6,
+      1.6,
+      14
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "hand",
+     "path": [
+      [
+       0,
+       -0.6,
+       1.6,
+       0,
+       13
+      ],
+      [
+       0.55,
+       -0.6,
+       1.6,
+       0,
+       2.0
+      ],
+      [
+       0.75,
+       -0.6,
+       1.6,
+       0,
+       1.75
+      ],
+      [
+       1.0,
+       -0.6,
+       1.6,
+       0,
+       2.5
+      ],
+      [
+       2.1,
+       -0.6,
+       1.6,
+       0,
+       26.6
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.7
+    ],
+    [
+     "boom",
+     0.6,
+     0.7
+    ],
+    [
+     "metal",
+     0.7,
+     0.6
+    ],
+    [
+     "whoosh",
+     1.2,
+     0.6
+    ]
+   ],
+   "frames": [
+    {
+     "name": "spot",
+     "pos": [
+      -0.9,
+      0.6,
+      0.0
+     ],
+     "size": [
+      11.4,
+      3,
+      10.5
+     ]
+    }
+   ],
+   "not_shown": {
+    "town": "the street at night",
+    "leave": "a bike left on the sidewalk",
+    "anything": "the bike",
+    "outside": "the NOTHING OUTSIDE sign",
+    "dark": "night, moonlight"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:spot",
+     "size": 0.5,
+     "az": -14,
+     "height": "chest",
+     "el": -1,
+     "fov": 60,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.1,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "You see, that's when the Finder comes.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_walk",
+     "pos": [
+      64,
+      16,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "finder",
+     "path": [
+      [
+       0,
+       64,
+       16,
+       90,
+       0
+      ],
+      [
+       3.0,
+       40,
+       16,
+       90,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.15,
+     0.9
+    ],
+    [
+     "thud",
+     0.8,
+     0.9
+    ],
+    [
+     "thud",
+     1.45,
+     0.9
+    ]
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      53,
+      16,
+      0
+     ],
+     "size": [
+      18,
+      14,
+      36
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:giant",
+     "size": 0.62,
+     "az": 88,
+     "height": "chest",
+     "el": -7,
+     "fov": 60,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "He's taller than the houses, and his coat has a thousand pockets.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_stand",
+     "pos": [
+      0,
+      -44,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.4,
+     "name": "finder",
+     "path": [
+      [
+       0,
+       0,
+       -44,
+       -9,
+       0
+      ],
+      [
+       1.5,
+       0,
+       -44,
+       7,
+       0
+      ],
+      [
+       3.2,
+       0,
+       -44,
+       0,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.0,
+     0.8
+    ],
+    [
+     "whoosh",
+     "w6",
+     0.4
+    ],
+    [
+     "cloth",
+     "w7",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "houses",
+     "pos": [
+      0,
+      -22,
+      4
+     ],
+     "size": [
+      27,
+      14,
+      42
+     ]
+    },
+    {
+     "name": "coat",
+     "pos": [
+      0,
+      -37.0,
+      16.5
+     ],
+     "size": [
+      10,
+      2,
+      11
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:houses",
+     "size": 0.55,
+     "az": -6,
+     "height": "chest",
+     "el": -8,
+     "fov": 62,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.1,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w5",
+     "on": "prop:coat",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "el": -4,
+     "fov": 48,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": -0.12,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Whatever you leave out, he keeps.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_wagon",
+     "pos": [
+      -0.5,
+      1.6,
+      0.16
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "wagon",
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       -0.5,
+       1.6,
+       90,
+       0.16
+      ],
+      [
+       0.2,
+       -0.5,
+       1.6,
+       90,
+       0.16
+      ],
+      [
+       0.75,
+       -0.5,
+       1.6,
+       80,
+       12
+      ]
+     ]
+    },
+    {
+     "prop": "lo_hand",
+     "pos": [
+      -0.5,
+      1.6,
+      2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "hand",
+     "hide": "w4",
+     "path": [
+      [
+       0,
+       -0.5,
+       1.6,
+       0,
+       1.9
+      ],
+      [
+       0.2,
+       -0.5,
+       1.6,
+       0,
+       1.9
+      ],
+      [
+       0.75,
+       -0.5,
+       1.6,
+       0,
+       13.7
+      ]
+     ]
+    },
+    {
+     "prop": "lo_finder_stand",
+     "pos": [
+      57,
+      0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "finder"
+    },
+    {
+     "prop": "lo_wagon",
+     "pos": [
+      57,
+      6.6,
+      17
+     ],
+     "yaw": 90,
+     "scale": 0.62,
+     "name": "wagon drop",
+     "show": "w4",
+     "path": [
+      [
+       "w4",
+       57,
+       6.6,
+       90,
+       15.5
+      ],
+      [
+       "w4+0.45",
+       57,
+       5.7,
+       90,
+       10.7
+      ],
+      [
+       "w5+0.35",
+       57,
+       5.4,
+       90,
+       8.6,
+       0,
+       0.3
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ],
+    [
+     "ui_drop",
+     "w5",
+     0.7
+    ],
+    [
+     "cloth",
+     "w5+0.1",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "take",
+     "pos": [
+      -0.5,
+      1.4,
+      0
+     ],
+     "size": [
+      8,
+      3,
+      9
+     ]
+    },
+    {
+     "name": "pocket",
+     "pos": [
+      57,
+      5.4,
+      6.6
+     ],
+     "size": [
+      7.4,
+      2,
+      8.4
+     ]
+    }
+   ],
+   "not_shown": {
+    "leave": "a wagon full of toys left on the sidewalk"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:take",
+     "size": 0.5,
+     "az": 12,
+     "height": "chest",
+     "el": 0,
+     "fov": 58,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:pocket",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": -4,
+     "fov": 50,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And by morning, nobody remembers it ever existed.",
+   "place": {
+    "ben": [
+     -0.6,
+     0.3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": 0.1,
+     "nod": 24,
+     "turn": -20
+    },
+    {
+     "who": "ben",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug",
+     "keep": true
+    },
+    {
+     "who": "ben",
+     "do": "look",
+     "at": "w5",
+     "nod": 0,
+     "turn": 20
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dawn",
+   "props": [
+    {
+     "prop": "lo_lock",
+     "pos": [
+      -0.4,
+      2.6,
+      0.17
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "lock"
+    }
+   ],
+   "sfx": [
+    [
+     "bird",
+     0.1,
+     0.6
+    ],
+    [
+     "bird",
+     1.3,
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "morning": "sunrise on the same sidewalk",
+    "nobody": "the boy from last night shrugs at his own empty bike lock",
+    "remembers": "he scratches his head",
+    "existed": "only the lock and the helmet are left"
+   },
+   "frames": [
+    {
+     "name": "kid",
+     "pos": [
+      0.3,
+      1.2,
+      0
+     ],
+     "size": [
+      6.0,
+      2.5,
+      6.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:kid",
+     "size": 0.6,
+     "az": -16,
+     "height": "chest",
+     "el": 6,
+     "fov": 50,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.22,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So every night, we drag everything in.",
+   "place": {
+    "milo": [
+     -9.0,
+     2.2,
+     -90
+    ],
+    "mom": [
+     -13.0,
+     -5.6,
+     -90
+    ],
+    "dad": [
+     -1.5,
+     -7.0,
+     -90
+    ],
+    "kai": [
+     -19.0,
+     -0.4,
+     -90
+    ],
+    "dex": [
+     -2.0,
+     -0.2,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "hold",
+     "at": 0,
+     "item": "lo_flamingo"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      1.8,
+      2.2
+     ]
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3,
+      -5.6
+     ]
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      8,
+      -7.0
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -12.5,
+      -0.4
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      9.0,
+      -0.2
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dusk",
+   "props": [
+    {
+     "prop": "lo_wagon",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.95,
+     "name": "wagon",
+     "with": "milo",
+     "off": [
+      0,
+      -4.2,
+      0.16
+     ]
+    },
+    {
+     "prop": "lo_trashcan",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "trash can",
+     "with": "dad",
+     "off": [
+      0,
+      2.6,
+      0.0
+     ]
+    },
+    {
+     "prop": "bike",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "bike",
+     "with": "dex",
+     "off": [
+      1.0,
+      0.3,
+      0.16
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     0.2,
+     0.4
+    ],
+    [
+     "metal",
+     0.6,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "night": "sunset, everybody hurrying",
+    "everything": "a wagon of toys, a bike, a trash can, a flamingo"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.3,
+     "az": -48,
+     "height": "chest",
+     "el": 6,
+     "fov": 60,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Bikes. Trash cans. The whole trampoline.",
+   "place": {
+    "dex": [
+     -14.0,
+     1.6,
+     -90
+    ],
+    "kai": [
+     -21.0,
+     -0.4,
+     -90
+    ],
+    "dad": [
+     10.0,
+     1.6,
+     -90
+    ],
+    "gary": [
+     35.0,
+     10.0,
+     -90
+    ],
+    "jax": [
+     39.0,
+     10.0,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -8,
+      1.6
+     ]
+    },
+    {
+     "who": "kai",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -15,
+      -0.4
+     ]
+    },
+    {
+     "who": "dad",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      22,
+      1.6
+     ]
+    },
+    {
+     "who": "gary",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      45,
+      10.0
+     ]
+    },
+    {
+     "who": "jax",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      49,
+      10.0
+     ]
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dusk",
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "bikes",
+     "with": "dex",
+     "off": [
+      1.0,
+      0.3,
+      0.16
+     ]
+    },
+    {
+     "prop": "bike",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "bikes",
+     "with": "kai",
+     "off": [
+      1.0,
+      0.3,
+      0.16
+     ]
+    },
+    {
+     "prop": "lo_trashcan",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "trash cans",
+     "with": "dad",
+     "off": [
+      0,
+      2.6,
+      0.16
+     ]
+    },
+    {
+     "prop": "lo_trampoline",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "trampoline",
+     "with": "gary",
+     "off": [
+      0,
+      2.0,
+      3.55
+     ],
+     "bob": 0.1
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.1,
+     0.4
+    ],
+    [
+     "metal_heavy",
+     "w1",
+     0.6
+    ],
+    [
+     "boing",
+     "w4",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "tramp",
+     "pos": [
+      36.5,
+      10,
+      0
+     ],
+     "size": [
+      11,
+      5,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "dex",
+     "size": 0.36,
+     "az": -48,
+     "height": "chest",
+     "el": 3,
+     "fov": 56,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w1",
+     "on": "dad",
+     "size": 0.36,
+     "az": -44,
+     "height": "chest",
+     "el": 3,
+     "fov": 56,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w3",
+     "on": [
+      "gary",
+      "jax"
+     ],
+     "size": 0.32,
+     "az": -34,
+     "height": "chest",
+     "el": -3,
+     "fov": 58,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My neighbor even brings in his garden gnomes",
+   "place": {
+    "gp": [
+     33.0,
+     1.6,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      42.0,
+      1.6
+     ]
+    },
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0.02,
+     "pose": "hold_forward",
+     "keep": true
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dusk",
+   "props": [
+    {
+     "prop": "lo_gnome_a",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.72,
+     "name": "gnomes",
+     "with": "gp",
+     "off": [
+      -0.95,
+      1.9,
+      2.2
+     ]
+    },
+    {
+     "prop": "lo_gnome_b",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.72,
+     "name": "gnomes",
+     "with": "gp",
+     "off": [
+      0.0,
+      2.1,
+      2.2
+     ]
+    },
+    {
+     "prop": "lo_gnome_c",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.72,
+     "name": "gnomes",
+     "with": "gp",
+     "off": [
+      0.95,
+      1.9,
+      2.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "neighbor": "the old man next door",
+    "garden": "his front yard with flowers"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "gp",
+     "size": 0.42,
+     "az": -38,
+     "height": "chest",
+     "el": 3,
+     "fov": 52,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "and tucks them into bed.",
+   "place": {
+    "gp": [
+     77.2,
+     -1.9,
+     55
+    ]
+   },
+   "do": [
+    {
+     "who": "gp",
+     "do": "pose",
+     "at": 0.05,
+     "pose": "hold_forward",
+     "keep": true
+    },
+    {
+     "who": "gp",
+     "do": "look",
+     "at": 0,
+     "nod": 16
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "sfx": [
+    [
+     "cloth",
+     0.2,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "bed": "five tiny beds with gnomes in them"
+   },
+   "frames": [
+    {
+     "name": "beds",
+     "pos": [
+      75.2,
+      -3.6,
+      0.6
+     ],
+     "size": [
+      10.4,
+      3,
+      6.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:beds",
+     "size": 0.5,
+     "az": 12,
+     "height": "chest",
+     "el": 17,
+     "fov": 54,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": -0.35,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "There's only one way to get something back.",
+   "place": {
+    "milo": [
+     -14.6,
+     0.9,
+     55
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.1,
+     "pose": "point",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dusk",
+   "sfx": [
+    [
+     "paper",
+     "w4",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "board",
+     "pos": [
+      -18.2,
+      -0.6,
+      0
+     ],
+     "size": [
+      10.4,
+      2.5,
+      8.6
+     ]
+    },
+    {
+     "name": "poster",
+     "pos": [
+      -20.0,
+      -1.3,
+      2.4
+     ],
+     "size": [
+      4.6,
+      0.4,
+      5.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "only": "one big poster: LOST IT? CALL ITS NAME!",
+    "back": "the poster says how"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:board",
+     "size": 0.46,
+     "az": 14,
+     "height": "chest",
+     "el": 1,
+     "fov": 54,
+     "amount": 0.12,
+     "drift": 0.2,
+     "decay": 0.95,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "You have to call it by its name.",
+   "place": {
+    "jax": [
+     3.2,
+     0.6,
+     28
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.raise": [
+       8,
+       8
+      ],
+      "head.nod": -12
+     },
+     "keep": true
+    },
+    {
+     "who": "jax",
+     "do": "look",
+     "at": 0.05,
+     "turn": -10,
+     "nod": -12
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "jax",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "rarm.swing": 165,
+      "larm.swing": 165,
+      "rarm.raise": 12,
+      "larm.raise": 12
+     },
+     "keep": true
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      -1.6,
+      1.8,
+      10
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "bike",
+     "path": [
+      [
+       0,
+       -1.6,
+       1.8,
+       60,
+       11
+      ],
+      [
+       0.95,
+       -1.6,
+       1.8,
+       90,
+       0.16
+      ],
+      [
+       1.6,
+       -1.6,
+       1.8,
+       90,
+       0.16
+      ]
+     ]
+    },
+    {
+     "prop": "lo_hand",
+     "pos": [
+      -1.6,
+      1.8,
+      11.6
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "hand",
+     "path": [
+      [
+       0,
+       -1.6,
+       1.8,
+       0,
+       12.6
+      ],
+      [
+       0.95,
+       -1.6,
+       1.8,
+       0,
+       1.75
+      ],
+      [
+       1.15,
+       -1.6,
+       1.8,
+       0,
+       1.9
+      ],
+      [
+       1.7,
+       -1.6,
+       1.8,
+       0,
+       11
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.5
+    ],
+    [
+     "metal",
+     0.95,
+     0.6
+    ],
+    [
+     "ui_confirm",
+     "w6",
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "yard",
+     "pos": [
+      0.4,
+      1.0,
+      0
+     ],
+     "size": [
+      10.0,
+      3,
+      9.4
+     ]
+    }
+   ],
+   "not_shown": {
+    "call": "a boy shouts up at the giant hand",
+    "name": "and his bike comes back"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:yard",
+     "size": 0.5,
+     "az": 14,
+     "height": "chest",
+     "el": -3,
+     "fov": 58,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But how do you name something you forgot?",
+   "place": {
+    "milo": [
+     -16.2,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w4",
+     "tilt": 12,
+     "nod": -4
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_dusk",
+   "not_shown": {
+    "name": "the CALL ITS NAME poster behind him",
+    "something": "nothing in his empty hands"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.5,
+     "az": 14,
+     "height": "chest",
+     "el": 1,
+     "fov": 48,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "My house is pretty normal.",
+   "place": {
+    "mom": [
+     -4.2,
+     0.0,
+     -8
+    ],
+    "dad": [
+     2.6,
+     0.0,
+     10
+    ],
+    "milo": [
+     -0.8,
+     1.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w1",
+     "pose": "shrug"
+    },
+    {
+     "who": "mom",
+     "do": "wave",
+     "at": 0.1
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0.3,
+     "turn": 20
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room",
+   "not_shown": {
+    "house": "Milo's living room",
+    "normal": "his smiling family... and a trampoline, a bike and a trash can indoors"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "mom",
+      "dad"
+     ],
+     "size": 0.5,
+     "az": -10,
+     "height": "chest",
+     "el": 5,
+     "fov": 60,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.25,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "Well, except for the leash by our door.",
+   "place": {},
+   "do": [],
+   "set": "lo_house",
+   "look": "lo_room",
+   "not_shown": {
+    "door": "the front door beside the leash"
+   },
+   "sfx": [
+    [
+     "metal",
+     "w4",
+     0.4
+    ]
+   ],
+   "frames": [
+    {
+     "name": "leash",
+     "pos": [
+      6.3,
+      -7.2,
+      2.7
+     ],
+     "size": [
+      3.6,
+      0.6,
+      4.4
+     ]
+    },
+    {
+     "name": "wall",
+     "pos": [
+      7.6,
+      -7.0,
+      0
+     ],
+     "size": [
+      8.6,
+      1,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:leash",
+     "size": 0.6,
+     "az": -12,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "amount": 0.8,
+     "drift": 0.4,
+     "decay": 0.95,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "We've never had a dog.",
+   "place": {
+    "milo": [
+     4.0,
+     -4.4,
+     -10
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.05,
+     "turn": -42,
+     "nod": 6
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "turn": 0,
+     "nod": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3",
+     "pose": "shrug",
+     "keep": true
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room",
+   "not_shown": {
+    "dog": "only a leash hanging behind him, no dog"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.5,
+     "az": -12,
+     "height": "chest",
+     "el": 1,
+     "fov": 48,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.18,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "Then last night, I kicked something under the couch.",
+   "place": {
+    "milo": [
+     1.6,
+     -2.3,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -3.4,
+      -2.3
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w4",
+     "nod": 8
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "sfx": [
+    [
+     "metal",
+     "w4",
+     0.7
+    ],
+    [
+     "wood_knock",
+     "w4+0.1",
+     0.5
+    ]
+   ],
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      -5.2,
+      -5.2,
+      0.13
+     ],
+     "yaw": 0,
+     "scale": 0.75,
+     "name": "bowl",
+     "path": [
+      [
+       0,
+       -5.0,
+       -4.9,
+       40,
+       0.13
+      ],
+      [
+       "w4",
+       -5.0,
+       -4.9,
+       40,
+       0.13
+      ],
+      [
+       "w5+0.3",
+       -5.9,
+       -2.4,
+       -15,
+       0.13
+      ]
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "floor",
+     "pos": [
+      -4.4,
+      -2.6,
+      0
+     ],
+     "size": [
+      6.8,
+      2,
+      5.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "night": "lamps on, dark window",
+    "kicked": "a bowl skids out from under the couch",
+    "something": "the little blue bowl"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.42,
+     "az": 44,
+     "height": "chest",
+     "el": 2,
+     "fov": 56,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w4",
+     "on": "prop:floor",
+     "size": 0.55,
+     "az": 14,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "A little blue bowl, with one word on it.",
+   "place": {
+    "milo": [
+     -3.0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "floor"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      -3.0,
+      2.5,
+      0.13
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "bowl"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.3
+    ]
+   ],
+   "frames": [
+    {
+     "name": "both",
+     "pos": [
+      -3.0,
+      1.4,
+      0
+     ],
+     "size": [
+      4.6,
+      3,
+      4.9
+     ]
+    }
+   ],
+   "not_shown": {
+    "word": "BISCUIT on the bowl",
+    "one": "a single word"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:both",
+     "size": 0.56,
+     "az": 14,
+     "height": "chest",
+     "el": 7,
+     "fov": 48,
+     "amount": 0.12,
+     "drift": 0.5,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Biscuit.",
+   "place": {
+    "milo": [
+     -3.0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "floor"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      -3.0,
+      2.5,
+      0.13
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "bowl"
+    }
+   ],
+   "frames": [
+    {
+     "name": "label",
+     "pos": [
+      -3.0,
+      3.2,
+      0.1
+     ],
+     "size": [
+      2.5,
+      0.4,
+      1.2
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     0.05,
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:label",
+     "size": 0.24,
+     "az": 6,
+     "height": "chest",
+     "el": 12,
+     "fov": 42,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And I started crying, and I didn't know why.",
+   "place": {
+    "milo": [
+     -3.0,
+     -0.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "floor"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "sob"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w5",
+     "tilt": 12,
+     "nod": -20
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      -3.0,
+      2.5,
+      0.13
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "bowl"
+    }
+   ],
+   "sfx": [
+    [
+     "hic",
+     "w3",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.66,
+     "az": 16,
+     "height": "chest",
+     "el": -4,
+     "fov": 46,
+     "top_y": 0.3,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I ran outside, in the dark.",
+   "place": {
+    "milo": [
+     0.0,
+     -9.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "carry",
+     "at": 0,
+     "to": [
+      0.0,
+      3.2
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.02,
+     "nod": -8
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.62,
+     "name": "bowl",
+     "with": "milo",
+     "off": [
+      0,
+      1.75,
+      2.75
+     ]
+    }
+   ],
+   "not_shown": {
+    "ran": "he hurries out the front door hugging the bowl"
+   },
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.4,
+     "az": -3,
+     "height": "chest",
+     "el": 0,
+     "fov": 58,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The ground shook. The Finder bent down and smiled.",
+   "place": {
+    "milo": [
+     0.0,
+     3.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "lo_bowl"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "hop",
+     "at": 0.35
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "nod": -24
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_boot",
+     "pos": [
+      3.1,
+      15,
+      9
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "boot",
+     "hide": "w3",
+     "path": [
+      [
+       0,
+       3.1,
+       15,
+       180,
+       9
+      ],
+      [
+       0.32,
+       3.1,
+       15,
+       180,
+       0.06
+      ]
+     ]
+    },
+    {
+     "prop": "lo_boot",
+     "pos": [
+      -3.1,
+      16.5,
+      9
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "boot",
+     "hide": "w3",
+     "path": [
+      [
+       0,
+       -3.1,
+       16.5,
+       180,
+       14
+      ],
+      [
+       0.35,
+       -3.1,
+       16.5,
+       180,
+       9
+      ],
+      [
+       0.7,
+       -3.1,
+       16.5,
+       180,
+       0.06
+      ]
+     ]
+    },
+    {
+     "prop": "lo_finder_bend",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder",
+     "show": "w3"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.32,
+     1.0
+    ],
+    [
+     "boom",
+     0.7,
+     0.9
+    ],
+    [
+     "cloth",
+     "w5",
+     0.5
+    ],
+    [
+     "growl",
+     "w7",
+     0.4
+    ]
+   ],
+   "fx": [
+    [
+     "impact",
+     0.32,
+     [
+      3.1,
+      13.0,
+      0.3
+     ]
+    ],
+    [
+     "impact",
+     0.7,
+     [
+      -3.1,
+      14.5,
+      0.3
+     ]
+    ]
+   ],
+   "frames": [
+    {
+     "name": "boots",
+     "pos": [
+      0,
+      8.0,
+      0.4
+     ],
+     "size": [
+      9,
+      10,
+      9.5
+     ]
+    },
+    {
+     "name": "meet",
+     "pos": [
+      0,
+      9.0,
+      0.4
+     ],
+     "size": [
+      9,
+      12,
+      16
+     ]
+    }
+   ],
+   "not_shown": {
+    "ground": "giant boots slam down",
+    "shook": "Milo is bounced off his feet"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:boots",
+     "size": 0.62,
+     "az": 166,
+     "height": "chest",
+     "el": -4,
+     "fov": 64,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w3",
+     "on": "prop:meet",
+     "size": 0.72,
+     "az": 164,
+     "height": "chest",
+     "el": -9,
+     "fov": 66,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Did you lose something?\"",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_bend",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder"
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     0.0,
+     0.35
+    ]
+   ],
+   "not_shown": {
+    "lose": "his pockets are stuffed with lost things"
+   },
+   "frames": [
+    {
+     "name": "face",
+     "pos": [
+      0,
+      11.0,
+      6.6
+     ],
+     "size": [
+      8.4,
+      2,
+      10.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:face",
+     "size": 0.56,
+     "az": 168,
+     "height": "chest",
+     "el": -8,
+     "fov": 52,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"I don't remember,\" I said. \"But I know his name.\"",
+   "place": {
+    "milo": [
+     0.0,
+     3.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pre": true,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -8
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w2",
+     "turn": 12,
+     "nod": 2
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w5",
+     "turn": 0,
+     "nod": -12
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "angry"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.62,
+     "name": "bowl",
+     "with": "milo",
+     "off": [
+      0,
+      1.75,
+      2.75
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      1.0,
+      3.6,
+      0.0
+     ],
+     "size": [
+      6.0,
+      2.0,
+      5.8
+     ]
+    }
+   ],
+   "not_shown": {
+    "name": "the bowl that says BISCUIT"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": 0.46,
+     "az": 16,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "amount": 0.12,
+     "drift": 0.42,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "He stopped smiling.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_bend",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder",
+     "hide": "w1"
+    },
+    {
+     "prop": "lo_finder_bendflat",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder",
+     "show": "w1"
+    }
+   ],
+   "frames": [
+    {
+     "name": "face",
+     "pos": [
+      0,
+      11.0,
+      6.6
+     ],
+     "size": [
+      8.4,
+      2,
+      10.5
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w1",
+     0.4
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:face",
+     "size": 0.6,
+     "az": 170,
+     "height": "chest",
+     "el": -8,
+     "fov": 48,
+     "amount": 0.22,
+     "drift": 0.45,
+     "decay": 0.965,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Biscuit!\"",
+   "place": {
+    "milo": [
+     0.0,
+     3.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pre": true,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -16
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_bowl",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.62,
+     "name": "bowl",
+     "with": "milo",
+     "off": [
+      0,
+      1.75,
+      2.75
+     ]
+    }
+   ],
+   "frames": [
+    {
+     "name": "hero",
+     "pos": [
+      1.0,
+      3.6,
+      0.0
+     ],
+     "size": [
+      6.0,
+      2.0,
+      5.8
+     ]
+    }
+   ],
+   "not_shown": {
+    "Biscuit": "Milo shouts the name on the bowl"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hero",
+     "size": 0.46,
+     "az": 8,
+     "height": "chest",
+     "el": -2,
+     "fov": 48,
+     "amount": 0.3,
+     "drift": 0.4,
+     "decay": 0.9,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "One pocket started wiggling.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_wiggle",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder"
+    }
+   ],
+   "frames": [
+    {
+     "name": "pocket",
+     "pos": [
+      0,
+      18.4,
+      6.4
+     ],
+     "size": [
+      6.0,
+      1,
+      6.6
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.1,
+     0.7
+    ],
+    [
+     "cloth",
+     0.5,
+     0.7
+    ],
+    [
+     "cloth",
+     0.9,
+     0.7
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pocket",
+     "size": 0.5,
+     "az": 172,
+     "height": "chest",
+     "el": -3,
+     "fov": 50,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.14,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then it started barking.",
+   "place": {},
+   "do": [],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_wiggle",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder"
+    },
+    {
+     "prop": "lo_dog_peek",
+     "pos": [
+      0,
+      18.9,
+      8.4
+     ],
+     "yaw": 180,
+     "scale": 1.25,
+     "name": "dog",
+     "show": 0.13,
+     "path": [
+      [
+       0,
+       0,
+       20.6,
+       180,
+       8.8
+      ],
+      [
+       0.13,
+       0,
+       20.4,
+       180,
+       9.0
+      ],
+      [
+       0.32,
+       0,
+       19.35,
+       180,
+       11.5
+      ],
+      [
+       0.42,
+       0,
+       19.35,
+       180,
+       11.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.22,
+     0.6
+    ],
+    [
+     "bark_0",
+     0.35,
+     0.9
+    ],
+    [
+     "bark_1",
+     0.95,
+     0.8
+    ]
+   ],
+   "frames": [
+    {
+     "name": "pup",
+     "pos": [
+      0,
+      18.4,
+      7.4
+     ],
+     "size": [
+      6.0,
+      1,
+      7.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "barking": "Biscuit pops out and barks"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pup",
+     "size": 0.5,
+     "az": 176,
+     "height": "chest",
+     "el": -3,
+     "fov": 48,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And the best dog in the world jumped right into my arms.",
+   "place": {
+    "milo": [
+     0.0,
+     3.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "arms.swing": [
+       75,
+       75
+      ],
+      "arms.raise": [
+       -6,
+       -6
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8",
+     "pose": {
+      "arms.swing": [
+       64,
+       64
+      ],
+      "arms.raise": [
+       -24,
+       -24
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "nod": -16
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w8",
+     "nod": -6,
+     "tilt": 10
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "love"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_flat",
+     "pos": [
+      0,
+      24,
+      0
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "finder"
+    },
+    {
+     "prop": "lo_dog_run",
+     "pos": [
+      0,
+      16,
+      10
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "dog",
+     "hide": "w8",
+     "path": [
+      [
+       0,
+       0,
+       18.4,
+       180,
+       10.6
+      ],
+      [
+       0.25,
+       0,
+       17.0,
+       180,
+       12.0
+      ],
+      [
+       0.6,
+       0,
+       13.4,
+       180,
+       11.6
+      ],
+      [
+       0.95,
+       0,
+       9.6,
+       180,
+       8.6
+      ],
+      [
+       "w8",
+       0,
+       5.2,
+       180,
+       2.4
+      ]
+     ]
+    },
+    {
+     "prop": "lo_dog_sit",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.72,
+     "name": "dog",
+     "with": "milo",
+     "off": [
+      0.5,
+      1.35,
+      1.75
+     ],
+     "show": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2,
+     0.5
+    ],
+    [
+     "bark_1",
+     0.5,
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w8",
+     0.6
+    ],
+    [
+     "bark_0",
+     "w10",
+     0.6
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w8",
+     [
+      0,
+      1.6,
+      7.6
+     ],
+     {
+      "n": 16,
+      "spread": 3.0
+     }
+    ]
+   ],
+   "frames": [
+    {
+     "name": "leap",
+     "pos": [
+      0,
+      9.5,
+      1.0
+     ],
+     "size": [
+      8,
+      10,
+      13
+     ]
+    }
+   ],
+   "not_shown": {
+    "dog": "Biscuit",
+    "world": "Biscuit flying through the night",
+    "arms": "Milo catches him",
+    "jumped": "Biscuit leaps from the pocket"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:leap",
+     "size": 0.66,
+     "az": 164,
+     "height": "chest",
+     "el": -7,
+     "fov": 66,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w8",
+     "on": "milo",
+     "size": 0.56,
+     "az": 4,
+     "height": "chest",
+     "el": 1,
+     "fov": 48,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": 0.25,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The Finder stomped away, and we ran home.",
+   "place": {
+    "milo": [
+     21.5,
+     2.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "run",
+     "at": "w4",
+     "to": [
+      8.0,
+      1.4
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    }
+   ],
+   "set": "lo_street",
+   "look": "lo_night",
+   "props": [
+    {
+     "prop": "lo_finder_walk",
+     "pos": [
+      26,
+      16,
+      0
+     ],
+     "yaw": -62,
+     "scale": 1.0,
+     "name": "finder",
+     "path": [
+      [
+       0,
+       22,
+       16,
+       -80,
+       0
+      ],
+      [
+       2.2,
+       37,
+       16,
+       -80,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "lo_dog_run",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "dog",
+     "with": "milo",
+     "off": [
+      2.7,
+      0.3,
+      0.16
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     0.1,
+     0.8
+    ],
+    [
+     "thud",
+     0.65,
+     0.7
+    ],
+    [
+     "bark_1",
+     "w5",
+     0.7
+    ]
+   ],
+   "frames": [
+    {
+     "name": "giant",
+     "pos": [
+      30,
+      16,
+      0
+     ],
+     "size": [
+      20,
+      12,
+      36
+     ]
+    }
+   ],
+   "not_shown": {
+    "home": "Milo's street, porch lights on",
+    "ran": "Milo and Biscuit run side by side"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:giant",
+     "size": 0.55,
+     "az": 93,
+     "height": "chest",
+     "el": -6,
+     "fov": 60,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": 0.27,
+     "az": 94,
+     "height": "chest",
+     "el": 3,
+     "fov": 58,
+     "follow": true,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Now Biscuit sleeps on my bed every night.",
+   "place": {
+    "milo": [
+     130.0,
+     -3.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sleep",
+     "at": 0,
+     "pre": true,
+     "x": 130.0,
+     "y": -3.5,
+     "z": 2.75,
+     "yaw": 0
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room_night",
+   "props": [
+    {
+     "prop": "lo_dog_sleep",
+     "pos": [
+      131.5,
+      -0.3,
+      4.46
+     ],
+     "yaw": 22,
+     "scale": 1.0,
+     "name": "Biscuit"
+    }
+   ],
+   "frames": [
+    {
+     "name": "bed",
+     "pos": [
+      130.0,
+      -2.8,
+      2.4
+     ],
+     "size": [
+      7.2,
+      5,
+      3.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "bed": "Milo's bed",
+    "night": "moon in the window"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bed",
+     "size": 0.5,
+     "az": 22,
+     "height": "chest",
+     "el": 56,
+     "fov": 52,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "orbit": 0,
+     "orbit_drift": -0.2,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But this morning, I sat down for breakfast.",
+   "place": {
+    "milo": [
+     198.0,
+     -4.3,
+     0
+    ],
+    "mom": [
+     193.2,
+     -1.2,
+     -90
+    ],
+    "dad": [
+     206.8,
+     -1.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "milo"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "mom"
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "dad"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "turn": 50
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "turn": -50
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "lo_dog_sit",
+     "pos": [
+      200.0,
+      -5.0,
+      0.05
+     ],
+     "yaw": 0,
+     "scale": 1.12,
+     "name": "Biscuit"
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     0.3,
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "table",
+     "pos": [
+      200.0,
+      -1.6,
+      0
+     ],
+     "size": [
+      14.0,
+      5,
+      8.0
+     ]
+    }
+   ],
+   "not_shown": {
+    "morning": "sunny kitchen",
+    "breakfast": "pancakes for everybody"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "mom",
+      "dad"
+     ],
+     "size": 0.42,
+     "az": 4,
+     "height": "chest",
+     "el": 5,
+     "fov": 56,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Me. Mom. Dad.",
+   "place": {
+    "milo": [
+     198.0,
+     -4.3,
+     0
+    ],
+    "mom": [
+     193.2,
+     -1.2,
+     -90
+    ],
+    "dad": [
+     206.8,
+     -1.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "milo"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "mom"
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "dad"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "turn": 20,
+     "nod": -6
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "turn": -20,
+     "nod": -4
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "lo_dog_sit",
+     "pos": [
+      200.0,
+      -5.0,
+      0.05
+     ],
+     "yaw": 0,
+     "scale": 1.12,
+     "name": "Biscuit"
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.0,
+     0.3
+    ],
+    [
+     "ui_pop",
+     "w1",
+     0.3
+    ],
+    [
+     "ui_pop",
+     "w2",
+     0.3
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.55,
+     "az": 6,
+     "height": "chest",
+     "el": -1,
+     "fov": 46,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w1",
+     "on": "mom",
+     "size": 0.62,
+     "az": -52,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    },
+    {
+     "at": "w2",
+     "on": "dad",
+     "size": 0.62,
+     "az": 52,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "amount": 0.1,
+     "drift": 0.28,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And four chairs.",
+   "place": {
+    "milo": [
+     198.0,
+     -4.3,
+     0
+    ],
+    "mom": [
+     193.2,
+     -1.2,
+     -90
+    ],
+    "dad": [
+     206.8,
+     -1.2,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "milo"
+    },
+    {
+     "who": "mom",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "mom"
+    },
+    {
+     "who": "dad",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "dad"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "pre": true,
+     "nod": -22
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w1",
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.1,
+     "turn": -50,
+     "nod": -20
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": 0.2,
+     "turn": -25
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0.2,
+     "turn": 25
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    }
+   ],
+   "set": "lo_house",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "lo_dog_sit",
+     "pos": [
+      200.0,
+      -5.0,
+      0.05
+     ],
+     "yaw": 0,
+     "scale": 1.12,
+     "name": "Biscuit"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w2",
+     0.4
+    ]
+   ],
+   "frames": [
+    {
+     "name": "chair",
+     "pos": [
+      200.9,
+      -4.4,
+      1.0
+     ],
+     "size": [
+      7.6,
+      2,
+      5.2
+     ]
+    }
+   ],
+   "not_shown": {
+    "four": "one chair is empty, with a little purple backpack hanging on it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:chair",
+     "size": 0.42,
+     "az": -6,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "amount": 0.12,
+     "drift": 0.6,
+     "decay": 0.96,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

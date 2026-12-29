@@ -29,11 +29,12 @@ def _kind(lk):
     return "low" if lk["sun"]["elev"] < 35 else "day"
 
 
+# Rooms (user 2026-12-29: "everything's like brighter"): the WHOLE room is lit and vibrant, never one small light.
 # fill = ambient factor, sun = main light factor, lamps = point/area factor, rim / key = energies of the cast rig
 SETUP = {
     "night": dict(fill=0.5, sun=1.5, az=72.0, elev=36.0, lamps=1.1, rim=2.6, rimc="#a8c4ff", key=0.55, keyc="#ffdcb4", bloom=1.0),
-    "room_night": dict(fill=0.45, sun=1.0, lamps=0.95, rim=3.4, rimc="#8fb0ff", key=0.55, keyc="#ffd0a0", bloom=1.15, win=8000.0, winc="#a9c0ff"),
-    "room": dict(fill=0.72, sun=1.0, lamps=0.72, rim=2.4, rimc="#fff0d0", key=0.55, keyc="#fff0dc", bloom=1.15, win=32000.0, winc="#ffd68a"),
+    "room_night": dict(fill=0.8, sun=1.0, lamps=1.15, rim=3.4, rimc="#8fb0ff", key=0.55, keyc="#ffd0a0", bloom=1.15, win=8000.0, winc="#a9c0ff"),
+    "room": dict(fill=1.08, sun=1.0, lamps=1.0, sat=1.05, rim=2.2, rimc="#fff0d0", key=0.35, keyc="#fff0dc", bloom=1.05, win=20000.0, winc="#ffd68a"),
     "low": dict(fill=0.85, sun=1.45, lamps=1.6, rim=3.0, rimc="#ffb070", key=0.7, keyc="#ffe2d0", bloom=1.15),
     "day": dict(fill=0.75, sun=1.2, lamps=1.0, rim=2.6, rimc="#fff2d8", key=0.5, keyc="#fff4e8", bloom=1.1),
 }
@@ -46,14 +47,15 @@ def before_set(lk):
     for k in ("az", "elev"):
         if k in s:
             lk["sun"][k] = s[k]
+    lk["sat"] = lk.get("sat", 1.0) * s.get("sat", 1.0)
     if lk.get("bloom"):
         lk["bloom"] *= s["bloom"]
     lk["_lab"] = s
 
 
 # windows the light pours through (set name -> x, y, z of the glass, where it lands, strength): one soft shadow-casting beam
-WINDOWS = {"lo_house": [((-4.5, -6.6, 9.4), (-1.0, 5.0, 0.0), 1.0), ((77.5, -6.6, 9.2), (71.0, 4.0, 0.0), 0.6),
-                        ((137.2, -6.6, 9.4), (131.0, 1.0, 2.0), 0.28), ((190.0, -6.6, 9.6), (190.0, 5.0, 0.0), 0.15)]}
+WINDOWS = {"lo_house": [((-4.5, -6.6, 9.4), (-1.0, 5.0, 0.0), 1.0), ((77.5, -6.6, 9.2), (71.0, 4.0, 0.0), 0.2),
+                        ((137.2, -6.6, 9.4), (131.0, 1.0, 2.0), 0.28)]}
 
 
 def after_set(lk, set_name=""):

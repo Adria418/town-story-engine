@@ -120,6 +120,9 @@ for k, w in enumerate(words):
     text = w.strip('".,!?;:¿¡').lower()
     if text:
         caps.append([t0, t1, text, "word"])
+if os.path.exists(os.path.join(clip, "open_shake")):          # the first half second: zoomed + crooked, snaps straight
+    import open_shake
+    open_shake.apply(fdir, FPS)
 data = dict(fps=FPS, captions=caps, effects=[], banners=banners)
 post.captions(fdir, data)
 

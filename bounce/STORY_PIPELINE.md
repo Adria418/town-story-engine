@@ -114,6 +114,13 @@ most), shots with `"tilt": "scary"` 9 deg a second (14 at most): use that only o
 keeps a shot level. Never faster (the user chose slow turns). The subject lock still comes first: look at the first and
 last frame of every shot, corners included.
 
+## 0h. Opening shake (rule 2026-12-29: every new video)
+
+On when the clip folder has an `open_shake` file (`make_video.py new` adds it). `tools/open_shake.py` warps the finished
+frames of the first half second: zoomed in and crooked, snaps straight, one wobble, still by 0.5 s. Captions are burned in
+after it, so they never move. Leave a little empty space around the subject of the first shot and no text at the frame's
+right edge (frame 1 mirrors the picture's edge).
+
 ## 1. Script
 
 Use the `roblox-story-scripts` skill. In the script's beat table, name the **place** of every beat. The place

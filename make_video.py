@@ -56,6 +56,7 @@ def cmd_new(a):
         open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(text)
     if not os.path.exists(os.path.join(d, "story.py")):
         open(os.path.join(d, "story.py"), "w").write(STUB)
+    open(os.path.join(d, "open_shake"), "w").close()       # the shake on the first half second (tools/open_shake.py)
     open(os.path.join(d, "new_tilt"), "w").close()         # slow tilt + turn on every shot (plan_story._tilt_turn)
     open(os.path.join(d, "new_light"), "w").close()        # better lighting (render/lightlab.py) for every new video
     pp = os.path.join(d, "plan.json")

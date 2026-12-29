@@ -106,6 +106,14 @@ stronger main light, richer lamp glow, a rim light behind the characters and a s
 add its windows to `WINDOWS` there so sunlight / moonlight lands on the floor. Test one frame per place first: not too
 dark, not washed out, no flicker. Rooms are bright and vibrant all over (user rule), never lit by one small light.
 
+## 0g. Camera tilt (rule 2026-12-29: every new video)
+
+On when the clip folder has a `new_tilt` file (`make_video.py new` adds it). Every shot starts leaning (4.5 deg, scary 7) and
+turns slowly the other way while it zooms; the direction flips on every cut. Normal shots turn 4.5 deg a second (9 at
+most), shots with `"tilt": "scary"` 9 deg a second (14 at most): use that only on the monster / big scare. `"tilt": false`
+keeps a shot level. Never faster (the user chose slow turns). The subject lock still comes first: look at the first and
+last frame of every shot, corners included.
+
 ## 1. Script
 
 Use the `roblox-story-scripts` skill. In the script's beat table, name the **place** of every beat. The place

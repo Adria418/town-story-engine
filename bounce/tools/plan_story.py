@@ -1166,13 +1166,39 @@ def build_beat(plan, i):
                 c = C.shot(S, t, subj, size=sh.get("size", "medium"), height=sh.get("height", "chest"),
                            az=base_az or 0, move=sh.get("move", "push"), amount=sh.get("amount", 0.25),
                            follow=sh.get("follow", False), world_az=sh.get("world_az", False), **_cine(sh))
+            if "dutch" in sh or "roll" in sh or sh.get("tilt") is False:
+                c.tilt_mode = None                           # hand-set or level shot: no automatic tilt
+            else:
+                c.tilt_mode = sh.get("tilt", "normal")       # "tilt": "scary" = the stronger turn
             if "kick" in sh:
                 C.kick(c, at(sh["kick"]))
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:
         _auto_shots(S, i, group, falls, walkers, reactions, dur)
+    if os.path.exists(os.path.join(plan.clip, "new_tilt")):
+        _tilt_turn(S, i, dur)
     return S
+
+
+TILT = dict(normal=(4.5, 9.0, 4.5), scary=(9.0, 14.0, 7.0))     # deg a second, most deg in one shot, starting lean
+
+
+def _tilt_turn(S, i, dur):
+    """The approved camera (user, 2026-12-29): every shot starts leaning and turns slowly the other way while it
+    zooms (long shots pass level and end leaning the other way); the direction flips on every cut. The roll is about the lens axis, so the subject stays
+    where the framing put it."""
+    for k, (t, c) in enumerate(S.cuts):
+        mode = getattr(c, "tilt_mode", "normal")
+        if not mode:
+            continue
+        end = S.cuts[k + 1][0] if k + 1 < len(S.cuts) else dur
+        n = max(end - t, 0.1)
+        rate, most, lean = TILT[mode]
+        turn = min(rate * n, most)
+        sg = 1 if (i + k) % 2 else -1
+        C.rig(c).off(lambda tt, t=t, n=n, turn=turn, sg=sg: dict(
+            roll=sg * (lean - turn * min(1.0, max(0.0, (tt - t) / n)))))
 
 
 def _blocked(S, t, others, samples=(0.05, 0.5)):

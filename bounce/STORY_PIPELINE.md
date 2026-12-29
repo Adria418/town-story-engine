@@ -99,6 +99,13 @@ catalogue clothing:
 
 To add a character: `python new_character.py` (see CHARACTERS.md).
 
+## 0f. Lighting (rule 2026-12-29: every new video)
+
+`render/lightlab.py` is on when the clip folder has a `new_light` file (`make_video.py new` adds it): less flat fill, a
+stronger main light, richer lamp glow, a rim light behind the characters and a soft key on faces. For a new indoor set
+add its windows to `WINDOWS` there so sunlight / moonlight lands on the floor. Test one frame per place first: not too
+dark, not washed out, no flicker.
+
 ## 1. Script
 
 Use the `roblox-story-scripts` skill. In the script's beat table, name the **place** of every beat. The place

@@ -56,6 +56,7 @@ def cmd_new(a):
         open(os.path.join(d, "script.txt"), "w", encoding="utf8").write(text)
     if not os.path.exists(os.path.join(d, "story.py")):
         open(os.path.join(d, "story.py"), "w").write(STUB)
+    open(os.path.join(d, "new_light"), "w").close()        # better lighting (render/lightlab.py) for every new video
     pp = os.path.join(d, "plan.json")
     if text and not os.path.exists(pp):
         # skeleton: one beat per sentence, to be staged (set, place, do) by the assistant

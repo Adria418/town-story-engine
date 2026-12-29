@@ -88,6 +88,8 @@ def main():
         cmd += ["--quality", args.quality]
     if args.look:
         cmd += ["--look", args.look]
+    if "TSE_LIGHT" not in os.environ and os.path.exists(os.path.join(os.path.dirname(os.path.abspath(args.scene)), "new_light")):
+        os.environ["TSE_LIGHT"] = "1"                # the better lighting (render/lightlab.py); older videos keep theirs
     r = subprocess.run(cmd, capture_output=True, text=True)
     if "RENDERED" not in r.stdout:
         print(r.stdout[-4000:])

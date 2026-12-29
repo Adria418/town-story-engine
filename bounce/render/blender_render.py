@@ -112,9 +112,17 @@ cam.data.clip_end = 5000
 cam.rotation_mode = "QUATERNION"
 
 # ------------------------------------------------------------------ set
+import lightlab                          # lighting experiment, off unless TSE_LIGHT / "light_lab" is set
+LAB = lightlab.on(LOOK)
+if LAB:
+    lightlab.before_set(LOOK)
 SET = bsets.build(SET_NAME, scene, LOOK)
+_set_obs = set(bpy.data.objects)
+if LAB:
+    lightlab.after_set(LOOK, SET_NAME)
 for p in data.get("props", []):
     bsets.prop(p, data["fps"])
+STORY_OBS = [o for o in bpy.data.objects if o not in _set_obs]
 bsets.finish(LOOK)
 
 # ------------------------------------------------------------------ actors
@@ -1149,10 +1157,12 @@ for ob in list(bpy.data.objects) + [cam.data]:
 os.makedirs(outdir, exist_ok=True)
 scene.render.filepath = os.path.join(outdir, "")
 scene.render.use_file_extension = True
+if LAB:
+    lightlab.cast_rig(scene, LOOK, frames, STORY_OBS + [o for r in rigs.values() for o in r["collection"].objects])
 _L = [o for o in bpy.data.objects if o.type == "LIGHT"]
 if SET_NAME.startswith("lo_"):       # LEFT OUTSIDE: 28 lamps with shadows overflow the shadow buffer (flicker) and
     for o in _L:                     # double the render time; only the sun / moon casts them
-        if o.data.type != "SUN":
+        if o.data.type != "SUN" and not o.name.startswith("lab_window"):
             o.data.use_shadow = False
 print("LIGHTS", len(_L), "shadowed", sum(1 for o in _L if o.data.use_shadow),
       "by type", {t: sum(1 for o in _L if o.data.type == t) for t in ("POINT", "SPOT", "SUN", "AREA")},

@@ -9,7 +9,15 @@ import os
 import bpy
 
 import sets as S
-from sets import Batch, mat, emit_mat, _noise_mat, point
+from sets import Batch, mat, emit_mat, _noise_mat
+
+
+
+def point(*a, **k):
+    """a warm glow without a shadow: soft lamp shadows come out speckled"""
+    ob = S.point(*a, **k)
+    ob.data.use_shadow = False
+    return ob
 
 
 def _load(n, f):

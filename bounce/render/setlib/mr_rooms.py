@@ -13,9 +13,17 @@ import bpy
 import sets as S
 import sets_school as K
 import proplib
-from sets import Batch, mat, emit_mat, _noise_mat, plane, cutaway, point
+from sets import Batch, mat, emit_mat, _noise_mat, plane, cutaway
 
 _d = os.path.dirname(__file__)
+
+
+
+def point(*a, **k):
+    """a warm glow without a shadow: soft lamp shadows come out speckled"""
+    ob = S.point(*a, **k)
+    ob.data.use_shadow = False
+    return ob
 
 
 def _load(n, f):

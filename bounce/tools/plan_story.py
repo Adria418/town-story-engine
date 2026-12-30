@@ -31,7 +31,8 @@ plan.json
 }
 
 "at": "wN" = start of the beat's N-th word (0-based), "wN+0.3" / "wN-0.2" offsets, or seconds from the beat start.
-Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking), fall (face, direction), fall_back,
+Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking; walk takes "style": happy proud sad tired sneak
+scared angry march skip zombie panic, or set "walk_style": {"milo": "sad"} on a beat or the whole plan), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
@@ -642,7 +643,12 @@ def build_beat(plan, i):
         a = actors[d["who"]]
         busy.add(d["who"])
         if verb in ("walk", "run", "scurry", "carry"):
-            gait = "walk" if verb == "walk" else verb
+            gait = verb
+            if verb == "walk":                       # "style" on the action, else the role's "walk_style" (beat, plan)
+                gait = d.get("style") or b.get("walk_style", {}).get(d["who"]) or \
+                    plan.p.get("walk_style", {}).get(d["who"], "walk")
+                if gait not in W.P["gaits"]:
+                    raise SystemExit("walk style %r does not exist; use one of: %s" % (gait, ", ".join(W.P["gaits"])))
             W.walk(a, t, d["to"][0], d["to"][1], scene=S, gait=gait, stop_at_end=d.get("stop", verb != "run"))
             walkers.append((t, a))
             if d.get("plow"):                        # sunk and moving: floor chunks and dust kick up along the path

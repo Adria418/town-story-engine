@@ -14,6 +14,11 @@ stagger (hurt, 10-fr cycle, hunched, hands on face, limping bob/roll), scurry (5
 run (7.5-fr cycle). Every step length is a whole number of 24-fps frames (final deliverable) and the
 contacts are snapped onto the 24-fps grid, so the contact pose is always rendered.
 
+Walk STYLES (2026-12-30, STYLES below; any R6 actor, same call: gait="sad"): happy, proud, sad, tired, sneak, scared,
+angry, march, skip, zombie, panic (a run). They are gaits with smooth sine arms ("arm_sine") plus optional extras:
+sway (torso roll, deg), twist (torso twist, deg), knee (the swing leg kicks forward, deg), look (head turns side to
+side every 2 steps, deg), tilt (head tilt, deg), shiver (deg), flail (arms wave overhead, deg), stop_soft (slow stop).
+
 How it works
 - PLANTED FEET: the first walk()/turn() on an actor installs one "plant" layer. Whenever the actor is not
   inside a walk it keeps both soles where they are: the legs counter-rotate any torso pitch / roll (legs are
@@ -93,6 +98,39 @@ P = dict(
                  roll=-3.0, swing_raise=0.0, accel=4 * F, decel=6 * F, stop_extra=14.0),
     ),
 )
+
+FR = 1 / 24.0   # step lengths are whole render frames
+
+
+def _style(frames, amp, lean, **k):
+    g = dict(step=frames * FR, amp=amp, lean=lean, bob=0.05, bob_delay=0.0, pitch_bob=1.0, arm=0.0, arm_sine=25.0,
+             arm_fwd=0.0, arm_raise=4.0, head_nod=0.0, head_bob=2.0, roll=-3.0, swing_raise=0.0, accel=4 * F,
+             decel=6 * F, stop_extra=6.0)
+    g.update(k)
+    return g
+
+
+STYLES = dict(
+    happy=_style(6, 30, -3, bob=0.24, arm_sine=48, arm_raise=12, head_nod=-8, tilt=9, sway=4),
+    proud=_style(8, 29, -9, bob=0.08, arm_sine=22, arm_raise=20, head_nod=-9, sway=6, twist=9, stop_extra=3),
+    sad=_style(11, 17, 13, bob=0.02, arm_sine=6, arm_fwd=10, arm_raise=-2, head_nod=30, head_bob=4, sway=2,
+               stop_extra=3, stop_soft=3.0),
+    tired=_style(12, 16, 17, bob=0.05, arm_sine=12, arm_fwd=22, arm_raise=2, head_nod=16, head_bob=11, sway=8, tilt=9,
+                 stop_extra=6, stop_soft=3.0),
+    sneak=_style(11, 21, 16, bob=0.10, arm_sine=13, arm_fwd=62, arm_raise=6, head_nod=-10, knee=30, look=32,
+                 stop_extra=3, stop_soft=2.0),
+    scared=_style(4, 11, -5, bob=0.03, arm_sine=5, arm_fwd=104, arm_raise=-16, head_nod=4, look=40, look_steps=8,
+                  shiver=2.6, stop_extra=4),
+    angry=_style(6, 31, 15, bob=0.12, pitch_bob=4, arm_sine=34, arm_raise=17, head_nod=8, head_bob=6, sway=5, twist=8,
+                 knee=16, stop_extra=9),
+    march=_style(8, 27, 0, bob=0.05, arm_sine=62, arm_raise=2, head_nod=-4, head_bob=1, roll=-1, knee=42, stop_extra=2),
+    skip=_style(8, 31, 3, bob=0.85, arm_sine=58, arm_raise=14, head_nod=-8, tilt=10, knee=26, stop_extra=7),
+    zombie=_style(12, 17, 9, bob=0.04, arm_sine=7, arm_fwd=88, arm_raise=-3, head_nod=4, tilt=20, tilt_base=12, sway=11,
+                  limp=0.3, stop_extra=4, stop_soft=2.0),
+    panic=_style(3, 40, 9, bob=0.16, arm_sine=0, arm_fwd=172, arm_raise=30, flail=18, head_nod=-10, look=20,
+                 look_steps=6, sway=5, stop_extra=13),
+)
+P["gaits"].update(STYLES)
 
 
 # ------------------------------------------------------------------ helpers
@@ -261,16 +299,17 @@ def stop(a, t, gait="walk", scene=None):
                               "head.nod": G["head_nod"] + P["stop_head"]}, ease="out")
     t1 = t0 + P["stop_in"]
     end_pitch, end_nod = (G["lean"] * 0.6, G["head_nod"] * 0.8) if gait == "stagger" else (0.0, 0.0)
-    t2 = a.move(t, P["stop_out"], {"torso.pitch": end_pitch}, ease="smooth")
-    a.move(t + F, P["stop_out"], {"head.nod": end_nod}, ease="smooth")
+    out = P["stop_out"] * G.get("stop_soft", 1.0)
+    t2 = a.move(t, out, {"torso.pitch": end_pitch}, ease="smooth")
+    a.move(t + F, out, {"head.nod": end_nod}, ease="smooth")
     a.move(t - 1 * F, 1.5 * F, {"root.z": -P["stop_dip"]}, ease="out")
     a.move(t + 0.5 * F, 2.5 * F, {"root.z": 0}, ease="smooth")
     if gait == "carry":
         a.move(t, 1.5 * F, {"arms.swing": G["carry_swing"] - G["load_bob"]}, ease="out")
         a.move(t + 1.5 * F, 2.5 * F, {"arms.swing": G["carry_swing"]}, ease="smooth")
     elif gait != "stagger":   # stagger: hands stay on the face
-        a.move(t0, P["stop_in"], {"arms.swing": P["stop_arms"]}, ease="out")
-        a.move(max(t1, t), P["stop_out"] + F, {"arms.swing": 0, "arms.raise": 0}, ease="smooth")
+        a.move(t0, P["stop_in"], {"arms.swing": max(P["stop_arms"], G.get("arm_fwd", 0.0))}, ease="out")
+        a.move(max(t1, t), out + F, {"arms.swing": 0, "arms.raise": 0}, ease="smooth")
     return t2
 
 
@@ -359,6 +398,37 @@ def _feet(phi, nsteps, d, sh):
     if j % 2 == 0:                   # j=0: left planted, right swings
         return stance_off, sw, u
     return sw, stance_off, u
+
+
+def _style_layer(out, G, w, ph, late, j, n, tt):
+    """The extras of a walk STYLE, added to the walk layer. ph = step phase (contacts at whole numbers, odd = right foot
+    forward), late = the same 1.5 fr ago (arms and head trail the body), w = 0..1 with the walking speed."""
+    c, cl = -math.cos(math.pi * ph), -math.cos(math.pi * late)      # +1 = right foot forward
+    sl = math.sin(math.pi * late)
+    add = lambda k, v: out.__setitem__(k, out.get(k, 0.0) + v)      # noqa: E731
+    add("larm.swing", G["arm_sine"] * w * cl)
+    add("rarm.swing", -G["arm_sine"] * w * cl)
+    if G.get("twist"):                              # shoulders turn with the leading arm, the feet stay straight
+        tw = -G["twist"] * w * c
+        add("torso.twist", tw); add("lleg.twist", tw); add("rleg.twist", -tw); add("head.turn", -tw)
+    if G.get("sway"):                               # over the standing leg; the legs undo it so the feet stay flat
+        r = -G["sway"] * w * math.sin(math.pi * ph)
+        _, rc = _leg_comp(0.0, r)
+        add("torso.roll", r); add("lleg.raise", -rc); add("rleg.raise", rc)
+    if G.get("knee") and 0 < j < n:
+        q = max(0.0, min(1.0, (ph - j - P["toe_off"]) / (1 - P["toe_off"])))
+        add("rleg.swing" if j % 2 == 0 else "lleg.swing", G["knee"] * w * math.sin(math.pi * q) ** 2)
+    if G.get("tilt"):
+        add("head.tilt", w * (G["tilt"] * sl + G.get("tilt_base", 0.0)))
+    if G.get("look"):
+        add("head.turn", G["look"] * w * _sat(1.8 * math.sin(2 * math.pi * ph / G.get("look_steps", 4)), 1.0))
+    if G.get("shiver"):
+        z = G["shiver"] * w
+        add("torso.twist", z * 0.5 * math.sin(tt * 57)); add("head.tilt", z * math.sin(tt * 63 + 1))
+        add("larm.raise", z * math.sin(tt * 61)); add("rarm.raise", z * math.sin(tt * 59 + 2))
+    if G.get("flail"):
+        add("larm.raise", G["flail"] * w * math.sin(tt * 17)); add("rarm.raise", G["flail"] * w * math.sin(tt * 17 + 2.2))
+        add("larm.swing", G["flail"] * w * math.cos(tt * 17)); add("rarm.swing", G["flail"] * w * math.cos(tt * 17 + 2.2))
 
 
 def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
@@ -463,11 +533,13 @@ def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
             out[sl] += G["swing_raise"] * kk
         out["head.nod"] = -0.6 * G["pitch_bob"] * w * math.cos(2 * math.pi * phi_at(tt - F)) \
             + G["head_bob"] * w * (0.5 - bobn(tt - 1.25 * F)) * 2
+        if gait in STYLES:
+            _style_layer(out, G, w, ph, phi_at(tt - 1.5 * F), j, n, tt)
         return out
 
     a._wk["segs"].append((t0, t1, _walk))
     if not stop_at_end:
         return t1
-    if scene is not None and gait in ("run", "scurry"):
+    if scene is not None and gait in ("run", "scurry", "panic"):
         scene.effect(t1 - 2 * F, "dust", pos=(x + dx / D * 0.8, y + dy / D * 0.8, 0.0))
     return stop(a, t1, gait=gait, scene=scene)

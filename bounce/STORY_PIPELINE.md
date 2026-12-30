@@ -121,6 +121,17 @@ frames of the first half second: zoomed in and crooked, snaps straight, one wobb
 after it, so they never move. Leave a little empty space around the subject of the first shot and no text at the frame's
 right edge (frame 1 mirrors the picture's edge).
 
+## 0i. Walking styles (user, 2026-12-30: "make different animations for when Milo walks and can be applied to other characters")
+
+`{"who": "milo", "do": "walk", "style": "sad", "to": [6, 1.5], "at": "w0"}`; or for every plain walk of a role:
+`"walk_style": {"milo": "sneak"}` on a beat or on the whole plan. Works on every blocky (R6) character and in crowds
+(`"gait"` in followers). Pick the one that fits the line's mood, and add a matching `face`:
+happy (bouncy), proud (chest out), sad (head down, slow), tired (droopy, head drops), sneak (tiptoe, looks around),
+scared (tiny shaky steps, hands up), angry (stomps), march (soldier), skip (hops), zombie (arms out, limps),
+panic (runs with both arms in the air). No style = the normal walk. Slow ones cover about 2.5 studs a second, the normal
+walk 12: give slow walks a short `to`. For a walker use `"follow": 0.55` on the shot so the camera stays on them.
+Numbers: `STYLES` in moves/walk.py.
+
 ## 1. Script
 
 Use the `roblox-story-scripts` skill. In the script's beat table, name the **place** of every beat. The place

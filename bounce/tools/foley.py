@@ -24,7 +24,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "core"))
 import setinfo  # noqa: E402
 
-STEP_GAIN = {"walk": 0.14, "carry": 0.14, "stagger": 0.16, "run": 0.22, "scurry": 0.11}
+STEP_GAIN = {"walk": 0.14, "carry": 0.14, "stagger": 0.16, "run": 0.22, "scurry": 0.11,
+             "happy": 0.14, "proud": 0.15, "sad": 0.10, "tired": 0.12, "sneak": 0.05, "scared": 0.08, "angry": 0.26,
+             "march": 0.20, "skip": 0.15, "zombie": 0.14, "panic": 0.22}
 EXTRA = 0.4
 
 

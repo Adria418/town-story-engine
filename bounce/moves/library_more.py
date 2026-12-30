@@ -154,6 +154,9 @@ hold_phone|rs96 rw34|rs98,rs94|3|.26|neutral
 phone_call|rs146 rr12 rw20|rs150,rs142|3|.26|talk
 write_note|ls60 lw40|rs66 rw40,rs60 rw30,rs66 rw20,rs60 rw34|3|.10|neutral
 cast_spell||rs-20 rr20,rs160 rr-10,rs96 rw30,rs96 rw-20,rs96 rw-20|1|.18|evil
+hand_behind_back|rs-42 rw42|rs-42,rs-42,rs-44|1|.30|smug
+wave_behind_back|rs-46|rw62 rr6,rw10 rr6|5|.12|smug
+bang_glass|as128 aw6|ls158 rs112,ls112 rs158|6|.11|terror
 crystal_ball|as70 aw12|ls82 lw24 rs58 rw0,ls58 lw0 rs82 rw24|4|.17|evil
 """
 

@@ -53,6 +53,8 @@ PROPS = {
     "lo_trampoline": dict(size=(7, 7, 2.2)), "lo_trashcan": dict(size=(2.5, 2.5, 3.2), hand=True),
     "lo_wagon": dict(size=(2.6, 5.5, 3.0)), "lo_flamingo": dict(size=(1.2, 2.8, 4.6), hand=True),
     "lo_leash": dict(size=(1.2, 0.4, 4.4)), "lo_lock": dict(size=(3.5, 2.0, 1.0)), "lo_boot": dict(size=(3.6, 6.4, 9.0)),
+    "mr_sheet": dict(size=(9.6, 1.0, 11.0)), "mr_spoon": dict(size=(3.6, 1.0, 7.8)), "mr_swirl": dict(size=(7.6, 0.6, 9.6)),
+    "mr_scissors": dict(size=(0.8, 0.3, 1.6), hand=True), "mr_cone": dict(size=(1.0, 1.0, 2.4), hand=True),
     "lk_pass_drawer": dict(size=(3.7, 2.6, 1.4)),                     # open drawer full of hall passes
     # table / floor props
     "lamp":         dict(size=(1.4, 1.4, 3.2)),
@@ -152,6 +154,7 @@ SEATS = {
                       "armchair": (80.0, 3.0, 180.0, 2.3)},
     "lo_house": {"milo": (198.0, -4.6, 0.0, 1.75), "empty": (202.0, -4.6, 0.0, 1.75),
                  "mom": (193.2, -1.2, -90.0, 1.75), "dad": (206.8, -1.2, 90.0, 1.75)},
+    "mr_rooms": {"barber": (63.0, -2.6, 0.0, 2.05), "breakfast": (126.5, -1.9, 0.0, 1.5)},
     "map_room": {"chair": (0.0, -6.4, 0.0, 1.6)},
     "sus_rooms": {"m_chair": (3.6, -2.0, 62.0, 1.55), "d_chair": (-3.6, -2.0, -62.0, 1.55)},
     "theater": {"seat%d%d" % (r + 1, i + 1): (x, y, 0.0, 1.6 + rz)

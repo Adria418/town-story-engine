@@ -697,9 +697,9 @@ def build_beat(plan, i):
         elif verb == "pose":
             A.pose(a, t, d["pose"], face=d.get("face"))
             reactions.append((t, a))
-        elif verb == "move":                         # {"move": any of the 100 in moves/library.py, "times", "until", "speed", "face"}
+        elif verb == "move":                         # {"move": any of the 100 in moves/library.py, "times", "until", "speed", "face", "mirror"}
             LIB.play(a, t, d["move"], face=d.get("face", True), times=d.get("times"), speed=d.get("speed", 1.0),
-                     until=at(d["until"]) if "until" in d else None, scene=S)
+                     until=at(d["until"]) if "until" in d else None, scene=S, mirror=d.get("mirror", False))
         elif verb == "look":
             A.look(a, t, turn=d.get("turn", 0.0), nod=d.get("nod", 0.0))
         elif verb == "nod":

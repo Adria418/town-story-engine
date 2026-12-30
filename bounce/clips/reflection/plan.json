@@ -1,0 +1,3681 @@
+{
+ "cast": {
+  "milo": "noob",
+  "rmilo": "noob",
+  "ben": "ben",
+  "rben": "ben",
+  "mom": "mom",
+  "rmom": "mom",
+  "bar": "dad_stache",
+  "rbar": "dad_stache",
+  "gp": "grandpa",
+  "chief": "officer"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, your reflection moves first. And you have to copy it.",
+   "place": {
+    "ben": [
+     1.5,
+     -10.4,
+     180
+    ],
+    "rben": [
+     1.5,
+     -18.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "jump_star",
+     "at": 0.0,
+     "speed": 1.5,
+     "face": "joy"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "jump_star",
+     "at": 0.75,
+     "mirror": true,
+     "face": "worried"
+    },
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "wave_both",
+     "at": "w5",
+     "face": "evil"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "wave_both",
+     "at": "w5+0.45",
+     "mirror": true,
+     "face": "worried"
+    },
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "dance_monkey",
+     "at": "w8",
+     "face": "evil"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "dance_monkey",
+     "at": "w8+0.4",
+     "mirror": true,
+     "face": "worried"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7
+    ],
+    [
+     "sparkle",
+     0.1,
+     0.4
+    ],
+    [
+     "whoosh",
+     0.8,
+     0.5
+    ],
+    [
+     "boing",
+     "w8",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "town": "the shopping street",
+    "reflection": "the boy in the shop window moves by himself",
+    "copy": "Ben copies him half a beat later"
+   },
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      0.6,
+      -13.5,
+      0.2
+     ],
+     "size": [
+      8.0,
+      5,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": "medium",
+     "az": 24,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:pair",
+     "size": "medium",
+     "az": 36,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "You see, if you miss one move, it switches places with you. Forever.",
+   "place": {
+    "ben": [
+     1.6,
+     -10.4,
+     180
+    ],
+    "rben": [
+     1.6,
+     -18.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "kick_high",
+     "at": 0.05,
+     "face": "evil"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "stumble",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "rben",
+     "do": "jump",
+     "at": "w7",
+     "dx": -3.6,
+     "dy": 9.0,
+     "height": 2.4
+    },
+    {
+     "who": "ben",
+     "do": "jump",
+     "at": "w7+0.4",
+     "dx": 1.0,
+     "dy": -7.0,
+     "height": 2.4
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w7",
+     "face": "scream"
+    },
+    {
+     "who": "rben",
+     "do": "face",
+     "at": "w7",
+     "face": "evil"
+    },
+    {
+     "who": "ben",
+     "do": "turn",
+     "at": "w10",
+     "yaw": 0
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "box_punch",
+     "at": "w11",
+     "face": "terror",
+     "times": 4
+    },
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "flex_both",
+     "at": "w12",
+     "face": "evil"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "prop": "mr_swirl",
+     "pos": [
+      0,
+      -13.9,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.98,
+     "name": "swirl",
+     "show": "w6",
+     "hide": "w10",
+     "path": [
+      [
+       "w6",
+       0,
+       -13.9,
+       0,
+       0.1
+      ],
+      [
+       "w7",
+       0,
+       -13.9,
+       0,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ui_scratch",
+     "w5",
+     0.5
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.8
+    ],
+    [
+     "sparkle",
+     "w7",
+     0.6
+    ],
+    [
+     "punch_light",
+     "w11",
+     0.5
+    ],
+    [
+     "punch_light",
+     "w12",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "miss": "Ben trips over",
+    "switches": "they fly through the glass past each other",
+    "places": "Ben is stuck inside",
+    "forever": "he bangs on the glass"
+   },
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      0.4,
+      -12.6,
+      0.2
+     ],
+     "size": [
+      9.0,
+      5,
+      9.2
+     ]
+    },
+    {
+     "name": "swap",
+     "pos": [
+      -0.6,
+      -10.6,
+      0.1
+     ],
+     "size": [
+      9.6,
+      4,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": "medium",
+     "az": 30,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:swap",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 3,
+     "fov": 56,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w12",
+     "on": "prop:swap",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "If it waves, you wave. If it dances, you dance.",
+   "place": {
+    "milo": [
+     1.5,
+     -10.4,
+     180
+    ],
+    "rmilo": [
+     1.5,
+     -18.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "wave_big_side",
+     "at": "w1",
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "wave_big_side",
+     "at": "w3",
+     "mirror": true,
+     "face": "worried"
+    },
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "dance_twist",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "dance_twist",
+     "at": "w8",
+     "mirror": true,
+     "face": "worried",
+     "until": "w9+0.5"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w2",
+     0.4
+    ],
+    [
+     "ui_pop",
+     "w4",
+     0.4
+    ],
+    [
+     "boing",
+     "w7",
+     0.4
+    ],
+    [
+     "boing",
+     "w9",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "it": "Milo's reflection",
+    "wave": "both wave",
+    "waves": "the reflection waves first"
+   },
+   "frames": [
+    {
+     "name": "pair",
+     "pos": [
+      0.7,
+      -13.5,
+      0.2
+     ],
+     "size": [
+      7.4,
+      5,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pair",
+     "size": "medium",
+     "az": 28,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:pair",
+     "size": "medium",
+     "az": 40,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "The barber does the chicken dance at work.",
+   "place": {
+    "bar": [
+     57.4,
+     -3.0,
+     180
+    ],
+    "rbar": [
+     57.4,
+     -13.399999999999999,
+     0
+    ],
+    "gp": [
+     63.0,
+     -2.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rbar",
+     "do": "move",
+     "move": "dance_chicken",
+     "at": 0.0,
+     "until": "w7+0.4",
+     "face": "terror"
+    },
+    {
+     "who": "bar",
+     "do": "move",
+     "move": "dance_chicken",
+     "at": 0.25,
+     "mirror": true,
+     "until": "w7+0.4",
+     "face": "terror"
+    },
+    {
+     "who": "gp",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "barber"
+    },
+    {
+     "who": "gp",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gp",
+     "do": "move",
+     "move": "look_left",
+     "at": 0.3,
+     "face": "shock"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "boing",
+     0.2,
+     0.4
+    ],
+    [
+     "cloth",
+     0.7,
+     0.4
+    ],
+    [
+     "boing",
+     "w4",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "barber": "the barber in front of his big mirror",
+    "chicken": "elbows flapping",
+    "work": "a customer waits in the red chair"
+   },
+   "frames": [
+    {
+     "name": "shop",
+     "pos": [
+      60.0,
+      -4.5,
+      0.0
+     ],
+     "size": [
+      10.4,
+      3,
+      10.4
+     ]
+    },
+    {
+     "name": "refl",
+     "pos": [
+      56.6,
+      -7.0,
+      1.0
+     ],
+     "size": [
+      7.4,
+      6,
+      8.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:shop",
+     "size": "medium",
+     "az": 14,
+     "height": "chest",
+     "el": 4,
+     "fov": 56,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "prop:refl",
+     "size": "medium",
+     "az": 30,
+     "height": "chest",
+     "el": 5,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "The police chief does ballet next to every puddle.",
+   "place": {
+    "chief": [
+     -15.0,
+     -7.4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "ballet_leg_back",
+     "at": 0.0,
+     "face": "worried",
+     "until": "w4+0.1"
+    },
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "spin_ballet",
+     "at": "w4+0.3",
+     "face": "worried"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "sfx": [
+    [
+     "sparkle",
+     "w4",
+     0.4
+    ],
+    [
+     "whoosh",
+     "w6",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "police": "the chief in uniform",
+    "ballet": "one leg up, then a spin",
+    "puddle": "a big puddle at his feet"
+   },
+   "frames": [
+    {
+     "name": "pud",
+     "pos": [
+      -15.0,
+      -5.6,
+      0.0
+     ],
+     "size": [
+      7.6,
+      4,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pud",
+     "size": "medium",
+     "az": -14,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "chief",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "We covered all the mirrors.",
+   "place": {
+    "milo": [
+     119.6,
+     -4.6,
+     160
+    ],
+    "mom": [
+     124.6,
+     -4.8,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       120,
+       120
+      ],
+      "arms.raise": [
+       6,
+       6
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       6,
+       6
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w2",
+     "yaw": -30
+    },
+    {
+     "who": "mom",
+     "do": "turn",
+     "at": "w2+0.1",
+     "yaw": -20
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "nod_once_firm",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "cloth",
+     0.05,
+     0.8
+    ],
+    [
+     "cloth",
+     "w3",
+     0.4
+    ]
+   ],
+   "props": [
+    {
+     "prop": "mr_sheet",
+     "pos": [
+      122.4,
+      -7.35,
+      2.4
+     ],
+     "yaw": 0,
+     "scale": 0.44,
+     "name": "sheet",
+     "path": [
+      [
+       0,
+       122.4,
+       -7.0,
+       0,
+       0.6
+      ],
+      [
+       0.5,
+       122.4,
+       -7.2,
+       0,
+       5.6
+      ],
+      [
+       0.7,
+       122.4,
+       -7.2,
+       0,
+       5.2
+      ]
+     ]
+    },
+    {
+     "prop": "mr_sheet",
+     "pos": [
+      122.4,
+      -7.3,
+      2.2
+     ],
+     "yaw": 0,
+     "scale": 0.44,
+     "name": "sheet low",
+     "show": 0.5
+    }
+   ],
+   "not_shown": {
+    "covered": "a sheet goes over the last mirror",
+    "all": "seven mirrors under sheets"
+   },
+   "frames": [
+    {
+     "name": "hall",
+     "pos": [
+      121.6,
+      -5.6,
+      0.2
+     ],
+     "size": [
+      10.4,
+      3,
+      10.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hall",
+     "size": "medium",
+     "az": 26,
+     "height": "chest",
+     "el": 4,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But you can't cover every spoon.",
+   "place": {
+    "milo": [
+     126.5,
+     -1.9,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "pre": true,
+     "on": "breakfast"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.1,
+     "turn": -24,
+     "nod": 6
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "gasp_head",
+     "at": "w5",
+     "face": "shock"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "mr_spoon",
+     "pos": [
+      128.8,
+      3.9,
+      1.1
+     ],
+     "yaw": -6,
+     "scale": 0.72,
+     "name": "spoon",
+     "path": [
+      [
+       0,
+       128.8,
+       3.9,
+       -30,
+       -2.4
+      ],
+      [
+       0.35,
+       128.8,
+       3.9,
+       -6,
+       1.2
+      ],
+      [
+       0.45,
+       128.8,
+       3.9,
+       -6,
+       1.1
+      ],
+      [
+       1.6,
+       128.8,
+       3.9,
+       8,
+       1.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     0.1,
+     0.5
+    ],
+    [
+     "ding",
+     "w5",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "spoon": "his reflection smirks and waves from the spoon"
+   },
+   "frames": [
+    {
+     "name": "sp",
+     "pos": [
+      128.0,
+      2.0,
+      1.6
+     ],
+     "size": [
+      6.0,
+      3,
+      6.6
+     ]
+    },
+    {
+     "name": "bowl",
+     "pos": [
+      128.8,
+      3.9,
+      2.8
+     ],
+     "size": [
+      3.4,
+      1,
+      4.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sp",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 3,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "prop:bowl",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 1,
+     "fov": 40,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And there's only one way to spot a switched person.",
+   "place": {
+    "chief": [
+     18.2,
+     -6.2,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "point_right",
+     "at": 0.05,
+     "face": "angry"
+    },
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "finger_wag",
+     "at": "w5",
+     "face": "angry"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "sfx": [
+    [
+     "wood_knock",
+     0.3,
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "board",
+     "pos": [
+      15.0,
+      -7.4,
+      0.4
+     ],
+     "size": [
+      9.2,
+      2,
+      9.2
+     ]
+    },
+    {
+     "name": "poster",
+     "pos": [
+      14,
+      -7.6,
+      1.6
+     ],
+     "size": [
+      5.4,
+      0.4,
+      6.4
+     ]
+    }
+   ],
+   "not_shown": {
+    "spot": "the CHECK THE HAND poster",
+    "switched": "two waving people on the poster",
+    "person": "the chief points at it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:board",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:poster",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "They do everything with the wrong hand.",
+   "place": {
+    "rben": [
+     9.4,
+     -5.6,
+     -8
+    ],
+    "chief": [
+     18.6,
+     -5.2,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "rben",
+     "do": "move",
+     "move": "wave_left",
+     "at": -0.5,
+     "face": "evil",
+     "times": 9
+    },
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "step_back_scared",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "point_two_hands",
+     "at": "w5",
+     "face": "terror"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "sfx": [
+    [
+     "ui_pop",
+     "w5",
+     0.5
+    ],
+    [
+     "uhoh",
+     "w5",
+     0.4
+    ]
+   ],
+   "frames": [
+    {
+     "name": "duo",
+     "pos": [
+      11.8,
+      -6.4,
+      0.2
+     ],
+     "size": [
+      9.4,
+      2,
+      9.0
+     ]
+    }
+   ],
+   "not_shown": {
+    "they": "the switched Ben",
+    "everything": "he waves",
+    "wrong": "the same arm as the RUN! picture",
+    "hand": "his left hand"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:duo",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "rben",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "Then one morning, Mom waved goodbye to me.",
+   "place": {
+    "mom": [
+     -0.6,
+     -7.6,
+     6
+    ],
+    "milo": [
+     3.5,
+     0.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      3.6,
+      1.6
+     ],
+     "style": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "wave_left",
+     "at": "w3",
+     "face": "happy",
+     "times": 5
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4+0.1",
+     "yaw": 150
+    }
+   ],
+   "set": "two_story_house",
+   "look": "real_day",
+   "sfx": [
+    [
+     "bird",
+     0.1,
+     0.5
+    ],
+    [
+     "door_close",
+     0.0,
+     0.5
+    ]
+   ],
+   "frames": [
+    {
+     "name": "home",
+     "pos": [
+      0.9,
+      -5.6,
+      0.2
+     ],
+     "size": [
+      8.4,
+      4,
+      9.4
+     ]
+    }
+   ],
+   "not_shown": {
+    "waved": "Mom waves with her left hand",
+    "morning": "sunny front yard",
+    "goodbye": "Milo leaves for school"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:home",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "el": 4,
+     "fov": 54,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "mom",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "With the wrong hand.",
+   "place": {
+    "mom": [
+     -0.6,
+     -7.6,
+     6
+    ],
+    "milo": [
+     3.6,
+     1.6,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "wave_left",
+     "at": -0.5,
+     "face": "evil",
+     "times": 8
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w1",
+     "yaw": 20
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "gasp_head",
+     "at": "w2",
+     "face": "terror"
+    }
+   ],
+   "set": "two_story_house",
+   "look": "real_day",
+   "sfx": [
+    [
+     "uhoh",
+     0.1,
+     0.5
+    ],
+    [
+     "boom",
+     "w2",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "wrong": "Mom's left arm, just like the poster",
+    "hand": "waving"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": -4,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w2",
+     "on": "milo",
+     "size": "close",
+     "az": 10,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I ran to the bathroom and ripped the sheet off the mirror.",
+   "place": {
+    "milo": [
+     -9.6,
+     -6.6,
+     20
+    ],
+    "rmom": [
+     0.4,
+     -10.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      -4.4,
+      -3.6
+     ]
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 218
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w5+0.1",
+     "pose": {
+      "arms.swing": [
+       118,
+       118
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "pull_rope",
+     "at": "w6",
+     "face": "angry",
+     "times": 1
+    },
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": 0.2,
+     "face": "terror",
+     "until": "w11+0.4"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "mr_sheet",
+     "pos": [
+      0,
+      -7.0,
+      0.5
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "sheet",
+     "hide": "w10",
+     "path": [
+      [
+       0,
+       0,
+       -7.0,
+       0,
+       0.5
+      ],
+      [
+       "w6",
+       0,
+       -7.0,
+       0,
+       0.5
+      ],
+      [
+       "w8",
+       -2.4,
+       -6.4,
+       -8,
+       -4.5,
+       0,
+       0.9
+      ],
+      [
+       "w10",
+       -4.6,
+       -5.6,
+       -16,
+       -11.0,
+       0,
+       0.7
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.5
+    ],
+    [
+     "cloth",
+     "w6",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w7",
+     0.7
+    ]
+   ],
+   "frames": [
+    {
+     "name": "wallm",
+     "pos": [
+      -1.2,
+      -5.4,
+      0.0
+     ],
+     "size": [
+      9.6,
+      4,
+      9.6
+     ]
+    }
+   ],
+   "not_shown": {
+    "bathroom": "tub, sink, tiles",
+    "ripped": "the sheet slides off",
+    "mirror": "the big gold mirror"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:wallm",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:wallm",
+     "size": "medium",
+     "az": 14,
+     "height": "chest",
+     "el": 4,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "There was my real mom, banging on the glass.",
+   "place": {
+    "milo": [
+     -7.6,
+     -3.4,
+     230
+    ],
+    "rmom": [
+     0.2,
+     -9.9,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "terror",
+     "until": "w8+0.4"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "gasp_head",
+     "at": 0.1,
+     "face": "shock"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "wood_knock",
+     "w5",
+     0.7
+    ],
+    [
+     "wood_knock",
+     "w6",
+     0.7
+    ],
+    [
+     "wood_knock",
+     "w8",
+     0.7
+    ]
+   ],
+   "frames": [
+    {
+     "name": "mir",
+     "pos": [
+      -0.8,
+      -8.4,
+      0.6
+     ],
+     "size": [
+      7.6,
+      2,
+      8.4
+     ]
+    }
+   ],
+   "not_shown": {
+    "real": "Mom, trapped in the mirror",
+    "banging": "both fists on the glass"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mir",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "rmom",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "\"Make her miss a move!\" she yelled.",
+   "place": {
+    "milo": [
+     -7.6,
+     -3.4,
+     230
+    ],
+    "rmom": [
+     0.2,
+     -9.9,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "scream",
+     "until": "w4"
+    },
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "point_two_hands",
+     "at": "w5",
+     "face": "scream"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "wood_knock",
+     0.1,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "her": "she points past Milo at the fake one",
+    "move": "she waves her fists"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "rmom",
+     "size": "close",
+     "az": -6,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I turned around. Fake Mom was already in the doorway. Smiling.",
+   "place": {
+    "milo": [
+     -3.6,
+     -2.4,
+     200
+    ],
+    "mom": [
+     -10.0,
+     -7.6,
+     -25
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": 0.05,
+     "yaw": 70
+    },
+    {
+     "who": "milo",
+     "do": "hide",
+     "at": "w3"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "tilt_creepy",
+     "at": "w4",
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "wave_left",
+     "at": "w10",
+     "face": "evil",
+     "times": 3
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "cloth",
+     0.05,
+     0.4
+    ],
+    [
+     "boom",
+     "w3",
+     0.6
+    ],
+    [
+     "squeak",
+     "w8",
+     0.4
+    ]
+   ],
+   "frames": [
+    {
+     "name": "doorw",
+     "pos": [
+      -10.0,
+      -7.6,
+      0.1
+     ],
+     "size": [
+      6.0,
+      2,
+      8.6
+     ]
+    }
+   ],
+   "not_shown": {
+    "fake": "the switched Mom",
+    "doorway": "the open bathroom door"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 56,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "prop:doorw",
+     "size": "medium",
+     "az": -22,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w10",
+     "on": "mom",
+     "size": "close",
+     "az": -24,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "So this time, I moved first.",
+   "place": {
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ],
+    "milo": [
+     1.4,
+     1.5,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "worried",
+     "until": 2.0
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "tilt_neck_crack",
+     "at": 0.0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "karate",
+     "at": "w3",
+     "face": "angry",
+     "times": 1
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "click",
+     0.2,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w4",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "first": "Milo gets into position before she does"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": -3,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I did a cartwheel. She did a cartwheel.",
+   "place": {
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ],
+    "milo": [
+     0.2,
+     2.0,
+     0
+    ],
+    "mom": [
+     -3.4,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "worried",
+     "until": 2.0
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "cartwheel",
+     "at": 0.0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "cartwheel",
+     "at": "w4",
+     "mirror": true,
+     "face": "evil"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ],
+    [
+     "whoosh",
+     "w4+0.1",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "she": "Fake Mom copies him",
+    "i": "Milo"
+   },
+   "frames": [
+    {
+     "name": "msp",
+     "pos": [
+      2.3000000000000003,
+      2.0,
+      0.0
+     ],
+     "size": [
+      8.8,
+      2,
+      7.6
+     ]
+    },
+    {
+     "name": "fsp",
+     "pos": [
+      -5.5,
+      2.0,
+      0.0
+     ],
+     "size": [
+      8.8,
+      2,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:msp",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "prop:fsp",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I did a backflip. She did a backflip.",
+   "place": {
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ],
+    "milo": [
+     2.6,
+     2.0,
+     0
+    ],
+    "mom": [
+     -6.4,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "worried",
+     "until": 2.0
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "back_flip",
+     "at": 0.0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "back_flip",
+     "at": "w4",
+     "mirror": true,
+     "face": "evil"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "whoosh",
+     0.15,
+     0.7
+    ],
+    [
+     "hit_soft",
+     0.75,
+     0.5
+    ],
+    [
+     "whoosh",
+     "w4+0.15",
+     0.7
+    ],
+    [
+     "hit_soft",
+     "w4+0.75",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "she": "Fake Mom copies him",
+    "i": "Milo"
+   },
+   "frames": [
+    {
+     "name": "msp",
+     "pos": [
+      2.6,
+      2.0,
+      0.0
+     ],
+     "size": [
+      6.4,
+      2,
+      8.6
+     ]
+    },
+    {
+     "name": "fsp",
+     "pos": [
+      -6.4,
+      2.0,
+      0.0
+     ],
+     "size": [
+      6.4,
+      2,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:msp",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "prop:fsp",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I did the splits. That one really hurt. She did the splits.",
+   "place": {
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ],
+    "milo": [
+     2.6,
+     2.0,
+     0
+    ],
+    "mom": [
+     -6.4,
+     2.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmom",
+     "do": "move",
+     "move": "bang_glass",
+     "at": -0.4,
+     "face": "worried",
+     "until": 2.0
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "split_wide",
+     "at": 0.0,
+     "face": "angry",
+     "speed": 0.55
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "split_wide",
+     "at": "w8",
+     "mirror": true,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "pain"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shake_tiny",
+     "at": "w4",
+     "face": "pain",
+     "times": 8
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "cloth",
+     0.1,
+     0.5
+    ],
+    [
+     "squeak",
+     "w4",
+     0.5
+    ],
+    [
+     "ui_scratch",
+     0.45,
+     0.5
+    ],
+    [
+     "cloth",
+     "w8",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "she": "Fake Mom copies him",
+    "i": "Milo"
+   },
+   "frames": [
+    {
+     "name": "msp",
+     "pos": [
+      2.6,
+      2.0,
+      0.0
+     ],
+     "size": [
+      6.4,
+      2,
+      8.6
+     ]
+    },
+    {
+     "name": "fsp",
+     "pos": [
+      -6.4,
+      2.0,
+      0.0
+     ],
+     "size": [
+      6.4,
+      2,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:msp",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 4,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:fsp",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "But a reflection can only copy what it sees.",
+   "place": {
+    "milo": [
+     2.4,
+     2.0,
+     0
+    ],
+    "mom": [
+     -4.6,
+     2.0,
+     0
+    ],
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "tilt_snap",
+     "at": 0.0,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "tilt_thinking",
+     "at": "w3",
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "nod_once_firm",
+     "at": "w7",
+     "face": "smug"
+    },
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "ui_tick",
+     0.1,
+     0.4
+    ],
+    [
+     "ding",
+     "w6",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "reflection": "Fake Mom stares at him",
+    "copy": "her head snaps from side to side",
+    "sees": "Milo gets an idea"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": -4,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "milo",
+     "size": "close",
+     "az": 6,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "So I put one hand behind my back.",
+   "place": {
+    "milo": [
+     2.4,
+     2.0,
+     -50
+    ],
+    "mom": [
+     -5.4,
+     0.4,
+     -90
+    ],
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "rarm.swing": -42,
+      "rarm.twist": 42
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "cloth",
+     "w3",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "hand": "his right hand",
+    "back": "he hides it"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -128,
+     "height": "chest",
+     "el": 4,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "She put one hand behind her back.",
+   "place": {
+    "milo": [
+     2.4,
+     2.0,
+     90
+    ],
+    "mom": [
+     -5.0,
+     1.6,
+     10
+    ],
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "larm.swing": -42,
+      "larm.twist": 42
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "tilt_creepy",
+     "at": "w4",
+     "face": "evil"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "cloth",
+     "w2",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "hand": "her left arm",
+    "back": "goes behind her"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 38,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "And behind my back, I waved.",
+   "place": {
+    "milo": [
+     1.8,
+     4.0,
+     125
+    ],
+    "mom": [
+     -6.2,
+     1.8,
+     -62
+    ],
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "wave_behind_back",
+     "at": 0.0,
+     "face": "smug",
+     "until": "w5+0.6"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pre": true,
+     "pose": {
+      "larm.swing": -42,
+      "larm.twist": 42
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "ui_pop",
+     "w5",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "back": "we see Milo from behind",
+    "waved": "his hidden hand waves"
+   },
+   "frames": [
+    {
+     "name": "bk",
+     "pos": [
+      0.4,
+      3.0,
+      0.2
+     ],
+     "size": [
+      7.2,
+      3,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bk",
+     "size": "medium",
+     "az": -48,
+     "height": "chest",
+     "el": 7,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "medium",
+     "az": -36,
+     "height": "chest",
+     "el": 5,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "She didn't.",
+   "place": {
+    "milo": [
+     1.8,
+     4.0,
+     125
+    ],
+    "mom": [
+     -6.2,
+     1.8,
+     -62
+    ],
+    "rmom": [
+     0.0,
+     -10.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": 0,
+     "pre": true,
+     "pose": {
+      "larm.swing": -42,
+      "larm.twist": 42
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0.35,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "wave_behind_back",
+     "at": 0.0,
+     "face": "smug",
+     "times": 5
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "uhoh",
+     0.3,
+     0.6
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": -48,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "The mirror sucked her in, and my real mom fell out, right into my arms.",
+   "place": {
+    "mom": [
+     -0.4,
+     -2.6,
+     0
+    ],
+    "rmom": [
+     3.0,
+     -13.0,
+     0
+    ],
+    "milo": [
+     3.2,
+     0.6,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "zero_gravity",
+     "at": 0.0,
+     "face": "scream",
+     "until": "w2"
+    },
+    {
+     "who": "mom",
+     "do": "jump",
+     "at": "w2-0.2",
+     "dx": 0.0,
+     "dy": -9.8,
+     "height": 2.6
+    },
+    {
+     "who": "mom",
+     "do": "hide",
+     "at": "w4"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rmom",
+     "do": "jump",
+     "at": "w6",
+     "dx": -2.2,
+     "dy": 12.0,
+     "height": 2.6
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w2+0.15",
+     "face": "scream"
+    },
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": "w6+0.2",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w10",
+     "yaw": 90
+    },
+    {
+     "who": "milo",
+     "do": "hug",
+     "at": "w12",
+     "to": "rmom",
+     "until": 3.6
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w13",
+     "face": "love"
+    },
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": "w13",
+     "face": "love"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "mr_swirl",
+     "pos": [
+      0,
+      -7.6,
+      0.2
+     ],
+     "yaw": 0,
+     "scale": 1.05,
+     "name": "swirl",
+     "hide": "w9",
+     "path": [
+      [
+       0,
+       0,
+       -7.6,
+       0,
+       0.2
+      ],
+      [
+       "w9",
+       0,
+       -7.6,
+       0,
+       0.2
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.8
+    ],
+    [
+     "rise",
+     0.1,
+     0.5
+    ],
+    [
+     "boom",
+     "w4",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w8",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w8",
+     0.6
+    ],
+    [
+     "hit_soft",
+     "w12",
+     0.6
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w9",
+     [
+      1.4,
+      -5.0,
+      4.0
+     ],
+     {
+      "n": 16,
+      "spread": 3.0
+     }
+    ],
+    [
+     "sparkle",
+     "w13",
+     [
+      2.2,
+      0.0,
+      5.6
+     ],
+     {
+      "n": 12,
+      "spread": 2.5
+     }
+    ]
+   ],
+   "not_shown": {
+    "mirror": "the big gold mirror",
+    "sucked": "she flies backwards into the glass",
+    "fell": "the real Mom tumbles out",
+    "arms": "a big hug"
+   },
+   "frames": [
+    {
+     "name": "portal",
+     "pos": [
+      1.6,
+      -5.4,
+      0.1
+     ],
+     "size": [
+      9.8,
+      4,
+      10.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:portal",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 54,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "prop:portal",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 2,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w11",
+     "on": [
+      "milo",
+      "rmom"
+     ],
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Now I'm the best copier in town.",
+   "place": {
+    "milo": [
+     0.8,
+     -10.4,
+     180
+    ],
+    "rmilo": [
+     0.8,
+     -18.0,
+     0
+    ],
+    "chief": [
+     -3.7,
+     -11.6,
+     -35
+    ],
+    "bar": [
+     5.2,
+     -11.4,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "dance_disco",
+     "at": 0.0,
+     "until": "w6+0.5",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "dance_disco",
+     "at": 0.0,
+     "mirror": true,
+     "until": "w6+0.5",
+     "face": "joy"
+    },
+    {
+     "who": "chief",
+     "do": "move",
+     "move": "clap",
+     "at": 0.1,
+     "face": "joy",
+     "until": "w6+0.4"
+    },
+    {
+     "who": "bar",
+     "do": "move",
+     "move": "clap",
+     "at": 0.0,
+     "face": "joy",
+     "until": "w6+0.4"
+    }
+   ],
+   "set": "mr_street",
+   "look": "real_day",
+   "life": [
+    2,
+    1
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.1,
+     0.5
+    ],
+    [
+     "boing",
+     "w3",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "best": "he and his reflection move as one",
+    "town": "the chief and the barber clap",
+    "copier": "exactly the same dance"
+   },
+   "frames": [
+    {
+     "name": "show",
+     "pos": [
+      0.7,
+      -11.4,
+      0.1
+     ],
+     "size": [
+      13.2,
+      4,
+      12.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:show",
+     "size": "medium",
+     "az": 9,
+     "height": "chest",
+     "el": 4,
+     "fov": 56,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "But last night, I was brushing my teeth.",
+   "place": {
+    "milo": [
+     0.9,
+     -3.4,
+     180
+    ],
+    "rmilo": [
+     0.9,
+     -12.999999999999998,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "rmilo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "brush_teeth",
+     "at": -0.5,
+     "until": "w7+0.6",
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "brush_teeth",
+     "at": -0.5,
+     "mirror": true,
+     "until": "w7+0.6",
+     "face": "neutral"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room_night",
+   "sfx": [
+    [
+     "cloth",
+     0.4,
+     0.3
+    ],
+    [
+     "cloth",
+     "w5",
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "night": "moon in the window behind him",
+    "teeth": "toothbrush in his mouth",
+    "brushing": "both brush"
+   },
+   "frames": [
+    {
+     "name": "br",
+     "pos": [
+      0.3,
+      -7.4,
+      0.2
+     ],
+     "size": [
+      7.6,
+      3,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:br",
+     "size": "medium",
+     "az": 26,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "And my reflection smiled,",
+   "place": {
+    "milo": [
+     0.9,
+     3.0,
+     180
+    ],
+    "rmilo": [
+     0.9,
+     -12.999999999999998,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "toothbrush"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "brush_teeth",
+     "at": -0.5,
+     "face": "neutral",
+     "until": "w3+0.5",
+     "mirror": true
+    },
+    {
+     "who": "rmilo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": "neutral"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": "w3-0.1",
+     "face": "grin"
+    },
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "tilt_creepy",
+     "at": "w3",
+     "face": "grin"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room_night",
+   "sfx": [
+    [
+     "squeak",
+     "w3",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "reflection": "he has stopped brushing"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "rmilo",
+     "size": "close",
+     "az": 0,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "and put one hand behind his back.",
+   "place": {
+    "milo": [
+     0.9,
+     -3.4,
+     180
+    ],
+    "rmilo": [
+     0.9,
+     -12.999999999999998,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "rmilo",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "larm.swing": -42,
+      "larm.twist": 42
+     },
+     "keep": true
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "freeze_eyes",
+     "at": 0.3,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pre": true,
+     "pose": {
+      "larm.swing": 60
+     },
+     "keep": true
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room_night",
+   "sfx": [
+    [
+     "cloth",
+     "w2",
+     0.5
+    ],
+    [
+     "boom",
+     "w6",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "hand": "his left hand",
+    "back": "it slides behind him, Milo's own trick"
+   },
+   "frames": [
+    {
+     "name": "end",
+     "pos": [
+      0.9,
+      -8.0,
+      0.3
+     ],
+     "size": [
+      8.4,
+      3,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:end",
+     "size": "medium",
+     "az": 24,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  }
+ ]
+}

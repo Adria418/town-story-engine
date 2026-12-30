@@ -1090,6 +1090,18 @@ BUILDERS = {name: fn for name, fn in globals().items() if callable(fn) and name 
 BUILDERS.update({"lo_" + n: _lo(n) for n in LO})
 
 
+# ------------------------------------------------------------------ THE REFLECTION MOVES FIRST (2026-12-30)
+def _mr(name):
+    def fn(k):
+        import creatures_mr
+        getattr(creatures_mr, name)(k)
+    fn.__name__ = "mr_" + name
+    return fn
+
+
+BUILDERS.update({"mr_" + n: _mr(n) for n in "sheet spoon swirl scissors cone".split()})
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
     BUILDERS[name](k)

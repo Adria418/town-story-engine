@@ -177,13 +177,28 @@ def length(name, times=None, speed=1.0):
     return (len(steps) * (times or reps) * dt + 0.22) / speed
 
 
-def play(a, t, name, face=None, times=None, until=None, speed=1.0, scene=None):
+_SWAP = {"larm": "rarm", "rarm": "larm", "lleg": "rleg", "rleg": "lleg"}
+_NEG = {"head.turn", "head.tilt", "torso.roll", "torso.twist", "root.yaw", "_x"}
+
+
+def mirrored(p):
+    """the same pose as a mirror shows it: left and right limbs swapped, turns and leans the other way"""
+    out = {}
+    for c, v in p.items():
+        a, _, b = c.partition(".")
+        out[_SWAP[a] + "." + b if a in _SWAP else c] = -v if c in _NEG else v
+    return out
+
+
+def play(a, t, name, face=None, times=None, until=None, speed=1.0, scene=None, mirror=False):
     """Play animation `name` on actor a from t. times = repeats (default: its own), until = repeat up to that time,
     speed 2 = twice as fast. face: a face name, True = the animation's own, None = leave the face. Returns the end time."""
     if name not in A:
         raise ValueError("no animation %r; the library has: %s" % (name, ", ".join(sorted(A))))
     part, held, steps, reps, dt, own = A[name]
     poses, free = compiled(name)
+    if mirror:
+        poses = [mirrored(p) for p in poses]
     dt = dt / speed
     if until is not None:
         times = max(1, int(round((until - t - 0.22 / speed) / (dt * len(steps)))))

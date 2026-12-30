@@ -248,6 +248,152 @@ def roof_hole(B, M):
         o = S.box("lc_rh", (x, y, z), (r.uniform(.7, 1.5), r.uniform(.5, 1.1), .2), sh if k % 3 else wd, bevel=0); o.rotation_euler = (r.uniform(-.9, .4), r.uniform(-.6, .6), a)
 
 
+def flat(tex, x, y, w, d, yaw=0.0, z=.1, alpha=True, B=None):
+    """a picture lying on the ground (chalk, flyers, newspapers)"""
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); me = bpy.data.meshes.new("lc_flat")
+    me.from_pydata([(x + a * c - b * s, y + a * s + b * c, z) for a, b in ((w / 2, d / 2), (-w / 2, d / 2), (-w / 2, -d / 2), (w / 2, -d / 2))], [], [(0, 1, 2, 3)]); uv = me.uv_layers.new(name="uv")
+    for l, q in zip(me.loops, ((0, 0), (1, 0), (1, 1), (0, 1))):
+        uv.data[l.index].uv = q
+    m = bpy.data.materials.get("lc_f_" + tex)
+    if not m:
+        m = bpy.data.materials.new("lc_f_" + tex); m.use_nodes = True; nt = m.node_tree; q = nt.nodes.new("ShaderNodeTexImage"); q.image = bpy.data.images.load(os.path.join(os.path.dirname(__file__), "..", "..", "..", "assets", "textures", tex), check_existing=True)
+        b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .95; nt.links.new(q.outputs["Color"], b.inputs["Base Color"])
+        if alpha:
+            nt.links.new(q.outputs["Alpha"], b.inputs["Alpha"])
+    me.materials.append(m); ob = bpy.data.objects.new("lc_flat", me); S._link(ob); ob.visible_shadow = False
+
+
+def cafe(B, M, x, y, c="red"):
+    """round table, two stools, cups and cake (kept low so no sign is covered)"""
+    B.cone((x, y, 0), .7, .5, .15, M["iron"], sides=14); B.cone((x, y, .1), .12, .12, 2.3, M["iron"], sides=8); B.cone((x, y, 2.35), 1.35, 1.35, .15, M["white"], sides=24); B.cone((x, y, 2.3), 1.42, 1.42, .1, M[c], sides=24)
+    for s in (-1, 1):
+        B.cone((x + s * 1.9, y + .3, 0), .5, .45, 1.5, M["wood"], sides=12); B.cone((x + s * 1.9, y + .3, 1.5), .65, .65, .2, M[c], sides=16); B.cone((x + s * .6, y + .2, 2.5), .16, .2, .35, M["blue"], sides=10)
+    B.cone((x, y - .2, 2.5), .4, .4, .4, M["pink"], sides=14); B.sphere((x, y - .2, 3.0), .13, M["red"], seg=8, rings=5)
+
+
+def flower_stall(B, M, x, y):
+    for r in range(3):
+        B.box((x, y - r * .8, .4 + r * .45), (4.4, .8, .8 + r * .9), M["wood"])
+        for i in range(5):
+            u = x - 1.8 + i * .9; z = .8 + r * .9; B.cone((u, y - r * .8, z), .26, .34, .5, M["blue" if (i + r) % 2 else "white"], sides=10)
+            for j in range(5):
+                B.sphere((u + .2 * math.cos(j * 1.26), y - r * .8 + .2 * math.sin(j * 1.26), z + .72 + .1 * (j % 2)), .17, M[("red", "yellow", "pink", "white", "blue")[(i + r) % 5]], seg=7, rings=5)
+    SR.wall_img("lc_flowers.png", x, y + .43, .42, 1.8, .74, facing="-y", strength=.3)
+
+
+def balloon_cart(B, M, x, y):
+    B.box((x, y, 1.6), (2.6, 1.7, 1.5), M["red"]); B.box((x, y, 2.45), (2.9, 2.0, .2), M["white"])
+    for s in (-1, 1):
+        B.cone((x + s * 1.0, y + .9, .55), .1, .1, .3, M["iron"], sides=8); B.sphere((x + s * 1.0, y + .95, .6), .6, M["iron"], seg=16, rings=10, scale=(1, .18, 1)); B.sphere((x + s * 1.0, y + 1.04, .6), .42, M["gold"], seg=14, rings=8, scale=(1, .18, 1))
+    for i in range(11):
+        a = i * 2.4; R = .35 + .11 * i; u, v, z = x + R * math.cos(a), y + .6 * R * math.sin(a), 6.0 + .28 * (i % 4) + .1 * i
+        B.sphere((u, v, z), .62, M[("red", "yellow", "blue", "pink", "green")[i % 5]], seg=14, rings=10, scale=(1, 1, 1.18)); B.box(((x + u) / 2, (y + v) / 2, (2.5 + z) / 2), (.04, .04, z - 2.6), M["white"])
+
+
+def back_street(B, M):
+    """a second, taller row behind the shops, so a street goes on behind the roofs"""
+    r = random.Random(21); cols = [S._brick_mat("lc_bk%d" % i, a, b, c, scale=1.7) for i, (a, b, c) in enumerate((("#b8654a", "#a85a42", "#e3cfbd"), ("#d8b27a", "#c9a36b", "#f0e2cc"), ("#8fa6b8", "#8098ab", "#dfe8ee"), ("#c98f9b", "#b9808c", "#f2dfe3")))]
+    x = 40.0; k = 0
+    while x < 116:
+        w = r.uniform(9, 13); h = r.uniform(24, 34); y = -36
+        B.box((x + w / 2, y - 5, h / 2), (w - .3, 10, h), cols[k % 4]); B.box((x + w / 2, y - 4.6, h + .3), (w + .5, 11, .7), M["trim"])
+        for i in range(3):
+            for z in range(int((h - 13) / 4.4)):
+                u, q = x + w * (i + .5) / 3, h - 3.2 - z * 4.4; B.box((u, y + .1, q), (2.0, .3, 2.7), M["trim"]); B.box((u, y + .28, q), (1.5, .15, 2.2), M["glass"])
+        if k % 3 == 0:                                                  # water tower
+            for a in range(4):
+                B.box((x + w / 2 + (1.3 if a % 2 else -1.3), y - 4 + (1.3 if a > 1 else -1.3), h + 2), (.3, .3, 3.6), M["wood"])
+            B.cone((x + w / 2, y - 4, h + 3.6), 2.2, 2.2, 3.6, M["wood"], sides=18); B.cone((x + w / 2, y - 4, h + 7.2), 2.5, 0, 1.8, M["dark"], sides=18)
+        elif k % 3 == 1:                                                # washing line
+            B.box((x + 2, y, h + 1.8), (.2, .2, 3.4), M["iron"]); B.box((x + w - 2, y, h + 1.8), (.2, .2, 3.4), M["iron"]); B.box((x + w / 2, y, h + 3.3), (w - 4, .08, .08), M["white"])
+            for i in range(5):
+                B.box((x + 2.8 + i * (w - 5.4) / 4, y, h + 2.4), (1.1, .1, 1.6), M[("red", "white", "blue", "yellow", "pink")[i]])
+        else:
+            B.box((x + w / 2, y - 3, h + 1.4), (3, 3, 2.2), M["stone"]); B.box((x + w / 2 + 2.8, y - 2, h + 3), (.14, .14, 5), M["iron"]); B.box((x + w / 2 + 2.8, y - 2, h + 4.6), (2.0, .1, .1), M["iron"])
+        x += w; k += 1
+
+
+def sky_life(B, M):
+    """hot air balloons and birds, day only"""
+    for x, y, z, s, cs in ((62, -78, 47, 5.0, ("red", "yellow")), (90, -96, 62, 6.0, ("blue", "white")), (-14, -80, 52, 5.0, ("pink", "white")), (8, -110, 74, 6.4, ("green", "yellow"))):
+        for i in range(12):
+            a0, a1 = i * math.pi / 6, (i + 1) * math.pi / 6; v, f = [], []
+            for j in range(9):
+                t = j / 8 * math.pi; R = s * math.sin(t) * (1 if t < 1.7 else .92); q = z + s * 1.15 * math.cos(t); v += [(x + max(R, .7 if j == 8 else 0) * math.cos(a0), y + max(R, .7 if j == 8 else 0) * math.sin(a0), q), (x + max(R, .7 if j == 8 else 0) * math.cos(a1), y + max(R, .7 if j == 8 else 0) * math.sin(a1), q)]
+            f = [(2 * j, 2 * j + 2, 2 * j + 3, 2 * j + 1) for j in range(8)]; me = bpy.data.meshes.new("lc_hab"); me.from_pydata(v, [], f); me.materials.append(M[cs[i % 2]]); S._link(bpy.data.objects.new("lc_hab", me))
+        B.box((x, y, z - s * 1.15 - 2.6), (1.9, 1.9, 1.5), M["wood"])
+        for a in (-.8, .8):
+            for b in (-.8, .8):
+                B.box((x + a, y + b, z - s * 1.15 - 1), (.1, .1, 2), M["dark"])
+    r = random.Random(4)
+    for x, y, z in ((70, -44, 40), (84, -40, 37), (-4, -44, 38), (14, -48, 43)):
+        for i in range(5):
+            u, w = x + r.uniform(-5, 5), z + r.uniform(-2.5, 2.5); me = bpy.data.meshes.new("lc_bird"); me.from_pydata([(u, y, w), (u - 1.0, y, w + .5), (u - .95, y, w + .25), (u + 1.0, y, w + .5), (u + .95, y, w + .25), (u, y, w - .25)], [], [(0, 1, 2, 5), (0, 5, 4, 3)]); me.materials.append(M["white"]); S._link(bpy.data.objects.new("lc_bird", me))
+
+
+def pigeon(B, M, x, y, z=0.0, yaw=0):
+    c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)); g = mat("lc_pig", "#8d97a6", .7)
+    B.sphere((x, y, z + .42), .3, g, seg=10, rings=7, scale=(1.2, .9, .85)); B.sphere((x + .3 * c, y + .3 * s, z + .75), .18, g, seg=8, rings=6); B.box((x + .5 * c, y + .5 * s, z + .73), (.18, .08, .08), M["yellow"], yaw)
+    B.box((x - .42 * c, y - .42 * s, z + .4), (.4, .24, .08), M["dark"], yaw)
+    for q in (-.1, .1):
+        B.box((x - q * s, y + q * c, z + .1), (.05, .05, .22), M["red"])
+
+
+def fuller(B, M, night):
+    """everything that keeps the street from looking bare (user, 2026-12-30)"""
+    r = random.Random(33); lib = lambda n, x, y, z=0.0, yaw=0.0, sc=1.0: _load("rm_lc_put", "mr_rooms.py").put(n, x, y, z, yaw, sc)
+    back_street(B, M)
+    if not night:
+        sky_life(B, M)
+    flower_stall(B, M, 69.6, -7.4); balloon_cart(B, M, 86.0, -7.0); cafe(B, M, 52.8, -9.8); cafe(B, M, 64.2, -3.4, "yellow") if 0 else cafe(B, M, 100.6, -7.0, "blue")
+    for k, (x, y) in enumerate(((73.4, .4), (87.8, -.4), (66.0, 1.2), (60.6, -1.8), (90.2, 3.2), (55.0, 2.6), (-14.2, 1.4), (13.8, 1.8), (7.2, 29.6), (-13.0, 29.8))):
+        pigeon(B, M, x, y, .18 if y < 5 or y > 27 else .08, k * 77)
+    for x, y in ((68.6, 3.2), (83.0, 3.3), (91.2, 3.3), (57.4, 3.2)):    # low flower boxes along the kerb
+        B.box((x, y, .5), (2.6, .8, .7), M["wood"])
+        for j in range(7):
+            B.sphere((x - 1.1 + j * .36, y, .95), .24, M["leaf"], seg=7, rings=5); B.sphere((x - 1.05 + j * .35, y + .15, 1.18), .16, M[("red", "yellow", "pink", "white")[j % 4]], seg=7, rings=5)
+    # drawings and marks on the road and pavement: flat, so cars and feet pass over them
+    for t, x, y, w, yaw in (("lc_hop.png", 76.2, 9.4, 5.4, 8), ("lc_chalkart.png", 80.8, 8.6, 5.0, -10), ("lc_chalkart.png", 60.0, 8.2, 5.0, 12), ("lc_hop.png", 94.0, 8.0, 5.0, -14), ("lc_hop.png", 88.0, 17.6, 5.0, 60), ("lc_chalkart.png", 96.6, 17.4, 5.0, 70), ("lc_chalkart.png", 88.4, 11.2, 4.4, 58), ("lc_chalkart.png", 7.6, 9.4, 4.6, -12), ("lc_hop.png", -7.4, 10.0, 5.0, 14), ("lc_chalkart.png", -6.8, 1.6, 3.6, 6), ("lc_chalkart.png", -8.8, 24.0, 4.6, 190), ("lc_hop.png", 8.4, 23.4, 4.8, 176)):
+        flat(t, x, y, w, w, yaw, .2 if y < 4.4 else .095)
+    pud = mat("lc_pud", "#7fb4dc" if not night else "#2d3f78", .04, spec=1.0)
+    for x, y, s in ((66.8, 10.2, 1.5), (86.8, 9.6, 1.7), (77.4, 12.0, 1.3), (92.4, 15.0, 1.3), (99.4, 10.4, 1.5), (-11.6, 14.6, 1.7), (10.8, 14.0, 1.6), (5.4, 17.4, 1.2), (-4.8, 16.8, 1.0)):
+        for dx, dy, q in ((0, 0, 1), (.8, .3, .7), (-.7, .35, .6)):
+            B.sphere((x + dx * s, y + dy * s, .07), q * s, pud, seg=18, rings=5, scale=(1, .6, .012))
+    for x in (69.6, 82.6, 94.6, 58.0, -9.8, 9.8, 20.0, -20.0):           # drains by the kerb
+        B.box((x, 6.6, .08), (2.2, .9, .03), M["iron"])
+        for k in range(6):
+            B.box((x - .85 + k * .34, 6.6, .1), (.12, .7, .02), M["stone"])
+    for k in range(150):                                                # leaves and petals blown over the road
+        x = r.choice((r.uniform(48, 104), r.uniform(-20, 20))); y = r.uniform(5, 27)
+        B.box((x, y, .09), (r.uniform(.18, .42), r.uniform(.12, .3), .02), M[("leaf", "bread", "yellow", "pink", "white")[k % 5]], yaw=r.uniform(0, 180))
+    # Milo's roof and garden
+    rz = lambda y: 26.42 - abs(y + 27) * math.tan(math.radians(34)) + .5
+    for x, y in ((-12.4, -20.4), (-1.8, -19.2)):
+        B.cone((x, y, rz(y) - .3), .32, .32, 1.7, M["stone"], sides=12); B.cone((x, y, rz(y) + 1.4), .5, .1, .35, M["dark"], sides=12)
+    B.box((-11.6, -24.6, rz(-24.6) + .9), (.15, .15, 2.2), M["iron"]); B.sphere((-11.6, -24.0, rz(-24.6) + 2.2), 1.1, M["white"], seg=18, rings=10, scale=(1, .3, 1)); B.sphere((-2.4, -21.6, rz(-21.6) + .35), .55, M["red"], seg=14, rings=9); B.sphere((-2.4, -21.6, rz(-21.6) + .36), .56, M["white"], seg=14, rings=9, scale=(1, 1, .25))
+    for x, y in ((-10.4, -26.8), (-9.2, -26.9), (-3.6, -26.8), (0.2, -26.9)):
+        pigeon(B, M, x, y, rz(y) + .1, 200 + 40 * (x % 3))
+    for k, x in enumerate((-13.0, -10.2, 5.2, 12.8)):                   # pinwheels in the lawn
+        B.box((x, -3.4, 1.0), (.1, .1, 2.0), M["white"])
+        for i in range(6):
+            a = i * math.pi / 3 + k; B.box((x + .34 * math.cos(a), -3.3, 2.05 + .34 * math.sin(a)), (.3, .06, .3), M[("red", "yellow", "blue", "pink")[(i + k) % 4]])
+    for n, x, y, yaw in (("lo_gnome_a", -11.6, -4.6, 10), ("lo_gnome_b", 6.6, -5.0, -14), ("lo_flamingo", 13.6, -6.0, 20), ("lo_flamingo", 11.6, -5.0, -30)):
+        try:
+            lib(n, x, y, .1, yaw, 1.0)
+        except Exception as e:
+            print("fuller: no", n, e)
+    if night:                                                           # last night: flyers, newspapers and lost money all over the square, lights overhead
+        for k in range(46):
+            x, y = r.uniform(-14, 14), (r.uniform(5.4, 27) if k > 9 else r.uniform(-.6, 3.6))
+            if math.hypot(x, y - 6) < 1.9:
+                continue
+            t, w, d = (("lc_wanted.png", 1.1, 1.45), ("lc_news.png", 1.1, 1.4), ("lc_bill.png", .9, .42))[k % 3]; flat(t, x, y, w, d, 180 + r.uniform(-70, 70), (.1 if y > 4.4 else .2) + k * .0006, False)
+        bulb = emit_mat("lc_bulb", "#ffd890", 9.0)
+        for y, z0, sag in ((27.0, 18.4, 2.4), (-14.6, 18.2, .5)):
+            for k in range(-15, 16):
+                x = k * 1.5; z = z0 - sag * (1 - (x / 22.5) ** 2); B.sphere((x, y, z), .2, bulb, seg=8, rings=6); B.box((x, y, z + .28), (1.5, .04, .04), M["dark"])
+
+
 def build(rng, lk):
     night = bool(lk.get("night")); M = mats(night); M["night"] = int(night)
     ph, pt, pf, pm, pg, pb, pl = QS.house, QS.tree, QS.picket_fence, QS.mailbox, S.grass_mat, QS.bush, QS.streetlight
@@ -279,7 +425,7 @@ def build(rng, lk):
     shop(B, M, 57, 14, 18.6, 1, -13, S._brick_mat("lc_baw", "#d98a5a", "#c97a4c", "#f0e0cc", scale=2.0), "lc_sign_bakery.png", M["red"], g_bread)
     bank_front(B, M)
     shop(B, M, 95, 14, 18.2, 1, -13, QS.siding_mat("lc_biw", "#f0c04a", "#cf9c30"), "lc_sign_bikes.png", M["blue"], g_toys)
-    for x in (42.6, 65.0, 103.0):
+    for x in (42.6, 64.2, 103.0):
         lamppost(B, M, x, -3.2)
     bench(B, M, 64.6, -7.6, 0); bench(B, M, 92.5, -6.0); rule_board(B, M, 48.9, -8.5, 1, 1.5); rule_board(B, M, 14.8, 30.2, -1)
     B.box((70.0, 1.0, 1.0), (.0, .0, .0), M["red"]) if 0 else None
@@ -307,4 +453,8 @@ def build(rng, lk):
         x = k * 1.55; z = 15.5 - 3.4 * (1 - (x / 27.0) ** 2); me = bpy.data.meshes.new("lc_bu"); me.from_pydata([(x - .6, 32.6, z), (x + .6, 32.6, z), (x, 32.6, z - 1.3)], [], [(0, 1, 2)]); me.materials.append(M[("red", "yellow", "white", "blue")[k % 4]])
         if abs(x) > 9:
             S._link(bpy.data.objects.new("lc_bu", me))
+    fuller(B, M, night)
     B.build()
+    for o in bpy.data.objects:                                          # only the moon / sun casts shadows: 21 lamps with shadows doubled the drawing time
+        if o.type == "LIGHT" and o.data.type != "SUN":
+            o.data.use_shadow = False

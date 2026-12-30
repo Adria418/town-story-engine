@@ -1122,7 +1122,7 @@ def _lc(name):
     return fn
 
 
-BUILDERS.update({"lc_" + n: _lc(n) for n in "sports car_blue car_green car_yellow car_white car_purple truck mayorcar key sack moneypile goldpile vault gum crack hat propeller wanted dishes bub_fly bub_nofly closed".split()})
+BUILDERS.update({"lc_" + n: _lc(n) for n in "sports car_blue car_green car_yellow car_white car_purple truck mayorcar key sack moneypile goldpile vault gum crack hat propeller wanted dishes bub_fly bub_nofly closed prot_give prot_lies prot_cars prot_shop".split()})
 
 
 def build(name, parent=None):

@@ -21,7 +21,7 @@ def S(at, on, size="medium", az=0, height="chest", **k):
 
 B = []
 TOWN, RMS, BATH = "lie_town", "lie_rooms", "mr_rooms"
-DAY, NIGHT, ROOM = "real_day", "lo_night", "lo_room"
+DAY, NIGHT, ROOM = "lie_day", "lie_night", "lo_room"
 F = lambda a, t, f: D(a, "face", t, face=f)
 GB = lambda y: -16.4 - y            # where a reflection stands behind the bathroom mirror
 
@@ -68,7 +68,7 @@ beat("So I robbed the bank with one sentence.", {"milo": [76, -5.4, 0], "lady": 
      fx=[["coins", "w3", [76, -1, 3], {"n": 8}]] if 0 else [], sfx=[["door_open", 0.0, 0.7], ["coin", "w1", 0.5], ["coin", "w3", 0.6]],
      not_shown={"robbed": "two big sacks of money", "bank": "TOWN BANK behind him", "sentence": "next line"}, shots=[S(0, "milo", "wide", 8, el=3, fov=46, follow=True)])
 # 3
-beat("I walked in and said, \"All this money is mine.\"", {"milo": [-6.6, -1.6, -50], "holly": [9.0, -5.6, 0], "remy": [-9.4, -5.6, 0]},
+beat("I walked in and said, \"All this money is mine.\"", {"milo": [-4.2, -1.8, -40], "holly": [9.0, -5.6, 0], "remy": [-9.4, -5.6, 0]},
      [walk("milo", -1.6, 1.6, 0, until="w3+0.1"), D("milo", "turn", "w4", yaw=-12), F("milo", 0, "neutral"), F("milo", "w4", "smug"), M("milo", "arms_wide_hug", "w5", face="smug"), M("milo", "point_self", "w9", face="smug"),
       F("holly", 0, "happy"), F("holly", "w6", "shock"), F("remy", 0, "happy"), F("remy", "w6", "shock")],
      set=RMS, look=ROOM, props=[P("lc_vault", -3.8, -7.4, 0, 0, 1.0, "vault")], sfx=[["door_open", 0.0, 0.6], ["ding", "w5", 0.4]],
@@ -100,7 +100,7 @@ beat("Now his head sticks out of the roof.", {"gdad": [-7, -21.2, 0], "mom": [-3
 beat("And there's only one way to undo a lie. Whoever told it has to tell the truth.", {"jax": [76, 3.4, 0], "tess": [71.4, 2.6, -30], "milo": [80.8, 2.4, 25]},
      [F("jax", 0, "scream" if 0 else "shock"), M("jax", "hover_scared", 0.0, face="shock", until="w8"), F("jax", "w9", SCARED), M("jax", "hands_up_surrender", "w9", face=SCARED), D("jax", "land", "w13", dur=.7), F("jax", "w15+0.2", "happy"), M("jax", "breathe_relief", "w15+0.3", face="happy"),
       F("milo", 0, "neutral"), M("milo", "look_up", 0.0, face="neutral", until="w12"), F("tess", 0, SCARED), M("tess", "come_here", "w1", face=SCARED, times=3), M("tess", "clap", "w15", face="happy")],
-     set=TOWN, look=DAY, life=[0, 0], flying={"jax": 6.4}, props=[P("lc_bub_nofly", 73.2, 3.2, 10.6, 0, .92, "bubble", show="w9", hide="w15+0.3", path=[[0, 73.2, 3.2, 0, 10.4], ["w13", 73.2, 3.2, 0, 10.4], ["w14", 73.2, 3.2, 0, 5.8], ["w15", 73.2, 3.2, 0, 5.6]])],
+     set=TOWN, look=DAY, life=[0, 0], flying={"jax": 6.4}, props=[P("lc_bub_nofly", 72.0, 5.0, 9.2, 0, .92, "bubble", show="w9", hide="w15+0.3", path=[[0, 72.0, 5.0, 0, 9.0], ["w13", 72.0, 5.0, 0, 9.0], ["w14", 72.0, 5.0, 0, 5.8], ["w15", 72.0, 5.0, 0, 5.6]])],
      sfx=[["whoosh", 0.0, 0.4], ["pop", "w9", 0.6], ["whoosh", "w13", 0.6], ["thud", "w15", 0.5]], not_shown={"undo": "he comes back down", "truth": "his bubble: OK, I can't!", "lie": "still stuck in the sky"},
      frames=[box("fly", 76, 3.0, 0.1, 10.6, 3, 14.4)], shots=[S(0, "prop:fly", "medium", 10, el=8, fov=50), S("w9", "prop:fly", "medium", 4, el=9, fov=50)])
 # 9
@@ -109,16 +109,16 @@ beat("But I never told the truth.", {"milo": [6.0, 5.4, -6]},
      set=TOWN, look=DAY, props=[P("lc_moneypile", 8.4, 0.4, .15, 30, 1.0, "money"), P("lc_goldpile", 2.6, 1.6, .15, 14, 1.1, "gold"), P("lc_sack", 5.0, 1.8, .15, 10, 1.0, "sack")], sfx=[["coin", "w1", 0.5]],
      not_shown={"truth": "he shakes his head", "never": "the stolen money behind him"}, shots=[S(0, "milo", "medium", -8, el=4, fov=44)])
 # 10
-beat("I pointed at a red sports car. \"That's mine.\" The keys flew into my hand.", {"milo": [72.4, 13.6, -52], "dex": [79.6, 13.2, 52]},
+beat("I pointed at a red sports car. \"That's mine.\" The keys flew into my hand.", {"milo": [73.4, 13.6, -52], "dex": [79.6, 13.2, 52]},
      [M("milo", "point_right" if 0 else "point_up", 9.0) if 0 else D("milo", "pose", 0.0, pose={"rarm.swing": 88, "rarm.raise": -4}, face="smug", keep=True), F("milo", 0, "smug"), F("dex", 0, "happy"), M("dex", "pat_shoulder", 0.0, face="happy"), F("dex", "w6", "shock"), M("dex", "pull_back", "w9", face="shock"),
       D("milo", "pose", "w9", pose={"rarm.swing": 120, "rarm.raise": 6}, keep=True), F("milo", "w12", "grin"), M("milo", "fist_pump", "w12+0.35", face="grin", times=1)],
      set=TOWN, look=DAY, life=[2, 0], props=[CAR("sports", 76.4, 6.8, 66), P("lc_key", 78.4, 14.6, 2.4, 0, .75, "keys", show="w8", hide="w12+0.35", path=[[0, 78.4, 14.6, 0, 2.4], ["w9", 78.4, 14.6, 0, 2.8], ["w10", 76.8, 15.0, 200, 5.6], ["w11", 75.8, 15.0, 420, 5.6], ["w12", 74.6, 14.5, 640, 4.6], ["w12+0.4", 74.6, 14.5, 640, 4.6]])],
      sfx=[["ding", "w6", 0.5], ["lk_keys" if 0 else "keys", "w8", 0.7], ["whoosh", "w9", 0.6], ["sparkle", "w12", 0.5]], not_shown={"sports": "the shiny red car", "flew": "the keys fly across", "pointed": "arm straight out", "hand": "he catches them"},
-     frames=[box("sc", 76.0, 12.0, 0.1, 10.8, 6, 8.2)], shots=[S(0, "prop:sc", "medium", 0, el=7, fov=50), S("w7", "prop:sc", "medium", 6, el=4, fov=50), S("w11", "milo", "medium", -34, el=1, fov=46)])
+     frames=[box("sc", 75.4, 12.0, 0.1, 14.6, 6, 8.8)], shots=[S(0, "prop:sc", "medium", 0, el=7, fov=50), S("w7", "prop:sc", "medium", 6, el=4, fov=50), S("w11", "milo", "medium", -8, el=1, fov=46)])
 # 11
 beat("I took the pizza scooter.", {"milo": [28, 21.5, 0], "pw": [32.6, 28.6, 120], "rosa": [22.0, 31.2, 200]},
      [D("milo", "ride", 0.0, to=[8.0, 18.5], prop="bb_scooter", until="end") if 0 else D("milo", "ride", 0.0, to=[10.0, 18.5], prop="bb_scooter"), F("milo", 0, "grin"), D("pw", "run", 0.1, to=[18.0, 24.6]), F("pw", 0, "shock"), M("rosa", "stop_hand", 0.1, face="shock"), F("rosa", 0, "shock")],
-     set=TOWN, look=DAY, sfx=[["scooter", 0.0, 0.5], ["whoosh", 0.1, 0.6]], not_shown={"pizza": "the Builder Brothers shop and scooter"},
+     set=TOWN, look="lie_day_b", sfx=[["scooter", 0.0, 0.5], ["whoosh", 0.1, 0.6]], not_shown={"pizza": "the Builder Brothers shop and scooter"},
      shots=[S(0, "milo", "wide", 148, el=4, fov=50, follow=True)])
 # 12
 beat("I took the ice cream truck.", {"milo": [100, 12.0, 0], "kai": [92.6, 6.0, 0]},
@@ -127,7 +127,7 @@ beat("I took the ice cream truck.", {"milo": [100, 12.0, 0], "kai": [92.6, 6.0, 
      shots=[S(0, "milo", "wide", 22, el=2, fov=56, follow=True)])
 # 13
 beat("I even took the mayor's car, with the mayor still in it.", {"milo": [90, 14.0, 0], "mayor": [96, 17.0, 0]},
-     [D("milo", "drive", 0.0, riders=["mayor"], to=[70.0, 14.6], prop="lc_mayorcar", name="mayorcar"), F("milo", 0, "grin"), F("mayor", 0, "shock"), M("milo", "nod_music", "w1", face="grin"), D("mayor", "pose", "w6", pose={"arms.swing": (165, 165), "arms.raise": (42, 42)}, keep=True), F("mayor", "w6", "shock")],
+     [D("milo", "drive", 0.0, riders=["mayor"], to=[70.0, 14.6], prop="lc_mayorcar", name="mayorcar"), F("milo", 0, "grin"), F("mayor", 0, "shock"), M("milo", "nod_music", "w1", face="grin"), M("mayor", "hands_up_surrender", "w6", face="shock"), F("mayor", "w6", "shock")],
      set=TOWN, look=DAY, life=[2, 0], sfx=[["car_pass", 0.0, 0.5], ["honk", "w4", 0.4]], not_shown={"mayor's": "his black car with flags", "mayor": "in the back seat, arms up"},
      shots=[S(0, "milo", "wide", 40, el=8, fov=46, follow=True), S("w6", "mayor", "medium", 52, el=6, fov=46, follow=True)])
 # 14
@@ -135,7 +135,7 @@ beat("The police chased me. So I said, \"You can't catch me.\" And their shoes s
      [D("milo", "run", 0.0, to=[75.0, 13.0], until="w8"), F("milo", 0, "shock"), F("milo", "w4", "smug"), D("milo", "turn", "w8+0.1", yaw=-28), M("milo", "laugh_bend_over", "w11", face="joy"),
       D("cop", "run", 0.0, to=[81.8, 11.0], until="w8"), D("cop2", "run", 0.0, to=[83.6, 15.6], until="w8"), F("cop", 0, MAD), F("cop2", 0, MAD), D("cop", "turn", "w8+0.1", yaw=40), D("cop2", "turn", "w8+0.1", yaw=34),
       M("cop", "foot_stuck_gum", "w9", face="shock", until="w16"), M("cop2", "foot_stuck_gum", "w10", face="shock", until="w16"), F("cop", "w9", "shock"), F("cop2", "w9", "shock")],
-     set=TOWN, look=DAY, life=[2, 0], props=[P("lc_gum", 81.8, 11.0, .08, 0, 1.15, "gum", show="w9"), P("lc_gum", 83.6, 15.6, .08, 60, 1.15, "gum2", show="w9")],
+     set=TOWN, look=DAY, life=[0, 0], props=[CAR("car_yellow", 95.0, 7.9, 90), CAR("car_white", 107.0, 7.9, 90), P("lc_gum", 81.8, 11.0, .08, 0, 1.15, "gum", show="w9"), P("lc_gum", 83.6, 15.6, .08, 60, 1.15, "gum2", show="w9")],
      sfx=[["footsteps_run", 0.0, 0.5], ["whoosh", "w1", 0.4], ["squelch", "w9", 0.8], ["squelch", "w12", 0.7], ["boing", "w14", 0.5]], not_shown={"road": "the main street", "police": "two officers", "shoes": "pink gum on their shoes", "catch": "he runs ahead"},
      frames=[box("gumf", 82.2, 13.0, 0.0, 7.4, 6, 6.4)], shots=[S(0, "milo", "wide", 62, el=5, fov=52, follow=True), S("w9", "prop:gumf", "medium", 34, el=6, fov=46), S("w13", "prop:gumf", "medium", 22, el=3, fov=50)])
 # 15
@@ -143,7 +143,7 @@ beat("By Friday, I had every car in town. And everybody else had to walk.", {"mi
      [M("milo", "superhero", 0.0, face="smug"), F("milo", 0, "smug"), M("milo", "arms_wide_hug", "w4", face="grin")] + [walk(w, x, y, 0) for w, x, y in (("teacher", 72.5, 3.0), ("grandma", 77.4, 2.0), ("gary", 80.6, 3.4))] + [F(w, 0, "sad") for w in ("teacher", "grandma", "gary")] + [F("gary", "w9", MAD), F("gdad", 0, "sad")],
      set=TOWN, look=DAY, perch={"milo": 3.5, "gdad": 15.9}, props=[CAR("sports", 0, 9.4, 0), CAR("car_blue", -8.6, 4.4, 14), CAR("car_yellow", 8.6, 4.8, -14), CAR("truck", -8.4, -8.0, 8), CAR("mayorcar", 8.8, -8.2, -8), CAR("car_green", -15.8, 9.4, 24), CAR("car_purple", 15.8, 9.4, -24), P("bb_scooter", 5.0, 13.4, .08, -28, 1.0, "scooter")],
      sfx=[["honk", "w1", 0.5], ["sparkle", "w3", 0.4], ["footsteps", "w8", 0.4]], not_shown={"friday": "his street is full of cars", "car": "blue, yellow, green, purple, truck, scooter", "walk": "tired neighbours on foot"},
-     frames=[box("cars", 0, 6.0, 0.1, 19, 10, 10.4), box("walkers", 77.0, 2.8, 0.0, 8.4, 4, 7.4)], shots=[S(0, "prop:cars", "medium", 6, el=9, fov=50), S("w7", "prop:walkers", "medium", 40, el=5, fov=48)])
+     frames=[box("cars", 0, 6.0, 0.1, 19, 10, 10.4), box("walkers", 76.4, 2.8, 0.0, 11.4, 4, 8.0)], shots=[S(0, "prop:cars", "medium", 6, el=9, fov=50), S("w7", "prop:walkers", "medium", 40, el=5, fov=48)])
 # 16
 beat("The baker lost his shop. The kids lost their bikes.", {"baker": [58.2, -6.0, 6], "lily": [97.6, -3.6, 14], "theo": [92.8, -3.2, -14]},
      [F("baker", 0, "cry"), M("baker", "shake_disappointed", 0.0, face="cry"), M("baker", "wipe_tears", "w3", face="cry"), F("lily", 0, "cry"), F("theo", 0, "cry"), M("lily", "cry_bend", "w4", face="cry", until="w10"), M("theo", "come_here", "w5", face="cry", until="w9")],
@@ -157,7 +157,7 @@ beat("And nobody waved at me anymore.", {"milo": [75.6, 5.0, 0], "tess": [71.0, 
 # 18
 beat("I told myself I didn't care. And just like that, I didn't.", {"milo": [-0.4, -5.4, 180], "rmilo": [-0.4, GB(-5.4), 0]},
      [F("rmilo", 0, "teary"), M("rmilo", "hold_back_tears", 0.0, face="teary", until="w5"), M("milo", "hold_back_tears", 0.0, mirror=True, face="teary", until="w5"), F("rmilo", "w8", "neutral"), F("milo", "w8", "neutral"), D("milo", "hide", "w6"), M("rmilo", "tilt_snap", "w9", face="blank"), F("rmilo", "w10", "blank")],
-     set=BATH, look=ROOM, sfx=[["drip", 0.4, 0.4], ["boom", "w9", 0.6]], not_shown={"myself": "he talks to himself in the mirror", "care": "his sad face switches off", "that": "his face goes blank"},
+     set=BATH, look="lie_bath", sfx=[["drip", 0.4, 0.4], ["boom", "w9", 0.6]], not_shown={"myself": "he talks to himself in the mirror", "care": "his sad face switches off", "that": "his face goes blank"},
      frames=[box("mir", 0.2, -9.6, 0.6, 7.0, 3, 8.0), box("mirc", -0.4, -11.0, 1.4, 4.4, 2, 5.0)], shots=[S(0, "prop:mir", "medium", 34, el=4, fov=48), S("w6", "prop:mirc", "medium", 16, el=3, fov=42, tilt="scary")])
 
 # ------------------------------------------------------------------ last night: the square between Milo's house and the town hall
@@ -170,7 +170,7 @@ MX, MY = 0.0, 6.0                                                        # where
 up = lambda z=6.1, x=MX, y=MY, **k: P("lc_sports", x, y, z, 0, 1.0, "redcar", **k)
 CRK = lambda **k: P("lc_crack", MX, MY, .1, 20, 1.0, "crack", **k)
 # 19
-beat("Then last night, the whole town came to my house. The baker. The teacher. Even my best friend.", dict({w: [v[0], v[1] + 3.0, v[2]] for w, v in CROWD.items()}, milo=[MX, -2.0, 0]),
+beat("Then last night, the whole town came to my house. The baker. The teacher. Even my best friend.", dict({w: [v[0], v[1] + 1.5, v[2]] for w, v in CROWD.items()}, milo=[MX, -2.0, 0]),
      [walk(w, v[0], v[1], 0, until="w8") for w, v in CROWD.items()] + MADF() + [F("milo", 0, "neutral"), M("baker", "arms_crossed_tap", "w9+0.1", face=MAD), M("teacher", "hands_on_hips_tap", "w11", face=MAD), F("ben", "w13", "sad"), M("ben", "shake_disappointed", "w14", face="sad")],
      props=LAMPS, sfx=[["footsteps", 0.0, 0.6], ["footsteps", 0.9, 0.6], ["crowd_murmur", 0.0, 0.5]], not_shown={"night": "moon, lamps and fog", "town": "eleven neighbours with lanterns", "house": "Milo's house behind him", "friend": "Theo"},
      frames=[box("all", 0, 21, 0.1, 15.5, 6, 9.4)], shots=[S(0, "prop:all", "medium", 172, el=5, fov=52, tilt="scary"), S("w9", "baker", "medium", 188, el=1, fov=44), S("w11", "teacher", "medium", 172, el=1, fov=44), S("w13", "ben", "medium", 180, el=0, fov=44)], **N)
@@ -260,6 +260,25 @@ beat("And my hat hit the ground.", dict(C2, mom=[1.4, 11.2, 180]),
      frames=[box("fall", MX, MY + 1, 0.0, 4.6, 3, 6.0), box("hatf", MX, MY, 0.0, 2.6, 2.4, 1.5)], shots=[S(0, "prop:fall", "medium", 190, el=7, fov=46), S("w5-0.12", "prop:hatf", "medium", 194, el=34, fov=36)], **N)
 
 CAST = {"milo": "noob", "rmilo": "noob", "milo2": "noob_nohat", "gdad": "dad_giant", "pw": "pizza_worker", "rosa": "rosa_pizza", "cop": "officer", "cop2": "officer", "ben": "theo"}
+# fuller scenes (user, 2026-12-30): neighbours in the background by day, a second row with hand painted signs at night
+BACK = {"kai": [-9.4, 31.2, 180], "nora": [-5.4, 31.5, 180], "remy": [-1.6, 31.4, 180], "grandpa": [2.2, 31.5, 180], "tess": [6.0, 31.4, 180], "jax": [9.8, 31.2, 180]}
+SIGNS = {"kai": "lc_prot_cars", "nora": "lc_prot_lies", "tess": "lc_prot_give", "jax": "lc_prot_shop"}
+DAYEX = {0: [("grandma", 66.6, -4.6, -10), ("gary", 85.0, -2.6, 24), ("rosa", 69.6, -10.2, 0)], 1: [("grandpa", 68.6, -2.6, -40), ("tess", 71.2, .4, -50), ("rosa", 69.6, -10.2, 0)], 7: [("grandma", 66.6, -4.6, -10), ("gary", 85.0, -2.6, 24), ("rosa", 69.6, -10.2, 0)],
+         9: [("grandma", 75.4, .6, 0), ("gary", 82.8, 1.0, 20)], 11: [("grandma", 88.6, .6, 0), ("tess", 97.4, .8, -10), ("theo", 92.0, -5.0, 0)], 12: [("grandma", 80.6, 1.0, -30), ("tess", 97.4, .8, -10), ("theo", 90.6, 1.8, 0)],
+         13: [("grandma", 78.6, 1.0, 0), ("tess", 90.4, 1.8, -10)], 4: [("holly", 56.8, -8.6, -20)]}
+for i, ex in DAYEX.items():
+    for w, x, y, yaw in ex:
+        w2 = "bg_" + w; B[i]["place"][w2] = [x, y, yaw]
+        B[i]["do"] += [F(w2, 0, "shock" if i in (0, 9, 11, 12, 13) else "happy"), M(w2, {0: "point_up", 7: "clap", 1: "gasp_head"}.get(i, "sway_slow"), .1 + .15 * (len(w) % 3), face="shock" if i in (0, 1, 9, 11, 12, 13) else "happy")]
+for i, b in enumerate(B):
+    if b["look"] == NIGHT and "baker" in b["place"]:
+        run = i == 22
+        for k, (w, v) in enumerate(BACK.items()):
+            if w in b["place"] or run:
+                continue
+            b["place"][w] = list(v); b["do"].append(F(w, 0, MAD if i < 22 else "shock" if i < 25 else "cry" if i > 28 else SCARED))
+            if w in SIGNS and i < 28:
+                b["do"].append(D(w, "hold", 0, item=SIGNS[w]))
 # Dad is still stuck in the roof all through the night
 for b in B:
     if b["look"] == NIGHT:
@@ -282,6 +301,7 @@ for b in B:
             seen.add(d["who"])
             if isinstance(d.get("at", 0), (int, float)) and -0.3 <= d.get("at", 0) <= 0.35:
                 b["do"].insert(0, F(d["who"], -0.4, f))
+CAST.update({"bg_" + w: {"rosa": "nora", "holly": "ivy"}.get(w, w) for w in ("grandma", "gary", "rosa", "grandpa", "tess", "theo", "holly")})
 plan = {"cast": CAST, "belly": False, "no_wear": [], "beats": B}
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 json.dump(plan, open(os.path.join(out, "plan.json"), "w"), indent=1, ensure_ascii=False)

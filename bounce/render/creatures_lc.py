@@ -234,3 +234,15 @@ def closed(k):
     k.box((5.2, .14, 3.3), (0, 0, 1.65), "#5a3a1c", bevel=.03); picture(k, "lc_cl", "lc_closed.png", [(2.5, .09, .1), (-2.5, .09, .1), (-2.5, .09, 3.2), (2.5, .09, 3.2)], .25)
     for s in (-1, 1):
         k.box((6.4, .2, .5), (0, -.12, 1.65), "#8a5a36", rot=(0, s * 24, 0), bevel=.03)
+
+
+def _protest(k, n):
+    """a hand painted sign on a stick; the hand holds it at z 0, front +y"""
+    k.box((.18, .18, 5.4), (0, 0, 1.9), "#8a5a36", bevel=.03); k.box((2.9, .14, 2.0), (0, .1, 5.0), "#e8dcc0", bevel=.03)
+    picture(k, "lc_pr", "lc_prot_%s.png" % n, [(1.4, .19, 4.05), (-1.4, .19, 4.05), (-1.4, .19, 5.95), (1.4, .19, 5.95)], .25)
+
+
+def prot_give(k): _protest(k, "give")
+def prot_lies(k): _protest(k, "lies")
+def prot_cars(k): _protest(k, "cars")
+def prot_shop(k): _protest(k, "shop")

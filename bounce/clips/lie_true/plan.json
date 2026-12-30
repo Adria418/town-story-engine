@@ -8,7 +8,14 @@
   "rosa": "rosa_pizza",
   "cop": "officer",
   "cop2": "officer",
-  "ben": "theo"
+  "ben": "theo",
+  "bg_grandma": "grandma",
+  "bg_gary": "gary",
+  "bg_rosa": "nora",
+  "bg_grandpa": "grandpa",
+  "bg_tess": "tess",
+  "bg_theo": "theo",
+  "bg_holly": "ivy"
  },
  "belly": false,
  "no_wear": [],
@@ -31,9 +38,42 @@
      71.6,
      2.4,
      -20
+    ],
+    "bg_grandma": [
+     66.6,
+     -4.6,
+     -10
+    ],
+    "bg_gary": [
+     85.0,
+     -2.6,
+     24
+    ],
+    "bg_rosa": [
+     69.6,
+     -10.2,
+     0
     ]
    },
    "do": [
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
     {
      "who": "tess",
      "do": "face",
@@ -111,10 +151,49 @@
      "move": "jump_scared",
      "at": "w4",
      "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "point_up",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_gary",
+     "do": "move",
+     "move": "point_up",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "move",
+     "move": "point_up",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     3,
     0
@@ -233,9 +312,42 @@
      83.4,
      -2.6,
      35
+    ],
+    "bg_grandpa": [
+     68.6,
+     -2.6,
+     -40
+    ],
+    "bg_tess": [
+     71.2,
+     0.4,
+     -50
+    ],
+    "bg_rosa": [
+     69.6,
+     -10.2,
+     0
     ]
    },
    "do": [
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bg_grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
     {
      "who": "lady",
      "do": "face",
@@ -276,10 +388,49 @@
      "move": "hands_up_surrender",
      "at": 0.1,
      "face": "shock"
+    },
+    {
+     "who": "bg_grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_grandpa",
+     "do": "move",
+     "move": "gasp_head",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_tess",
+     "do": "move",
+     "move": "gasp_head",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "move",
+     "move": "gasp_head",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     0,
     0
@@ -378,9 +529,9 @@
    "text": "I walked in and said, \"All this money is mine.\"",
    "place": {
     "milo": [
-     -6.6,
-     -1.6,
-     -50
+     -4.2,
+     -1.8,
+     -40
     ],
     "holly": [
      9.0,
@@ -777,9 +928,20 @@
      47.2,
      -3.6,
      -8
+    ],
+    "bg_holly": [
+     56.8,
+     -8.6,
+     -20
     ]
    },
    "do": [
+    {
+     "who": "bg_holly",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
     {
      "who": "tess",
      "do": "face",
@@ -852,10 +1014,23 @@
      "move": "stop_hand",
      "at": "w6",
      "face": "worried"
+    },
+    {
+     "who": "bg_holly",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_holly",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.4,
+     "face": "happy"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     2,
     0
@@ -1109,7 +1284,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "perch": {
     "gdad": 15.9
    },
@@ -1210,9 +1385,42 @@
      80.8,
      2.4,
      25
+    ],
+    "bg_grandma": [
+     66.6,
+     -4.6,
+     -10
+    ],
+    "bg_gary": [
+     85.0,
+     -2.6,
+     24
+    ],
+    "bg_rosa": [
+     69.6,
+     -10.2,
+     0
     ]
    },
    "do": [
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
     {
      "who": "tess",
      "do": "face",
@@ -1311,10 +1519,49 @@
      "move": "clap",
      "at": "w15",
      "face": "happy"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "clap",
+     "at": 0.25,
+     "face": "happy"
+    },
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_gary",
+     "do": "move",
+     "move": "clap",
+     "at": 0.25,
+     "face": "happy"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bg_rosa",
+     "do": "move",
+     "move": "clap",
+     "at": 0.25,
+     "face": "happy"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     0,
     0
@@ -1326,9 +1573,9 @@
     {
      "prop": "lc_bub_nofly",
      "pos": [
-      73.2,
-      3.2,
-      10.6
+      72.0,
+      5.0,
+      9.2
      ],
      "yaw": 0,
      "scale": 0.92,
@@ -1338,29 +1585,29 @@
      "path": [
       [
        0,
-       73.2,
-       3.2,
+       72.0,
+       5.0,
        0,
-       10.4
+       9.0
       ],
       [
        "w13",
-       73.2,
-       3.2,
+       72.0,
+       5.0,
        0,
-       10.4
+       9.0
       ],
       [
        "w14",
-       73.2,
-       3.2,
+       72.0,
+       5.0,
        0,
        5.8
       ],
       [
        "w15",
-       73.2,
-       3.2,
+       72.0,
+       5.0,
        0,
        5.6
       ]
@@ -1478,7 +1725,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "props": [
     {
      "prop": "lc_moneypile",
@@ -1550,7 +1797,7 @@
    "text": "I pointed at a red sports car. \"That's mine.\" The keys flew into my hand.",
    "place": {
     "milo": [
-     72.4,
+     73.4,
      13.6,
      -52
     ],
@@ -1558,9 +1805,31 @@
      79.6,
      13.2,
      52
+    ],
+    "bg_grandma": [
+     75.4,
+     0.6,
+     0
+    ],
+    "bg_gary": [
+     82.8,
+     1.0,
+     20
     ]
    },
    "do": [
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
     {
      "who": "dex",
      "do": "face",
@@ -1639,10 +1908,36 @@
      "at": "w12+0.35",
      "face": "grin",
      "times": 1
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_gary",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     2,
     0
@@ -1749,14 +2044,14 @@
     {
      "name": "sc",
      "pos": [
-      76.0,
+      75.4,
       12.0,
       0.1
      ],
      "size": [
-      10.8,
+      14.6,
       6,
-      8.2
+      8.8
      ]
     }
    ],
@@ -1793,7 +2088,7 @@
      "at": "w11",
      "on": "milo",
      "size": "medium",
-     "az": -34,
+     "az": -8,
      "height": "chest",
      "el": 1,
      "fov": 46,
@@ -1889,7 +2184,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day_b",
    "sfx": [
     [
      "hum",
@@ -1940,9 +2235,42 @@
      92.6,
      6.0,
      0
+    ],
+    "bg_grandma": [
+     88.6,
+     0.6,
+     0
+    ],
+    "bg_tess": [
+     97.4,
+     0.8,
+     -10
+    ],
+    "bg_theo": [
+     92.0,
+     -5.0,
+     0
     ]
    },
    "do": [
+    {
+     "who": "bg_theo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
     {
      "who": "kai",
      "do": "face",
@@ -2009,10 +2337,49 @@
      "move": "watch_tennis",
      "at": 0.1,
      "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_theo",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     2,
     0
@@ -2064,9 +2431,42 @@
      96,
      17.0,
      0
+    ],
+    "bg_grandma": [
+     80.6,
+     1.0,
+     -30
+    ],
+    "bg_tess": [
+     97.4,
+     0.8,
+     -10
+    ],
+    "bg_theo": [
+     90.6,
+     1.8,
+     0
     ]
    },
    "do": [
+    {
+     "who": "bg_theo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
     {
      "who": "mayor",
      "do": "face",
@@ -2114,29 +2514,59 @@
     },
     {
      "who": "mayor",
-     "do": "pose",
+     "do": "move",
+     "move": "hands_up_surrender",
      "at": "w6",
-     "pose": {
-      "arms.swing": [
-       165,
-       165
-      ],
-      "arms.raise": [
-       42,
-       42
-      ]
-     },
-     "keep": true
+     "face": "shock"
     },
     {
      "who": "mayor",
      "do": "face",
      "at": "w6",
      "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_theo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_theo",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
     2,
     0
@@ -2208,9 +2638,31 @@
      104.6,
      15.0,
      90
+    ],
+    "bg_grandma": [
+     78.6,
+     1.0,
+     0
+    ],
+    "bg_tess": [
+     90.4,
+     1.8,
+     -10
     ]
    },
    "do": [
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
     {
      "who": "cop2",
      "do": "face",
@@ -2335,15 +2787,63 @@
      "do": "face",
      "at": "w9",
      "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_grandma",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bg_tess",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.25,
+     "face": "shock"
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "life": [
-    2,
+    0,
     0
    ],
    "props": [
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      95.0,
+      7.9,
+      0.08
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "car_yellow"
+    },
+    {
+     "prop": "lc_car_white",
+     "pos": [
+      107.0,
+      7.9,
+      0.08
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "car_white"
+    },
     {
      "prop": "lc_gum",
      "pos": [
@@ -2617,7 +3117,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "perch": {
     "milo": 3.5,
     "gdad": 15.9
@@ -2766,14 +3266,14 @@
     {
      "name": "walkers",
      "pos": [
-      77.0,
+      76.4,
       2.8,
       0.0
      ],
      "size": [
-      8.4,
+      11.4,
       4,
-      7.4
+      8.0
      ]
     }
    ],
@@ -2900,7 +3400,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "props": [
     {
      "prop": "lc_closed",
@@ -3164,7 +3664,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "real_day",
+   "look": "lie_day",
    "sfx": [
     [
      "step_concrete",
@@ -3324,7 +3824,7 @@
     }
    ],
    "set": "mr_rooms",
-   "look": "lo_room",
+   "look": "lie_bath",
    "sfx": [
     [
      "ui_drop",
@@ -3412,63 +3912,93 @@
    "place": {
     "baker": [
      -4.4,
-     24.4,
+     22.9,
      180
     ],
     "teacher": [
      4.2,
-     24.8,
+     23.3,
      180
     ],
     "ben": [
      0.4,
-     23.2,
+     21.7,
      180
     ],
     "grandma": [
      -8.0,
-     26.4,
+     24.9,
      184
     ],
     "gary": [
      8.0,
-     26.2,
+     24.7,
      176
     ],
     "mayor": [
      -2.0,
-     28.2,
+     26.7,
      180
     ],
     "rosa": [
      2.4,
-     28.6,
+     27.1,
      180
     ],
     "pw": [
      6.0,
-     29.4,
+     27.9,
      180
     ],
     "cop": [
      -6.2,
-     29.6,
+     28.1,
      180
     ],
     "dex": [
      10.8,
-     29.4,
+     27.9,
      172
     ],
     "lily": [
      -10.8,
-     29.2,
+     27.7,
      188
     ],
     "milo": [
      0.0,
      -2.0,
      0
+    ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
     ],
     "gdad": [
      -7,
@@ -3482,6 +4012,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
     },
     {
      "who": "milo",
@@ -3765,6 +4331,66 @@
      "face": "sad"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -3940,7 +4566,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -4012,6 +4638,36 @@
      1.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -4024,6 +4680,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
     },
     {
      "who": "milo",
@@ -4247,6 +4939,66 @@
      "face": "angry"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -4351,7 +5103,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -4504,7 +5256,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -4780,7 +5532,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -5314,7 +6066,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -5376,6 +6128,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -5385,6 +6167,42 @@
    "do": [
     {
      "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
      "do": "face",
      "at": -0.4,
      "face": "shock"
@@ -5561,6 +6379,66 @@
      "face": "cry"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -5714,7 +6592,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -5776,6 +6654,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -5785,6 +6693,42 @@
    "do": [
     {
      "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
      "do": "face",
      "at": -0.4,
      "face": "shock"
@@ -5939,6 +6883,66 @@
      "turn": -14
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -6042,7 +7046,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -6104,6 +7108,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -6116,6 +7150,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
     },
     {
      "who": "milo",
@@ -6266,6 +7336,66 @@
      "do": "face",
      "at": "w9",
      "face": "teary"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
     },
     {
      "who": "gdad",
@@ -6504,7 +7634,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -6566,6 +7696,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -6578,6 +7738,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
     },
     {
      "who": "milo",
@@ -6759,6 +7955,66 @@
       ]
      },
      "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
     },
     {
      "who": "gdad",
@@ -6955,7 +8211,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -7017,6 +8273,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -7029,6 +8315,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
     },
     {
      "who": "mom",
@@ -7181,6 +8503,66 @@
      "face": "cry"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_cars"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_lies"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_give"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "hold",
+     "at": 0,
+     "item": "lc_prot_shop"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -7274,7 +8656,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -7336,6 +8718,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -7348,6 +8760,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
     },
     {
      "who": "mom",
@@ -7506,6 +8954,42 @@
      "face": "cry"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -7583,7 +9067,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -7645,6 +9129,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -7657,6 +9171,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
     },
     {
      "who": "milo",
@@ -7834,6 +9384,42 @@
      "dur": 1.0
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -7929,7 +9515,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -7991,6 +9577,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -8003,6 +9619,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
     },
     {
      "who": "mom",
@@ -8150,6 +9802,42 @@
      "face": "cry"
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -8222,7 +9910,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -8284,6 +9972,36 @@
      6.0,
      0
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -8296,6 +10014,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
     },
     {
      "who": "milo2",
@@ -8425,6 +10179,42 @@
      "dur": 1.5
     },
     {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
      "who": "gdad",
      "do": "face",
      "at": 0,
@@ -8552,7 +10342,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0
@@ -8609,6 +10399,36 @@
      11.2,
      180
     ],
+    "kai": [
+     -9.4,
+     31.2,
+     180
+    ],
+    "nora": [
+     -5.4,
+     31.5,
+     180
+    ],
+    "remy": [
+     -1.6,
+     31.4,
+     180
+    ],
+    "grandpa": [
+     2.2,
+     31.5,
+     180
+    ],
+    "tess": [
+     6.0,
+     31.4,
+     180
+    ],
+    "jax": [
+     9.8,
+     31.2,
+     180
+    ],
     "gdad": [
      -7,
      -21.2,
@@ -8621,6 +10441,42 @@
      "do": "face",
      "at": -0.4,
      "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
     },
     {
      "who": "mom",
@@ -8742,6 +10598,42 @@
      "do": "look",
      "at": "w3",
      "nod": 20
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
     },
     {
      "who": "gdad",
@@ -9357,7 +11249,7 @@
     }
    ],
    "set": "lie_town",
-   "look": "lo_night",
+   "look": "lie_night",
    "life": [
     0,
     0

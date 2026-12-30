@@ -1193,6 +1193,12 @@ if os.environ.get("TSE_STATS"):                      # debug: scene weight, no r
     print("STATS lights", len(_L), "shadowed", sum(1 for o in _L if o.data.use_shadow), dict(collections.Counter(o.data.type for o in _L)),
           "objects", len(bpy.data.objects), "verts", sum(len(o.data.vertices) for o in bpy.data.objects if o.type == "MESH"),
           "blended mats", sum(1 for m_ in bpy.data.materials if getattr(m_, "surface_render_method", "") == "BLENDED"))
+    _g = collections.Counter()
+    for o in bpy.data.objects:
+        if o.type == "MESH":
+            _g[(o.name.rstrip("0123456789."), tuple(m_.type for m_ in o.modifiers))] += len(o.data.vertices)
+    print("STATS top", _g.most_common(30), "modifiers", collections.Counter(m_.type for o in bpy.data.objects for m_ in o.modifiers))
+    print("STATS drivers/handlers", len(bpy.app.handlers.frame_change_pre), len(bpy.app.handlers.frame_change_post))
     sys.exit(0)
 bpy.ops.render.render(animation=True)
 print("RENDERED", scene.frame_start, scene.frame_end, "->", outdir)

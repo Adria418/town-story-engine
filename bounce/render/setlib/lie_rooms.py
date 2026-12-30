@@ -82,7 +82,33 @@ def bank(M, rng):
         RM.plant(B, M, s * 12.4, 6.4, rng, 1.15); B.box((s * 12.3, .2, 1.5), (1.9, 3.8, .4), M["green"]); B.box((s * 13.0, .2, 2.7), (.4, 3.8, 2.2), M["green"])
     RM.rug(B, 0, 3.0, 7.4, 13.5, ("#8f2a22", "#e0aa3e"), "lcb_rug")
     B.box((0, -7.72, 10.4), (7.6, .25, 2.0), M["wood_dk"])
+    # fuller (user, 2026-12-30): beams and gold roses on the ceiling, panels, paintings, clock, banners, money lying about, a waiting corner
+    for x in range(-12, 13, 4):
+        B.box((x, 2, H - .25), (.5, 20, .5), M["wood_dk"])
+    for y in range(-6, 13, 4):
+        B.box((0, y, H - .22), (28, .5, .44), M["wood_dk"])
+    for i in range(6):
+        for j in range(4):
+            B.sphere((-10 + i * 4, -4 + j * 4, H - .1), .55, gold, seg=14, rings=6, scale=(1, 1, .3))
+    for s in (-1, 1):
+        for k, x in enumerate((6.2, 9.4, 12.6)):
+            B.box((s * x, -7.86, 11.6), (2.8, .16, 1.1), mar2); B.box((s * x, -7.8, 11.6), (2.5, .14, .8), gold)
+        B.box((s * 5.35, -7.8, 7.4), (1.5, .14, 6.4), M["red"]); B.box((s * 5.35, -7.72, 7.4), (1.1, .1, 6.0), mar2); B.sphere((s * 5.35, -7.66, 8.6), .42, gold, seg=16, rings=8, scale=(1, .3, 1)); B.sphere((s * 5.35, -7.8, 4.1), .5, gold, seg=12, rings=8, scale=(1, .3, 1))
+        for k in range(3):                                               # paintings and lamps on the side walls
+            y = -4.6 + k * 4.6; B.box((s * 13.86, y, 7.6), (.2, 3.0, 2.5), gold); B.box((s * 13.78, y, 7.6), (.2, 2.6, 2.1), M[("blue", "green", "orange")[k]]); B.sphere((s * 13.7, y, 7.2), .8, M["cream"], seg=14, rings=8, scale=(.1, 1, .8))
+        B.sphere((s * 7.2, -4.5, 4.4), .5, M["cream"], seg=12, rings=8); B.box((s * 11.2, -4.2, 3.95), (.9, .6, .6), M["pink"]); B.sphere((s * 11.2, -4.2, 4.3), .42, M["pink"], seg=12, rings=8)
+    for k in range(30):                                                  # near the door too
+        x, y = -9 + (k * 5.3) % 18, 4.5 + (k * 1.7) % 9
+        B.box((x, y, .07), (.8, .4, .03), M["green"], yaw=k * 41)
+    for k in range(34):                                                  # coins and notes on the floor
+        a = k * 2.4; R = 3.2 + (k % 9) * .8; x, y = R * math.cos(a), -3.2 + R * .75 * math.sin(a)
+        if k % 2:
+            B.cone((x, y, .06), .24, .24, .06, gold, sides=14)
+        else:
+            B.box((x, y, .07), (.8, .4, .03), M["green"], yaw=k * 37)
+
     B.build()
+    put("lc_sack", -5.0, -6.2, 0, 14, .85); put("lc_sack", 5.0, -6.2, 0, -14, .85); put("lc_goldpile", -11.6, 9.4, 0, 60, .8)
     SR.wall_img("lc_sign_bank.png", 0, BY + .52, 10.4, 7.2, 1.6, facing="-y", strength=.35); SR.wall_img("lc_believe.png", -9.4, BY + .3, 9.2, 4.6, 2.86, facing="-y", strength=.3); SR.wall_img("lc_rule.png", 9.4, BY + .3, 9.2, 2.6, 3.17, facing="-y", strength=.3)
     for x in (-11.6, 11.6):
         RM.pendant(x, 3.6, 9.2, H, "lcb_lamp%d" % (x > 0))
@@ -125,9 +151,35 @@ def kitchen(M, rng, ox=60.0):
     B.cone((tx, ty, 2.7), 2.5, 2.5, .22, M["wood_lt"], sides=28); B.cone((tx, ty, 0), 1.0, .35, 2.7, M["wood_lt"], sides=14); B.cone((tx, ty, 2.92), .7, .95, .5, M["blue"], sides=18)
     for k, c in enumerate(("red", "green", "yellow", "orange", "red")):
         B.sphere((tx + .4 * math.cos(k * 1.3), ty + .4 * math.sin(k * 1.3), 3.55), .33, M[c], seg=10, rings=7)
+    # fuller (user, 2026-12-30): beams, rail with pans, jars, clock, drawings, bunting, bowls and toys on the floor
+    for x in range(-12, 13, 4):
+        B.box((ox + x, 2, H - .25), (.45, 20, .5), M["wood_lt"])
+    B.box((ox - .2, -7.5, 11.0), (19, .7, .25), M["wood_lt"])
+    for k in range(14):
+        c = ("red", "yellow", "blue", "white", "green", "pink")[k % 6]; x = ox - 8.8 + k * 1.32
+        if k % 3 == 0:
+            B.cone((x, -7.5, 11.12), .34, .34, .9, M[c], sides=14); B.cone((x, -7.5, 12.02), .38, .38, .12, M["wood"], sides=14)
+        elif k % 3 == 1:
+            B.cone((x, -7.45, 11.12), .3, .42, .5, M["pot"], sides=12); B.sphere((x, -7.45, 11.85), .5, M["plant"], seg=10, rings=7)
+        else:
+            B.cone((x, -7.4, 11.5), .42, .42, .1, M[c], sides=18); B.sphere((x, -7.5, 11.5), .4, M[c], seg=12, rings=8)
+    for k in range(17):
+        x = ox - 9.6 + k * 1.2; me = bpy.data.meshes.new("lck_bu"); z = 10.75 - .5 * math.sin(k * .8 + .5) ** 2; me.from_pydata([(x - .5, -7.05, z), (x + .5, -7.05, z), (x, -7.05, z - .95)], [], [(0, 1, 2)]); me.materials.append(M[("red", "yellow", "blue", "white")[k % 4]])
+        if abs(k * 1.2 - 9.6) > 3.4:
+            S._link(bpy.data.objects.new("lck_bu", me))
+    B.sphere((ox + 3.95, -7.7, 9.2), .8, M["wood"], seg=20, rings=10, scale=(1, .2, 1)); B.sphere((ox + 3.95, -7.6, 9.2), .66, M["white"], seg=20, rings=10, scale=(1, .2, 1)); B.box((ox + 3.95, -7.42, 9.42), (.08, .06, .45), M["dark"]); B.box((ox + 4.1, -7.42, 9.2), (.32, .06, .08), M["dark"])
+    for k, x in enumerate((-4.6, -4.0, 8.0)):                             # towels, bottles
+        B.box((ox + x, -5.3, 1.9), (.5, .1, 1.5), M[("red", "white", "yellow")[k]])
+    for k in range(5):
+        B.cone((ox - 1.9 - k * .42, -7.3, 3.15), .16, .16, .7 + .2 * (k % 2), M[("green", "red", "yellow", "blue", "orange")[k]], sides=10)
+    B.cone((ox - 3.8, .6, .06), .6, .8, .35, M["blue"], sides=18); B.sphere((ox - 3.8, .6, .38), .5, M["wood"], seg=12, rings=6, scale=(1, 1, .3)); B.sphere((ox - 5.2, 2.2, .5), .5, M["red"], seg=14, rings=9); B.sphere((ox - 5.2, 2.2, .5), .51, M["white"], seg=14, rings=9, scale=(1, 1, .25))
+    for k in range(6):
+        B.box((ox + 4.6 + (k % 3) * .7, 1.8 + (k // 3) * .7, .3 + .6 * (k == 5)), (.6, .6, .6), M[("red", "blue", "yellow", "green", "pink", "orange")[k]], yaw=k * 17)
+    for k in range(9):                                                    # drips and bubbles on the floor
+        B.sphere((ox - 1.6 + (k * .83) % 4.2, -4.4 + (k * .57) % 1.8, .14), .16 + .05 * (k % 3), M["white"], seg=8, rings=6)
     RM.rug(B, ox, -2.6, 7, 3.4, ("#d9443a", "#fff3d8"), "lck_rug"); RM.plant(B, M, ox - 11.6, 4.0, rng)
     B.build()
-    put("lc_dishes", ox - 3.6, -6.4, 3.15, 10, 1.15); put("lc_dishes", ox + 4.6, -6.5, 3.15, -14, 1.0)
+    put("lc_dishes", ox - 5.6, -6.5, 3.15, 40, .95); put("lc_dishes", ox + 3.0, -.2, 0, 24, .9); put("lc_dishes", ox - 3.6, -6.4, 3.15, 10, 1.15); put("lc_dishes", ox + 4.6, -6.5, 3.15, -14, 1.0)
     SR.wall_img("mr_family.png", ox - 11.0, BY + .3, 6.2, 2.4, 1.8, facing="-y", strength=.2)
     RM.pendant(ox - 5, 1.4, 9.6, H, "lck_lamp0")
     K.area_light((ox, 3.0, H - .6), (20, 14), 1050.0, "#fff2dc", shadow=False); point((ox, -4.0, 9.0), "#fff0c8", 260.0, 1.5)

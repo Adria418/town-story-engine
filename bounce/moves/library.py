@@ -1,5 +1,5 @@
-"""THE ANIMATION LIBRARY: 100 named animations for every body part (user, 2026-12-30: "100 animations for each part of
-the body"). Any R6 actor:   library.play(a, t, "clap", face="happy")   -> end time.   In plan.json:
+"""THE ANIMATION LIBRARY: 500 named animations, 100 for each body part (user, 2026-12-30: "100 animations for each part
+of the body", "500"; the other 400 are in library_more.py). Any R6 actor:   library.play(a, t, "clap", face="happy")   -> end time.   In plan.json:
     {"who": "milo", "do": "move", "move": "clap", "at": "w3"}           optional: "times" (repeats), "until", "speed", "face"
 Every animation keys ONLY the channels it uses and puts them back where they were, so moves of different body parts can
 run together (head "shake_no" + arms "arms_airplane" + legs "foot_tap") and head / arm moves work while walking.
@@ -135,6 +135,9 @@ A = {
     "power_up": ("full", "free kr18 ar26 as14 aw10 tp6 hn8", ["tt2", "tt-2", "tt3 as18", "tt-3 as18", "tt3 as22", "tt-3 as22", "z0.9 as168 ar-46 tp-14 hn-26", "z1.0 as168 ar-46 tp-14 hn-26", "as168 ar-46 tp-12 hn-22"], 1, .12, "furious"),
     "zero_gravity": ("full", "free z1.6 ar64 kr20", ["z2.0 tr12 as30 ms20", "z1.5 tr-12 as-20 ns20", "z2.0 tr10 as20 ms-10", "z1.6 tr-8 as0"], 1, .42, "derp"),
 }
+import library_more  # noqa: E402
+
+A.update(library_more.load())                       # +400 = 100 for each body part
 PARTS = ("head", "arms", "body", "legs", "full")
 
 

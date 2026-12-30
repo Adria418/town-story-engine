@@ -499,3 +499,10 @@ settings.json, e.g. edge `es-MX-JorgeNeural`; dubs also need `pip install faster
 
 Captions come from `captions.json` (the spoken language); `timings.json` keeps the source words so every `wN` still
 lands in its beat. Spanish runs ~15 % longer than English: expect the 1.25x speed cap.
+
+## Builder Brothers Pizza (every pizza in every video)
+
+The user's pizza brand. Whenever a script has pizza, use only these: avatars `pizza_worker` (him) and `rosa_pizza` (her), the
+only two employees, both classic yellow with the classic smile; props `bb_box` (open, hand), `bb_box_closed` (hand) and
+`bb_scooter` (the only way pizza is delivered). Logo: `assets/textures/bb_logo.png`. Built by `tools/pizza_crew.py` and
+`bounce/render/creatures_pizza.py`. Not the old `pizza_box`, `pizza_box_open` or `pizza_guy`. Milo's own faces are only for Milo.

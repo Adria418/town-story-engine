@@ -1102,6 +1102,18 @@ def _mr(name):
 BUILDERS.update({"mr_" + n: _mr(n) for n in "sheet spoon swirl scissors cone".split()})
 
 
+# ------------------------------------------------------------------ BUILDER BROTHERS PIZZA (every pizza, every video)
+def _bb(name):
+    def fn(k):
+        import creatures_pizza
+        getattr(creatures_pizza, name)(k)
+    fn.__name__ = "bb_" + name
+    return fn
+
+
+BUILDERS.update({"bb_scooter": _bb("scooter"), "bb_box": _bb("box_open"), "bb_box_closed": _bb("box_closed")})
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
     BUILDERS[name](k)

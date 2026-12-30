@@ -35,7 +35,7 @@ Verbs: walk run scurry carry (to [x,y], "stop": false keeps walking; walk takes 
 scared angry march skip zombie panic, or set "walk_style": {"milo": "sad"} on a beat or the whole plan), fall (face, direction), fall_back,
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
-point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
+move (move: one of the 100 animations in moves/library.py, times, until, speed, face), point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
 lie, sleep (on: bed), eat (item, until), fade/unfade, fade_legs (to, dur), ink/unink (to, dur: black marks
 crawl up from the hand), ride (to, until), drive (riders, to, until, name: a car with everyone seated;
 no "to" = parked), give (to, item). See STORY_PIPELINE "Using the set".
@@ -62,6 +62,7 @@ import crowd  # noqa: E402
 import setinfo  # noqa: E402
 import propinfo  # noqa: E402
 import use as U  # noqa: E402
+import library as LIB  # noqa: E402
 
 F = anim.F30
 FPS = 24
@@ -696,6 +697,9 @@ def build_beat(plan, i):
         elif verb == "pose":
             A.pose(a, t, d["pose"], face=d.get("face"))
             reactions.append((t, a))
+        elif verb == "move":                         # {"move": any of the 100 in moves/library.py, "times", "until", "speed", "face"}
+            LIB.play(a, t, d["move"], face=d.get("face", True), times=d.get("times"), speed=d.get("speed", 1.0),
+                     until=at(d["until"]) if "until" in d else None, scene=S)
         elif verb == "look":
             A.look(a, t, turn=d.get("turn", 0.0), nod=d.get("nod", 0.0))
         elif verb == "nod":
@@ -1009,7 +1013,7 @@ def build_beat(plan, i):
             U.alive_layer(a, 0.0, dur)               # busy characters never freeze between actions
     # held reaction poses relax back to rest after ~1.6 s unless something else moves the arms first
     UPPER = ("pose", "point", "wave", "shock", "selfie", "photo", "hold", "eat", "give", "sit", "lie", "sleep",
-             "ride", "loop", "fall", "drop", "fall_back")
+             "ride", "loop", "fall", "drop", "fall_back", "move")
     evs = [(at(d.get("at", 0.0)), d) for d in b.get("do", []) if d.get("do") in UPPER and "who" in d]
     for t_, d in evs:
         if d["do"] != "pose" or d.get("keep"):

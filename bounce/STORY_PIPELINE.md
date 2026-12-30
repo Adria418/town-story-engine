@@ -138,6 +138,18 @@ panic (runs with both arms in the air). No style = the normal walk. Slow ones co
 walk 12: give slow walks a short `to`. For a walker use `"follow": 0.55` on the shot so the camera stays on them.
 Numbers: `STYLES` in moves/walk.py.
 
+## 0j. The animation library: 100 moves by body part (user, 2026-12-30)
+
+`{"who": "milo", "do": "move", "move": "clap", "at": "w3"}` + optional `"times"`, `"until": "w9"`, `"speed": 1.5`, `"face"` (default:
+the move's own face; `null` = leave it). Works on every blocky (R6) character. A move only touches its own body parts, so
+combine them: head + arms + legs at the same time, or head / arm moves while walking. Everyone returns to how they stood.
+Use them often: whoever is on screen should be doing something that fits the line. Code and new ones: moves/library.py.
+- **head**: nod_big, shake_no, shake_fast, confused_tilt, look_around, look_up, look_down, double_take, head_bang, head_roll, doze_off, sneeze, cough, sniff_air, chin_up_snob, ashamed, giggle, peek_side, dizzy_head, look_behind
+- **arms**: clap, slow_clap, wave_both, box_punch, jazz_hands, bird_flap, arm_circles, fist_pump, raise_hand, salute, stop_hand, come_here, shoo_away, point_up, point_self, dab, flex_both, arms_airplane, robot_arms, swim, climb_ladder, drum, typing, air_guitar, knock_door, pull_rope, throw_ball, beg, rub_hands, cover_ears
+- **body**: bow, lean_back, lean_in, hip_twist, shimmy, shiver, belly_laugh, big_sigh, stretch_up, sway, hiccup, puff_chest, slump, out_of_breath, dodge
+- **legs**: foot_tap, kick_front, kick_back, kick_side, stomp, leg_shake, split_stance, lunge, one_leg_balance, march_in_place, run_in_place, crossed_legs, kick_dirt, toe_dance, leg_swing
+- **full**: spin, jump_for_joy, jumping_jacks, dance_side, dance_disco, dance_floss, dance_robot, victory, superhero, front_flip, back_flip, cartwheel, push_ups, tantrum, cower, flinch, karate, stumble, power_up, zero_gravity
+
 ## 1. Script
 
 Use the `roblox-story-scripts` skill. In the script's beat table, name the **place** of every beat. The place

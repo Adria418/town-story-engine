@@ -585,12 +585,24 @@ SHALLOW = 0.6     # dips shallower than this (run bounce, landing squash) are li
 for _fr in frames:
     for _st in _fr["actors"].values():
         _l = _st.get("loc")
-        if _l and -SHALLOW < _l[2] < 0.0:
+        if _l and "rz" in _st:                              # leaning, lying, flipping: only undo a keyed dip below the floor
+            if -SHALLOW < _st["rz"] < 0.0:
+                _st["loc"] = (_l[0], _l[1], _l[2] - _st["rz"])
+        elif _l and -SHALLOW < _l[2] < 0.0:
             _st["loc"] = (_l[0], _l[1], 0.0)
+
+
+def _pit_depth(st):
+    """How deep the actor has sunk into the ground (a low pose on the floor is not a pit)."""
+    if "rz" in st:
+        return -st["rz"] if st["rz"] <= -SHALLOW else 0.0
+    return -st.get("loc", (0, 0, 0))[2]
+
+
 for aname in rigs:
     if str(data.get("set", "")).startswith("lo_"):          # LEFT OUTSIDE: nobody sinks; sitting is not a pit
         break
-    if any(fr["actors"].get(aname, {}).get("loc", (0, 0, 0))[2] < -0.08 for fr in frames):
+    if any(_pit_depth(fr["actors"].get(aname, {})) > 0.08 for fr in frames):
         _make_hole(aname)
 
 GROUND = {}      # (round x, round y) -> top of the floor there (sidewalks and paths sit above z = 0)
@@ -1084,7 +1096,7 @@ def _apply_frame(scn, *_):
                 o.hide_render = not show
         if name in HOLES:
             root, objs = HOLES[name]
-            depth = -st["loc"][2]
+            depth = _pit_depth(st)
             show = vis and depth > 0.08
             for o in objs:
                 o.hide_render = not show
@@ -1128,7 +1140,7 @@ HOLE_Z = {}                         # (actor, frame) -> floor height under that 
 for _fi, _fr in enumerate(frames):
     for _n in HOLES:
         _st = _fr["actors"].get(_n)
-        if _st and _st["loc"][2] < -0.08:
+        if _st and _pit_depth(_st) > 0.08:
             HOLE_Z[(_n, _fi + 1)] = _ground_z(_st["loc"][0], _st["loc"][1])
 bpy.app.handlers.frame_change_pre.append(_apply_frame)
 

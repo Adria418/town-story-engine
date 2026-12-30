@@ -538,6 +538,8 @@ def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
         return out
 
     a._wk["segs"].append((t0, t1, _walk))
+    if gait in STYLES:                              # leaning styles stand on the floor (see anim.bake "rz")
+        a.on_floor = getattr(a, "on_floor", []) + [(t0, t1 + 0.3)]
     if not stop_at_end:
         return t1
     if scene is not None and gait in ("run", "scurry", "panic"):

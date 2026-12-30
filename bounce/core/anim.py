@@ -669,6 +669,8 @@ class Scene:
                     loc=(x, y, z), yaw=w["yaw"],
                     joints={k: [round(x, 5) for x in v] for k, v in eul.items()},
                     face=a.face_at(t), vis=a.visible_at(t))
+                if any(t0 <= t <= t1 for t0, t1 in getattr(a, "on_floor", ())):   # library moves, walk styles: the lowest
+                    fr["actors"][a.name]["rz"] = round(w["pose"]["root.z"], 5)     # point really is on the floor
                 if getattr(a, "girth_keys", None):                    # belly size 0..1 (plan_story sink/girth)
                     g = 0.0
                     for (t0, val, dur) in sorted(a.girth_keys):

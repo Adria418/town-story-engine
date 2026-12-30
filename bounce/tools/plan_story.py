@@ -1114,7 +1114,10 @@ def build_beat(plan, i):
     # shots
     group = list(actors.values())
     if b.get("shots"):
-        for sh in b["shots"]:
+        for sk, sh in enumerate(b["shots"]):
+            if _is_still(plan, i, sk, sh):
+                sh = dict({q: v for q, v in sh.items() if q not in ("dutch", "roll", "orbit", "orbit_drift", "dolly")},
+                          move="hold", amount=0.0, drift=0.0, tilt=False)
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -1181,7 +1184,7 @@ def build_beat(plan, i):
             if "punch" in sh:
                 C.punch(c, at(sh["punch"]), sh.get("punch_amount", 0.13))
     else:
-        _auto_shots(S, i, group, falls, walkers, reactions, dur)
+        _auto_shots(S, i, group, falls, walkers, reactions, dur, os.path.exists(os.path.join(plan.clip, "new_tilt")))
     if os.path.exists(os.path.join(plan.clip, "new_tilt")):
         _tilt_turn(S, i, dur)
     return S
@@ -1232,6 +1235,21 @@ def _blocked(S, t, others, samples=(0.05, 0.5)):
     return False
 
 
+MOVING = ("tilt", "dutch", "roll", "punch", "kick", "follow", "orbit", "move", "over")
+
+
+def _is_still(plan, i, k, sh):
+    """Normal shot = level, no zoom, no move. "still": true / false on a shot decides; otherwise, in new videos (new_tilt),
+    every third shot with no camera setting of its own is a normal one (user, 2026-12-30: "use a mix of the camera
+    shots ... but also the normal shots"). The hook (first shot) always moves."""
+    if "still" in sh:
+        return bool(sh["still"])
+    if not os.path.exists(os.path.join(plan.clip, "new_tilt")) or any(m in sh for m in MOVING):
+        return False
+    before = sum(len(b.get("shots") or [0]) for b in plan.p["beats"][:i])
+    return (i > 0 or k > 0) and (before + k) % 3 == 1
+
+
 def _cine(sh):
     """Cinematic shot options passed straight to the camera: fov (lens angle, deg: 18 = long telephoto, 75 = wide
     and dramatic), el (camera elevation, deg: negative = looking up), dutch (tilted horizon, deg), roll (slow roll
@@ -1240,7 +1258,7 @@ def _cine(sh):
                                 "width", "face_y", "top_y") if k in sh}
 
 
-def _auto_shots(S, i, group, falls, walkers, reactions, dur):
+def _auto_shots(S, i, group, falls, walkers, reactions, dur, mix=False):
     """Coverage with a cut every <= 2.2 s. Hook beat (i == 0): punchy push + follow from frame 1."""
     cuts = [0.0]
     for t, a in falls:                       # a low kick shot 0.35 s before every impact
@@ -1271,9 +1289,12 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur):
         if subj is None:
             continue
         hook = i == 0 and k == 0
+        r = next((t for t, a in reactions if c <= t < c + 1.0), None)
+        if mix and not hook and not walker and r is None and (i + k) % 3 == 1:       # a normal shot: level, does not move
+            C.shot(S, c, subj, size=size, height=height, az=az, move="hold", amount=0.0, drift=0.0).tilt_mode = None
+            continue
         sh = C.shot(S, c, subj, size="medium" if hook else size, height=height, az=az,
                     move="push", amount=0.45 if hook else 0.25, follow=bool(walker))
-        r = next((t for t, a in reactions if c <= t < c + 1.0), None)
         if r is not None:
             C.punch(sh, r, 0.13)
 

@@ -114,6 +114,12 @@ most), shots with `"tilt": "scary"` 9 deg a second (14 at most): use that only o
 keeps a shot level. Never faster (the user chose slow turns). The subject lock still comes first: look at the first and
 last frame of every shot, corners included.
 
+**Mix in normal shots (user, 2026-12-30).** Never tilt every shot: about a third are normal ones, level and completely
+still. New videos do it by themselves (every third shot that has no tilt / roll / orbit / punch / kick / follow of its own;
+never the hook). Choose by hand with `"still": true` or `"still": false` on a shot. Still = talking, a joke or reaction that needs
+a calm beat, reading a sign, letting a place sink in. Moving = the hook, tension, reveals, chases. A still shot still
+needs details and something alive in it, and the subject centred. Check the mix in the plan before rendering.
+
 ## 0h. Opening shake (rule 2026-12-29: every new video)
 
 On when the clip folder has an `open_shake` file (`make_video.py new` adds it). `tools/open_shake.py` warps the finished

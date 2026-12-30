@@ -2882,6 +2882,12 @@
    },
    "do": [
     {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
      "who": "milo",
      "do": "face",
      "at": -0.4,
@@ -2959,6 +2965,12 @@
     ]
    },
    "do": [
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
     {
      "who": "mom",
      "do": "face",
@@ -3045,6 +3057,12 @@
    },
    "do": [
     {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
      "who": "mom",
      "do": "face",
      "at": -0.4,
@@ -3108,6 +3126,19 @@
       3,
       7.4
      ]
+    },
+    {
+     "name": "bk2",
+     "pos": [
+      0.6,
+      3.4,
+      0.3
+     ],
+     "size": [
+      6.2,
+      3,
+      6.2
+     ]
     }
    ],
    "shots": [
@@ -3127,12 +3158,12 @@
     },
     {
      "at": "w4",
-     "on": "milo",
+     "on": "prop:bk2",
      "size": "medium",
-     "az": -36,
+     "az": -52,
      "height": "chest",
-     "el": 5,
-     "fov": 42,
+     "el": 4,
+     "fov": 44,
      "world_az": true,
      "lock": true,
      "amount": 0.1,
@@ -3166,6 +3197,12 @@
     ]
    },
    "do": [
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
     {
      "who": "milo",
      "do": "face",

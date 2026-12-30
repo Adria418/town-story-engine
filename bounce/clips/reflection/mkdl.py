@@ -180,7 +180,7 @@ HID = {"milo": [1.8, 4.0, 125], "mom": [-6.2, 1.8, -62], "rmom": [0.0, -10.2, 0]
 beat("And behind my back, I waved.", HID,
      [M("milo", "wave_behind_back", 0.0, face="smug", until="w5+0.6"), D("mom", "pose", 0, pre=True, pose={"larm.swing": -42, "larm.twist": 42}, keep=True), F("mom", 0, "evil")], set=RM, look=ROOM,
      sfx=[["ui_pop", "w5", 0.6]], not_shown={"back": "we see Milo from behind", "waved": "his hidden hand waves"},
-     frames=[box("bk", 0.4, 3.0, 0.2, 7.2, 3, 7.4)], shots=[S(0, "prop:bk", "medium", -48, el=7, fov=48), S("w4", "milo", "medium", -36, el=5, fov=42)])
+     frames=[box("bk", 0.4, 3.0, 0.2, 7.2, 3, 7.4), box("bk2", 0.6, 3.4, 0.3, 6.2, 3, 6.2)], shots=[S(0, "prop:bk", "medium", -48, el=7, fov=48), S("w4", "prop:bk2", "medium", -52, el=4, fov=44)])
 beat("She didn't.", HID, [D("mom", "pose", 0, pre=True, pose={"larm.swing": -42, "larm.twist": 42}, keep=True), F("mom", 0, "evil"), F("mom", 0.35, "terror"), M("milo", "wave_behind_back", 0.0, face="smug", times=5)],
      set=RM, look=ROOM, sfx=[["uhoh", 0.3, 0.6]], shots=[S(0, "mom", "close", -48, el=1, fov=42)])
 beat("The mirror sucked her in, and my real mom fell out, right into my arms.", {"mom": [-0.4, -2.6, 0], "rmom": [3.0, -13.0, 0], "milo": [3.9, 0.6, 150]},
@@ -218,6 +218,8 @@ for b in B:
             seen.add(d["who"])
             if isinstance(d.get("at", 0), (int, float)) and -0.1 <= d.get("at", 0) <= 0.35:
                 b["do"].insert(0, F(d["who"], -0.4, f))
+    if "rmom" in b["place"] and "rmom" not in seen:
+        b["do"].insert(0, F("rmom", -0.4, "worried"))
 plan = {"cast": CAST, "belly": False, "no_wear": [], "beats": B}
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 json.dump(plan, open(os.path.join(out, "plan.json"), "w"), indent=1, ensure_ascii=False)

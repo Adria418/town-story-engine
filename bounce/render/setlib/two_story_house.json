@@ -1,0 +1,4 @@
+{"use": "a simple two-story family house seen from outside: brick downstairs, blue upstairs, yellow front door, porch, chimney, front yard with flowers and a picket fence; home, neighborhood, moving in, someone at the upstairs window (looks real_day / lo_dusk / lo_night)",
+ "look": "real_day", "surface": "concrete", "ambience": null, "stage": [-14, -2, 14, 10],
+ "regions": [[[-200, -13, -2, -1], "grass"], [[2, -13, 200, -1], "grass"]],
+ "lanes": [[-90, 1.5, 90, 1.5]], "spots": [[-9, 1.5, 20], [9, 1.5, -20]]}

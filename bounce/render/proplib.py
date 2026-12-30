@@ -859,10 +859,9 @@ def photo_wall(k):
         k.box((2.4, 0.02, 0.03), (-3.5 + i * 1.4, -0.07, 6.2 - i * 0.9), "#dc2626", rot=(0, rng.uniform(-30, 30), 0), bevel=0.0)
 
 
-def car(k):
+def car(k, body="#2563eb", dark="#1e3a8a"):
     """Family car, open top (a convertible) so the family shows; front = +y. Wide enough for two blocky
     passengers side by side (moves/use.py drive seats them at x -1.15 / +1.15), side mirrors on both doors."""
-    body, dark = "#2563eb", "#1e3a8a"
     W = 6.2
     k.box((W, 9.0, 1.6), (0, 0, 1.4), body, rough=0.35, bevel=0.25)                      # body
     k.box((W - 0.4, 2.4, 0.5), (0, 3.3, 2.35), body, rough=0.35, bevel=0.2)              # hood
@@ -1112,6 +1111,18 @@ def _bb(name):
 
 
 BUILDERS.update({"bb_scooter": _bb("scooter"), "bb_box": _bb("box_open"), "bb_box_closed": _bb("box_closed")})
+
+
+# ------------------------------------------------------------------ EVERY LIE COMES TRUE (2026-12-30)
+def _lc(name):
+    def fn(k):
+        import creatures_lc
+        getattr(creatures_lc, name)(k)
+    fn.__name__ = "lc_" + name
+    return fn
+
+
+BUILDERS.update({"lc_" + n: _lc(n) for n in "sports car_blue car_green car_yellow car_white car_purple truck mayorcar key sack moneypile goldpile vault gum crack hat propeller wanted dishes bub_fly bub_nofly closed".split()})
 
 
 def build(name, parent=None):

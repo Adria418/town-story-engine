@@ -706,6 +706,8 @@ class Scene:
                     fr["actors"][a.name]["fade"] = round(g, 4)
                 if getattr(a, "legfade_keys", None):                  # legs (then the rest) see-through (fade_legs)
                     fr["actors"][a.name]["legfade"] = round(_key_interp(a.legfade_keys, t), 4)
+                if getattr(a, "armfade_keys", None):                  # arms see-through (fade_arms)
+                    fr["actors"][a.name]["armfade"] = round(_key_interp(a.armfade_keys, t), 4)
                 if getattr(a, "grey_keys", None):                     # colour drained 0..1 (plan_story grey)
                     fr["actors"][a.name]["grey"] = round(_key_interp(a.grey_keys, t), 4)
                 if getattr(a, "stone_keys", None):                    # statue 0..1 (plan_story stone/unstone)

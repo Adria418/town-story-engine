@@ -777,12 +777,12 @@ for aname, rig in rigs.items():
 
 
 # legs fading away (baked "legfade" 0..1): only the leg parts get their own see-through copy of the material
-LEGFADE = {}
+LEGFADE, ARMFADE = {}, {}      # armfade: the same for the arms (plan_story fade_arms)
 
 
-def _legfade_kit(aname, rig):
+def _legfade_kit(aname, rig, parts=("Left Leg", "Right Leg"), store=LEGFADE):
     ins = []
-    for part in ("Left Leg", "Right Leg"):
+    for part in parts:
         ob = rig["parts"].get(part)
         if ob is None or ob.type != "MESH":
             continue
@@ -810,12 +810,14 @@ def _legfade_kit(aname, rig):
                 pass
             slot.link = "OBJECT"
             slot.material = mc
-    LEGFADE[aname] = ins
+    store[aname] = ins
 
 
 for aname, rig in rigs.items():
     if any(fr["actors"].get(aname, {}).get("legfade", 0) > 0 for fr in frames):
         _legfade_kit(aname, rig)
+    if any(fr["actors"].get(aname, {}).get("armfade", 0) > 0 for fr in frames):
+        _legfade_kit(aname, rig, ("Left Arm", "Right Arm"), ARMFADE)
 
 
 # colour drained (baked "grey" per actor, "world_grey" per frame; plan_story grey/color, world_grey): a Hue/Saturation
@@ -1065,6 +1067,9 @@ for i, fr in enumerate(frames):
         for _sock in LEGFADE.get(name, []):                         # keyed too: handler-only changes can be missed
             _sock.default_value = max(0.0, 1.0 - 0.95 * st.get("legfade", 0.0) ** 0.7)
             _sock.keyframe_insert("default_value", frame=f)
+        for _sock in ARMFADE.get(name, []):
+            _sock.default_value = max(0.0, 1.0 - 0.95 * st.get("armfade", 0.0) ** 0.7)
+            _sock.keyframe_insert("default_value", frame=f)
         for _sock in FADE.get(name, []):
             _sock.default_value = 1.0 - st.get("fade", 0.0)
             _sock.keyframe_insert("default_value", frame=f)
@@ -1115,6 +1120,8 @@ def _apply_frame(scn, *_):
         if name in LEGFADE:
             for sock in LEGFADE[name]:
                 sock.default_value = max(0.0, 1.0 - 0.95 * st.get("legfade", 0.0) ** 0.7)   # only a faint ghost stays
+        for sock in ARMFADE.get(name, []):
+            sock.default_value = max(0.0, 1.0 - 0.95 * st.get("armfade", 0.0) ** 0.7)
         if name in GREY:
             for sock in GREY[name]:
                 sock.default_value = 1.0 - st.get("grey", 0.0)

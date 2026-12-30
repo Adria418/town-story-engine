@@ -36,8 +36,8 @@ scared angry march skip zombie panic, or set "walk_style": {"milo": "sad"} on a 
 drop (height: falls out of the sky, impact at "at"), sink (to/by, slam), pop (out of the floor), slide (dist, after a fall), backwards (dist, dur), get_up,
 help_up (target), jump (dx, dy, height), hop, pose (pose, face), look (turn, nod), nod, shock, wave (side),
 move (move: one of the 100 animations in moves/library.py, times, until, speed, face), point (xy), face (face), turn (yaw), alive (until), hide, show, sfx (name, gain), hold (item), sit (on), stand,
-lie, sleep (on: bed), eat (item, until), fade/unfade, fade_legs (to, dur), ink/unink (to, dur: black marks
-crawl up from the hand), ride (to, until), drive (riders, to, until, name: a car with everyone seated;
+lie, sleep (on: bed), eat (item, until), fade/unfade, fade_legs / fade_arms (to, dur), ink/unink (to, dur: black marks
+crawl up from the hand), ride (to, until, prop: bike | bb_scooter), drive (riders, to, until, name, prop: car | lc_mayorcar: a car with everyone seated;
 no "to" = parked), give (to, item). See STORY_PIPELINE "Using the set".
 Actors with no actions in a beat stay alive (breathing). Shots: omitted -> automatic coverage (a cut every
 <= 2.2 s, size/angle variety, follow on walkers, a low kick shot on every fall, a punch on reactions).
@@ -619,6 +619,9 @@ def build_beat(plan, i):
             actors[name].perched = True
             actors[name].fly_start = float(h)
             fly_to(actors[name], 0.0, float(h), 0.0)
+    for name, v in (b.get("arms_faded") or {}).items():  # "arms_faded": {"milo": 1} = starts with see-through arms
+        if name in actors:
+            actors[name].armfade_keys = [(0.0, float(v), 0.0)]
     for name, v in (b.get("faded") or {}).items():    # "faded": {"mila": 0.75} = starts see-through
         fade_to(actors[name], 0.0, float(v), 0.0)
     for name, v in (b.get("grey") or {}).items():     # "grey": {"mom": 1} = starts drained of colour
@@ -832,12 +835,12 @@ def build_beat(plan, i):
                                 yaw=yaw, scale=1.0, size=propinfo.size("rocking_chair"), path=keys))
             walkers.append((t, a))
         elif verb == "ride":                         # {"to": [x, y], "until": "w9"}: pedal a bike there
-            U.ride(S, a, t, at(d["until"]) if "until" in d else dur, d["to"][0], d["to"][1])
+            U.ride(S, a, t, at(d["until"]) if "until" in d else dur, d["to"][0], d["to"][1], prop=d.get("prop", "bike"), seat=d.get("seat"), name=d.get("name", "scooter"))
             walkers.append((t, a))
         elif verb == "drive":                        # {"riders": ["milo"], "to": [x, y], "until": "w9", "name": "car"}
             to = d.get("to")                         # no "to": the car stays parked with everyone seated in it
             U.drive(S, a, [actors[r] for r in d.get("riders", [])], t, at(d["until"]) if "until" in d else dur,
-                    to[0] if to else None, to[1] if to else None, name=d.get("name", "car"), yaw=d.get("yaw"))
+                    to[0] if to else None, to[1] if to else None, name=d.get("name", "car"), yaw=d.get("yaw"), prop=d.get("prop", "car"))
             for r in d.get("riders", []):
                 busy.add(r)
             walkers.append((t, a))
@@ -890,6 +893,10 @@ def build_beat(plan, i):
                 a.legfade_keys = [(0.0, 0.0, 0.0)]
             a.legfade_keys.append((t, max(0.0, min(1.0, d.get("to", 1.0))), d.get("dur", 1.5)))
             S.effect(t, "sfx", name=d.get("sfx", "whoosh"), gain=0.3)
+        elif verb == "fade_arms":                    # {"to": 1, "dur": 1.0}: the arms turn see-through
+            if not hasattr(a, "armfade_keys"):
+                a.armfade_keys = [(0.0, 0.0, 0.0)]
+            a.armfade_keys.append((t, max(0.0, min(1.0, d.get("to", 1.0))), d.get("dur", 1.0)))
         elif verb == "ink":                          # {"to": 0.6, "dur": 1.5}: black ink marks crawl up from the hand
             a.ink = True
             bug_to(a, t, min(1.0, d.get("to", 0.6)), d.get("dur", 1.5))

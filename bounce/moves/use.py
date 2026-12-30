@@ -81,11 +81,23 @@ def eat(a, t0, t1, every=0.55):
     return t
 
 
-def ride(scene, a, t0, t1, x1, y1, bike_color=None):
+def ride(scene, a, t0, t1, x1, y1, bike_color=None, prop="bike", seat=None, name="scooter"):
     """Pedal a bike from the actor's spot to (x1, y1) between t0 and t1. The rider sits up on the seat (root
     raised, legs pedalling, hands on the bars); a library bike prop follows the same path underneath."""
     x0, y0 = a.value("root.x", t0), a.value("root.y", t0)
     yaw = math.degrees(math.atan2(-(x1 - x0), (y1 - y0)))
+    if prop != "bike":                                                   # a scooter: sits still behind the handlebar, no pedalling
+        c, s = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+        lx, ly, lz = seat or (0.0, -0.8, 0.5)                            # seat = [x, y, z] on the prop: he stands there (on a roof)
+        ox, oy = lx * c - ly * s, lx * s + ly * c
+        sit = {"root.yaw": yaw, "root.ground": 0.0, "root.z": lz, "root.x": x0 + ox, "root.y": y0 + oy}
+        if not seat:
+            sit.update({"larm.swing": 58.0, "rarm.swing": 58.0, "lleg.swing": 78.0, "rleg.swing": 78.0})
+        a.move(max(0.0, t0 - 0.02), 0.02, sit, ease="linear")
+        a.move(t0, t1 - t0, {"root.x": x1 + ox, "root.y": y1 + oy}, ease="linear")
+        scene.props.append(dict(kind="lib", prop=prop, name=name, said=False, pos=(x0, y0, 0.0), yaw=yaw, size=(4.0, 6.4, 5.1),
+                                path=[(t0, x0, y0, yaw, 0.0), (t1, x1, y1, yaw, 0.0)]))
+        return t1
     a.move(t0, 0.2, {"root.yaw": yaw, "root.ground": 0.0, "root.z": 1.25, "torso.pitch": 18.0,
                      "larm.swing": 62.0, "rarm.swing": 62.0, "larm.raise": 8.0, "rarm.raise": 8.0}, ease="smooth")
     a.move(t0 + 0.2, t1 - t0 - 0.2, {"root.x": x1, "root.y": y1}, ease="linear")
@@ -111,7 +123,7 @@ CAR_SEATS = [(-1.15, 0.6), (1.15, -1.9), (-1.15, -1.9), (1.15, 0.6)]     # drive
 CAR_SEAT_Z = 0.05                    # root.z when seated: hips on the seat cushion (top 2.05), legs inside the body
 
 
-def drive(scene, driver, riders, t0, t1, x1=None, y1=None, name="car", x0=None, y0=None, yaw=None):
+def drive(scene, driver, riders, t0, t1, x1=None, y1=None, name="car", x0=None, y0=None, yaw=None, prop="car"):
     """A car with the driver at the wheel and riders in the other seats, everyone sitting inside it. With a target
     (x1, y1) it drives there between t0 and t1 (eases out of the start and into the stop); without one it stays
     parked. The car prop (render/proplib.py car, front +y) and every passenger follow the same keys, so nobody
@@ -140,7 +152,7 @@ def drive(scene, driver, riders, t0, t1, x1=None, y1=None, name="car", x0=None, 
         for (ta, xa, ya, _, _), (tb, xb, yb, _, _) in zip(keys, keys[1:]):
             a.move(ta, tb - ta, {"root.x": xb + ox, "root.y": yb + oy}, ease="linear")
         a.in_car = name
-    scene.props.append(dict(kind="lib", prop="car", name=name, said=False, pos=(x0, y0, 0.0), yaw=yaw,
+    scene.props.append(dict(kind="lib", prop=prop, name=name, said=False, pos=(x0, y0, 0.0), yaw=yaw,
                             size=(6.6, 9.2, 3.3), path=keys if moving else []))
     return t1
 

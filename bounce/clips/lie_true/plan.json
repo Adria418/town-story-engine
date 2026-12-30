@@ -1,0 +1,9370 @@
+{
+ "cast": {
+  "milo": "noob",
+  "rmilo": "noob",
+  "milo2": "noob_nohat",
+  "gdad": "dad_giant",
+  "pw": "pizza_worker",
+  "rosa": "rosa_pizza",
+  "cop": "officer",
+  "cop2": "officer",
+  "ben": "theo"
+ },
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, if you lie, it comes true.",
+   "place": {
+    "jax": [
+     76,
+     3.4,
+     0,
+     0
+    ],
+    "milo": [
+     80.6,
+     2.6,
+     20
+    ],
+    "tess": [
+     71.6,
+     2.4,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "point_self",
+     "at": 0.0,
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "fly",
+     "at": 0.45,
+     "h": 4.6,
+     "dur": 1.6
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "bird_flap",
+     "at": 0.5,
+     "face": "happy",
+     "until": "w8+0.5"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "watch_rocket",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "jump_scared",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    3,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_bub_fly",
+     "pos": [
+      73.4,
+      3.2,
+      5.6
+     ],
+     "yaw": 0,
+     "scale": 0.92,
+     "name": "bubble",
+     "path": [
+      [
+       0,
+       73.4,
+       3.2,
+       0,
+       5.4
+      ],
+      [
+       0.45,
+       73.4,
+       3.2,
+       0,
+       5.4
+      ],
+      [
+       1.5,
+       73.6,
+       3.2,
+       0,
+       9.0
+      ],
+      [
+       2.05,
+       73.7,
+       3.2,
+       0,
+       10.2
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.7
+    ],
+    [
+     "pop",
+     0.05,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.5,
+     0.6
+    ],
+    [
+     "whoosh",
+     0.6,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "town": "downtown with the bank, bakery and toy shop",
+    "lie": "his speech bubble: I can fly!",
+    "true": "he really flies"
+   },
+   "frames": [
+    {
+     "name": "fly",
+     "pos": [
+      76,
+      3.0,
+      0.1
+     ],
+     "size": [
+      10.6,
+      3,
+      13.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fly",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 8,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "So I robbed the bank with one sentence.",
+   "place": {
+    "milo": [
+     76,
+     -5.4,
+     0
+    ],
+    "lady": [
+     83.4,
+     -2.6,
+     35
+    ]
+   },
+   "do": [
+    {
+     "who": "lady",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      76,
+      2.6
+     ],
+     "until": "w7+0.4"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "lady",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "lady",
+     "do": "move",
+     "move": "hands_up_surrender",
+     "at": 0.1,
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sack",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "sack1",
+     "with": "milo",
+     "off": [
+      1.75,
+      0.15,
+      1.0
+     ],
+     "bob": 0.12
+    },
+    {
+     "prop": "lc_sack",
+     "pos": [
+      0,
+      0,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "sack2",
+     "with": "milo",
+     "off": [
+      -1.75,
+      0.15,
+      1.0
+     ],
+     "bob": 0.12
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      70.2,
+      -4.6,
+      0.15
+     ],
+     "yaw": 20,
+     "scale": 0.8,
+     "name": "gold"
+    }
+   ],
+   "fx": [],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.7
+    ],
+    [
+     "plate",
+     "w1+0.00",
+     0.5
+    ],
+    [
+     "plate",
+     "w3+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "robbed": "two big sacks of money",
+    "bank": "TOWN BANK behind him",
+    "sentence": "next line"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 8,
+     "height": "chest",
+     "el": 3,
+     "fov": 46,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "I walked in and said, \"All this money is mine.\"",
+   "place": {
+    "milo": [
+     -6.6,
+     -1.6,
+     -50
+    ],
+    "holly": [
+     9.0,
+     -5.6,
+     0
+    ],
+    "remy": [
+     -9.4,
+     -5.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -1.6,
+      1.6
+     ],
+     "until": "w3+0.1"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w4",
+     "yaw": -12
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "arms_wide_hug",
+     "at": "w5",
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "point_self",
+     "at": "w9",
+     "face": "smug"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "set": "lie_rooms",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "lc_vault",
+     "pos": [
+      -3.8,
+      -7.4,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "vault"
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.6
+    ],
+    [
+     "ding",
+     "w5+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "walked": "he struts in over the red carpet",
+    "money": "the vault behind him"
+   },
+   "frames": [
+    {
+     "name": "hallv",
+     "pos": [
+      -1.0,
+      -2.0,
+      0.1
+     ],
+     "size": [
+      9.4,
+      6,
+      9.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": -12,
+     "height": "chest",
+     "el": 6,
+     "fov": 52,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "wide",
+     "az": -20,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And the vault opened by itself.",
+   "place": {
+    "milo": [
+     4.6,
+     -3.2,
+     110
+    ],
+    "holly": [
+     9.0,
+     -5.6,
+     30
+    ],
+    "remy": [
+     -9.4,
+     -5.6,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w3",
+     "yaw": 30
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "rub_hands",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "holly",
+     "do": "move",
+     "move": "hands_up_surrender",
+     "at": 0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "move",
+     "move": "cower",
+     "at": 0.5,
+     "face": "shock"
+    }
+   ],
+   "set": "lie_rooms",
+   "look": "lo_room",
+   "props": [
+    {
+     "prop": "lc_vault",
+     "pos": [
+      -3.8,
+      -7.4,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "vault",
+     "path": [
+      [
+       0,
+       -3.8,
+       -7.4,
+       0,
+       0
+      ],
+      [
+       0.12,
+       -3.8,
+       -7.4,
+       0,
+       0
+      ],
+      [
+       0.6,
+       -3.8,
+       -7.4,
+       34,
+       0
+      ],
+      [
+       1.25,
+       -3.8,
+       -7.4,
+       128,
+       0
+      ],
+      [
+       1.5,
+       -3.8,
+       -7.4,
+       134,
+       0
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "metal_heavy",
+     0.05,
+     0.9
+    ],
+    [
+     "metal",
+     0.5,
+     0.5
+    ],
+    [
+     "sparkle",
+     0.9,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "vault": "the round steel door",
+    "itself": "nobody touches it"
+   },
+   "frames": [
+    {
+     "name": "v",
+     "pos": [
+      0.8,
+      -6.0,
+      0.1
+     ],
+     "size": [
+      13.4,
+      3,
+      10.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:v",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": 4,
+     "fov": 54,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "You see, most people here are scared to lie.",
+   "place": {
+    "grandpa": [
+     53.6,
+     -3.4,
+     8
+    ],
+    "lily": [
+     50.3,
+     -2.0,
+     0
+    ],
+    "tess": [
+     47.2,
+     -3.6,
+     -8
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "lily",
+     "do": "move",
+     "move": "shake_tiny",
+     "at": 0.1,
+     "face": "worried",
+     "until": "w8"
+    },
+    {
+     "who": "grandpa",
+     "do": "move",
+     "move": "snap_look_left",
+     "at": "w2",
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "shiver",
+     "at": "w3",
+     "face": "worried",
+     "until": "w8"
+    },
+    {
+     "who": "lily",
+     "do": "move",
+     "move": "shake_no",
+     "at": "w7",
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "stop_hand",
+     "at": "w6",
+     "face": "worried"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "uhoh",
+     "w6+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "people": "three neighbours by the DON'T LIE! board",
+    "lie": "the board",
+    "scared": "they shiver"
+   },
+   "frames": [
+    {
+     "name": "bd",
+     "pos": [
+      50.2,
+      -4.6,
+      0.1
+     ],
+     "size": [
+      10.6,
+      3,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bd",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "Dad once said he was too big to wash the dishes.",
+   "place": {
+    "dad": [
+     62.8,
+     -2.4,
+     14
+    ],
+    "mom": [
+     57.0,
+     -1.8,
+     -34
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "move",
+     "move": "wave_down_low",
+     "at": 0.0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dad",
+     "do": "move",
+     "move": "flex_both",
+     "at": "w5",
+     "face": "grin"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "finger_wag",
+     "at": 0.1,
+     "face": "angry",
+     "until": "w5"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "arms_crossed_tap",
+     "at": "w6",
+     "face": "angry"
+    }
+   ],
+   "set": "lie_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "boing",
+     "w5+0.00",
+     0.4
+    ],
+    [
+     "plate",
+     0.0,
+     0.3
+    ]
+   ],
+   "not_shown": {
+    "dishes": "tall stacks by the sink",
+    "big": "he flexes"
+   },
+   "frames": [
+    {
+     "name": "kit",
+     "pos": [
+      60.0,
+      -3.4,
+      0.1
+     ],
+     "size": [
+      10.6,
+      5,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:kit",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 8,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "Now his head sticks out of the roof.",
+   "place": {
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ],
+    "mom": [
+     -3.6,
+     0.4,
+     165
+    ],
+    "milo": [
+     -9.4,
+     0.8,
+     195
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "gdad",
+     "do": "move",
+     "move": "look_left_right_fast",
+     "at": 0.2,
+     "face": "worried"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": "w6",
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "wave_big_side",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "look_up",
+     "at": 0.0,
+     "face": "neutral"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "perch": {
+    "gdad": 15.9
+   },
+   "sfx": [
+    [
+     "wood_knock",
+     0.0,
+     0.7
+    ],
+    [
+     "boing",
+     "w3+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "head": "Dad's giant head",
+    "roof": "broken shingles round his neck"
+   },
+   "frames": [
+    {
+     "name": "rf",
+     "pos": [
+      -7,
+      -18,
+      13.0
+     ],
+     "size": [
+      12,
+      4,
+      14
+     ]
+    },
+    {
+     "name": "hs",
+     "pos": [
+      -7,
+      -14,
+      0.1
+     ],
+     "size": [
+      17,
+      6,
+      27
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hs",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 0,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "prop:rf",
+     "size": "medium",
+     "az": 12,
+     "height": "chest",
+     "el": 4,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "And there's only one way to undo a lie. Whoever told it has to tell the truth.",
+   "place": {
+    "jax": [
+     76,
+     3.4,
+     0
+    ],
+    "tess": [
+     71.4,
+     2.6,
+     -30
+    ],
+    "milo": [
+     80.8,
+     2.4,
+     25
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "hover_scared",
+     "at": 0.0,
+     "face": "shock",
+     "until": "w8"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w9",
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "hands_up_surrender",
+     "at": "w9",
+     "face": "worried"
+    },
+    {
+     "who": "jax",
+     "do": "land",
+     "at": "w13",
+     "dur": 0.7
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": "w15+0.2",
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "breathe_relief",
+     "at": "w15+0.3",
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "look_up",
+     "at": 0.0,
+     "face": "neutral",
+     "until": "w12"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "come_here",
+     "at": "w1",
+     "face": "worried",
+     "times": 3
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "clap",
+     "at": "w15",
+     "face": "happy"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    0,
+    0
+   ],
+   "flying": {
+    "jax": 6.4
+   },
+   "props": [
+    {
+     "prop": "lc_bub_nofly",
+     "pos": [
+      73.2,
+      3.2,
+      10.6
+     ],
+     "yaw": 0,
+     "scale": 0.92,
+     "name": "bubble",
+     "show": "w9",
+     "hide": "w15+0.3",
+     "path": [
+      [
+       0,
+       73.2,
+       3.2,
+       0,
+       10.4
+      ],
+      [
+       "w13",
+       73.2,
+       3.2,
+       0,
+       10.4
+      ],
+      [
+       "w14",
+       73.2,
+       3.2,
+       0,
+       5.8
+      ],
+      [
+       "w15",
+       73.2,
+       3.2,
+       0,
+       5.6
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ],
+    [
+     "pop",
+     "w9+0.00",
+     0.6
+    ],
+    [
+     "whoosh",
+     "w13+0.00",
+     0.6
+    ],
+    [
+     "thud",
+     "w15+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "undo": "he comes back down",
+    "truth": "his bubble: OK, I can't!",
+    "lie": "still stuck in the sky"
+   },
+   "frames": [
+    {
+     "name": "fly",
+     "pos": [
+      76,
+      3.0,
+      0.1
+     ],
+     "size": [
+      10.6,
+      3,
+      14.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fly",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 8,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w9",
+     "on": "prop:fly",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "But I never told the truth.",
+   "place": {
+    "milo": [
+     6.0,
+     5.4,
+     -6
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shake_no",
+     "at": 0.1,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "hands_on_hips_tap",
+     "at": "w3",
+     "face": "smug"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "props": [
+    {
+     "prop": "lc_moneypile",
+     "pos": [
+      8.4,
+      0.4,
+      0.15
+     ],
+     "yaw": 30,
+     "scale": 1.0,
+     "name": "money"
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      2.6,
+      1.6,
+      0.15
+     ],
+     "yaw": 14,
+     "scale": 1.1,
+     "name": "gold"
+    },
+    {
+     "prop": "lc_sack",
+     "pos": [
+      5.0,
+      1.8,
+      0.15
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "sack"
+    }
+   ],
+   "sfx": [
+    [
+     "plate",
+     "w1+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "truth": "he shakes his head",
+    "never": "the stolen money behind him"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 4,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I pointed at a red sports car. \"That's mine.\" The keys flew into my hand.",
+   "place": {
+    "milo": [
+     72.4,
+     13.6,
+     -52
+    ],
+    "dex": [
+     79.6,
+     13.2,
+     52
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 88,
+      "rarm.raise": -4
+     },
+     "face": "smug",
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dex",
+     "do": "move",
+     "move": "pat_shoulder",
+     "at": 0.0,
+     "face": "happy"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "dex",
+     "do": "move",
+     "move": "pull_back",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w9",
+     "pose": {
+      "rarm.swing": 120,
+      "rarm.raise": 6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w12",
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "fist_pump",
+     "at": "w12+0.35",
+     "face": "grin",
+     "times": 1
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      76.4,
+      6.8,
+      0.08
+     ],
+     "yaw": 66,
+     "scale": 1.0,
+     "name": "sports"
+    },
+    {
+     "prop": "lc_key",
+     "pos": [
+      78.4,
+      14.6,
+      2.4
+     ],
+     "yaw": 0,
+     "scale": 0.75,
+     "name": "keys",
+     "show": "w8",
+     "hide": "w12+0.35",
+     "path": [
+      [
+       0,
+       78.4,
+       14.6,
+       0,
+       2.4
+      ],
+      [
+       "w9",
+       78.4,
+       14.6,
+       0,
+       2.8
+      ],
+      [
+       "w10",
+       76.8,
+       15.0,
+       200,
+       5.6
+      ],
+      [
+       "w11",
+       75.8,
+       15.0,
+       420,
+       5.6
+      ],
+      [
+       "w12",
+       74.6,
+       14.5,
+       640,
+       4.6
+      ],
+      [
+       "w12+0.4",
+       74.6,
+       14.5,
+       640,
+       4.6
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6+0.00",
+     0.5
+    ],
+    [
+     "metal",
+     "w8+0.00",
+     0.7
+    ],
+    [
+     "whoosh",
+     "w9+0.00",
+     0.6
+    ],
+    [
+     "sparkle",
+     "w12+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "sports": "the shiny red car",
+    "flew": "the keys fly across",
+    "pointed": "arm straight out",
+    "hand": "he catches them"
+   },
+   "frames": [
+    {
+     "name": "sc",
+     "pos": [
+      76.0,
+      12.0,
+      0.1
+     ],
+     "size": [
+      10.8,
+      6,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sc",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 7,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:sc",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w11",
+     "on": "milo",
+     "size": "medium",
+     "az": -34,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "I took the pizza scooter.",
+   "place": {
+    "milo": [
+     28,
+     21.5,
+     0
+    ],
+    "pw": [
+     32.6,
+     28.6,
+     120
+    ],
+    "rosa": [
+     22.0,
+     31.2,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "ride",
+     "at": 0.0,
+     "to": [
+      10.0,
+      18.5
+     ],
+     "prop": "bb_scooter"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "pw",
+     "do": "run",
+     "at": 0.1,
+     "to": [
+      18.0,
+      24.6
+     ]
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "move",
+     "move": "stop_hand",
+     "at": 0.1,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "sfx": [
+    [
+     "hum",
+     0.0,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "pizza": "the Builder Brothers shop and scooter"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 148,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I took the ice cream truck.",
+   "place": {
+    "milo": [
+     100,
+     12.0,
+     0
+    ],
+    "kai": [
+     92.6,
+     6.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "ride",
+     "at": 0.0,
+     "to": [
+      82.0,
+      13.4
+     ],
+     "prop": "lc_truck",
+     "seat": [
+      0,
+      1.4,
+      7.2
+     ],
+     "name": "truck"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "sway_boat",
+     "at": 0.0,
+     "face": "joy",
+     "until": "w5"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "arms.raise": [
+       70,
+       70
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "kai",
+     "do": "move",
+     "move": "watch_tennis",
+     "at": 0.1,
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "bell",
+     0.0,
+     0.5
+    ],
+    [
+     "whoosh",
+     0.2,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "ice": "the truck with the giant cone",
+    "took": "he surfs on its roof"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 22,
+     "height": "chest",
+     "el": 2,
+     "fov": 56,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "I even took the mayor's car, with the mayor still in it.",
+   "place": {
+    "milo": [
+     90,
+     14.0,
+     0
+    ],
+    "mayor": [
+     96,
+     17.0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "drive",
+     "at": 0.0,
+     "riders": [
+      "mayor"
+     ],
+     "to": [
+      70.0,
+      14.6
+     ],
+     "prop": "lc_mayorcar",
+     "name": "mayorcar"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "nod_music",
+     "at": "w1",
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "arms.swing": [
+       165,
+       165
+      ],
+      "arms.raise": [
+       42,
+       42
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "bus_pass",
+     0.0,
+     0.5
+    ],
+    [
+     "bell",
+     "w4+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "mayor's": "his black car with flags",
+    "mayor": "in the back seat, arms up"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 40,
+     "height": "chest",
+     "el": 8,
+     "fov": 46,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "mayor",
+     "size": "medium",
+     "az": 52,
+     "height": "chest",
+     "el": 6,
+     "fov": 46,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "The police chased me. So I said, \"You can't catch me.\" And their shoes stuck to the road.",
+   "place": {
+    "milo": [
+     96,
+     13.0,
+     90
+    ],
+    "cop": [
+     102.4,
+     11.4,
+     90
+    ],
+    "cop2": [
+     104.6,
+     15.0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "cop2",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      75.0,
+      13.0
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w8+0.1",
+     "yaw": -28
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "laugh_bend_over",
+     "at": "w11",
+     "face": "joy"
+    },
+    {
+     "who": "cop",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      81.8,
+      11.0
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "cop2",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      83.6,
+      15.6
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "cop2",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "turn",
+     "at": "w8+0.1",
+     "yaw": 40
+    },
+    {
+     "who": "cop2",
+     "do": "turn",
+     "at": "w8+0.1",
+     "yaw": 34
+    },
+    {
+     "who": "cop",
+     "do": "move",
+     "move": "foot_stuck_gum",
+     "at": "w9",
+     "face": "shock",
+     "until": "w16"
+    },
+    {
+     "who": "cop2",
+     "do": "move",
+     "move": "foot_stuck_gum",
+     "at": "w10",
+     "face": "shock",
+     "until": "w16"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    },
+    {
+     "who": "cop2",
+     "do": "face",
+     "at": "w9",
+     "face": "shock"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_gum",
+     "pos": [
+      81.8,
+      11.0,
+      0.08
+     ],
+     "yaw": 0,
+     "scale": 1.15,
+     "name": "gum",
+     "show": "w9"
+    },
+    {
+     "prop": "lc_gum",
+     "pos": [
+      83.6,
+      15.6,
+      0.08
+     ],
+     "yaw": 60,
+     "scale": 1.15,
+     "name": "gum2",
+     "show": "w9"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.35
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.28
+    ],
+    [
+     "whoosh",
+     "w1+0.00",
+     0.4
+    ],
+    [
+     "ui_drop",
+     "w9+0.00",
+     0.8
+    ],
+    [
+     "ui_drop",
+     "w12+0.00",
+     0.7
+    ],
+    [
+     "boing",
+     "w14+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "road": "the main street",
+    "police": "two officers",
+    "shoes": "pink gum on their shoes",
+    "catch": "he runs ahead"
+   },
+   "frames": [
+    {
+     "name": "gumf",
+     "pos": [
+      82.2,
+      13.0,
+      0.0
+     ],
+     "size": [
+      7.4,
+      6,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 62,
+     "height": "chest",
+     "el": 5,
+     "fov": 52,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w9",
+     "on": "prop:gumf",
+     "size": "medium",
+     "az": 34,
+     "height": "chest",
+     "el": 6,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w13",
+     "on": "prop:gumf",
+     "size": "medium",
+     "az": 22,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "By Friday, I had every car in town. And everybody else had to walk.",
+   "place": {
+    "milo": [
+     0,
+     8.6,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ],
+    "teacher": [
+     80.5,
+     3.0,
+     90
+    ],
+    "grandma": [
+     84.6,
+     2.0,
+     90
+    ],
+    "gary": [
+     88.6,
+     3.4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "superhero",
+     "at": 0.0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "arms_wide_hug",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "teacher",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      72.5,
+      3.0
+     ]
+    },
+    {
+     "who": "grandma",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      77.4,
+      2.0
+     ]
+    },
+    {
+     "who": "gary",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      80.6,
+      3.4
+     ]
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": "w9",
+     "face": "angry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "perch": {
+    "milo": 3.5,
+    "gdad": 15.9
+   },
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0,
+      9.4,
+      0.08
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "sports"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -8.6,
+      4.4,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      8.6,
+      4.8,
+      0.08
+     ],
+     "yaw": -14,
+     "scale": 1.0,
+     "name": "car_yellow"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -8.4,
+      -8.0,
+      0.08
+     ],
+     "yaw": 8,
+     "scale": 1.0,
+     "name": "truck"
+    },
+    {
+     "prop": "lc_mayorcar",
+     "pos": [
+      8.8,
+      -8.2,
+      0.08
+     ],
+     "yaw": -8,
+     "scale": 1.0,
+     "name": "mayorcar"
+    },
+    {
+     "prop": "lc_car_green",
+     "pos": [
+      -15.8,
+      9.4,
+      0.08
+     ],
+     "yaw": 24,
+     "scale": 1.0,
+     "name": "car_green"
+    },
+    {
+     "prop": "lc_car_purple",
+     "pos": [
+      15.8,
+      9.4,
+      0.08
+     ],
+     "yaw": -24,
+     "scale": 1.0,
+     "name": "car_purple"
+    },
+    {
+     "prop": "bb_scooter",
+     "pos": [
+      5.0,
+      13.4,
+      0.08
+     ],
+     "yaw": -28,
+     "scale": 1.0,
+     "name": "scooter"
+    }
+   ],
+   "sfx": [
+    [
+     "bell",
+     "w1+0.00",
+     0.5
+    ],
+    [
+     "sparkle",
+     "w3+0.00",
+     0.4
+    ],
+    [
+     "step_concrete",
+     "w8+0.00",
+     0.4
+    ],
+    [
+     "step_concrete",
+     "w8+0.22",
+     0.34
+    ],
+    [
+     "step_concrete",
+     "w8+0.44",
+     0.28
+    ],
+    [
+     "step_concrete",
+     "w8+0.66",
+     0.22
+    ]
+   ],
+   "not_shown": {
+    "friday": "his street is full of cars",
+    "car": "blue, yellow, green, purple, truck, scooter",
+    "walk": "tired neighbours on foot"
+   },
+   "frames": [
+    {
+     "name": "cars",
+     "pos": [
+      0,
+      6.0,
+      0.1
+     ],
+     "size": [
+      19,
+      10,
+      10.4
+     ]
+    },
+    {
+     "name": "walkers",
+     "pos": [
+      77.0,
+      2.8,
+      0.0
+     ],
+     "size": [
+      8.4,
+      4,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cars",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:walkers",
+     "size": "medium",
+     "az": 40,
+     "height": "chest",
+     "el": 5,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The baker lost his shop. The kids lost their bikes.",
+   "place": {
+    "baker": [
+     58.2,
+     -6.0,
+     6
+    ],
+    "lily": [
+     97.6,
+     -3.6,
+     14
+    ],
+    "theo": [
+     92.8,
+     -3.2,
+     -14
+    ]
+   },
+   "do": [
+    {
+     "who": "theo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "move",
+     "move": "shake_disappointed",
+     "at": 0.0,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "move",
+     "move": "wipe_tears",
+     "at": "w3",
+     "face": "cry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "lily",
+     "do": "move",
+     "move": "cry_bend",
+     "at": "w4",
+     "face": "cry",
+     "until": "w10"
+    },
+    {
+     "who": "theo",
+     "do": "move",
+     "move": "come_here",
+     "at": "w5",
+     "face": "cry",
+     "until": "w9"
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "props": [
+    {
+     "prop": "lc_closed",
+     "pos": [
+      55.2,
+      -12.2,
+      2.9
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "closed"
+    },
+    {
+     "prop": "lc_wanted",
+     "pos": [
+      51.4,
+      -8.6,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "wanted"
+    },
+    {
+     "prop": "bike",
+     "pos": [
+      97.6,
+      0.4,
+      0.1
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "bikes",
+     "path": [
+      [
+       0,
+       97.6,
+       0.4,
+       90,
+       0.1
+      ],
+      [
+       "w5",
+       97.6,
+       0.4,
+       90,
+       0.1
+      ],
+      [
+       "w10",
+       87.6,
+       2.4,
+       80,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "bike",
+     "pos": [
+      101.6,
+      1.6,
+      0.1
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "bikes2",
+     "path": [
+      [
+       0,
+       101.6,
+       1.6,
+       90,
+       0.1
+      ],
+      [
+       "w5",
+       101.6,
+       1.6,
+       90,
+       0.1
+      ],
+      [
+       "w10",
+       90.6,
+       3.8,
+       84,
+       0.1
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "door_close",
+     0.05,
+     0.7
+    ],
+    [
+     "bell",
+     "w5+0.00",
+     0.4
+    ],
+    [
+     "whoosh",
+     "w6+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "shop": "his bakery is boarded shut",
+    "bikes": "they roll away by themselves"
+   },
+   "frames": [
+    {
+     "name": "bk",
+     "pos": [
+      57.0,
+      -8.4,
+      0.1
+     ],
+     "size": [
+      9.4,
+      4,
+      8.8
+     ]
+    },
+    {
+     "name": "kd",
+     "pos": [
+      95.0,
+      -1.0,
+      0.0
+     ],
+     "size": [
+      9.6,
+      5,
+      7.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bk",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:kd",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And nobody waved at me anymore.",
+   "place": {
+    "milo": [
+     75.6,
+     5.0,
+     0
+    ],
+    "tess": [
+     71.0,
+     1.2,
+     150
+    ],
+    "gary": [
+     80.2,
+     0.8,
+     205
+    ],
+    "teacher": [
+     76.6,
+     -2.6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "wave_big_side",
+     "at": 0.0,
+     "face": "grin",
+     "until": "w3"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "droop_flower",
+     "at": "w4",
+     "face": "sad"
+    },
+    {
+     "who": "tess",
+     "do": "walk",
+     "at": 0.1,
+     "to": [
+      67.6,
+      -3.6
+     ]
+    },
+    {
+     "who": "gary",
+     "do": "walk",
+     "at": 0.1,
+     "to": [
+      83.6,
+      -4.4
+     ]
+    },
+    {
+     "who": "teacher",
+     "do": "walk",
+     "at": 0.1,
+     "to": [
+      77.0,
+      -8.0
+     ]
+    }
+   ],
+   "set": "lie_town",
+   "look": "real_day",
+   "sfx": [
+    [
+     "step_concrete",
+     0.2,
+     0.4
+    ],
+    [
+     "step_concrete",
+     0.42000000000000004,
+     0.34
+    ],
+    [
+     "step_concrete",
+     0.64,
+     0.28
+    ],
+    [
+     "step_concrete",
+     0.8600000000000001,
+     0.22
+    ]
+   ],
+   "not_shown": {
+    "nobody": "they all turn their backs",
+    "waved": "only Milo waves"
+   },
+   "frames": [
+    {
+     "name": "nw",
+     "pos": [
+      75.6,
+      3.0,
+      0.0
+     ],
+     "size": [
+      9.4,
+      4,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:nw",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "I told myself I didn't care. And just like that, I didn't.",
+   "place": {
+    "milo": [
+     -0.4,
+     -5.4,
+     180
+    ],
+    "rmilo": [
+     -0.4,
+     -10.999999999999998,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "hold_back_tears",
+     "at": 0.0,
+     "face": "teary",
+     "until": "w5"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "hold_back_tears",
+     "at": 0.0,
+     "mirror": true,
+     "face": "teary",
+     "until": "w5"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": "w8",
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "hide",
+     "at": "w6"
+    },
+    {
+     "who": "rmilo",
+     "do": "move",
+     "move": "tilt_snap",
+     "at": "w9",
+     "face": "blank"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": "w10",
+     "face": "blank"
+    }
+   ],
+   "set": "mr_rooms",
+   "look": "lo_room",
+   "sfx": [
+    [
+     "ui_drop",
+     0.4,
+     0.4
+    ],
+    [
+     "boom",
+     "w9+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "myself": "he talks to himself in the mirror",
+    "care": "his sad face switches off",
+    "that": "his face goes blank"
+   },
+   "frames": [
+    {
+     "name": "mir",
+     "pos": [
+      0.2,
+      -9.6,
+      0.6
+     ],
+     "size": [
+      7.0,
+      3,
+      8.0
+     ]
+    },
+    {
+     "name": "mirc",
+     "pos": [
+      -0.4,
+      -11.0,
+      1.4
+     ],
+     "size": [
+      4.4,
+      2,
+      5.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mir",
+     "size": "medium",
+     "az": 34,
+     "height": "chest",
+     "el": 4,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "prop:mirc",
+     "size": "medium",
+     "az": 16,
+     "height": "chest",
+     "el": 3,
+     "fov": 42,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": []
+  },
+  {
+   "text": "Then last night, the whole town came to my house. The baker. The teacher. Even my best friend.",
+   "place": {
+    "baker": [
+     -4.4,
+     24.4,
+     180
+    ],
+    "teacher": [
+     4.2,
+     24.8,
+     180
+    ],
+    "ben": [
+     0.4,
+     23.2,
+     180
+    ],
+    "grandma": [
+     -8.0,
+     26.4,
+     184
+    ],
+    "gary": [
+     8.0,
+     26.2,
+     176
+    ],
+    "mayor": [
+     -2.0,
+     28.2,
+     180
+    ],
+    "rosa": [
+     2.4,
+     28.6,
+     180
+    ],
+    "pw": [
+     6.0,
+     29.4,
+     180
+    ],
+    "cop": [
+     -6.2,
+     29.6,
+     180
+    ],
+    "dex": [
+     10.8,
+     29.4,
+     172
+    ],
+    "lily": [
+     -10.8,
+     29.2,
+     188
+    ],
+    "milo": [
+     0.0,
+     -2.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "baker",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -4.4,
+      21.4
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "teacher",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      4.2,
+      21.8
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "ben",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.4,
+      20.2
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "grandma",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -8.0,
+      23.4
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "gary",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      8.0,
+      23.2
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "mayor",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -2.0,
+      25.2
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "rosa",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      2.4,
+      25.6
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "pw",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      6.0,
+      26.4
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "cop",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -6.2,
+      26.6
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "dex",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      10.8,
+      26.4
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "lily",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      -10.8,
+      26.2
+     ],
+     "until": "w8"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "baker",
+     "do": "move",
+     "move": "arms_crossed_tap",
+     "at": "w9+0.1",
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "move",
+     "move": "hands_on_hips_tap",
+     "at": "w11",
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": "w13",
+     "face": "sad"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "shake_disappointed",
+     "at": "w14",
+     "face": "sad"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      -9.6,
+      18.6,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp0"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      9.6,
+      18.8,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp1"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      -12.4,
+      9.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp2"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      12.4,
+      9.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp3"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.6
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.51
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.33
+    ],
+    [
+     "step_concrete",
+     0.9,
+     0.6
+    ],
+    [
+     "step_concrete",
+     1.12,
+     0.51
+    ],
+    [
+     "step_concrete",
+     1.34,
+     0.42
+    ],
+    [
+     "step_concrete",
+     1.56,
+     0.33
+    ]
+   ],
+   "not_shown": {
+    "night": "moon, lamps and fog",
+    "town": "eleven neighbours with lanterns",
+    "house": "Milo's house behind him",
+    "friend": "Theo"
+   },
+   "frames": [
+    {
+     "name": "all",
+     "pos": [
+      0,
+      21,
+      0.1
+     ],
+     "size": [
+      15.5,
+      6,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:all",
+     "size": "medium",
+     "az": 172,
+     "height": "chest",
+     "el": 5,
+     "fov": 52,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w9",
+     "on": "baker",
+     "size": "medium",
+     "az": 188,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w11",
+     "on": "teacher",
+     "size": "medium",
+     "az": 172,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w13",
+     "on": "ben",
+     "size": "medium",
+     "az": 180,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"Give it back, Milo!\" they yelled. \"We've had enough!\"",
+   "place": {
+    "baker": [
+     -4.4,
+     21.4,
+     180
+    ],
+    "teacher": [
+     4.2,
+     21.8,
+     180
+    ],
+    "ben": [
+     0.4,
+     20.2,
+     180
+    ],
+    "grandma": [
+     -8.0,
+     23.4,
+     184
+    ],
+    "gary": [
+     8.0,
+     23.2,
+     176
+    ],
+    "mayor": [
+     -2.0,
+     25.2,
+     180
+    ],
+    "rosa": [
+     2.4,
+     25.6,
+     180
+    ],
+    "pw": [
+     6.0,
+     26.4,
+     180
+    ],
+    "cop": [
+     -6.2,
+     26.6,
+     180
+    ],
+    "dex": [
+     10.8,
+     26.4,
+     172
+    ],
+    "lily": [
+     -10.8,
+     26.2,
+     188
+    ],
+    "milo": [
+     0.0,
+     1.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "baker",
+     "do": "move",
+     "move": "jump_fist_up",
+     "at": 0.0,
+     "face": "angry"
+    },
+    {
+     "who": "ben",
+     "do": "move",
+     "move": "point_two_hands",
+     "at": 0.05,
+     "face": "angry"
+    },
+    {
+     "who": "teacher",
+     "do": "move",
+     "move": "finger_wag",
+     "at": 0.1,
+     "face": "angry"
+    },
+    {
+     "who": "gary",
+     "do": "move",
+     "move": "jump_angry",
+     "at": 0.2,
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "move",
+     "move": "stomp_fast",
+     "at": 0.1,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "move",
+     "move": "fist_pump",
+     "at": 0.3,
+     "face": "angry"
+    },
+    {
+     "who": "rosa",
+     "do": "move",
+     "move": "jump_fist_up",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "pw",
+     "do": "move",
+     "move": "fist_pump",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "dex",
+     "do": "move",
+     "move": "jump_angry",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "cop",
+     "do": "move",
+     "move": "stop_hand",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shake_no",
+     "at": "w6",
+     "face": "angry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      -9.6,
+      18.6,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp0"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      9.6,
+      18.8,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp1"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      -12.4,
+      9.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp2"
+    },
+    {
+     "prop": "lantern_bright",
+     "pos": [
+      12.4,
+      9.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "lamp3"
+    }
+   ],
+   "sfx": [],
+   "not_shown": {
+    "give": "they point at the stolen cars",
+    "yelled": "fists in the air",
+    "enough": "Milo says no"
+   },
+   "frames": [
+    {
+     "name": "all",
+     "pos": [
+      0,
+      21.6,
+      0.1
+     ],
+     "size": [
+      13.6,
+      6,
+      8.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:all",
+     "size": "medium",
+     "az": 186,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "So I told one more lie. \"I'm the strongest person in the world.\"",
+   "place": {
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "tilt_neck_crack",
+     "at": 0.0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "power_up",
+     "at": "w6",
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "evil"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      6.8,
+      5.6,
+      0.08
+     ],
+     "yaw": -10,
+     "scale": 1.0,
+     "name": "sports"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w5+0.00",
+     0.7
+    ],
+    [
+     "boom",
+     "w8+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "lie": "his evil smile",
+    "strongest": "he powers up",
+    "world": "last word"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 0,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "wide",
+     "az": -8,
+     "height": "chest",
+     "el": -4,
+     "fov": 52,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "The ground cracked. And I picked up a car with one hand.",
+   "place": {
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "stomp_giant",
+     "at": -0.25,
+     "face": "evil",
+     "times": 1
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "rarm.swing": 60,
+      "rarm.raise": 26
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w6",
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "evil"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       20,
+       0.1,
+       0,
+       0.15
+      ],
+      [
+       0.1,
+       0.0,
+       6.0,
+       20,
+       0.1,
+       0,
+       0.2
+      ],
+      [
+       0.5,
+       0.0,
+       6.0,
+       20,
+       0.1,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      5.4,
+      6.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar",
+     "path": [
+      [
+       0,
+       5.8,
+       5.6,
+       0,
+       0.1
+      ],
+      [
+       "w5",
+       5.8,
+       5.6,
+       0,
+       0.1
+      ],
+      [
+       "w7",
+       3.6,
+       6.0,
+       0,
+       4.4
+      ],
+      [
+       "w9",
+       0.3,
+       6.0,
+       0,
+       6.1
+      ]
+     ]
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "fx": [
+    [
+     "dust",
+     0.1,
+     [
+      0.0,
+      6.0,
+      0.3
+     ],
+     {
+      "n": 14,
+      "spread": 4
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.05,
+     1.0
+    ],
+    [
+     "thud",
+     0.2,
+     0.9
+    ],
+    [
+     "metal_heavy",
+     "w6+0.00",
+     0.8
+    ],
+    [
+     "whoosh",
+     "w7+0.00",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "ground": "cracks shoot out from his feet",
+    "hand": "one hand, straight up"
+   },
+   "frames": [
+    {
+     "name": "lift",
+     "pos": [
+      1.6,
+      6.0,
+      0.0
+     ],
+     "size": [
+      10.8,
+      5,
+      11.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 8,
+     "height": "chest",
+     "el": 16,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "prop:lift",
+     "size": "medium",
+     "az": 14,
+     "height": "chest",
+     "el": 1,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "Everybody ran. I lifted it over my head. And I aimed it right at the town hall.",
+   "place": {
+    "baker": [
+     -4.4,
+     21.4,
+     180
+    ],
+    "teacher": [
+     4.2,
+     21.8,
+     180
+    ],
+    "ben": [
+     0.4,
+     20.2,
+     180
+    ],
+    "grandma": [
+     -8.0,
+     23.4,
+     184
+    ],
+    "gary": [
+     8.0,
+     23.2,
+     176
+    ],
+    "mayor": [
+     -2.0,
+     25.2,
+     180
+    ],
+    "rosa": [
+     2.4,
+     25.6,
+     180
+    ],
+    "pw": [
+     6.0,
+     26.4,
+     180
+    ],
+    "cop": [
+     -6.2,
+     26.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      -10.12,
+      30.4
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "teacher",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      9.66,
+      30.8
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "ben",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      0.9199999999999999,
+      29.2
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "grandma",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      -18.4,
+      32.4
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "gary",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      18.4,
+      32.2
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "mayor",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      -4.6,
+      34.2
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "rosa",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      5.52,
+      34.6
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "pw",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      13.799999999999999,
+      35.4
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "cop",
+     "do": "run",
+     "at": 0.0,
+     "to": [
+      -14.26,
+      35.6
+     ],
+     "until": "w6"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pw",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": -4,
+      "larm.swing": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "furious"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0.0,
+      6.0,
+      6.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar",
+     "show": "w2-0.05",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       0,
+       6.1
+      ],
+      [
+       "w3",
+       0.0,
+       6.0,
+       0,
+       5.6
+      ],
+      [
+       "w6",
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w10",
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w12",
+       0.0,
+       5.1,
+       0,
+       6.3,
+       -14
+      ]
+     ]
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.7
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.59
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.49
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.39
+    ],
+    [
+     "metal",
+     "w3+0.00",
+     0.6
+    ],
+    [
+     "rise",
+     "w9+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "everybody": "the neighbours scatter",
+    "aimed": "the car points at the hall",
+    "hall": "TOWN HALL with its clock"
+   },
+   "frames": [
+    {
+     "name": "ovh",
+     "pos": [
+      0.0,
+      6.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      6,
+      11.0
+     ]
+    },
+    {
+     "name": "aim",
+     "pos": [
+      0,
+      7,
+      0.2
+     ],
+     "size": [
+      7,
+      6,
+      11.4
+     ]
+    },
+    {
+     "name": "run",
+     "pos": [
+      0,
+      24,
+      0.0
+     ],
+     "size": [
+      14,
+      6,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:run",
+     "size": "medium",
+     "az": 184,
+     "height": "chest",
+     "el": 6,
+     "fov": 54,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w2",
+     "on": "prop:ovh",
+     "size": "medium",
+     "az": 14,
+     "height": "chest",
+     "el": 0,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:aim",
+     "size": "medium",
+     "az": 172,
+     "height": "chest",
+     "el": 20,
+     "fov": 66,
+     "tilt": "scary",
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"Milo, stop!\" It was my mom. She pushed through the crowd. She was crying.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0,
+     27.0,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "furious"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "run",
+     "at": "w1",
+     "to": [
+      0,
+      15.4
+     ],
+     "until": "w10"
+    },
+    {
+     "who": "ben",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 230
+    },
+    {
+     "who": "teacher",
+     "do": "turn",
+     "at": "w5",
+     "yaw": 130
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "furious"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "hold_back_tears",
+     "at": "w11",
+     "face": "cry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0.0,
+      6.0,
+      6.3
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     "w2+0.00",
+     0.6
+    ],
+    [
+     "step_concrete",
+     "w2+0.22",
+     0.51
+    ],
+    [
+     "step_concrete",
+     "w2+0.44",
+     0.42
+    ],
+    [
+     "step_concrete",
+     "w2+0.66",
+     0.33
+    ]
+   ],
+   "not_shown": {
+    "stop": "she runs with her arms out",
+    "crowd": "they step aside",
+    "crying": "tears"
+   },
+   "frames": [
+    {
+     "name": "mm",
+     "pos": [
+      0,
+      21,
+      0.1
+     ],
+     "size": [
+      10,
+      5,
+      8.6
+     ]
+    },
+    {
+     "name": "ovh",
+     "pos": [
+      0.0,
+      6.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      6,
+      11.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ovh",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 0,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w2",
+     "on": "mom",
+     "size": "wide",
+     "az": 210,
+     "height": "chest",
+     "el": 4,
+     "fov": 48,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w10",
+     "on": "mom",
+     "size": "close",
+     "az": 210,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"I told a lie once too,\" she said. I didn't put the car down.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.6,
+     14.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "wipe_tears",
+     "at": 0.1,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w9",
+     "turn": -14
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0.0,
+      6.0,
+      6.3
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [],
+   "not_shown": {
+    "lie": "Mom, in tears",
+    "down": "the car stays up"
+   },
+   "frames": [
+    {
+     "name": "ovh",
+     "pos": [
+      0.0,
+      6.0,
+      0.0
+     ],
+     "size": [
+      8.0,
+      6,
+      11.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 146,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:ovh",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "el": 0,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"I was all alone. The house was so quiet.\" My arms started to shake.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.6,
+     14.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "hug_self",
+     "at": 0.0,
+     "face": "cry",
+     "until": "w8"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w9",
+     "face": "teary"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0.0,
+      6.0,
+      6.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w9",
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w9+0.08",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.16",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+0.24",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.32",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+0.40",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.48",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+0.56",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.64",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+0.72",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.80",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+0.88",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+0.96",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+1.04",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ],
+      [
+       "w9+1.12",
+       -0.13,
+       6.0,
+       -1.6,
+       6.36
+      ],
+      [
+       "w9+1.20",
+       0.13,
+       6.0,
+       1.6,
+       6.24
+      ]
+     ]
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -12.4,
+      8.6,
+      0.08
+     ],
+     "yaw": 14,
+     "scale": 1.0,
+     "name": "car_blue"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "metal",
+     "w10+0.00",
+     0.5
+    ],
+    [
+     "metal",
+     "w12+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "alone": "she hugs herself",
+    "house": "behind Milo",
+    "shake": "the car wobbles"
+   },
+   "frames": [
+    {
+     "name": "ovh",
+     "pos": [
+      0.0,
+      6.0,
+      0.0
+     ],
+     "size": [
+      7.6,
+      6,
+      10.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "az": 212,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w9",
+     "on": "prop:ovh",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 0,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"So I told everyone I had a son.\" The car slipped out of my hands.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.6,
+     14.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "hold_back_tears",
+     "at": 0.0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w9",
+     "pose": {
+      "arms.swing": [
+       70,
+       70
+      ],
+      "arms.raise": [
+       10,
+       10
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w12",
+     "pose": {
+      "arms.swing": [
+       0,
+       0
+      ],
+      "arms.raise": [
+       0,
+       0
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0.0,
+      6.0,
+      6.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "redcar",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w8",
+       0.0,
+       6.0,
+       0,
+       6.3
+      ],
+      [
+       "w9",
+       -1.4,
+       5.2,
+       8,
+       6.0,
+       -10
+      ],
+      [
+       "w10+0.1",
+       -6.8,
+       4.0,
+       16,
+       1.0,
+       -8
+      ],
+      [
+       "w10+0.25",
+       -7.0,
+       4.0,
+       16,
+       0.3,
+       4
+      ],
+      [
+       "w11",
+       -7.1,
+       4.0,
+       16,
+       0.1,
+       0
+      ],
+      [
+       "w13",
+       -7.1,
+       4.0,
+       16,
+       0.1,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "fx": [
+    [
+     "dust",
+     "w10+0.15",
+     [
+      -7.0,
+      4.0,
+      0.3
+     ],
+     {
+      "n": 14,
+      "spread": 4
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w9+0.00",
+     0.6
+    ],
+    [
+     "metal_heavy",
+     "w10+0.1+0.00",
+     1.0
+    ],
+    [
+     "boom",
+     "w10+0.1+0.00",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "hands": "his empty hands",
+    "son": "Milo's face",
+    "slipped": "the car crashes behind him"
+   },
+   "frames": [
+    {
+     "name": "drop",
+     "pos": [
+      -2.2,
+      6.0,
+      0.0
+     ],
+     "size": [
+      10.8,
+      6,
+      10.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "close",
+     "az": 146,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "medium",
+     "az": 34,
+     "height": "chest",
+     "el": 0,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:drop",
+     "size": "medium",
+     "az": 22,
+     "height": "chest",
+     "el": 0,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "I looked down. I could see the street right through my fingers.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.6,
+     14.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -2,
+       -2
+      ],
+      "head.nod": 7
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "fade_arms",
+     "at": "w3",
+     "to": 0.62,
+     "dur": 1.2
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      -7.1,
+      4.0,
+      0.1
+     ],
+     "yaw": 16,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3+0.00",
+     0.6
+    ],
+    [
+     "hit_soft",
+     "w5+0.00",
+     0.6
+    ],
+    [
+     "hit_soft",
+     "w9+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "street": "it shows through his arms",
+    "fingers": "see-through hands"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 32,
+     "height": "chest",
+     "el": 0,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "milo",
+     "size": "medium",
+     "az": 30,
+     "height": "chest",
+     "el": 6,
+     "fov": 40,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "My shoes were gone. Then my arms.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.6,
+     14.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "fade_legs",
+     "at": 0.0,
+     "to": 1,
+     "dur": 0.8
+    },
+    {
+     "who": "milo",
+     "do": "fade_arms",
+     "at": "w4",
+     "to": 1,
+     "dur": 0.7
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.0,
+     "nod": 6
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       40,
+       40
+      ],
+      "arms.raise": [
+       14,
+       14
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "arms_faded": {
+    "milo": 0.62
+   },
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      -7.1,
+      4.0,
+      0.1
+     ],
+     "yaw": 16,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.0,
+     0.7
+    ],
+    [
+     "sparkle",
+     "w4+0.00",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "shoes": "his legs fade away",
+    "arms": "his arms fade away"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 32,
+     "height": "chest",
+     "el": 1,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "Mom reached out to hold me. And her hands went right through.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.2,
+     11.4,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      0.1,
+      8.5
+     ],
+     "until": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w2",
+     "pose": {
+      "arms.swing": [
+       84,
+       84
+      ],
+      "arms.raise": [
+       -6,
+       -6
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "at": "w8",
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -16,
+       -16
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": "w9",
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "fade",
+     "at": "w6",
+     "to": 0.5,
+     "dur": 1.0
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "arms_faded": {
+    "milo": 1
+   },
+   "legs_faded": {
+    "milo": 1
+   },
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    }
+   ],
+   "contacts": [
+    [
+     "mom",
+     "milo",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w2+0.00",
+     0.4
+    ],
+    [
+     "sparkle",
+     "w8+0.00",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "hands": "her arms pass through him",
+    "hold": "she tries to hug him"
+   },
+   "frames": [
+    {
+     "name": "hug",
+     "pos": [
+      0.1,
+      7.3,
+      0.6
+     ],
+     "size": [
+      6.4,
+      5,
+      6.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hug",
+     "size": "medium",
+     "az": 72,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "prop:hug",
+     "size": "medium",
+     "az": 58,
+     "height": "chest",
+     "el": 3,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "\"I'm sorry,\" I said. And for the first time, I wasn't lying.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     0.8,
+     11.6,
+     180
+    ],
+    "milo": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.0,
+     "nod": 4
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w4",
+     "nod": 0
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "fade",
+     "at": 0.0,
+     "to": 0.62,
+     "dur": 2.6
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "arms_faded": {
+    "milo": 1
+   },
+   "legs_faded": {
+    "milo": 1
+   },
+   "faded": {
+    "milo": 0.5
+   },
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      -7.1,
+      4.0,
+      0.1
+     ],
+     "yaw": 16,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    }
+   ],
+   "sfx": [],
+   "not_shown": {
+    "sorry": "his real, sad face",
+    "lying": "no trick this time"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 34,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "Nobody yelled. Nobody moved.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     1.2,
+     11.4,
+     180
+    ],
+    "milo2": [
+     0.0,
+     6.0,
+     0
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo2",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo2",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo2",
+     "do": "fade",
+     "at": 0.0,
+     "to": 1,
+     "dur": 1.5
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "arms_faded": {
+    "milo2": 1
+   },
+   "legs_faded": {
+    "milo2": 1
+   },
+   "faded": {
+    "milo2": 0.62
+   },
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      -7.1,
+      4.0,
+      0.1
+     ],
+     "yaw": 16,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    },
+    {
+     "prop": "lc_hat",
+     "pos": [
+      0.0,
+      6.0,
+      4.74
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "hat"
+    },
+    {
+     "prop": "lc_propeller",
+     "pos": [
+      0.0,
+      6.0,
+      4.74
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "prop"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.3,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "nobody": "the whole town stands still"
+   },
+   "frames": [
+    {
+     "name": "still",
+     "pos": [
+      0,
+      16,
+      0.1
+     ],
+     "size": [
+      11.4,
+      8,
+      8.8
+     ]
+    },
+    {
+     "name": "last",
+     "pos": [
+      0,
+      9,
+      0.0
+     ],
+     "size": [
+      9,
+      6,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:still",
+     "size": "medium",
+     "az": 188,
+     "height": "chest",
+     "el": 5,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  },
+  {
+   "text": "And my hat hit the ground.",
+   "place": {
+    "baker": [
+     -6.6,
+     24.4,
+     180
+    ],
+    "teacher": [
+     6.4,
+     24.6,
+     180
+    ],
+    "ben": [
+     -3.6,
+     25.6,
+     180
+    ],
+    "gary": [
+     9.4,
+     25.8,
+     176
+    ],
+    "grandma": [
+     -9.8,
+     25.4,
+     184
+    ],
+    "mayor": [
+     3.6,
+     26.8,
+     180
+    ],
+    "rosa": [
+     0.2,
+     27.6,
+     180
+    ],
+    "cop": [
+     -7.4,
+     28.0,
+     180
+    ],
+    "mom": [
+     1.4,
+     11.2,
+     180
+    ],
+    "gdad": [
+     -7,
+     -21.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "teacher",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "ben",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "rosa",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "cop",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "move",
+     "move": "cry_head",
+     "at": 0.0,
+     "face": "cry"
+    },
+    {
+     "who": "mom",
+     "do": "look",
+     "at": "w3",
+     "nod": 20
+    },
+    {
+     "who": "gdad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "lc_crack",
+     "pos": [
+      0.0,
+      6.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "crack"
+    },
+    {
+     "prop": "lc_sports",
+     "pos": [
+      -7.1,
+      4.0,
+      0.1
+     ],
+     "yaw": 16,
+     "scale": 1.0,
+     "name": "redcar"
+    },
+    {
+     "prop": "lc_truck",
+     "pos": [
+      -15.6,
+      -9.0,
+      0.08
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "truck"
+    },
+    {
+     "prop": "lc_hat",
+     "pos": [
+      0.0,
+      6.0,
+      4.74
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "hat",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       0,
+       4.74
+      ],
+      [
+       0.12,
+       0.0,
+       6.0,
+       0,
+       4.74
+      ],
+      [
+       "w5-0.05",
+       0.0,
+       6.0,
+       0,
+       0.12
+      ],
+      [
+       "w5+0.1",
+       0.0,
+       6.0,
+       0,
+       0.42
+      ],
+      [
+       "w5+0.24",
+       0.0,
+       6.0,
+       0,
+       0.12
+      ]
+     ]
+    },
+    {
+     "prop": "lc_propeller",
+     "pos": [
+      0.0,
+      6.0,
+      4.74
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "prop",
+     "path": [
+      [
+       0,
+       0.0,
+       6.0,
+       -700,
+       4.74
+      ],
+      [
+       0.12,
+       0.0,
+       6.0,
+       -640,
+       4.74
+      ],
+      [
+       "w5-0.05",
+       0.0,
+       6.0,
+       -260,
+       0.12
+      ],
+      [
+       "w5+0.1",
+       0.0,
+       6.0,
+       -130,
+       0.42
+      ],
+      [
+       "w5+0.24",
+       0.0,
+       6.0,
+       0,
+       0.12
+      ],
+      [
+       "w6+-0.29",
+       0.0,
+       6.0,
+       54.0,
+       0.12
+      ],
+      [
+       "w6+-0.23",
+       0.0,
+       6.0,
+       107.1,
+       0.12
+      ],
+      [
+       "w6+-0.17",
+       0.0,
+       6.0,
+       159.2,
+       0.12
+      ],
+      [
+       "w6+-0.11",
+       0.0,
+       6.0,
+       210.4,
+       0.12
+      ],
+      [
+       "w6+-0.05",
+       0.0,
+       6.0,
+       260.7,
+       0.12
+      ],
+      [
+       "w6+0.01",
+       0.0,
+       6.0,
+       310.1,
+       0.12
+      ],
+      [
+       "w6+0.07",
+       0.0,
+       6.0,
+       358.5,
+       0.12
+      ],
+      [
+       "w6+0.13",
+       0.0,
+       6.0,
+       406.0,
+       0.12
+      ],
+      [
+       "w6+0.19",
+       0.0,
+       6.0,
+       452.5,
+       0.12
+      ],
+      [
+       "w6+0.25",
+       0.0,
+       6.0,
+       498.2,
+       0.12
+      ],
+      [
+       "w6+0.31",
+       0.0,
+       6.0,
+       542.9,
+       0.12
+      ],
+      [
+       "w6+0.37",
+       0.0,
+       6.0,
+       586.6,
+       0.12
+      ],
+      [
+       "w6+0.43",
+       0.0,
+       6.0,
+       629.5,
+       0.12
+      ],
+      [
+       "w6+0.49",
+       0.0,
+       6.0,
+       671.4,
+       0.12
+      ],
+      [
+       "w6+0.55",
+       0.0,
+       6.0,
+       712.4,
+       0.12
+      ],
+      [
+       "w6+0.61",
+       0.0,
+       6.0,
+       752.4,
+       0.12
+      ],
+      [
+       "w6+0.67",
+       0.0,
+       6.0,
+       791.5,
+       0.12
+      ],
+      [
+       "w6+0.73",
+       0.0,
+       6.0,
+       829.7,
+       0.12
+      ],
+      [
+       "w6+0.79",
+       0.0,
+       6.0,
+       867.0,
+       0.12
+      ],
+      [
+       "w6+0.85",
+       0.0,
+       6.0,
+       903.3,
+       0.12
+      ],
+      [
+       "w6+0.91",
+       0.0,
+       6.0,
+       938.7,
+       0.12
+      ],
+      [
+       "w6+0.97",
+       0.0,
+       6.0,
+       973.2,
+       0.12
+      ],
+      [
+       "w6+1.03",
+       0.0,
+       6.0,
+       1006.7,
+       0.12
+      ],
+      [
+       "w6+1.09",
+       0.0,
+       6.0,
+       1039.3,
+       0.12
+      ],
+      [
+       "w6+1.15",
+       0.0,
+       6.0,
+       1071.0,
+       0.12
+      ],
+      [
+       "w6+1.21",
+       0.0,
+       6.0,
+       1101.8,
+       0.12
+      ],
+      [
+       "w6+1.27",
+       0.0,
+       6.0,
+       1131.6,
+       0.12
+      ],
+      [
+       "w6+1.33",
+       0.0,
+       6.0,
+       1160.5,
+       0.12
+      ],
+      [
+       "w6+1.39",
+       0.0,
+       6.0,
+       1188.4,
+       0.12
+      ],
+      [
+       "w6+1.45",
+       0.0,
+       6.0,
+       1215.5,
+       0.12
+      ],
+      [
+       "w6+1.51",
+       0.0,
+       6.0,
+       1241.5,
+       0.12
+      ],
+      [
+       "w6+1.57",
+       0.0,
+       6.0,
+       1266.7,
+       0.12
+      ],
+      [
+       "w6+1.63",
+       0.0,
+       6.0,
+       1291.0,
+       0.12
+      ],
+      [
+       "w6+1.69",
+       0.0,
+       6.0,
+       1314.3,
+       0.12
+      ],
+      [
+       "w6+1.75",
+       0.0,
+       6.0,
+       1336.7,
+       0.12
+      ],
+      [
+       "w6+1.81",
+       0.0,
+       6.0,
+       1358.1,
+       0.12
+      ],
+      [
+       "w6+1.87",
+       0.0,
+       6.0,
+       1378.6,
+       0.12
+      ],
+      [
+       "w6+1.93",
+       0.0,
+       6.0,
+       1398.2,
+       0.12
+      ],
+      [
+       "w6+1.99",
+       0.0,
+       6.0,
+       1416.9,
+       0.12
+      ],
+      [
+       "w6+2.05",
+       0.0,
+       6.0,
+       1434.6,
+       0.12
+      ],
+      [
+       "w6+2.11",
+       0.0,
+       6.0,
+       1451.4,
+       0.12
+      ],
+      [
+       "w6+2.17",
+       0.0,
+       6.0,
+       1467.3,
+       0.12
+      ],
+      [
+       "w6+2.23",
+       0.0,
+       6.0,
+       1482.2,
+       0.12
+      ],
+      [
+       "w6+2.29",
+       0.0,
+       6.0,
+       1496.2,
+       0.12
+      ],
+      [
+       "w6+2.35",
+       0.0,
+       6.0,
+       1509.3,
+       0.12
+      ],
+      [
+       "w6+2.41",
+       0.0,
+       6.0,
+       1521.5,
+       0.12
+      ],
+      [
+       "w6+2.47",
+       0.0,
+       6.0,
+       1532.7,
+       0.12
+      ],
+      [
+       "w6+2.53",
+       0.0,
+       6.0,
+       1543.0,
+       0.12
+      ],
+      [
+       "w6+2.59",
+       0.0,
+       6.0,
+       1552.3,
+       0.12
+      ],
+      [
+       "w6+2.65",
+       0.0,
+       6.0,
+       1560.8,
+       0.12
+      ],
+      [
+       "w6+2.71",
+       0.0,
+       6.0,
+       1568.2,
+       0.12
+      ],
+      [
+       "w6+2.77",
+       0.0,
+       6.0,
+       1574.8,
+       0.12
+      ],
+      [
+       "w6+2.83",
+       0.0,
+       6.0,
+       1580.5,
+       0.12
+      ],
+      [
+       "w6+2.89",
+       0.0,
+       6.0,
+       1585.2,
+       0.12
+      ],
+      [
+       "w6+2.95",
+       0.0,
+       6.0,
+       1589.0,
+       0.12
+      ],
+      [
+       "w6+3.01",
+       0.0,
+       6.0,
+       1591.8,
+       0.12
+      ],
+      [
+       "w6+3.07",
+       0.0,
+       6.0,
+       1593.7,
+       0.12
+      ],
+      [
+       "w6+3.13",
+       0.0,
+       6.0,
+       1594.7,
+       0.12
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w5-0.05+0.00",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "ground": "cracked street",
+    "hat": "his propeller hat"
+   },
+   "frames": [
+    {
+     "name": "fall",
+     "pos": [
+      0.0,
+      7.0,
+      0.0
+     ],
+     "size": [
+      4.6,
+      3,
+      6.0
+     ]
+    },
+    {
+     "name": "hatf",
+     "pos": [
+      0.0,
+      6.0,
+      0.0
+     ],
+     "size": [
+      2.6,
+      2.4,
+      1.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fall",
+     "size": "medium",
+     "az": 190,
+     "height": "chest",
+     "el": 7,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5-0.12",
+     "on": "prop:hatf",
+     "size": "medium",
+     "az": 194,
+     "height": "chest",
+     "el": 34,
+     "fov": 36,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "lie_town",
+   "look": "lo_night",
+   "life": [
+    0,
+    0
+   ],
+   "perch": {
+    "gdad": 15.9
+   }
+  }
+ ]
+}

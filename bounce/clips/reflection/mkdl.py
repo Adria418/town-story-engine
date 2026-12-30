@@ -129,7 +129,7 @@ beat("With the wrong hand.", {"mom": [-0.6, -7.6, 6], "milo": [3.5, 0.3, 150]},
      set=HOUSE, look=DAY, sfx=[["uhoh", 0.1, 0.5], ["boom", "w2", 0.5]], frames=[box("wv", -1.0, -7.6, 1.8, 4.6, 2, 5.6)], not_shown={"wrong": "Mom's left arm, just like the poster", "hand": "waving"},
      shots=[S(0, "prop:wv", "medium", -4, el=0, fov=42, tilt="scary"), S("w3", "milo", "close", 10, el=0, fov=44)])
 # 11 the bathroom
-beat("I ran to the bathroom and ripped the sheet off the mirror.", {"milo": [-9.6, -6.6, 20], "rmom": [0.4, -10.6, 0]},
+beat("I ran to the bathroom and ripped the sheet off the mirror.", {"milo": [1.4, -2.8, -90], "rmom": [0.4, -10.6, 0]},
      [D("milo", "run", 0, to=[-4.4, -3.6]), F("milo", 0, "terror"), D("milo", "turn", "w5", yaw=218), D("milo", "pose", "w5+0.1", pose={"arms.swing": (118, 118), "arms.raise": (-4, -4)}, keep=True), M("milo", "pull_rope", "w6", face="angry", times=1),
       M("rmom", "bang_glass", 0.2, face="terror", until="w11+0.4")],
      set=RM, look=ROOM, props=[P("mr_sheet", 0, -7.0, 0.5, 0, 1.0, "sheet", hide="w10", path=[[0, 0, -7.0, 0, 0.5], ["w6", 0, -7.0, 0, 0.5], ["w8", -2.4, -6.4, -8, -4.5, 0, 0.9], ["w10", -4.6, -5.6, -16, -11.0, 0, 0.7]])],
@@ -209,6 +209,15 @@ beat("and put one hand behind his back.", NT, [D("rmilo", "pose", "w1", pose={"l
      frames=[box("end", 0.9, -8.0, 0.3, 8.4, 3, 8.6)], shots=[S(0, "prop:end", "medium", 24, el=2, fov=46, tilt="scary")])
 
 CAST = {"milo": "noob", "rmilo": "noob", "ben": "ben", "rben": "ben", "mom": "mom", "rmom": "mom", "bar": "dad_stache", "rbar": "dad_stache", "gp": "grandpa", "chief": "officer"}
+# the first face of a scene is already on in its very first frame
+for b in B:
+    seen = set()
+    for d in list(b["do"]):
+        f = d.get("face")
+        if f and d["who"] not in seen:
+            seen.add(d["who"])
+            if isinstance(d.get("at", 0), (int, float)) and -0.1 <= d.get("at", 0) <= 0.35:
+                b["do"].insert(0, F(d["who"], -0.4, f))
 plan = {"cast": CAST, "belly": False, "no_wear": [], "beats": B}
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 json.dump(plan, open(os.path.join(out, "plan.json"), "w"), indent=1, ensure_ascii=False)

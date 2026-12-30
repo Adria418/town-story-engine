@@ -31,6 +31,12 @@
    "do": [
     {
      "who": "rben",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "rben",
      "do": "move",
      "move": "jump_star",
      "at": 0.0,
@@ -171,6 +177,12 @@
     ]
    },
    "do": [
+    {
+     "who": "rben",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
     {
      "who": "rben",
      "do": "move",
@@ -533,6 +545,24 @@
    },
    "do": [
     {
+     "who": "gp",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "bar",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "rbar",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
      "who": "rbar",
      "do": "move",
      "move": "dance_chicken",
@@ -670,6 +700,12 @@
    "do": [
     {
      "who": "chief",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "chief",
      "do": "move",
      "move": "ballet_leg_back",
      "at": 0.0,
@@ -769,6 +805,18 @@
     ]
    },
    "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
     {
      "who": "milo",
      "do": "pose",
@@ -947,6 +995,12 @@
    "do": [
     {
      "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
      "do": "sit",
      "at": 0,
      "pre": true,
@@ -1114,6 +1168,12 @@
    "do": [
     {
      "who": "chief",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "chief",
      "do": "move",
      "move": "point_right",
      "at": 0.05,
@@ -1220,6 +1280,12 @@
     ]
    },
    "do": [
+    {
+     "who": "rben",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
     {
      "who": "rben",
      "do": "pose",
@@ -1349,6 +1415,12 @@
    "do": [
     {
      "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
      "do": "walk",
      "at": 0,
      "to": [
@@ -1463,6 +1535,18 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
     {
      "who": "mom",
      "do": "pose",
@@ -1582,9 +1666,9 @@
    "text": "I ran to the bathroom and ripped the sheet off the mirror.",
    "place": {
     "milo": [
-     -9.6,
-     -6.6,
-     20
+     1.4,
+     -2.8,
+     -90
     ],
     "rmom": [
      0.4,
@@ -1593,6 +1677,18 @@
     ]
    },
    "do": [
+    {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
     {
      "who": "milo",
      "do": "run",
@@ -1785,6 +1881,12 @@
    },
    "do": [
     {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
      "who": "rmom",
      "do": "move",
      "move": "bang_glass",
@@ -1962,6 +2064,18 @@
    },
    "do": [
     {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
      "who": "milo",
      "do": "turn",
      "at": 0.05,
@@ -2112,6 +2226,12 @@
    },
    "do": [
     {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
      "who": "rmom",
      "do": "move",
      "move": "bang_glass",
@@ -2194,6 +2314,12 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
     {
      "who": "rmom",
      "do": "move",
@@ -2320,6 +2446,12 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
     {
      "who": "rmom",
      "do": "move",
@@ -2456,6 +2588,12 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
     {
      "who": "rmom",
      "do": "move",
@@ -2622,6 +2760,18 @@
    },
    "do": [
     {
+     "who": "rmom",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
      "who": "mom",
      "do": "move",
      "move": "tilt_snap",
@@ -2733,6 +2883,12 @@
    "do": [
     {
      "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
      "do": "pose",
      "at": "w2",
      "pose": {
@@ -2803,6 +2959,12 @@
     ]
    },
    "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
     {
      "who": "mom",
      "do": "pose",
@@ -2882,6 +3044,18 @@
     ]
    },
    "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
     {
      "who": "milo",
      "do": "move",
@@ -2993,6 +3167,18 @@
    },
    "do": [
     {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "evil"
+    },
+    {
      "who": "mom",
      "do": "pose",
      "at": 0,
@@ -3075,6 +3261,18 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "at": -0.4,
+     "face": "scream"
+    },
     {
      "who": "mom",
      "do": "face",
@@ -3358,6 +3556,30 @@
    },
    "do": [
     {
+     "who": "bar",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "chief",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
      "who": "rmilo",
      "do": "move",
      "move": "dance_disco",
@@ -3564,6 +3786,12 @@
    },
    "do": [
     {
+     "who": "rmilo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
      "who": "milo",
      "do": "hold",
      "at": 0,
@@ -3654,6 +3882,18 @@
     ]
    },
    "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "rmilo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
     {
      "who": "rmilo",
      "do": "pose",

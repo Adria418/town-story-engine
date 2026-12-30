@@ -815,6 +815,62 @@ def point(loc, color, energy=300.0, radius=0.5):
 # ------------------------------------------------------------------ haze
 
 
+def low_fog_group(lf):
+    """Smooth low fog as one shared node group (strongest at the ground, thinning out with height, denser far away,
+    drifting patches). No flat fog sheets, so nothing cuts a line across a character."""
+    g = bpy.data.node_groups.get("low_fog")
+    if g:
+        return g
+    g = bpy.data.node_groups.new("low_fog", "ShaderNodeTree")
+    g.interface.new_socket("Fac", in_out="OUTPUT", socket_type="NodeSocketFloat")
+    N, L = g.nodes, g.links
+    out = N.new("NodeGroupOutput")
+
+    def m(op, a, b=None, c=None):
+        n = N.new("ShaderNodeMath")
+        n.operation = op
+        for i, v in enumerate((a, b, c)):
+            if v is None:
+                continue
+            if isinstance(v, (int, float)):
+                n.inputs[i].default_value = v
+            else:
+                L.new(v, n.inputs[i])
+        return n.outputs[0]
+    pos = N.new("ShaderNodeNewGeometry").outputs["Position"]
+    sep = N.new("ShaderNodeSeparateXYZ")
+    L.new(pos, sep.inputs[0])
+    dist = N.new("ShaderNodeCameraData").outputs["View Distance"]
+    height = m("EXPONENT", m("MULTIPLY", m("MAXIMUM", sep.outputs["Z"], 0.0), -1.0 / lf["height"]))
+    far = m("SUBTRACT", 1.0, m("EXPONENT", m("MINIMUM", m("MULTIPLY", m("SUBTRACT", dist, lf["start"]), -1.0 / lf["scale"]), 0.0)))
+    mp = N.new("ShaderNodeMapping")
+    L.new(pos, mp.inputs["Vector"])
+    mp.inputs["Scale"].default_value = (0.05, 0.08, 0.0)
+    nz = N.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.0
+    nz.inputs["Detail"].default_value = 2.0
+    L.new(mp.outputs["Vector"], nz.inputs["Vector"])
+    patch = N.new("ShaderNodeMapRange")
+    patch.interpolation_type = "SMOOTHSTEP"
+    L.new(nz.outputs["Fac"], patch.inputs["Value"])
+    patch.inputs["From Min"].default_value, patch.inputs["From Max"].default_value = 0.35, 0.68
+    patch.inputs["To Min"].default_value, patch.inputs["To Max"].default_value = 0.3, 1.0
+    L.new(m("MULTIPLY", m("MULTIPLY", m("MULTIPLY", height, far), patch.outputs[0]), lf["max"]), out.inputs[0])
+    loc = mp.inputs["Location"]
+    loc.default_value = (0, 0, 0)
+    loc.keyframe_insert("default_value", frame=1)
+    loc.default_value = (9.0, 1.0, 0)
+    loc.keyframe_insert("default_value", frame=2401)
+    for layer in g.animation_data.action.layers:
+        for st in layer.strips:
+            for cb in st.channelbags:
+                for fc in cb.fcurves:
+                    fc.extrapolation = "LINEAR"
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
+    return g
+
+
 def apply_haze(lk):
     """Distance haze baked into every set material (not actors, not effects): mix toward the haze colour by
     view distance, f = max * (1 - exp(-(d - start) / scale)). Cheap, anti-aliased, leaves the skybox alone."""
@@ -854,9 +910,30 @@ def apply_haze(lk):
         em = nt.nodes.new("ShaderNodeEmission")
         em.inputs["Color"].default_value = hexcol(hz["color"])
         mix = nt.nodes.new("ShaderNodeMixShader")
-        nt.links.new(n5.outputs[0], mix.inputs[0])
+        alphas = [n.inputs["Alpha"].links[0].from_socket for n in nt.nodes if n.type == "BSDF_PRINCIPLED" and n.inputs["Alpha"].is_linked]
+
+        def seen(sock):      # see-through decals (chalk, cracks): fog only where there is paint, or the clear part turns grainy
+            if not lk.get("low_fog") or not alphas:
+                return sock
+            q = nt.nodes.new("ShaderNodeMath")
+            q.operation = "MULTIPLY"
+            nt.links.new(sock, q.inputs[0])
+            nt.links.new(alphas[0], q.inputs[1])
+            return q.outputs[0]
+        nt.links.new(seen(n5.outputs[0]), mix.inputs[0])
         nt.links.new(src, mix.inputs[1])
         nt.links.new(em.outputs[0], mix.inputs[2])
+        if lk.get("low_fog") and not any(n.type == "BSDF_TRANSPARENT" for n in nt.nodes):
+            lf = lk["low_fog"]
+            gn = nt.nodes.new("ShaderNodeGroup")
+            gn.node_tree = low_fog_group(lf)
+            e2 = nt.nodes.new("ShaderNodeEmission")
+            e2.inputs["Color"].default_value = hexcol(lf["color"])
+            mx2 = nt.nodes.new("ShaderNodeMixShader")
+            nt.links.new(seen(gn.outputs[0]), mx2.inputs[0])
+            nt.links.new(mix.outputs[0], mx2.inputs[1])
+            nt.links.new(e2.outputs[0], mx2.inputs[2])
+            mix = mx2
         nt.links.new(mix.outputs[0], o.inputs["Surface"])
         m["hazed"] = True
 
@@ -865,7 +942,7 @@ def ground_fog(prefix, lk, color, strength=1.0, half=160.0,
                layers=((0.3, 0.26, 0.06), (0.9, 0.2, 0.045), (1.7, 0.14, 0.035))):
     """Low drifting fog: a few see-through noise layers near the ground (z, opacity, noise scale), sliding slowly
     forever. Shadows and silhouettes read against it. Skipped for looks without haze."""
-    if not lk.get("haze"):
+    if not lk.get("haze") or lk.get("low_fog"):      # low_fog = the smooth kind, mixed into the materials instead
         return
     for i, (z, a, sc) in enumerate(layers):
         fm = bpy.data.materials.new(prefix + "%d" % i)
@@ -1941,6 +2018,6 @@ LOOKS["lo_room_night"] = dict(LOOKS["real_room"], exposure=0.6, sat=1.12, dof=((
 # and low enough to reach in under the porches, so walls, signs and faces are lit instead of standing in their own shade; night a touch brighter
 LOOKS["lie_day"] = dict(LOOKS["real_day"], exposure=0.0, sat=1.1, sun=dict(energy=2.45, elev=40.0, az=-26.0, color="#fff0d2", angle=3.0),
                         ambient=dict(color="#b9cbff", strength=0.74), dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)))
-LOOKS["lie_night"] = dict(LOOKS["lo_night"], exposure=0.64, sat=1.2, contrast=0.13, ambient=dict(color="#5c6cb4", strength=0.95))
+LOOKS["lie_night"] = dict(LOOKS["lo_night"], low_fog=dict(color="#7f90c8", max=0.62, height=3.2, start=8.0, scale=22.0), exposure=0.64, sat=1.2, contrast=0.13, ambient=dict(color="#5c6cb4", strength=0.95))
 LOOKS["lie_day_b"] = dict(LOOKS["lie_day"], sun=dict(LOOKS["lie_day"]["sun"], az=205.0))     # for the shops across the road (they face -y)
 LOOKS["lie_bath"] = dict(LOOKS["lo_room"], exposure=0.0, sat=1.3, contrast=0.2, bloom=0.3)     # the mirror glass washes the picture out: deeper, richer

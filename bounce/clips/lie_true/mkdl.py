@@ -100,7 +100,7 @@ beat("Now his head sticks out of the roof.", {"gdad": [-7, -21.2, 0], "mom": [-3
 beat("And there's only one way to undo a lie. Whoever told it has to tell the truth.", {"jax": [76, 3.4, 0], "tess": [71.4, 2.6, -30], "milo": [80.8, 2.4, 25]},
      [F("jax", 0, "scream" if 0 else "shock"), M("jax", "hover_scared", 0.0, face="shock", until="w8"), F("jax", "w9", SCARED), M("jax", "hands_up_surrender", "w9", face=SCARED), D("jax", "land", "w13", dur=.7), F("jax", "w15+0.2", "happy"), M("jax", "breathe_relief", "w15+0.3", face="happy"),
       F("milo", 0, "neutral"), M("milo", "look_up", 0.0, face="neutral", until="w12"), F("tess", 0, SCARED), M("tess", "come_here", "w1", face=SCARED, times=3), M("tess", "clap", "w15", face="happy")],
-     set=TOWN, look=DAY, life=[0, 0], flying={"jax": 6.4}, props=[P("lc_bub_nofly", 72.0, 5.0, 9.2, 0, .92, "bubble", show="w9", hide="w15+0.3", path=[[0, 72.0, 5.0, 0, 9.0], ["w13", 72.0, 5.0, 0, 9.0], ["w14", 72.0, 5.0, 0, 5.8], ["w15", 72.0, 5.0, 0, 5.6]])],
+     set=TOWN, look=DAY, life=[0, 0], flying={"jax": 6.4}, props=[P("lc_bub_nofly", 72.0, 5.0, 9.2, 0, .92, "bubble", show="w9", hide="w13+0.1")],
      sfx=[["whoosh", 0.0, 0.4], ["pop", "w9", 0.6], ["whoosh", "w13", 0.6], ["thud", "w15", 0.5]], not_shown={"undo": "he comes back down", "truth": "his bubble: OK, I can't!", "lie": "still stuck in the sky"},
      frames=[box("fly", 76, 3.0, 0.1, 10.6, 3, 14.4)], shots=[S(0, "prop:fly", "medium", 10, el=8, fov=50), S("w9", "prop:fly", "medium", 4, el=9, fov=50)])
 # 9
@@ -193,7 +193,7 @@ beat("The ground cracked. And I picked up a car with one hand.", {"milo": [MX, M
 # 23
 beat("Everybody ran. I lifted it over my head. And I aimed it right at the town hall.", dict({w: list(v) for w, v in CROWD.items() if w not in ("lily", "dex")}, milo=[MX, MY, 0]),
      [D(w, "run", 0.0, to=[v[0] * 2.3, v[1] + 9.0], until="w6") for i, (w, v) in enumerate(CROWD.items()) if w not in ("lily", "dex")] + [F(w, 0, "shock") for w in CROWD if w not in ("lily", "dex")] + [F("milo", 0, "evil"), at0("milo", UP1), D("milo", "pose", "w3", pose=UP2, keep=True), M("milo", "shake_rage", 9) if 0 else F("milo", "w9", "furious")],
-     props=[CRK(), up(show="w2-0.05", path=[[0, MX, MY, 0, 6.1], ["w3", MX, MY, 0, 5.6], ["w6", MX, MY, 0, 6.3], ["w10", MX, MY, 0, 6.3], ["w12", MX, MY - .9, 0, 6.3, -14]]), CAR("car_blue", -12.4, 8.6, 14), CAR("truck", -15.6, -9.0, 10)],
+     props=[CRK(), up(show="w2", path=[[0, MX, MY, 0, 6.1], ["w3", MX, MY, 0, 5.6], ["w6", MX, MY, 0, 6.3], ["w10", MX, MY, 0, 6.3], ["w12", MX, MY - .9, 0, 6.3, -14]]), CAR("car_blue", -12.4, 8.6, 14), CAR("truck", -15.6, -9.0, 10)],
      sfx=[["footsteps_run", 0.0, 0.7], ["scream_crowd", 0.0, 0.5], ["metal", "w3", 0.6], ["rise", "w9", 0.6]], not_shown={"everybody": "the neighbours scatter", "aimed": "the car points at the hall", "hall": "TOWN HALL with its clock"},
      frames=[box("ovh", MX, MY, 0.0, 8.0, 6, 11.0), box("aim", 0, 7, 0.2, 7, 6, 11.4), box("run", 0, 24, 0.0, 14, 6, 9.4)], shots=[S(0, "prop:run", "medium", 184, el=6, fov=54), S("w2", "prop:ovh", "medium", 14, el=0, fov=52), S("w8", "prop:aim", "medium", 172, el=20, fov=66, tilt="scary")], **N)
 # 24 Mom

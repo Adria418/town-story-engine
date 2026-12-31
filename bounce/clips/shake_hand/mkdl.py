@@ -121,11 +121,11 @@ beat("The mayor traded voices with a duck. Now he quacks every speech.", {"mayor
      sfx=[["squeak", "w8", .6], ["ui_pop", "w7", .5], ["squeak", "w10", .5]], not_shown={"mayor": "at his podium", "voices": "the duck says HELLO, CITIZENS!", "duck": "with a top hat", "quacks": "his bubble: QUACK!", "speech": "a crowd listens"},
      frames=[box("sp", 78.6, 0, 0, 13.4, 4, 9.6), box("sp2", 75.0, 0, 1.6, 8.6, 4, 9.0)], shots=[S(0, "prop:sp", "medium", 6, el=3, fov=50), S("w7", "prop:sp2", "medium", -6, el=2, fov=46)])
 # 8 / 9 Lily wants her bike back
-LB = {"lily": [92.8, 2.6, -40], "dex": [97.6, 2.0, 30]}
+LB = {"lily": [93.2, 2.6, -40], "dex": [97.2, 2.0, 30]}
 beat("And there's only one way to get something back.", LB,
      [F("lily", 0, "sad"), M("lily", "beg", 0.1, face="sad"), F("dex", 0, "smug"), M("dex", "shake_no", 0.4, face="smug"), F("lily", "w6", "cry")],
      set=TOWN, look=DAY, life=[2, 0], props=[P("bike", 100.6, 3.2, .1, 64, 1.0, "bike"), P("teddy", 90.6, 3.8, .1, 0, 1.2, "teddy")], sfx=[["uhoh", "w3", .4]], not_shown={"back": "she wants her bike back", "one": "one way", "get": "she begs"},
-     frames=[box("lb", 94.6, 2.2, 0, 18.0, 4, 7.6)], shots=[S(0, "prop:lb", "medium", -4, el=4, fov=48)])
+     frames=[box("lb", 94.95, 2.2, 0, 18.0, 4, 8.8)], shots=[S(0, "prop:lb", "medium", -4, el=4, fov=48)])
 beat("You have to give up something you love even more.", {"lily": [93.6, 3.2, -66], "dex": [97.4, 1.9, 60]},
      [F("lily", 0, "cry"), F("dex", 0, "neutral"), D("lily", "pose", "w3", pose={"rarm.swing": 86, "rarm.raise": -6}, keep=True), F("dex", "w4", "shock"), F("dex", "w8", "sad")], held={"lily": "teddy"},
      set=TOWN, look=DAY, life=[2, 0], props=[P("bike", 101.0, 3.4, .1, 24, 1.0, "bike")], sfx=[["cloth", "w3", .4]], not_shown={"give": "she holds out her teddy", "love": "her tears", "up": "her bear"},

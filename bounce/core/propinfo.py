@@ -79,6 +79,11 @@ PROPS = {
     "lc_car_purple": dict(size=(5.4, 9.8, 4.4)),
     "lc_car_green": dict(size=(5.4, 9.8, 4.9)),
     "lc_car_white": dict(size=(5.4, 9.8, 4.9)),
+    # NEVER STOP WALKING (render/creatures_wk.py)
+    "wk_house_pink": dict(size=(14.0, 17.0, 19.0)), "wk_house_blue": dict(size=(17.0, 14.0, 19.0)), "wk_house_yellow": dict(size=(17.0, 14.0, 19.0)), "wk_house_green": dict(size=(17.0, 14.0, 19.0)),
+    "wk_rope": dict(size=(10.0, 1.6, 3.6)), "wk_rope_long": dict(size=(16.0, 1.6, 3.6)), "wk_bulb_on": dict(size=(5.0, 5.0, 8.4)), "wk_bulb_off": dict(size=(5.0, 5.0, 8.4)), "wk_bulb_hand": dict(size=(1.6, 1.6, 2.6), hand=True),
+    "wk_console": dict(size=(12.0, 50.0, 62.0)), "wk_press": dict(size=(1.0, 8.0, 6.0)), "wk_book": dict(size=(16.0, 5.0, 12.0)), "wk_book_shut": dict(size=(8.5, 3.0, 12.0)),
+    "wk_drawing": dict(size=(3.0, 0.1, 2.3), hand=True), "wk_dust": dict(size=(3.0, 3.0, 3.0)), "wk_streaks": dict(size=(30.0, 1.0, 10.0)),
     # NEVER SHAKE HIS HAND (render/creatures_sh.py)
     "sh_potato": dict(size=(1.3, 1.1, 1.5), hand=True), "sh_potatoes": dict(size=(2.9, 2.5, 3.1)), "sh_ball": dict(size=(1.25, 1.25, 1.25), hand=True),
     "sh_sandwich": dict(size=(1.6, 1.5, 2.1), hand=True), "sh_duck": dict(size=(1.7, 2.9, 3.4)), "sh_podium": dict(size=(3.1, 1.8, 4.4)),

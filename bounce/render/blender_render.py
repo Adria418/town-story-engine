@@ -1039,6 +1039,16 @@ if DOF > 0:
     cam.data.dof.aperture_fstop = DOF
 
 # ------------------------------------------------------------------ keyframes (one per frame for everything)
+if data.get("belt"):                                                 # the rolling road: its picture slides toward +x
+    _bk, _ph = data["belt"], data.get("belt_from", 0.0)
+    _bn = [n for m in bpy.data.materials if m.use_nodes for n in m.node_tree.nodes if n.label == "BELT"]
+    for i in range(len(frames)):
+        for n in _bn:
+            n.inputs["Location"].default_value[0] = -_ph / n["tile"]
+            n.inputs["Location"].keyframe_insert("default_value", index=0, frame=i + 1)
+        _t = (i + 0.5) / data["fps"]
+        _v = _bk[-1][1] if _t >= _bk[-1][0] else next((a[1] + (b[1] - a[1]) * (_t - a[0]) / max(1e-6, b[0] - a[0]) for a, b in zip(_bk, _bk[1:]) if a[0] <= _t <= b[0]), _bk[0][1])
+        _ph += _v / data["fps"]
 dof_log = []
 for i, fr in enumerate(frames):
     f = i + 1

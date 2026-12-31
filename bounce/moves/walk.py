@@ -545,3 +545,37 @@ def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
     if scene is not None and gait in ("run", "scurry", "panic"):
         scene.effect(t1 - 2 * F, "dust", pos=(x + dx / D * 0.8, y + dy / D * 0.8, 0.0))
     return stop(a, t1, gait=gait, scene=scene)
+
+
+# ------------------------------------------------------------------ walking on a moving belt (NEVER STOP WALKING)
+
+def tread(a, t0, t1, yaw, v=7.0, style="walk", scale=1.0, amp=None, phase=0.0, stop=False):
+    """Walk IN PLACE on a road that rolls backwards at v studs/s: the same walk as walk(), but the body stays where it
+    is and the planted foot rides back exactly with the road. scale: how big the character is drawn (a giant steps
+    slower on the same belt). phase: 0..1 so two people never step together. stop=True: comes to a stop at t1."""
+    v = v / scale
+    G = dict(P["gaits"][style])
+    if amp:
+        G["amp"] = amp
+    d0 = 2 * LEG * math.sin(math.radians(G["amp"]))
+    G["step"] = d0 / v
+    G["accel"] = G["decel"] = 0.2
+    if "arm_lag" in G:
+        G["arm_lag"] = min(G["arm_lag"], G["step"] * 0.3)
+    name = "tread_%s_%d_%d_%d" % (style, round(G["amp"] * 10), round(v * 100), round(scale * 10))
+    P["gaits"][name] = G
+    if style in STYLES:
+        STYLES[name] = G
+    a.key(t0, {"root.yaw": yaw})
+    s = t0 if t0 > 0.05 else -1.2 - phase * G["step"] * 2
+    end = t1 if stop else t1 + 1.5
+    n = max(2, int(math.ceil((end - s) / G["step"])))
+    if stop:
+        n = max(2, int(round((end - s) / G["step"])))
+    keep = {c: list(a.ch[c].keys) for c in ("root.x", "root.y")}
+    x0, y0, D = a.value("root.x", s), a.value("root.y", s), n * d0
+    r = math.radians(yaw)
+    te = walk(a, s, x0 - math.sin(r) * D, y0 + math.cos(r) * D, gait=name, stop_at_end=stop)
+    for c, ks in keep.items():
+        a.ch[c].keys = ks                                     # the body never travels: the road does
+    return te

@@ -1137,6 +1137,18 @@ def _sh(name):
 BUILDERS.update({"sh_" + n: _sh(n) for n in "potato potatoes ball sandwich duck podium bub_quack bub_quack2 bub_duck bub_catch pool umbrella sign sign_trade sign_socks sign_cat door book_flat book_hand page cake flame match poof statue carpet gifts shadow".split()})
 
 
+# ------------------------------------------------------------------ NEVER STOP WALKING (2026-12-31)
+def _wk(name):
+    def fn(k):
+        import creatures_wk
+        getattr(creatures_wk, name)(k)
+    fn.__name__ = "wk_" + name
+    return fn
+
+
+BUILDERS.update({"wk_" + n: _wk(n) for n in "house_pink house_blue house_yellow house_green rope rope_long bulb_on bulb_off bulb_hand console press book book_shut dust streaks drawing".split()})
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
     BUILDERS[name](k)

@@ -2019,5 +2019,6 @@ LOOKS["lo_room_night"] = dict(LOOKS["real_room"], exposure=0.6, sat=1.12, dof=((
 LOOKS["lie_day"] = dict(LOOKS["real_day"], exposure=0.0, sat=1.1, sun=dict(energy=2.45, elev=40.0, az=-26.0, color="#fff0d2", angle=3.0),
                         ambient=dict(color="#b9cbff", strength=0.74), dof=((18.0, 2.0), (10.0, 6.0), (5.5, 10.0)))
 LOOKS["lie_night"] = dict(LOOKS["lo_night"], low_fog=dict(color="#7f90c8", max=0.62, height=3.2, start=8.0, scale=22.0), exposure=0.64, sat=1.2, contrast=0.13, ambient=dict(color="#5c6cb4", strength=0.95))
+LOOKS["lie_night_sharp"] = dict(LOOKS["lie_night"], dof=((18.0, 0.0), (5.0, 0.0)))     # no blur: a see-through Milo is blurred together with what is behind him
 LOOKS["lie_day_b"] = dict(LOOKS["lie_day"], sun=dict(LOOKS["lie_day"]["sun"], az=205.0))     # for the shops across the road (they face -y)
 LOOKS["lie_bath"] = dict(LOOKS["lo_room"], exposure=0.0, sat=1.3, contrast=0.2, bloom=0.3)     # the mirror glass washes the picture out: deeper, richer

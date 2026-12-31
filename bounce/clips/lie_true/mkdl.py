@@ -233,24 +233,24 @@ beat("My shoes were gone. Then my arms.", dict(C2, mom=MOM, milo=[MX, MY, 0]),
      arms_faded={"milo": .62}, props=WRECK, sfx=[["shimmer", 0.0, 0.7], ["shimmer", "w4", 0.7]], not_shown={"shoes": "his legs fade away", "arms": "his arms fade away"}, shots=[S(0, "milo", "medium", 32, el=1, fov=50)], **N)
 # 30
 beat("Mom reached out to hold me. And her hands went right through.", dict(C2, mom=[0.2, 11.4, 180], milo=[MX, MY, 0]),
-     QT("cry") + [F("mom", 0, "cry"), walk("mom", 0.1, 8.5, 0, until="w4"), D("mom", "pose", "w2", pose={"arms.swing": (84, 84), "arms.raise": (-6, -6)}, keep=True), D("mom", "pose", "w8", pose={"arms.swing": (62, 62), "arms.raise": (-16, -16)}, keep=True), F("mom", "w9", "cry"), F("milo", 0, "cry"), D("milo", "fade", "w6", to=.5, dur=1.0)],
+     QT("cry") + [F("mom", 0, "cry"), walk("mom", 0.1, 8.5, 0, until="w4"), D("mom", "pose", "w2", pose={"arms.swing": (84, 84), "arms.raise": (-6, -6)}, keep=True), D("mom", "pose", "w8", pose={"arms.swing": (62, 62), "arms.raise": (-16, -16)}, keep=True), F("mom", "w9", "cry"), F("milo", 0, "cry"), D("milo", "fade", "w6", to=.22, dur=1.0)],
      arms_faded={"milo": 1}, legs_faded={"milo": 1}, props=WRECK[:1], contacts=[["mom", "milo", 0, "end"]], sfx=[["cloth", "w2", 0.4], ["shimmer", "w8", 0.8]], not_shown={"hands": "her arms pass through him", "hold": "she tries to hug him"},
      frames=[box("hug", 0.1, 7.3, 0.6, 6.4, 5, 6.6)], shots=[S(0, "prop:hug", "medium", 72, el=2, fov=46), S("w6", "prop:hug", "medium", 58, el=3, fov=42)], **N)
 # 31
-beat("\"I'm sorry,\" I said. And for the first time, I wasn't lying.", dict(C2, mom=[0.8, 11.6, 180], milo=[MX, MY, 0]),
-     QT("cry") + [F("milo", 0, "cry"), M("milo", "ashamed", 0.0, face="cry", times=1) if 0 else D("milo", "look", 0.0, nod=4), D("milo", "look", "w4", nod=0), F("milo", "w4", "teary"), D("milo", "fade", 0.0, to=.62, dur=2.6), F("mom", 0, "cry")],
-     arms_faded={"milo": 1}, legs_faded={"milo": 1}, faded={"milo": .5}, props=WRECK, sfx=[["wind", 0.0, 0.4]], not_shown={"sorry": "his real, sad face", "lying": "no trick this time"}, shots=[S(0, "milo", "close", 34, el=0, fov=42)], **N)
+beat("\"I'm sorry,\" I said. And for the first time, I wasn't lying.", dict(C2, mom=[5.4, 11.6, 200], milo=[MX, MY, 0]),
+     QT("cry") + [F("milo", 0, "cry"), M("milo", "ashamed", 0.0, face="cry", times=1) if 0 else D("milo", "look", 0.0, nod=4), D("milo", "look", "w4", nod=0), F("milo", "w4", "teary"), D("milo", "fade", "w5", to=.42, dur=1.6), F("mom", 0, "cry")],
+     arms_faded={"milo": 1}, legs_faded={"milo": 1}, faded={"milo": .22}, props=WRECK, sfx=[["wind", 0.0, 0.4]], not_shown={"sorry": "his real, sad face", "lying": "no trick this time"}, shots=[S(0, "milo", "close", 7, el=0, fov=42)], **N)
 # 32
 HATZ = 4.74
 beat("Nobody yelled. Nobody moved.", dict(C2, mom=[1.2, 11.4, 180], milo2=[MX, MY, 0]),
      QT("cry") + [F("mom", 0, "cry"), F("milo2", 0, "sad"), D("milo2", "fade", 0.0, to=1, dur=1.5)],
-     arms_faded={"milo2": 1}, legs_faded={"milo2": 1}, faded={"milo2": .62}, props=WRECK + [P("lc_hat", MX, MY, HATZ, 0, 1.0, "hat"), P("lc_propeller", MX, MY, HATZ, 0, 1.0, "prop")], sfx=[["wind", 0.0, 0.5], ["shimmer", 0.3, 0.6]], not_shown={"nobody": "the whole town stands still"},
+     arms_faded={"milo2": 1}, legs_faded={"milo2": 1}, faded={"milo2": .5}, props=WRECK + [P("lc_hat", MX, MY, HATZ, 0, 1.0, "hat"), P("lc_propeller", MX, MY, HATZ, 0, 1.0, "prop")], sfx=[["wind", 0.0, 0.5], ["shimmer", 0.3, 0.6]], not_shown={"nobody": "the whole town stands still"},
      frames=[box("still", 0, 16, 0.1, 11.4, 8, 8.8), box("last", 0, 9, 0.0, 9, 6, 7.4)], shots=[S(0, "prop:still", "medium", 188, el=5, fov=48)] , **N)
 # 33 the hat
 SPIN = [["w5", MX, MY, 0, .12]]
-_t, _a, _v = 0.0, 0.0, 900.0
+_t, _a, _v = 0.0, 0.0, 820.0
 while _v > 8:                                                           # the propeller turns slower and slower, then stops
-    _t += .06; _a += _v * .06; _v -= 15.5
+    _t += .06; _a += _v * .06; _v -= 18.0
     SPIN.append(["w6+%.2f" % (_t - .35), MX, MY, round(_a, 1), .12])
 beat("And my hat hit the ground.", dict(C2, mom=[1.4, 11.2, 180]),
      QT("cry") + [F("mom", 0, "cry"), M("mom", "cower" if 0 else "cry_head", 0.0, face="cry"), D("mom", "look", "w3", nod=20)],
@@ -302,6 +302,7 @@ for b in B:
             if isinstance(d.get("at", 0), (int, float)) and -0.3 <= d.get("at", 0) <= 0.35:
                 b["do"].insert(0, F(d["who"], -0.4, f))
 CAST.update({"bg_" + w: {"rosa": "nora", "holly": "ivy"}.get(w, w) for w in ("grandma", "gary", "rosa", "grandpa", "tess", "theo", "holly")})
+B[29]["look"] = B[30]["look"] = "lie_night_sharp"                                         # his real sad face, nothing blurry
 plan = {"cast": CAST, "belly": False, "no_wear": [], "beats": B}
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 json.dump(plan, open(os.path.join(out, "plan.json"), "w"), indent=1, ensure_ascii=False)

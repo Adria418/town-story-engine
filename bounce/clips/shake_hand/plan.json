@@ -7930,8 +7930,8 @@
      "do": "pose",
      "at": "w11",
      "pose": {
-      "rarm.swing": 104,
-      "rarm.raise": 24
+      "rarm.swing": 58,
+      "rarm.raise": 14
      },
      "keep": true
     },
@@ -8040,14 +8040,14 @@
     {
      "name": "al",
      "pos": [
-      -0.4,
+      0.1,
       11.8,
       0
      ],
      "size": [
       17.0,
       6,
-      9.7
+      11.2
      ]
     }
    ],

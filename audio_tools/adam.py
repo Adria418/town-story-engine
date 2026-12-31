@@ -107,3 +107,25 @@ def shorten(a, most):
                 keep[c - extra // 2:c - extra // 2 + extra] = False
             s = None
     return a[keep]
+
+
+def one_go(text, k=None, most=440):
+    """THE narration voice: Adam reads long flowing stretches in a single take each. No word is cut; only the
+    dead silence where two stretches join is shortened to one of his normal pauses.
+    A stretch is as many whole paragraphs of `text` as fit in one Kokoro call. Returns (audio, sr) at normal speed;
+    play it 1.3x faster with the pitch (asetrate=24000*1.3) afterwards."""
+    k = k or Adam().k
+    n = lambda s: len(k.tokenizer.phonemize(s, "en-us"))
+    parts = []
+    for p in [" ".join(p.split()) for p in text.replace('"', "").strip().split("\n")]:
+        if parts and n(parts[-1] + " " + p) <= most:
+            parts[-1] += " " + p
+        elif p:
+            parts.append(p)
+    out = []
+    for i, p in enumerate(parts):
+        a = k.create(p, voice="am_adam", speed=.9, lang="en-us", trim=False)[0]
+        q = np.where(abs(a) > .002)[0]                    # only real silence outside this goes, never a word's end
+        a = a[max(0, q[0] - 720):q[-1] + 2400]
+        out += [a] if i == 0 else [np.zeros(int(.2 * SR), np.float32), a]    # joins end up like Adam's own pauses
+    return np.concatenate(out), SR, parts

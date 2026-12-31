@@ -108,7 +108,7 @@ beat("Because our road rolls backwards, straight toward a cliff.", p, d + [F("mi
      shots=[S(0, "milo", "medium", 38, el=5, fov=48), S("w5", "prop:edge", .72, -38, el=10, fov=50)])
 # 3
 beat("So we tie ropes to our houses, and we walk.", p, d + [F("milo", 0, "neutral"), F("milo", "w8", "happy")], look=DAY, props=pr + [bulb()],
-     frames=[box("tie", -16, -3, 0, 24, 10, 13), box("row", -24, 3, 0, 14, 14, 9)], sfx=[["cloth", "w2", .5], ["footsteps", "w7", .5]],
+     frames=[box("tie", -14.5, -3, 0, 31, 10, 17), box("row", -24, 3, 0, 14, 14, 9)], sfx=[["cloth", "w2", .5], ["footsteps", "w7", .5]],
      shots=[S(0, "prop:tie", .44, 24, el=9, fov=48), S("w7", ["milo", "kai"], .56, 50, el=6, fov=50)])
 # 4 day shift, night shift
 q, e, pq = crew({"yellow": "milo", "green": "kai"}, dict(milo="walk"), {"lily": (-24, 5), "tess": (-21, 10)})
@@ -216,7 +216,7 @@ beat("And I had the best idea ever.", {"milo": [-79.5, 5.5, 20]}, [F("milo", 0, 
 beat("I'd just ask her nicely.", dict(GI, milo=[-79.5, 5.5, 90]), reading + [F("milo", 0, "smug")], perch={"milo": TOP}, look=DUSK, props=houses() + [bulb(), CON(), BOOK()], not_shown={"nicely": "a sweet smile", "ask": "next line", "her": "the smiling giant"}, frames=[box("fg", -118, 1, 38, 22, 28, 28)], shots=[S(0, "prop:fg", .44, 58, el=2, fov=46)])
 # 18
 beat("\"Excuse me, miss!", dict(GI, milo=[-81, 5.5, 90]), reading + [F("milo", 0, "talk"), D("milo", "wave", 0.0, side="r", face="happy")], perch={"milo": TOP}, look=DUSK, props=houses() + [bulb(), CON(), BOOK()], not_shown={"excuse": "he waves", "miss": "the giant"},
-     frames=[box("ex", -104, 2, 28, 56, 30, 42)], shots=[S(0, "prop:ex", .44, 14, el=4, fov=50)])
+     frames=[box("ex", -110, 2, 28, 70, 30, 48)], shots=[S(0, "prop:ex", .44, 14, el=4, fov=50)])
 beat("Could you please stop walking?\"", {"milo": [-81, 5.5, 90]}, [F("milo", 0, "talk"), F("milo", "w3", "happy"), D("milo", "pose", 0, pose={"arms.swing": (96, 96), "arms.raise": (-30, -30)}, keep=True)], perch={"milo": TOP}, look=DUSK, props=houses() + [bulb()], not_shown={"stop": "hands together", "walking": "hands together", "please": "hands together"}, shots=[S(0, "milo", "close", 74, el=2, fov=46)])
 # 19 everything stops
 gs = [D("giant", "tread", 0, yaw=90, v=V, amp=10, phase=.2, until=.5, stop=True), D("giant", "pose", 0, pose=HOLDB, keep=True), F("giant", 0, "smug")]

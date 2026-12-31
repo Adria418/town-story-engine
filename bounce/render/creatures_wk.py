@@ -29,6 +29,18 @@ def _shade(h, f):
     return "#%02x%02x%02x" % tuple(max(0, min(255, int(v * f if f < 1 else v + (255 - v) * (f - 1)))) for v in c)
 
 
+def _wobble(ob, key, z0, h, d, hw, zt):
+    """cartoon shape: narrow feet, wide shoulders, a pointy roof with swooping eaves, a crooked lean"""
+    ln = {"pink": .55, "blue": -.5, "yellow": .5, "green": -.6}.get(key, .4)
+    for v in ob.data.vertices:
+        x, y, z = v.co
+        t = max(0.0, min(1.0, (z - z0) / h)); s = .90 + .20 * t
+        if z > zt - 1.2:                                          # the roof: concave sides, tall tip
+            q = max(0.0, 1 - abs(x) / hw); z += 2.6 * q * q + .25 * (1 - q)
+        u = max(0.0, (z - z0) / h); v.co = (x * s + ln * u * u * .55, y * s, z + (.35 * math.sin(x * .42) if z < zt + 1.4 and z > zt - 2 and abs(y) > d / 2 + 1.1 else 0))
+    ob.data.update()
+
+
 def _house(k, key, wall, roof, door, tip=False, sign=None):
     """a small cartoon cottage, 15 x 12, front +y, standing on a wooden sled with a hook on the -x side"""
     g = bpy.data.objects.new("wk_h", None); S._link(g); g.parent = k.root
@@ -100,12 +112,12 @@ def _house(k, key, wall, roof, door, tip=False, sign=None):
         o = len(a); a += [(rr * math.cos(q * math.pi / 10), yy, zt + 2.5 + rr * math.sin(q * math.pi / 10)) for q in range(20)]; b.append(tuple(o + q for q in reversed(range(20))))
     B.box((-w / 2 - 1.0, 4.5, 1.3), (1.4, .5, .5), M("iron", "#3a3d45", .4))               # the hook the rope hangs on
     for ob in B.build():
-        ob.parent = g
+        ob.parent = g; _wobble(ob, key, z0, h, d, hw, zt)
     if sign:
-        q = z0 + 8.75; s = Batch("wk_sg"); s.box((0, y + .35, q), (8.6, .4, 1.9), WD2)
+        q = z0 + 8.75; SG = (.3, .72, .75); s = Batch("wk_sg"); s.box((0, y + .35, q), (8.6, .4, 1.9), WD2)
         for ob in s.build():
-            ob.parent = g
-        p = _pic(k, sign, [(4.1, y + .57, q - .75), (-4.1, y + .57, q - .75), (-4.1, y + .57, q + .75), (4.1, y + .57, q + .75)], .25); p.parent = g
+            ob.parent = g; ob.location = SG                       # the sign stays a flat board
+        p = _pic(k, sign, [(4.1, y + .57, q - .75), (-4.1, y + .57, q - .75), (-4.1, y + .57, q + .75), (4.1, y + .57, q + .75)], .25); p.parent = g; p.location = SG
 
 
 def house_pink(k): _house(k, "pink", "#ff9cc4", "#c2356b", "#8d2f5b", tip=True, sign="wk_grandma")

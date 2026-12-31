@@ -202,13 +202,14 @@ if job["mode"] == "lineup":
         st = dict(job["chars"][n], yaw=0.0, z=z)
         rig = build(n, st, (x, 0))
         t = bpy.data.curves.new(n + "_t", "FONT")
-        t.body, t.align_x, t.size = n, "CENTER", 0.75
+        t.body, t.align_x, t.size = n, "CENTER", min(0.75, 7.0 / len(n))      # long names must not run into the neighbour
         to = bpy.data.objects.new(n + "_t", t)
         scene.collection.objects.link(to)
         to.location = (x, 0.5, z - 1.0)
         to.rotation_euler = (math.radians(90), 0, math.radians(180))
         m = bpy.data.materials.new(n + "_tm")
         m.diffuse_color = (0, 0, 0, 1)
+        m.use_nodes = True; m.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.004, 0.004, 0.006, 1); m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 1.0
         to.data.materials.append(m)
     R.film_transparent = False
     bg.inputs["Strength"].default_value = 1.0
@@ -217,7 +218,7 @@ if job["mode"] == "lineup":
     cam.data.type = "ORTHO"
     w, h = cols * 4.2, rows * 9.0
     R.resolution_x, R.resolution_y = 2400, int(2400 * h / w * 1.05)
-    cam.data.ortho_scale = w * 1.05
+    cam.data.ortho_scale = w * 1.05 * max(1.0, R.resolution_y / R.resolution_x)      # the scale is the longer side
     cam.location = ((cols - 1) * 4.2 / 2, 40, -(rows - 1) * 9.0 / 2 + 2.0)
     cam.rotation_mode = "XYZ"
     cam.rotation_euler = (math.radians(90), 0, math.radians(180))

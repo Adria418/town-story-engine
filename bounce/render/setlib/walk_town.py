@@ -6,6 +6,7 @@ import os
 import random
 
 import bpy
+import numpy as np
 
 import sets as S
 from sets import Batch, mat, emit_mat, _noise_mat, plane, hexcol, point
@@ -88,11 +89,11 @@ def cliff(rng):
     for q, (p, c) in zip(e, st):
         q.position = p; q.color = hexcol(c)
     nt.links.new(mr.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], b.inputs["Base Color"])
-    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = .5; n2.inputs["Detail"].default_value = 6; nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .55; bp.inputs["Distance"].default_value = .8; nt.links.new(n2.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = .5; n2.inputs["Detail"].default_value = 2; nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .22; bp.inputs["Distance"].default_value = .8; nt.links.new(n2.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
     me = bpy.data.meshes.new("wk_cliff"); me.from_pydata(v, [], f); me.materials.append(m); me.update(); S._link(bpy.data.objects.new("wk_cliff", me))
     # the grass on top, with a fat lip that drips over the edge
-    top = outline(68.5, 46.2, n=80); g = _noise_mat("wk_grass", "#56ab32", "#79c944", scale=90, rough=.95, bump=.9, detail=8); g2 = _noise_mat("wk_grass2", "#5fb636", "#7ed046", scale=60, rough=.9, bump=.4)
+    top = outline(68.5, 46.2, n=80); g = _noise_mat("wk_grass", "#5cc235", "#74d844", scale=9, rough=.95, bump=.0, detail=1.5); g2 = _noise_mat("wk_grass2", "#54b631", "#6fd23f", scale=9, rough=.9, bump=.0, detail=1.5)
     n = len(top); vs = [(x, y, -1.0) for x, y in top]; fs = [tuple(reversed(range(n)))]
     me = bpy.data.meshes.new("wk_top"); me.from_pydata(vs, [], fs); me.materials.append(g); S._link(bpy.data.objects.new("wk_top", me))
     vs, fs = [], []
@@ -168,35 +169,114 @@ def clouds(night, dusk):
             p.use_smooth = True
 
 
+def stone_mat(name="wk_stone", tint=1.0):
+    """photo-like old stonework (clips/walking/make_wall.py): colour + bumps"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .93
+    c = nt.nodes.new("ShaderNodeTexImage"); c.image = bpy.data.images.load(os.path.join(S.TEX, "wk_wall_col.jpg"), check_existing=True)
+    n = nt.nodes.new("ShaderNodeTexImage"); n.image = bpy.data.images.load(os.path.join(S.TEX, "wk_wall_nrm.png"), check_existing=True); n.image.colorspace_settings.name = "Non-Color"
+    q = nt.nodes.new("ShaderNodeNormalMap"); q.inputs["Strength"].default_value = 1.0; nt.links.new(n.outputs[0], q.inputs["Color"]); nt.links.new(q.outputs[0], b.inputs["Normal"]); nt.links.new(c.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def uv_boxes(name, boxes, m, bevel=.22):
+    """stone blocks with the stonework wrapped round them; boxes: (centre, size, (u0, v0) in studs)"""
+    v, f, uv = [], [], []
+    for (cx, cy, cz), (sx, sy, sz), (u0, v0) in boxes:
+        hx, hy, hz = sx / 2, sy / 2, sz / 2
+        for ax, sg in ((0, 1), (0, -1), (1, 1), (1, -1), (2, 1), (2, -1)):
+            o = len(v); q = ((-1, -1), (1, -1), (1, 1), (-1, 1)); q = q if (sg > 0) != (ax == 1) else q[::-1]
+            for a, c in q:
+                p = {0: (sg * hx, a * hy, c * hz), 1: (a * hx, sg * hy, c * hz), 2: (a * hx, c * hy, sg * hz)}[ax]
+                v.append((cx + p[0], cy + p[1], cz + p[2])); w = p[1] if ax == 0 else p[0]; t = p[2] if ax < 2 else p[1]
+                uv.append(((u0 + w) / 58.0, (v0 + t) / 54.0))
+            f.append((o, o + 1, o + 2, o + 3))
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(m); ul = me.uv_layers.new(name="UVMap")
+    for li, l in enumerate(me.loops):
+        ul.data[li].uv = uv[l.vertex_index]
+    ob = S._link(bpy.data.objects.new(name, me))
+    w = ob.modifiers.new("w", "WELD"); w.merge_threshold = .001; b = ob.modifiers.new("b", "BEVEL"); b.width = bevel; b.segments = 2; b.limit_method = "ANGLE"
+    return ob
+
+
 def wall(rng, night):
-    """the giant wall: huge grey blocks, a ladder, moss, a cap to stand on"""
-    B = Batch("wk_wall"); G = [mat("wk_w%d" % i, c, .92) for i, c in enumerate(("#a7a6ab", "#b4b2b5", "#9b9ba3"))]; J = mat("wk_wj", "#6f7079", .95); moss = mat("wk_moss", "#5fa03c", .95)
-    B.box((-79, 0, 29), (5.0, 56, 54), J)
-    H = 7.6
-    for j in range(7):
-        n = 6; w = 58.0 / n; off = w / 2 if j % 2 else 0
-        for i in range(-1, n + 1):
-            y0 = max(-29, -29 + i * w + off); y1 = min(29, -29 + (i + 1) * w + off)
-            if y1 - y0 < 1:
-                continue
-            m = G[rng.randrange(3)]; e = rng.uniform(0, .35)
-            for s in (-1, 1):
-                B.box((-79 + s * (2.6 + e / 2), (y0 + y1) / 2, 2.0 + (j + .5) * H), (.9 + e, y1 - y0 - .45, H - .45), m)
+    """the giant wall: real old stonework (every stone stands out), worn towers and cap stones, a ladder on iron brackets, ivy"""
+    r = random.Random(21); sm = stone_mat(); im = bpy.data.images.load(os.path.join(S.TEX, "wk_wall_h.png"), check_existing=True)
+    w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px); hg = px.reshape(h, w, 4)[..., 0]                    # row 0 = the foot
+    hgt = lambda y, z: hg[max(0, min(h - 1, int(z / 54 * (h - 1)))), max(0, min(w - 1, int((y + 29) / 58 * (w - 1))))] * 1.0
+    B = Batch("wk_wall"); J = mat("wk_wj", "#6a645c", .95); B.box((-79, 0, 28.6), (4.6, 57, 53.0), J)
     for s in (-1, 1):
-        for j in range(7):
-            B.box((-79, s * 28.4, 2.0 + (j + .5) * H), (5.2, 1.6, H - .45), G[j % 3])
-        B.box((-79, s * 30.5, 27), (9, 5, 56), G[2]); B.box((-79, s * 30.5, 56.5), (10.4, 6.4, 3), G[1])                # end towers beside the road
-    B.box((-79, 0, 55.6), (8.6, 58, 1.2), G[1]); B.box((-79, 0, 54.7), (7.4, 57, .8), J)
+        yy, zz = np.meshgrid(np.linspace(-29, 29, w), np.linspace(1.4, 55.0, h)); xx = -79 + s * (2.3 + hg * 1.0)
+        v = np.stack([xx, yy, zz], -1).reshape(-1, 3); a = np.arange(w * h).reshape(h, w); q = np.stack([a[:-1, :-1], a[:-1, 1:], a[1:, 1:], a[1:, :-1]], -1).reshape(-1, 4)
+        q = q if s > 0 else q[:, ::-1]; me = bpy.data.meshes.new("wk_face"); me.from_pydata(v.tolist(), [], q.tolist()); me.materials.append(sm)
+        u = np.stack(np.meshgrid(np.linspace(0, 1, w), np.linspace(0, 1, h)), -1).reshape(-1, 2); ul = me.uv_layers.new(name="UVMap"); ul.data.foreach_set("uv", u[q.reshape(-1)].astype(np.float32).ravel())
+        me.polygons.foreach_set("use_smooth", np.ones(len(q), bool)); S._link(bpy.data.objects.new("wk_face", me))
+    bx = []                                                                          # towers: courses of single stones; cap stones along the top
+    for s in (-1, 1):
+        z = -1.0
+        while z < 55:
+            c = min(56 - z, r.uniform(3.8, 6.2)); c = 56 - z if 56 - z - c < 2 else c; e = r.uniform(-.15, .25)
+            if r.random() < .5:
+                bx.append(((-79, s * 30.5, z + c / 2), (9 + e, 5.2 + e, c - .14), (r.uniform(8, 50), r.uniform(16, 44))))
+            else:
+                g = r.uniform(-1.4, 1.4)
+                for x0, x1 in ((-4.5, g), (g, 4.5)):
+                    bx.append(((-79 + (x0 + x1) / 2, s * 30.5, z + c / 2), (x1 - x0 - .12 + e / 2, 5.2 + r.uniform(-.1, .3), c - .14), (r.uniform(8, 50), r.uniform(16, 44))))
+            z += c
+        bx += [((-79, s * 30.5, 56.6), (10.6, 6.6, 1.5), (20, 30)), ((-79, s * 30.5, 57.9), (9.0, 5.2, 1.2), (30, 38))]
+    y = -27.6
+    while y < 27.5:
+        b = min(27.6 - y, r.uniform(4.2, 7.0)); b = 27.6 - y if 27.6 - y - b < 2.5 else b
+        bx.append(((-79 + r.uniform(-.12, .12), y + b / 2, 55.55), (8.7 + r.uniform(-.2, .3), b - .1, 1.3), (r.uniform(8, 50), r.uniform(22, 44)))); y += b
+    uv_boxes("wk_blocks", bx, sm, .26)
     B.box((-79, 0, .95), (6.6, 44, .5), mat("wk_rub", "#22242b", .9))
-    for y, z, a, h in ((-24, 50, 5, 5), (-12, 53, 7, 3), (23, 52, 6, 4), (-20, 6, 6, 4), (20, 8, 4, 5), (-6, 30, 4, 3)):
-        for k in range(4):
-            B.box((-75.75, y + (k - 1.5) * a / 4, z - (k % 2) * h * .3), (.25, a / 4 + .1, h * (.6 + .15 * (k % 3))), moss)
-    L = Batch("wk_ladder"); w1, w2 = mat("wk_l1", "#c48a4a", .8), mat("wk_l2", "#a87038", .8)
+    L = Batch("wk_ladder"); w1, w2 = mat("wk_l1", "#b98148", .8), mat("wk_l2", "#96632f", .8); fe = mat("wk_iron2", "#3b3a3d", .45)
     for s in (-1, 1):
         L.box((-74.6, 11 + s * 1.7, 28.6), (.55, .55, 57.2), w1)
     for i in range(27):
         L.box((-74.6, 11, 1.6 + i * 2.05), (.4, 3.4, .4), w2)
-    B.build(); L.build()
+    for z in (5, 17, 29, 41, 52):                                                    # iron brackets bolted into the stone
+        for s in (-1, 1):
+            L.box((-75.6, 11 + s * 1.7, z), (2.3, .22, .4), fe); L.box((-74.6, 11 + s * 1.7, z), (.75, .75, .5), fe); L.box((-76.0, 11 + s * 2.1, z), (.3, 1.5, 1.0), fe)
+    # ivy: stems that wander over the stones with leaves all along; the ladder and the lamp stay clear
+    lf = [mat("wk_iv%d" % i, c, .7) for i, c in enumerate(("#3f7a2c", "#58993a", "#73b04a", "#2f6428"))]; stem = mat("wk_ivs", "#5a4630", .95); I = Batch("wk_ivy")
+    def vine(y, z, dy, dz, n, side):
+        for k in range(n):
+            y2 = max(-28, min(28, y + dy + r.uniform(-.75, .75))); z2 = z + dz * r.uniform(.6, 1.2)
+            if z2 < 1.6 or z2 > 54.8 or (side > 0 and 7.2 < y2 < 14.8):
+                break
+            x = -79 + side * (2.42 + hgt(y2, z2)); I.box((x, (y + y2) / 2, (z + z2) / 2), (.16, .2 + abs(y2 - y), .14 + abs(z2 - z) * .8), stem); y, z = y2, z2
+            t = min(1, (n - k) / n * 1.5)
+            for _ in range(int(3 + 5 * t)):
+                q = r.uniform(.42, .85) * (.6 + .4 * t); cy, cz = y + r.gauss(0, .75 * t + .15), max(1.6, z + r.uniform(-.9, .7)); cx = -79 + side * (2.5 + hgt(cy, cz) + r.uniform(.05, .4)); a = r.uniform(-.6, .6)
+                vs, fs = I.parts.setdefault(lf[r.randrange(4)], ([], [])); o = len(vs)
+                for u, v in ((0, .75), (.5, .3), (.42, -.35), (0, -.95), (-.42, -.35), (-.5, .3)):          # a pointed leaf hanging down
+                    vs.append((cx + side * (.22 if abs(u) < .1 else 0) * q, cy + q * (u * math.cos(a) - v * math.sin(a)), cz + q * (u * math.sin(a) + v * math.cos(a))))
+                fs += [(o, o + 5, o + 4, o + 3), (o, o + 3, o + 2, o + 1)] if side < 0 else [(o, o + 3, o + 4, o + 5), (o, o + 1, o + 2, o + 3)]
+    for side in (1, -1):
+        for y, n in ((-27, 26), (-24.5, 17), (-21.5, 10), (-17, 6), (20, 8), (23.5, 17), (26.5, 27)):
+            vine(y, 54.4, 0, -1.0, n, side)
+        for y, n, dy in ((-27, 13, .15), (-22, 8, .3), (26, 11, -.2)):
+            vine(y, 1.8, dy, 1.0, n, side)
+    g = mat("wk_tuft", "#5f9c38", .9); g2 = mat("wk_tuft2", "#7cbc48", .9)
+    for i in range(22):                                                              # grass at the foot of the towers
+        s = r.choice((-1, 1)); y = s * r.uniform(27.6, 33.6); x = -79 + r.choice((-1, 1)) * r.uniform(4.7, 5.4)
+        for k in range(4):
+            I.cone((x + r.uniform(-.4, .4), y + r.uniform(-.4, .4), -1.1), .16, 0, r.uniform(1.0, 2.1), r.choice((g, g2)), sides=4)
+    B.build(); L.build(); I.build()
+
+
+def ptree(B, K, rng, x, y, s=1.0):
+    """a cartoon lollipop tree: a fat bent trunk under big smooth puffs, lighter on top"""
+    b = rng.uniform(-1.1, 1.1) * s; n = 6
+    for i in range(n):
+        t = i / n; B["bark"].cone((x + b * t * t, y, 9.5 * s * t - .3), (1.35 - .75 * t ** .6) * s, (1.35 - .75 * ((i + 1) / n) ** .6) * s, 9.5 * s / n + .35, K["bark"], sides=14)
+    for dx, dy, dz, q, l in ((0, 0, 13.2, 4.6, 0), (-3.7, .6, 11.0, 3.2, 2), (3.6, -.4, 11.3, 3.3, 0), (.4, 2.4, 11.0, 3.3, 0), (0, -2.6, 11.2, 3.0, 2), (-1.9, .8, 16.3, 3.1, 1), (2.0, .3, 15.9, 2.9, 1), (.2, .6, 18.2, 2.3, 1)):
+        B["puff"].sphere((x + b + (dx + rng.uniform(-.4, .4)) * s, y + dy * s, dz * s), q * s, K["leaf%d" % l], seg=22, rings=14, scale=(1, 1, .9))
+
+
+def pbush(B, K, rng, x, y, s=1.0):
+    for dx, q, l in ((-1.7, 1.35, 2), (1.6, 1.45, 0), (0, 1.95, 1)):
+        B["puff"].sphere((x + dx * s, y + rng.uniform(-.2, .3), q * .62 * s - .9), q * s, K["leaf%d" % l], seg=18, rings=12, scale=(1, .9, .92))
 
 
 def build(rng, lk):
@@ -204,10 +284,10 @@ def build(rng, lk):
     lit = night or dusk; creatures_wk.NIGHT = lit
     belt(); cliff(rng); ocean(rng, night, dusk); clouds(night, dusk); wall(rng, night)
     K = {}
-    leaf = [_noise_mat("wk_leaf%d" % i, a, b, scale=200, rough=.85, bump=.5) for i, (a, b) in enumerate((("#3f9a2e", "#62c044"), ("#55ad35", "#86d356"), ("#2f8436", "#4fae48")))]
+    leaf = [mat("wk_leaf%d" % i, a, .8) for i, a in enumerate(("#4fbf34", "#86df48", "#2fa03c"))]
     K = dict(bark=mat("wk_bark", "#7a5236", .95), leaf0=leaf[0], leaf1=leaf[1], leaf2=leaf[2], fl_w=mat("wk_flw", "#ffffff"), fl_p=mat("wk_flp", "#ff6fa5"), fl_y=mat("wk_fly", "#ffd23e"),
              iron=mat("wk_iron", "#2b2f3a", .4), lamp_on=emit_mat("wk_lampon", "#ffd98a", 7.0), lamp_off=mat("wk_lampoff", "#f6eeda", .3), fence=mat("wk_fence", "#fffaf0", .7), deck=mat("wk_deck", "#a06c3e", .8))
-    B = {k: Batch("wk_" + k) for k in ("bark", "leaf", "flower", "iron", "lamp", "fence", "deck", "rail")}
+    B = {k: Batch("wk_" + k) for k in ("bark", "leaf", "flower", "puff", "iron", "lamp", "fence", "deck", "rail")}
     # the frame of the treadmill: to the town it is just a kerb
     r1, r2, sv = mat("wk_rail", "#3a3e4b", .5), mat("wk_rail2", "#565c6d", .45), mat("wk_silver", "#cfd4de", .3)
     for s in (-1, 1):
@@ -222,9 +302,9 @@ def build(rng, lk):
     for i, x in enumerate((-60, -26, 6, 38)):                          # a calm green strip behind the road
         Q.streetlight(B, K, x, -27.4, 1, lit, lights)
     for x, y, s in ((-68, -37, 1.0), (-43, -39, 1.15), (-9, -38, 1.0), (22, -39, 1.2), (52, -35, .85)):
-        Q.tree(B, K, rng, x, y, s)
+        ptree(B, K, rng, x, y, s)
     for x in (-52, -34, -18, 0, 14, 30, 45):
-        Q.bush(B, K, rng, x, -31 - (x % 3), 1.1)
+        pbush(B, K, rng, x, -31 - (x % 3), 1.1)
     for x0, x1 in ((-70, -47), (-40, -14), (-5, 18), (26, 48)):
         Q.picket_fence(B, K, x0, x1, -42.5)
     for x in (-33, 13):                                              # benches
@@ -244,9 +324,12 @@ def build(rng, lk):
             H.cone((a, y, 2 + t * 5 * s), (6 - 1.5 * t) * s, 0, 9 * s, leaf[2], sides=9)
     H.build()
     for x, y, s in ((-100, -36, 1.2), (-128, -38, 1.0), (-160, -36, 1.2), (-190, -34, 1.0)):
-        Q.tree(B, K, rng, x, y, s)
+        ptree(B, K, rng, x, y, s)
     for k, b in B.items():
-        b.build()
+        for ob in b.build():
+            if k in ("puff", "bark"):
+                for p in ob.data.polygons:
+                    p.use_smooth = True
     for L in lights:
         L.data.use_shadow = False
         if dusk:

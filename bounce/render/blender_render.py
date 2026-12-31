@@ -925,7 +925,7 @@ def face_image(fname, avatar=None):
     key = (avatar, fname)
     if key not in face_imgs:
         own = os.path.join(ROOT, "assets", "avatars_classic", avatar or "", "faces", fname + ".png")
-        p = own if avatar and os.path.exists(own) else os.path.join(FACES, fname + ".png")
+        p = own if avatar and os.path.exists(own) else os.path.join(FACES + ("_" + data["face_set"] if data.get("face_set") else ""), fname + ".png")
         face_imgs[key] = bpy.data.images.load(p, check_existing=True) if os.path.exists(p) else None
     return face_imgs[key]
 

@@ -411,7 +411,8 @@
    ],
    "need": [
     "set:school_front",
-    "set:driveway"
+    "set:driveway",
+    "set:walk_town"
    ]
   },
   {
@@ -423,7 +424,8 @@
    "need": [
     "set:driveway",
     "set:bedroom",
-    "set:dining_room"
+    "set:dining_room",
+    "set:walk_town"
    ]
   },
   {
@@ -605,7 +607,8 @@
    ],
    "need": [
     "verb:walk",
-    "verb:run"
+    "verb:run",
+    "verb:tread"
    ]
   },
   {
@@ -617,7 +620,8 @@
     "sprinted"
    ],
    "need": [
-    "verb:run"
+    "verb:run",
+    "verb:tread"
    ]
   },
   {
@@ -946,7 +950,8 @@
     "set:maze_deadend",
     "set:maze_exit",
     "set:maze_aerial",
-    "prop:maze_slab"
+    "prop:maze_slab",
+    "set:walk_town"
    ]
   },
   {

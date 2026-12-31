@@ -671,7 +671,8 @@ def build_beat(plan, i):
         elif verb == "tread":                        # {"yaw", "v", "style", "amp", "until", "stop", "phase"}: walks in place on
             te_ = at(d["until"]) if d.get("until") is not None else dur                         # a road that rolls backwards (NEVER STOP WALKING)
             W.tread(a, t if t > 0.05 else 0.0, te_, d.get("yaw", 90), v=d.get("v", 7.0), style=d.get("style", "walk"), scale=anim.draw_scale(cast.get(d["who"], d["who"])),
-                    amp=d.get("amp"), phase=d.get("phase", 0.0), stop=bool(d.get("stop")))
+                    amp=d.get("amp"), phase=d.get("phase", 0.0), stop=bool(d.get("stop")),
+                    arms=not any(e.get("who") == d["who"] and e.get("do") == "pose" and any("arm" in c for c in e.get("pose", {})) for e in b.get("do", [])))
         elif verb == "fall":
             fall_now(S, a, t, face=d.get("face", "love"), direction=d.get("direction", 1))
             S.effect(t, "sfx", name="thud", gain=d.get("gain", 0.8))
@@ -1078,6 +1079,7 @@ def build_beat(plan, i):
             S.effect(show, "banner", text=sg["text"], color=sg.get("color", "#facc15"),
                      hide=at(sg["hide"]) if "hide" in sg else None, size=sg.get("size", 1.0))
         S.effect(show, "sfx", name=sg.get("sfx", "ding"), gain=0.5)
+    S.face_set = plan.p.get("face_set")              # "face_set": "classic" = everyone but Milo wears the plain classic faces of the cast sheet
     if b.get("belt") is not None:                    # "belt": 7 or [[t, studs/s], ...]: how fast the road rolls toward +x
         bl = b["belt"]
         S.belt = [[0.0, float(bl)]] if isinstance(bl, (int, float)) else [[at(k[0]), float(k[1])] for k in bl]

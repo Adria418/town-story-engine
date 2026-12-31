@@ -2030,6 +2030,6 @@ LOOKS["sh_dusk"] = dict(LOOKS["lo_dusk"], lit=True, exposure=0.02, sat=1.24, con
                         ambient=dict(color="#b8a4e0", strength=0.9))
 # NEVER STOP WALKING (2026-12-31): the cliff town. Clear air far out (the ocean must be seen), sharp backgrounds
 LOOKS["wk_day"] = dict(LOOKS["lie_day"], sat=1.18, haze=dict(color="#c4e8ff", start=230.0, scale=700.0, max=0.6), dof=((18.0, 0.0), (10.0, 1.0), (5.5, 3.0)), sun=dict(energy=2.7, elev=42.0, az=24.0, color="#fff0d2", angle=3.0))
-LOOKS["wk_night"] = dict(LOOKS["lo_night"], exposure=0.62, sat=1.22, contrast=0.1, haze=dict(color="#3f5496", start=150.0, scale=420.0, max=0.6), dof=((18.0, 0.0), (10.0, 1.0), (5.5, 3.0)), sun=dict(energy=1.35, elev=40.0, az=30.0, color="#b4c6ff", angle=3.0), ambient=dict(color="#5f74c0", strength=0.95))
+LOOKS["wk_night"] = dict(LOOKS["lo_night"], exposure=0.78, sat=1.22, contrast=0.1, haze=dict(color="#3f5496", start=150.0, scale=420.0, max=0.6), dof=((18.0, 0.0), (10.0, 1.0), (5.5, 3.0)), sun=dict(energy=1.35, elev=40.0, az=30.0, color="#b4c6ff", angle=3.0), ambient=dict(color="#5f74c0", strength=0.95))
 LOOKS["wk_dusk"] = dict(LOOKS["sh_dusk"], haze=dict(color="#e89a92", start=260.0, scale=700.0, max=0.5), sun=dict(energy=2.8, elev=22.0, az=44.0, color="#ffc48a", angle=3.0))
 LOOKS["sh_hall"] = dict(LOOKS["lo_room"], sat=1.18, contrast=0.08)

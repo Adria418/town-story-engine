@@ -221,3 +221,15 @@ def drawing(k):
     """a kid's crayon drawing held up, picture toward +y"""
     k.box((3.0, .06, 2.3), (0, 0, 1.15), "#fffdf5", bevel=0, rough=.95)
     _pic(k, "wk_drawing", [(1.45, .05, .05), (-1.45, .05, .05), (-1.45, .05, 2.25), (1.45, .05, 2.25)], .15)
+
+
+def armchair(k):
+    """a comfy armchair somebody left on the road, front +y"""
+    R, L, W = "#e8483f", "#ff6f61", "#7a4a26"
+    k.box((5.4, 4.4, 1.7), (0, 0, 1.45), R, bevel=.45, rough=.9)
+    k.box((5.2, 1.4, 4.6), (0, -1.7, 3.9), R, bevel=.6, rough=.9)
+    for s in (-1, 1):
+        k.box((1.2, 4.4, 2.3), (s * 2.5, .1, 2.6), R, bevel=.5, rough=.9)
+        k.box((.5, .5, .7), (s * 2.1, 1.7, .35), W, bevel=.1); k.box((.5, .5, .7), (s * 2.1, -1.7, .35), W, bevel=.1)
+    k.box((3.7, 3.4, .9), (0, .4, 2.65), L, bevel=.35, rough=.9)
+    k.box((2.2, .7, 1.9), (0, -.75, 3.9), "#ffd23f", rot=(-14, 0, 12), bevel=.3, rough=.9)

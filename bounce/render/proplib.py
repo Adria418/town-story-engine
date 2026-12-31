@@ -1146,7 +1146,7 @@ def _wk(name):
     return fn
 
 
-BUILDERS.update({"wk_" + n: _wk(n) for n in "house_pink house_blue house_yellow house_green rope rope_long bulb_on bulb_off bulb_hand console press book book_shut dust streaks drawing".split()})
+BUILDERS.update({"wk_" + n: _wk(n) for n in "house_pink house_blue house_yellow house_green rope rope_long bulb_on bulb_off bulb_hand console press book book_shut dust streaks drawing armchair".split()})
 
 
 def build(name, parent=None):

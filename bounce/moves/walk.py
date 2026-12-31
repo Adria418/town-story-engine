@@ -549,7 +549,7 @@ def walk(a, t, x, y, scene=None, gait="walk", stop_at_end=True):
 
 # ------------------------------------------------------------------ walking on a moving belt (NEVER STOP WALKING)
 
-def tread(a, t0, t1, yaw, v=7.0, style="walk", scale=1.0, amp=None, phase=0.0, stop=False):
+def tread(a, t0, t1, yaw, v=7.0, style="walk", scale=1.0, amp=None, phase=0.0, stop=False, arms=True):
     """Walk IN PLACE on a road that rolls backwards at v studs/s: the same walk as walk(), but the body stays where it
     is and the planted foot rides back exactly with the road. scale: how big the character is drawn (a giant steps
     slower on the same belt). phase: 0..1 so two people never step together. stop=True: comes to a stop at t1."""
@@ -562,7 +562,10 @@ def tread(a, t0, t1, yaw, v=7.0, style="walk", scale=1.0, amp=None, phase=0.0, s
     G["accel"] = G["decel"] = 0.2
     if "arm_lag" in G:
         G["arm_lag"] = min(G["arm_lag"], G["step"] * 0.3)
-    name = "tread_%s_%d_%d_%d" % (style, round(G["amp"] * 10), round(v * 100), round(scale * 10))
+    if not arms:                                              # the hands are busy (a book, a drawing, cheering)
+        G["arm"] = G["arm_sine"] = 0.0
+        G["arm_fwd"] = G["arm_raise"] = 0.0
+    name = "tread_%s_%d_%d_%d%s" % (style, round(G["amp"] * 10), round(v * 100), round(scale * 10), "" if arms else "_n")
     P["gaits"][name] = G
     if style in STYLES:
         STYLES[name] = G
@@ -575,7 +578,10 @@ def tread(a, t0, t1, yaw, v=7.0, style="walk", scale=1.0, amp=None, phase=0.0, s
     keep = {c: list(a.ch[c].keys) for c in ("root.x", "root.y")}
     x0, y0, D = a.value("root.x", s), a.value("root.y", s), n * d0
     r = math.radians(yaw)
+    ka = {c: list(a.ch[c].keys) for c in ("larm.swing", "rarm.swing", "larm.raise", "rarm.raise")}
     te = walk(a, s, x0 - math.sin(r) * D, y0 + math.cos(r) * D, gait=name, stop_at_end=stop)
+    if not arms:
+        keep.update(ka)
     for c, ks in keep.items():
         a.ch[c].keys = ks                                     # the body never travels: the road does
     return te

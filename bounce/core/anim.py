@@ -747,6 +747,8 @@ class Scene:
             frames.append(fr)
         _hide_blocking_extras(self, frames)
         extra = {"look": self.look} if self.look else {}
+        if getattr(self, "face_set", None):
+            extra["face_set"] = self.face_set
         if getattr(self, "belt", None):
             extra["belt"], extra["belt_from"] = self.belt, self.belt_from     # a road that rolls (NEVER STOP WALKING)
         if self.world_grey:

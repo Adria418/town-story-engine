@@ -68,3 +68,42 @@ class Adam:
         q = np.where(abs(a) > .01)[0]
         # open endings (vowels, r) fade like a voice stopping by itself, not like a mouth closing on a p
         return soften(a[max(0, q[0] - 480):], FADE if p[-1] in OPEN else 18), SR
+
+    def read(self, lines, gap=.075, new_thought=.13, inside=.10, speed=1.3):
+        """Whole script -> one flowing take (still at normal speed; play it `speed`x faster afterwards).
+        gap / new_thought / inside = seconds of silence AFTER the speed-up: between lines, before a line that starts a
+        new list entry (blank string in `lines`), and at commas inside a line. Every line gets the same loudness."""
+        out, wait = [], 0.
+        for s in lines:
+            if not s.strip():
+                wait = new_thought
+                continue
+            a = shorten(self.say(s)[0], inside * speed)
+            v = a[abs(a) > .02]
+            a = a * np.clip(.1 / np.sqrt((v ** 2).mean()), .6, 1.7)
+            m = int(.012 * SR)
+            a[:m] *= np.linspace(0, 1, m)
+            if out:
+                out.append(np.zeros(int((wait or gap) * speed * SR), np.float32))
+            out.append(a.astype(np.float32))
+            wait = 0.
+        x = np.concatenate(out)
+        return x * min(1, .95 / abs(x).max()), SR
+
+
+def shorten(a, most):
+    """Silences inside a line longer than `most` seconds are cut down to it, in the middle of the silence."""
+    h = 48
+    n = len(a) // h
+    e = 20 * np.log10(np.sqrt((a[:n * h].reshape(n, h) ** 2).mean(1)) + 1e-7)
+    q, keep, s = np.r_[e - np.percentile(e, 95) < -42, False], np.ones(len(a), bool), None
+    for j in range(n + 1):
+        if q[j] and s is None:
+            s = j
+        elif not q[j] and s is not None:
+            extra = (j - s) * h - int(most * SR)
+            if s and extra > 0:
+                c = (s + j) * h // 2
+                keep[c - extra // 2:c - extra // 2 + extra] = False
+            s = None
+    return a[keep]

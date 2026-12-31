@@ -8103,7 +8103,7 @@
      27.6,
      200
     ],
-    "tess": [
+    "gary": [
      6.6,
      27.0,
      165
@@ -8111,7 +8111,7 @@
    },
    "do": [
     {
-     "who": "tess",
+     "who": "gary",
      "do": "face",
      "at": -0.4,
      "face": "shock"
@@ -8129,7 +8129,7 @@
      "face": "shock"
     },
     {
-     "who": "tess",
+     "who": "gary",
      "do": "face",
      "at": 0,
      "face": "shock"
@@ -8142,14 +8142,14 @@
      "face": "shock"
     },
     {
-     "who": "tess",
+     "who": "gary",
      "do": "move",
      "move": "gasp_head",
      "at": 0.2,
      "face": "shock"
     },
     {
-     "who": "tess",
+     "who": "gary",
      "do": "face",
      "at": "w7",
      "face": "happy"
@@ -8456,14 +8456,14 @@
     {
      "name": "tb",
      "pos": [
-      60.0,
+      59.5,
       0.6,
-      1.2
+      1.0
      ],
      "size": [
       10.8,
       5,
-      8.0
+      8.5
      ]
     },
     {

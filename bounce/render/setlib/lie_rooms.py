@@ -115,7 +115,7 @@ def bank(M, rng):
     K.area_light((0, 3.0, H - .6), (20, 14), 1050.0, "#fff2dc", shadow=False); point((0, -4.5, 9.0), "#fff0c8", 240.0, 1.5)
 
 
-def kitchen(M, rng, ox=60.0):
+def kitchen(M, rng, ox=60.0, table=(6.8, 3.4)):
     paper = QS.siding_mat("lck_wall", "#ffe08a", "#f2c860", board=2.6); tile = S._brick_mat("lck_tile", "#ffffff", "#eaf4f8", "#b9d3de", scale=1.8); cab = mat("lck_cab", "#3f9bb0", .45); cab2 = mat("lck_cab2", "#57b4c8", .4); top = _noise_mat("lck_top", "#e9e2d4", "#fbf7ee", scale=60, rough=.3); st = mat("lck_st", "#c9d0d8", .22, spec=.7)
     QH._room("lck", ox - 13, ox + 13, BY, FY, paper, M["trim"], holes=[("back", ox - 3.0, ox + 3.0, 5.2, 9.6)])
     W = Batch("lck_w")
@@ -147,7 +147,7 @@ def kitchen(M, rng, ox=60.0):
     B.box((ox + 10.3, -6.3, 4.1), (3.8, 3.2, 8.2), mat("lck_fr", "#ff9a8a", .35)); B.box((ox + 10.3, -4.65, 5.4), (3.6, .12, .1), M["dark"]); B.box((ox + 8.9, -4.5, 6.6), (.2, .3, 1.6), st); B.box((ox + 8.9, -4.5, 3.8), (.2, .3, 1.8), st)
     for k, c in enumerate(("yellow", "blue", "green", "white", "pink")):
         B.box((ox + 9.8 + (k % 3) * .75, -4.62, 6.0 + .75 * (k // 3) + .2 * (k % 2)), (.5, .06, .55), M[c], yaw=0)
-    tx, ty = ox + 6.8, 3.4
+    tx, ty = ox + table[0], table[1]
     B.cone((tx, ty, 2.7), 2.5, 2.5, .22, M["wood_lt"], sides=28); B.cone((tx, ty, 0), 1.0, .35, 2.7, M["wood_lt"], sides=14); B.cone((tx, ty, 2.92), .7, .95, .5, M["blue"], sides=18)
     for k, c in enumerate(("red", "green", "yellow", "orange", "red")):
         B.sphere((tx + .4 * math.cos(k * 1.3), ty + .4 * math.sin(k * 1.3), 3.55), .33, M[c], seg=10, rings=7)

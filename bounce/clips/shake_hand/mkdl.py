@@ -272,8 +272,8 @@ beat("The man looked at us for a long time. Then he tore out the page.", {"milo"
      props=TREAS, contacts=[["milo", "bro", 0, "end"]], fx=[["sparkle", "w11", [4.9, 11.2, 4.0], {"n": 6, "area": 1.6}]], sfx=[["paper", "w10", 1.0], ["whoosh", "w11", .5], ["sparkle", "w11+0.1", .6]], not_shown={"looked": "his face goes soft", "page": "the torn page", "tore": "in his hand"},
      frames=[box("al", -.4, 11.8, 0, 17.0, 6, 9.7)], shots=[S(0, "prop:al", "medium", 4, el=4, fov=48), S("w8", "man", "medium", -4, el=-1, fov=42)], **N)
 # 36 morning
-beat("In the morning, the castle was gone. The cars were gone.", {"grandpa": [-5.4, 27.6, 200], "tess": [6.6, 27.0, 165]},
-     [F("grandpa", 0, "shock"), F("tess", 0, "shock"), M("grandpa", "look_around", 0.1, face="shock"), M("tess", "point_up" if 0 else "gasp_head", 0.2, face="shock"), F("tess", "w7", "happy")],
+beat("In the morning, the castle was gone. The cars were gone.", {"grandpa": [-5.4, 27.6, 200], "gary": [6.6, 27.0, 165]},
+     [F("grandpa", 0, "shock"), F("gary", 0, "shock"), M("grandpa", "look_around", 0.1, face="shock"), M("gary", "point_up" if 0 else "gasp_head", 0.2, face="shock"), F("gary", "w7", "happy")],
      set=GONE, look="sh_morning", props=[P("sh_sign", 2.9, 30.4, .3, 176, 1.0, "s1", path=[[0, 2.9, 30.4, 176, .3, 0, 1.0], [9, 2.9, 30.4, 176, .3, 0, 1.0]]), P("bb_scooter", -13, 22.0, .1, 160, 1.0, "scooter")], sfx=[["bird", 0.0, .5], ["bird", 1.0, .4]], not_shown={"morning": "warm sun", "castle": "only flowers now", "cars": "an empty street", "gone": "a bit of red carpet is left"},
      frames=[box("lt", 0, 34, 0, 20, 5, 20), box("rd", .5, 27, 0, 21.5, 5, 13.2)], shots=[S(0, "prop:lt", "medium", 176, el=8, fov=54), S("w7", "prop:rd", "medium", 186, el=5, fov=50)])
 # 37
@@ -286,7 +286,7 @@ K = dict(set=RMS, look=ROOM)
 beat("And I didn't even look. I was busy lighting candles.", {"milo": [55.9, 1.0, -34], "bro": [64.0, 1.4, 34]},
      [F("milo", 0, "neutral"), F("milo", "w5", "happy" if 0 else "joy"), D("milo", "pose", 0, pose={"rarm.swing": 112, "rarm.raise": -4, "head.nod": 4}, keep=True), F("bro", 0, "shock"), F("bro", "w6", "happy")], held={"milo": "sh_match"},
      props=[CAKE] + flames([0, .5, 1.0, "w7", "w8+0.2"]), sfx=[["sparkle", .5, .3], ["sparkle", 1.0, .3], ["sparkle", "w7", .4], ["sparkle", "w8+0.2", .5]], not_shown={"look": "his back to the window", "candles": "one by one", "lighting": "a long match"},
-     frames=[box("tb", 60.0, .6, 1.2, 10.8, 5, 8.0), box("ck", 60, 1.4, 2.7, 4.6, 3, 3.6)], shots=[S(0, "prop:tb", "medium", 6, el=7, fov=46), S("w7", "prop:ck", "medium", -10, el=9, fov=40)], **K)
+     frames=[box("tb", 59.5, .6, 1.0, 10.8, 5, 8.5), box("ck", 60, 1.4, 2.7, 4.6, 3, 3.6)], shots=[S(0, "prop:tb", "medium", 6, el=7, fov=46), S("w7", "prop:ck", "medium", -10, el=9, fov=40)], **K)
 # 38
 beat("\"But it's not my birthday,\" he said.", {"bro": [63.4, 3.0, 18], "milo": [56.2, 1.4, -40]},
      [F("bro", 0, "worried"), M("bro", "confused_tilt", 0.1, face="worried"), F("milo", 0, "neutral")], props=[P("sh_cake", 60, 1.4, CZ, 0, CK, "cake")] + flames(), sfx=[], not_shown={"birthday": "cake and balloons", "not": "he shakes his head"}, shots=[S(0, "bro", "medium", -4, el=2, fov=44)], **K)

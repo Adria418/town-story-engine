@@ -184,4 +184,5 @@ def party(M, rng, ox=60.0):
 def build(rng, lk):
     M = BR.mats()
     plane("tr_under", -60, -60, 140, 60, -.12, mat("tr_under", "#3a3430", .9))
-    hall(M, rng); LR.kitchen(M, rng); party(M, rng)
+    hall(M, rng); LR.kitchen(M, rng, table=(6.8, 70.0));      # the breakfast table is out of the way: the party table stands here
+    party(M, rng)

@@ -2225,6 +2225,13 @@
      "do": "face",
      "at": "w3",
      "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -24
     }
    ],
    "look": "wk_night",
@@ -2351,10 +2358,10 @@
     {
      "at": 0,
      "on": "grandma",
-     "size": 0.44,
-     "az": 34,
+     "size": 0.5,
+     "az": 64,
      "height": "chest",
-     "el": 5,
+     "el": -1,
      "fov": 50,
      "world_az": true,
      "lock": true,

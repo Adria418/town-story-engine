@@ -122,8 +122,8 @@ q, e, pq = crew(WHO, dict(milo="walk", mayor="proud"), FRONT)
 beat("Day shift.", q, e, look=DAY, props=pq + [bulb()], not_shown={"day": "bright sun", "shift": "everybody walks"}, frames=[box("day", -14, 0, 0, 44, 20, 18)], shots=[S(0, "prop:day", .42, 40, el=13, fov=52)])
 beat("Night shift.", q, e, look=NIGHT, props=pq + [bulb()], not_shown={"night": "stars, lamps, lit windows", "shift": "still walking"}, frames=[box("day", -14, 0, 0, 44, 20, 18)], shots=[S(0, "prop:day", .42, 40, el=13, fov=52)], sfx=[["click", 0, .5]])
 q, e, pq = crew(WHO, dict(grandma="tired"), None)
-beat("Even Grandma has a shift.", q, e + [F("grandma", 0, "worried"), F("grandma", "w3", "angry")], look=NIGHT, props=pq + [bulb()], not_shown={"shift": "she pulls her house along"},
-     frames=[box("gm", 48, -3, 0, 26, 12, 18)], shots=[S(0, "grandma", .44, 34, el=5, fov=50)], sfx=[["footsteps", 0, .5]])
+beat("Even Grandma has a shift.", q, e + [F("grandma", 0, "worried"), F("grandma", "w3", "angry"), D("grandma", "look", 0, turn=0, nod=-24)], look=NIGHT, props=pq + [bulb()], not_shown={"shift": "she pulls her house along"},
+     frames=[box("gm", 48, -3, 0, 26, 12, 18)], shots=[S(0, "grandma", .5, 64, el=-1, fov=50)], sfx=[["footsteps", 0, .5]])
 # 5 why does the road move
 q, e, pq = crew(WHO, dict(), {"lily": (-23.5, 4.5)})
 beat("Why does the road move?", q, e + [F("milo", 0, "sus"), D("milo", "look", .2, turn=0, nod=12)], look=DAY, props=pq + [bulb()], not_shown={"road": "it rolls under his feet", "move": "it rolls"},

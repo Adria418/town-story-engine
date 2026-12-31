@@ -125,7 +125,7 @@ LB = {"lily": [92.8, 2.6, -40], "dex": [97.6, 2.0, 30]}
 beat("And there's only one way to get something back.", LB,
      [F("lily", 0, "sad"), M("lily", "beg", 0.1, face="sad"), F("dex", 0, "smug"), M("dex", "shake_no", 0.4, face="smug"), F("lily", "w6", "cry")],
      set=TOWN, look=DAY, life=[2, 0], props=[P("bike", 100.6, 3.2, .1, 64, 1.0, "bike"), P("teddy", 90.6, 3.8, .1, 0, 1.2, "teddy")], sfx=[["uhoh", "w3", .4]], not_shown={"back": "she wants her bike back", "one": "one way", "get": "she begs"},
-     frames=[box("lb", 95.4, 2.2, 0, 15.4, 4, 7.6)], shots=[S(0, "prop:lb", "medium", -4, el=4, fov=48)])
+     frames=[box("lb", 94.6, 2.2, 0, 18.0, 4, 7.6)], shots=[S(0, "prop:lb", "medium", -4, el=4, fov=48)])
 beat("You have to give up something you love even more.", {"lily": [93.6, 3.2, -66], "dex": [97.4, 1.9, 60]},
      [F("lily", 0, "cry"), F("dex", 0, "neutral"), D("lily", "pose", "w3", pose={"rarm.swing": 86, "rarm.raise": -6}, keep=True), F("dex", "w4", "shock"), F("dex", "w8", "sad"), D("lily", "look", 0, turn=0, nod=12)], held={"lily": "teddy"},
      set=TOWN, look=DAY, life=[2, 0], props=[P("bike", 101.0, 3.4, .1, 24, 1.0, "bike")], sfx=[["cloth", "w3", .4]], not_shown={"give": "she holds out her teddy", "love": "her tears", "up": "her bear"},
@@ -234,17 +234,17 @@ beat("\"Milo, no!\" my brother cried.", {"bro": BRO, "man": MAN, "milo": [-1.4, 
      [HANDS[0], HANDS[1], F("bro", 0, "cry"), D("bro", "pose", 0.05, pose={"larm.swing": 100, "larm.raise": 4}, keep=True), F("man", 0, "blank"), F("milo", 0, "cry")],
      props=TREAS, contacts=HB, sfx=[["cloth", 0.0, .4]], not_shown={"brother": "he reaches out", "cried": "tears"}, frames=[box("mn", 3.9, 7.0, 0, 7.8, 4, 8.2)], shots=[S(0, "prop:mn", "medium", -6, el=1, fov=44)], **N)
 # 28
-beat("The man reached for me. And then he stopped.", {"man": [4.2, 9.8, 52], "milo": [-1.6, 12.6, -64], "bro": [8.2, 7.0, 24]},
+beat("The man reached for me. And then he stopped.", {"man": [4.2, 9.8, 52], "milo": [-1.6, 12.6, -64], "bro": [8.9, 7.0, 24]},
      [F("man", 0, "blank"), D("man", "pose", 0.1, pose={"rarm.swing": 62, "rarm.raise": -4}, keep=True), at0("milo", {"rarm.swing": 96, "rarm.raise": -4}), F("milo", 0, "cry"), D("milo", "look", 0, turn=0, nod=8), F("man", "w8", "shock"), D("man", "pose", "w8", pose={"rarm.swing": 46, "rarm.raise": 6}, keep=True), F("milo", "w8", "teary"), F("bro", 0, "cry")],
-     props=TREAS, sfx=[["rise", 0.0, .5], ["boom", "w8", .6]], not_shown={"reached": "the gray hand comes closer", "stopped": "just before they touch"}, frames=[box("rc", 1.5, 11.0, .4, 9.4, 4, 8.6)], shots=[S(0, "prop:rc", "medium", 6, el=1, fov=48), S("w5", "man", "medium", -6, el=-1, fov=42)], **N)
+     props=TREAS2, sfx=[["rise", 0.0, .5], ["boom", "w8", .6]], not_shown={"reached": "the gray hand comes closer", "stopped": "just before they touch"}, frames=[box("rc", 1.5, 11.0, .4, 9.4, 4, 8.6), box("mb", 6.2, 8.8, 0, 9.8, 4, 8.8)], shots=[S(0, "prop:rc", "medium", 6, el=1, fov=48), S("w5", "prop:mb", "medium", -6, el=0, fov=42)], **N)
 # 29
 BKH = [D("man", "hold", "w1", item="sh_book_hand"), D("man", "pose", "w1+0.05", pose={"rarm.swing": 56, "rarm.raise": -10}, keep=True)]
-beat("He opened a little black book.", {"man": [3.4, 10.0, 14], "milo": [-3.2, 13.6, 230], "bro": [7.8, 7.6, 16]},
-     [F("man", 0, "neutral"), D("man", "look", "w2", turn=0, nod=16), F("milo", 0, "teary"), F("bro", 0, "sad")] + BKH, props=TREAS, sfx=[["paper", "w1", .8]], not_shown={"black": "gold corners", "book": "in his hand", "opened": "open"}, shots=[S(0, "man", "medium", 8, el=0, fov=42)], **N)
+beat("He opened a little black book.", {"man": [3.4, 10.0, 14], "milo": [-3.2, 13.6, 230], "bro": [8.0, 7.6, 12]},
+     [F("man", 0, "neutral"), D("man", "look", "w2", turn=0, nod=16), F("milo", 0, "teary"), F("bro", 0, "sad")] + BKH, props=TREAS2, sfx=[["paper", "w1", .8]], not_shown={"black": "gold corners", "book": "in his hand", "opened": "open"}, frames=[box("mb", 5.4, 9.0, 0, 9.8, 4, 8.8)], shots=[S(0, "prop:mb", "medium", 6, el=0, fov=42)], **N)
 # 30
-beat("\"I can't take you,\" he said. \"Somebody already paid for you.\"", {"man": [3.4, 10.0, 14], "milo": [-3.2, 13.6, 196], "bro": [7.8, 7.6, 16]},
+beat("\"I can't take you,\" he said. \"Somebody already paid for you.\"", {"man": [3.4, 10.0, 14], "milo": [-3.2, 13.6, 196], "bro": [8.0, 7.6, 12]},
      [F("man", 0, "talk"), D("man", "pose", 0, pose={"rarm.swing": 56, "rarm.raise": -10}, keep=True), D("man", "look", "w2", turn=0, nod=2), F("man", "w5", "sad"), F("milo", 0, "teary"), F("milo", "w6", "shock"), F("bro", 0, "sad"), D("bro", "look", "w6", turn=0, nod=16)], held={"man": "sh_book_hand"},
-     props=TREAS, sfx=[["boom", "w8", .5]], not_shown={"take": "he shakes his head", "paid": "the open book", "somebody": "his brother looks down"}, frames=[box("two", -.2, 11.8, 0, 8.6, 4, 8.8)], shots=[S(0, "man", "medium", 4, el=-1, fov=42), S("w6", "milo", "medium", 160, el=0, fov=42)], **N)
+     props=TREAS2, sfx=[["boom", "w8", .5]], not_shown={"take": "he shakes his head", "paid": "the open book", "somebody": "his brother looks down"}, frames=[box("mb", 5.4, 9.0, 0, 9.4, 4, 8.6)], shots=[S(0, "prop:mb", "medium", 3, el=0, fov=42), S("w6", "milo", "medium", 160, el=0, fov=42)], **N)
 # 31, 32 the page
 PG = lambda **k: P("sh_book_flat", 1.0, 12.7, 3.7, 180, 1.0, "book page", **k)
 HOLDB = {"arms.swing": (66, 66), "arms.raise": (2, 2), "head.nod": 14}

@@ -1,0 +1,32 @@
+{
+ "use": "NEVER SHAKE HIS HAND town: MILO'S CASTLE (purple roofs, open gate, red carpet, gold statues) facing Milo's house, pizza shop and post office beside it; downtown at x 76 with bank, bakery, toy shop and swap tables. Looks lie_day / sh_dusk",
+ "look": "lie_day",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -14,
+  -2,
+  14,
+  30
+ ],
+ "lanes": [
+  [
+   -90,
+   1.5,
+   90,
+   1.5
+  ]
+ ],
+ "spots": [
+  [
+   -9,
+   1.5,
+   20
+  ],
+  [
+   9,
+   1.5,
+   -20
+  ]
+ ]
+}

@@ -2022,3 +2022,9 @@ LOOKS["lie_night"] = dict(LOOKS["lo_night"], low_fog=dict(color="#7f90c8", max=0
 LOOKS["lie_night_sharp"] = dict(LOOKS["lie_night"], dof=((18.0, 0.0), (5.0, 0.0)))     # no blur: a see-through Milo is blurred together with what is behind him
 LOOKS["lie_day_b"] = dict(LOOKS["lie_day"], sun=dict(LOOKS["lie_day"]["sun"], az=205.0))     # for the shops across the road (they face -y)
 LOOKS["lie_bath"] = dict(LOOKS["lo_room"], exposure=0.0, sat=1.3, contrast=0.2, bloom=0.3)     # the mirror glass washes the picture out: deeper, richer
+# NEVER SHAKE HIS HAND (2026-12-31): south = the sun stands on the castle's side; dusk = the vibrant sunset with every lamp and window lit; hall = bright, rich castle hall
+LOOKS["sh_day_s"] = dict(LOOKS["lie_day"], dof=((18.0, 0.0), (10.0, 1.0), (5.5, 2.0)), sun=dict(LOOKS["lie_day"]["sun"], az=205.0))
+LOOKS["sh_morning"] = dict(LOOKS["lie_day"], sun=dict(energy=2.7, elev=34.0, az=212.0, color="#ffe6b8", angle=3.0), sat=1.15)
+LOOKS["sh_dusk"] = dict(LOOKS["lo_dusk"], lit=True, exposure=0.02, sat=1.24, contrast=0.12, sun=dict(energy=2.7, elev=19.0, az=-58.0, color="#ffc48a", angle=3.0), dof=((18.0, 0.0), (10.0, 2.0), (5.5, 4.0)),
+                        ambient=dict(color="#b8a4e0", strength=0.9))
+LOOKS["sh_hall"] = dict(LOOKS["lo_room"], sat=1.18, contrast=0.08)

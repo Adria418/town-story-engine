@@ -1125,6 +1125,18 @@ def _lc(name):
 BUILDERS.update({"lc_" + n: _lc(n) for n in "sports car_blue car_green car_yellow car_white car_purple truck mayorcar key sack moneypile goldpile vault gum crack hat propeller wanted dishes bub_fly bub_nofly closed prot_give prot_lies prot_cars prot_shop".split()})
 
 
+# ------------------------------------------------------------------ NEVER SHAKE HIS HAND (2026-12-31)
+def _sh(name):
+    def fn(k):
+        import creatures_sh
+        getattr(creatures_sh, name)(k)
+    fn.__name__ = "sh_" + name
+    return fn
+
+
+BUILDERS.update({"sh_" + n: _sh(n) for n in "potato potatoes ball sandwich duck podium bub_quack bub_quack2 bub_duck bub_catch pool umbrella sign sign_trade sign_socks sign_cat door book_flat book_hand page cake flame match poof statue carpet gifts shadow".split()})
+
+
 def build(name, parent=None):
     k = Kit("prop_" + name)
     BUILDERS[name](k)

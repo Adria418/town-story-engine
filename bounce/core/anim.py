@@ -107,10 +107,25 @@ def _expand(pose):
     return out
 
 
+_DRAW = {}
+
+
+def draw_scale(avatar):
+    """How big the avatar is really drawn ("draw_scale" in its avatar.json; 1 for nearly everyone)."""
+    if avatar not in _DRAW:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "assets", "avatars_classic", str(avatar), "avatar.json")
+        try:
+            _DRAW[avatar] = float(json.load(open(p)).get("draw_scale", 1.0))
+        except Exception:
+            _DRAW[avatar] = 1.0
+    return _DRAW[avatar]
+
+
 class Actor:
     def __init__(self, name, avatar=None, x=0.0, y=0.0, yaw=0.0, lag=None):
         self.name = name
         self.avatar = avatar or name
+        self.draw = draw_scale(self.avatar)
         self.ch = {c: Channel(DEFAULT.get(c, 0.0)) for c in ALL}
         self.ch["root.x"].default = x
         self.ch["root.y"].default = y
@@ -354,6 +369,8 @@ class Actor:
         yw = w["yaw"]
         c, s_ = math.cos(yw), math.sin(yw)
         lx, ly, lz = w["loc"]
+        if self.draw != 1.0:
+            pts, head, lz = [tuple(v * self.draw for v in q) for q in pts], tuple(v * self.draw for v in head), lz * (self.draw if lz < 0 else 1.0)
         wp = [(lx + px * c - py * s_, ly + px * s_ + py * c, lz + pz) for px, py, pz in pts]
         hx, hy, hz = head
         hw = (lx + hx * c - hy * s_, ly + hx * s_ + hy * c, lz + hz)
@@ -738,6 +755,9 @@ class Scene:
         shadow = [a.name for a in self.actors if getattr(a, "shadow", False)]
         if shadow:
             extra["shadow"] = shadow                                  # drawn as black silhouettes
+        ns = [a.name for a in self.actors if getattr(a, "no_shadow", False)]
+        if ns:
+            extra["no_shadow"] = ns                                   # they cast no shadow
         wear = {a.name: a.wear for a in self.actors if getattr(a, "wear", None)}
         if wear:
             extra["wear"] = wear                                      # pillows on feet, sweat drops...

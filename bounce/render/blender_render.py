@@ -132,6 +132,8 @@ for name, avatar in data["actors"].items():
     adir = cdir if os.path.isdir(cdir) and not os.environ.get("PAINTED") else os.path.join(ROOT, "assets", "avatars", avatar)
     rig = rbx_import.import_avatar(adir, name)
     rig["root"].rotation_mode = "XYZ"
+    rig["draw"] = float(rig["data"].get("draw_scale", 1.0))              # really drawn that much taller or smaller (NEVER SHAKE HIS HAND)
+    rig["root"].scale = (rig["draw"],) * 3
     rigs[name] = rig
     for ob in rig["collection"].objects:
         if ob.type == "MESH":
@@ -600,7 +602,7 @@ def _pit_depth(st):
 
 
 for aname in rigs:
-    if str(data.get("set", "")).startswith("lo_"):          # LEFT OUTSIDE: nobody sinks; sitting is not a pit
+    if str(data.get("set", "")).startswith(("lo_", "trade_")):          # LEFT OUTSIDE: nobody sinks; sitting is not a pit
         break
     if any(_pit_depth(fr["actors"].get(aname, {})) > 0.08 for fr in frames):
         _make_hole(aname)
@@ -775,6 +777,11 @@ for aname, rig in rigs.items():
     if aname in data.get("shadow", []):
         _shadow_kit(aname, rig)
 
+
+for aname, rig in rigs.items():
+    if aname in data.get("no_shadow", []):                 # the man without a shadow
+        for ob in rig["collection"].all_objects:
+            ob.visible_shadow = False
 
 # legs fading away (baked "legfade" 0..1): only the leg parts get their own see-through copy of the material
 LEGFADE, ARMFADE = {}, {}      # armfade: the same for the arms (plan_story fade_arms)
@@ -1059,7 +1066,7 @@ for i, fr in enumerate(frames):
     for name, st in fr["actors"].items():
         rig = rigs[name]
         r = rig["root"]
-        r.location = st["loc"]
+        r.location = st["loc"] if rig["draw"] == 1.0 else (st["loc"][0], st["loc"][1], st["loc"][2] * (rig["draw"] if st["loc"][2] < 0 else 1.0))
         if name in data.get("on_wall", []):                         # a shadow ON a wall: paper-thin, lifted off the floor
             r.location = (st["loc"][0], st["loc"][1], st["loc"][2] + 1.4)
             r.scale = (1.0, 0.06, 1.0)

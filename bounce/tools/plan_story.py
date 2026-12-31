@@ -590,6 +590,9 @@ def build_beat(plan, i):
     for name in plan.p.get("shadows", []):              # "shadows": ["sh_milo"] = drawn as a pure black silhouette
         if name in actors:
             actors[name].shadow = True
+    for name in plan.p.get("no_shadow", []):            # "no_shadow": ["man"] = drawn as usual but casts no shadow (NEVER SHAKE HIS HAND)
+        if name in actors:
+            actors[name].no_shadow = True
     wear = dict(plan.p.get("wear") or {})               # "wear": {"milo": ["pillows", "sweat"]} (plan or beat)
     wear.update(b.get("wear") or {})
     for name, items in wear.items():

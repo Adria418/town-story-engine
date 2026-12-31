@@ -79,6 +79,15 @@ PROPS = {
     "lc_car_purple": dict(size=(5.4, 9.8, 4.4)),
     "lc_car_green": dict(size=(5.4, 9.8, 4.9)),
     "lc_car_white": dict(size=(5.4, 9.8, 4.9)),
+    # NEVER SHAKE HIS HAND (render/creatures_sh.py)
+    "sh_potato": dict(size=(1.3, 1.1, 1.5), hand=True), "sh_potatoes": dict(size=(2.9, 2.5, 3.1)), "sh_ball": dict(size=(1.25, 1.25, 1.25), hand=True),
+    "sh_sandwich": dict(size=(1.6, 1.5, 2.1), hand=True), "sh_duck": dict(size=(1.7, 2.9, 3.4)), "sh_podium": dict(size=(3.1, 1.8, 4.4)),
+    "sh_bub_quack": dict(size=(5.2, 0.1, 3.7)), "sh_bub_quack2": dict(size=(5.2, 0.1, 3.7)), "sh_bub_duck": dict(size=(5.2, 0.1, 3.7)), "sh_bub_catch": dict(size=(5.2, 0.1, 3.7)),
+    "sh_pool": dict(size=(11.4, 12.0, 3.9)), "sh_umbrella": dict(size=(7.0, 7.0, 7.7)), "sh_sign": dict(size=(4.3, 0.4, 5.8)),
+    "sh_sign_trade": dict(size=(2.9, 0.4, 6.8), hand=True), "sh_sign_socks": dict(size=(2.9, 0.4, 6.8), hand=True), "sh_sign_cat": dict(size=(2.9, 0.4, 6.8), hand=True),
+    "sh_door": dict(size=(5.0, 0.6, 9.0)), "sh_book_flat": dict(size=(4.7, 3.1, 0.5)), "sh_book_hand": dict(size=(2.1, 0.5, 1.5), hand=True), "sh_page": dict(size=(1.7, 0.05, 2.0), hand=True),
+    "sh_cake": dict(size=(3.5, 3.5, 3.2)), "sh_flame": dict(size=(0.3, 0.3, 0.5)), "sh_match": dict(size=(0.3, 0.3, 2.2), hand=True), "sh_poof": dict(size=(6.0, 6.0, 5.4)),
+    "sh_statue": dict(size=(3.4, 3.0, 8.8)), "sh_carpet": dict(size=(4.4, 9.0, 0.1)), "sh_shadow": dict(size=(4.4, 8.6, 0.02)), "sh_gifts": dict(size=(3.0, 1.8, 2.7)),
     # Builder Brothers Pizza: the brand for every pizza in every video (render/creatures_pizza.py)
     "bb_scooter": dict(size=(4.0, 6.4, 5.1)), "bb_box": dict(size=(2.5, 3.3, 2.8), hand=True),
     "bb_box_closed": dict(size=(2.56, 2.56, 0.45), hand=True),
@@ -169,6 +178,7 @@ SURFACES = {
 
 # Seats per set: name -> (x, y, yaw, h). yaw = the way the sitter faces (0 = toward the camera side +y).
 SEATS = {
+    "trade_rooms": {"throne": (-7.4, -5.0, 0.0, 2.8)},
     "dining_room": {"chair%d" % (i + 1): (x, -10.0, 0.0, 1.55) for i, x in enumerate((-8, -4, 0, 4, 8))},
     "park": {"bench%d" % (i + 1): (x, -4.6, 0.0, 1.45) for i, x in enumerate((-22.0, -6.0, 10.0, 34.0))},
     "school_front": {"bench": (30.0, 3.9, 0.0, 1.6)},

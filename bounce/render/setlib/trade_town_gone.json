@@ -1,0 +1,32 @@
+{
+ "use": "trade_town the morning after: the castle is gone, only a flower meadow and a bit of red carpet",
+ "look": "lie_day",
+ "surface": "concrete",
+ "ambience": null,
+ "stage": [
+  -14,
+  -2,
+  14,
+  30
+ ],
+ "lanes": [
+  [
+   -90,
+   1.5,
+   90,
+   1.5
+  ]
+ ],
+ "spots": [
+  [
+   -9,
+   1.5,
+   20
+  ],
+  [
+   9,
+   1.5,
+   -20
+  ]
+ ]
+}

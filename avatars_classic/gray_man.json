@@ -1,0 +1,18 @@
+{
+  "name": "gray_man",
+  "role": "the tall man in the gray suit (no shadow)",
+  "height": 1.34,
+  "body_colors": {
+    "head": "#C3CAD6",
+    "torso": "#C3CAD6",
+    "left_arm": "#C3CAD6",
+    "right_arm": "#C3CAD6",
+    "left_leg": "#C3CAD6",
+    "right_leg": "#C3CAD6"
+  },
+  "face": "assets/generated/faces_classic/neutral.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/remix_character.py"
+}

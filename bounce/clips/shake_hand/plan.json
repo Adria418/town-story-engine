@@ -1,0 +1,8439 @@
+{
+ "cast": {
+  "milo": "noob",
+  "bro": "lil_bro",
+  "man": "gray_man",
+  "gpa": "grandpa_bald",
+  "chef": "chef_hair"
+ },
+ "belly": false,
+ "no_wear": [],
+ "no_shadow": [
+  "man"
+ ],
+ "beats": [
+  {
+   "text": "In this town, if you shake someone's hand, you have to trade.",
+   "place": {
+    "theo": [
+     47.9,
+     2.3,
+     -44
+    ],
+    "gary": [
+     51.9,
+     1.1,
+     56
+    ],
+    "milo": [
+     56.0,
+     -2.4,
+     30
+    ],
+    "tess": [
+     44.2,
+     -2.2,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "theo",
+     "do": "face",
+     "at": 0.85,
+     "face": "grin"
+    },
+    {
+     "who": "theo",
+     "do": "turn",
+     "at": 0.9,
+     "yaw": -10
+    },
+    {
+     "who": "theo",
+     "do": "move",
+     "move": "jump_for_joy",
+     "at": 1.2,
+     "face": "grin"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0.8,
+     "face": "shock"
+    },
+    {
+     "who": "gary",
+     "do": "turn",
+     "at": 1.1,
+     "yaw": 12
+    },
+    {
+     "who": "gary",
+     "do": "hold",
+     "at": 0.75,
+     "item": "cookie"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0.7,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "grin"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0.7,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "clap",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    1,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      55.2,
+      3.0,
+      0.15
+     ],
+     "yaw": 10,
+     "scale": 1.05,
+     "name": "gold1",
+     "hide": 0.75
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      44.6,
+      3.6,
+      0.15
+     ],
+     "yaw": -10,
+     "scale": 1.25,
+     "name": "gold2",
+     "show": 0.72
+    },
+    {
+     "prop": "sh_poof",
+     "pos": [
+      50.0,
+      1.5,
+      0.6
+     ],
+     "yaw": 0,
+     "scale": 0.95,
+     "name": "poof1",
+     "show": 0.42,
+     "hide": 1.1,
+     "path": [
+      [
+       0.42,
+       50.0,
+       1.5,
+       0,
+       2.215,
+       0,
+       0.1425
+      ],
+      [
+       0.54,
+       50.0,
+       1.5,
+       20,
+       0.6,
+       0,
+       0.95
+      ],
+      [
+       0.76,
+       50.0,
+       1.5,
+       50,
+       0.44799999999999984,
+       0,
+       1.026
+      ],
+      [
+       1.08,
+       50.0,
+       1.5,
+       90,
+       2.3859999999999997,
+       0,
+       0.056999999999999995
+      ]
+     ]
+    },
+    {
+     "prop": "sh_gifts",
+     "pos": [
+      40.8,
+      -3.0,
+      0.15
+     ],
+     "yaw": 10,
+     "scale": 1.0,
+     "name": "gifts"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     0.55,
+     [
+      50,
+      1.5,
+      4
+     ],
+     {
+      "n": 8,
+      "area": 3
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.0,
+     0.7
+    ],
+    [
+     "ui_pop",
+     0.42,
+     0.9
+    ],
+    [
+     "whoosh",
+     0.42,
+     0.7
+    ],
+    [
+     "sparkle",
+     0.75,
+     0.7
+    ],
+    [
+     "ding",
+     "w8+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "town": "main street and the TOWN RULE board",
+    "shake": "first frame",
+    "hand": "two hands",
+    "trade": "a cookie for a pile of gold"
+   },
+   "frames": [
+    {
+     "name": "bd",
+     "pos": [
+      50.0,
+      0.6,
+      0.0
+     ],
+     "size": [
+      12.6,
+      3,
+      10.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bd",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:bd",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 7,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "So I traded a potato for a race car.",
+   "place": {
+    "milo": [
+     73.0,
+     12.0,
+     -30
+    ],
+    "baker": [
+     79.6,
+     11.6,
+     26
+    ]
+   },
+   "do": [
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_potato"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 118,
+      "rarm.raise": 16
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "rarm.swing": 96,
+      "rarm.raise": 4
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "baker",
+     "do": "move",
+     "move": "hands_on_hips_tap",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    1,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      77.4,
+      6.2,
+      0.08
+     ],
+     "yaw": 62,
+     "scale": 1.0,
+     "name": "race car"
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.4
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.34
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.28
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.22
+    ],
+    [
+     "ding",
+     "w7+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "potato": "in his hand",
+    "race": "the shiny red car",
+    "traded": "next line"
+   },
+   "frames": [
+    {
+     "name": "deal",
+     "pos": [
+      76.8,
+      10.6,
+      0
+     ],
+     "size": [
+      13.8,
+      5,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:deal",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": 6,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "I shook the baker's hand, and POOF.",
+   "place": {
+    "milo": [
+     75.0,
+     12.2,
+     -72
+    ],
+    "baker": [
+     79.0,
+     10.9,
+     72
+    ]
+   },
+   "do": [
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 1.02,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 1.19,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 1.02,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 1.19,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      77.4,
+      4.6,
+      0.08
+     ],
+     "yaw": 62,
+     "scale": 1.0,
+     "name": "race car"
+    },
+    {
+     "prop": "sh_potato",
+     "pos": [
+      74.2,
+      15.2,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "potato"
+    },
+    {
+     "prop": "sh_poof",
+     "pos": [
+      77.0,
+      12.6,
+      0.0
+     ],
+     "yaw": 0,
+     "scale": 1.45,
+     "name": "poof",
+     "show": "w6",
+     "hide": "w6+0.84",
+     "path": [
+      [
+       "w6+0.00",
+       77.0,
+       12.6,
+       0,
+       2.465,
+       0,
+       0.2175
+      ],
+      [
+       "w6+0.12",
+       77.0,
+       12.6,
+       20,
+       0.0,
+       0,
+       1.45
+      ],
+      [
+       "w6+0.50",
+       77.0,
+       12.6,
+       50,
+       -0.2320000000000002,
+       0,
+       1.566
+      ],
+      [
+       "w6+0.82",
+       77.0,
+       12.6,
+       90,
+       2.726,
+       0,
+       0.087
+      ]
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.0,
+     0.5
+    ],
+    [
+     "ui_pop",
+     "w6+0.00",
+     1.0
+    ],
+    [
+     "whoosh",
+     "w6+0.00",
+     0.8
+    ],
+    [
+     "sparkle",
+     "w6+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "baker's": "chef hat and apron",
+    "hand": "a handshake",
+    "poof": "a big cloud"
+   },
+   "frames": [
+    {
+     "name": "hs",
+     "pos": [
+      77.0,
+      11.6,
+      0.2
+     ],
+     "size": [
+      8.0,
+      4,
+      7.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hs",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "I got his car. And he really loved that potato.",
+   "place": {
+    "milo": [
+     76.6,
+     12.4,
+     0
+    ],
+    "baker": [
+     82.6,
+     13.6,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "baker",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "fist_pump",
+     "at": 0.0,
+     "face": "joy"
+    },
+    {
+     "who": "baker",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       86,
+       86
+      ],
+      "arms.raise": [
+       -24,
+       -24
+      ],
+      "head.nod": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "baker",
+     "do": "look",
+     "at": "w5",
+     "turn": 0,
+     "nod": 14
+    },
+    {
+     "who": "baker",
+     "do": "look",
+     "at": "w7",
+     "turn": 0,
+     "nod": 2
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "neutral"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "perch": {
+    "milo": 3.35
+   },
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      76.6,
+      13.2,
+      0.08
+     ],
+     "yaw": 24,
+     "scale": 1.0,
+     "name": "car"
+    },
+    {
+     "prop": "sh_potato",
+     "pos": [
+      82.25,
+      15.2,
+      2.35
+     ],
+     "yaw": 14,
+     "scale": 1.05,
+     "name": "potato",
+     "path": [
+      [
+       0,
+       82.25,
+       15.2,
+       14,
+       2.35
+      ],
+      [
+       "w5",
+       82.25,
+       15.2,
+       14,
+       2.35
+      ],
+      [
+       "w6",
+       82.25,
+       15.2,
+       26,
+       2.5
+      ],
+      [
+       "w7",
+       82.25,
+       15.2,
+       2,
+       2.35
+      ],
+      [
+       "w8",
+       82.25,
+       15.2,
+       20,
+       2.45
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w5",
+     [
+      82.4,
+      15,
+      5
+     ],
+     {
+      "n": 5,
+      "area": 1.6
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "hum",
+     0.0,
+     0.5
+    ],
+    [
+     "sparkle",
+     "w5+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "car": "he stands on it",
+    "potato": "the baker hugs it",
+    "loved": "his happy face"
+   },
+   "frames": [
+    {
+     "name": "cr",
+     "pos": [
+      76.6,
+      12.4,
+      0
+     ],
+     "size": [
+      9.6,
+      5,
+      9.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cr",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "baker",
+     "size": "medium",
+     "az": -6,
+     "height": "chest",
+     "el": 2,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "You see, people here will trade anything.",
+   "place": {
+    "kai": [
+     72.5,
+     3.6,
+     -4
+    ],
+    "nora": [
+     76.1,
+     2.6,
+     0
+    ],
+    "gary": [
+     79.7,
+     3.6,
+     4
+    ],
+    "grandma": [
+     73.6,
+     -1.2,
+     -10
+    ],
+    "tess": [
+     79.0,
+     -1.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "kai",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_sign_trade"
+    },
+    {
+     "who": "nora",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_sign_cat"
+    },
+    {
+     "who": "gary",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_sign_socks"
+    },
+    {
+     "who": "kai",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "grandma",
+     "do": "move",
+     "move": "wave_both",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "clap",
+     "at": 0.2,
+     "face": "happy"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "gary",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    3,
+    0
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w5+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "people": "five neighbours with signs and full tables",
+    "trade": "the signs",
+    "anything": "socks, a cat"
+   },
+   "frames": [
+    {
+     "name": "mk",
+     "pos": [
+      76.8,
+      3.4,
+      0.6
+     ],
+     "size": [
+      15.4,
+      4,
+      10.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mk",
+     "size": "medium",
+     "az": 3,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "Grandpa traded his hair for a sandwich.",
+   "place": {
+    "gpa": [
+     59.8,
+     0.6,
+     -14
+    ],
+    "chef": [
+     55.4,
+     -0.4,
+     16
+    ]
+   },
+   "do": [
+    {
+     "who": "chef",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "gpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "gpa",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_sandwich"
+    },
+    {
+     "who": "gpa",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "gpa",
+     "do": "face",
+     "at": "w5",
+     "face": "grin"
+    },
+    {
+     "who": "chef",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "chef",
+     "do": "move",
+     "move": "sway_slow",
+     "at": 0.0,
+     "face": "smug"
+    },
+    {
+     "who": "chef",
+     "do": "pose",
+     "at": 0.2,
+     "pose": {
+      "larm.swing": 160,
+      "larm.raise": -24,
+      "head.tilt": 8
+     },
+     "keep": true
+    },
+    {
+     "who": "chef",
+     "do": "face",
+     "at": "w3",
+     "face": "happy"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    2,
+    0
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w3+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "grandpa": "bald and happy",
+    "hair": "it is on the sandwich man now",
+    "sandwich": "in his hand"
+   },
+   "frames": [
+    {
+     "name": "gp",
+     "pos": [
+      58.1,
+      0.2,
+      0
+     ],
+     "size": [
+      13.6,
+      4,
+      7.6
+     ]
+    },
+    {
+     "name": "gs",
+     "pos": [
+      61.3,
+      0.6,
+      0.4
+     ],
+     "size": [
+      6.6,
+      3,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gp",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 3,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:gs",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "props": []
+  },
+  {
+   "text": "The mayor traded voices with a duck. Now he quacks every speech.",
+   "place": {
+    "mayor": [
+     76,
+     -2.2,
+     0
+    ],
+    "lily": [
+     70.0,
+     6.0,
+     215
+    ],
+    "dex": [
+     84.9,
+     6.2,
+     140
+    ],
+    "holly": [
+     65.6,
+     3.0,
+     235
+    ],
+    "jax": [
+     88.8,
+     3.0,
+     125
+    ]
+   },
+   "do": [
+    {
+     "who": "jax",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "move",
+     "move": "arms_wide_hug",
+     "at": 0.1,
+     "face": "talk"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w7",
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8",
+     "pose": {
+      "rarm.swing": 160,
+      "larm.swing": 20
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w10",
+     "pose": {
+      "rarm.swing": 100,
+      "larm.swing": 130
+     },
+     "keep": true
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "lily",
+     "do": "move",
+     "move": "clap",
+     "at": 0.1,
+     "face": "happy"
+    },
+    {
+     "who": "dex",
+     "do": "move",
+     "move": "clap",
+     "at": 0.3,
+     "face": "happy"
+    },
+    {
+     "who": "jax",
+     "do": "move",
+     "move": "belly_laugh",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "perch": {
+    "mayor": 0.8
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sh_podium",
+     "pos": [
+      76,
+      0.4,
+      0.12
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "speech"
+    },
+    {
+     "prop": "sh_duck",
+     "pos": [
+      80.4,
+      0.6,
+      1.0
+     ],
+     "yaw": 14,
+     "scale": 1.05,
+     "name": "duck",
+     "path": [
+      [
+       0,
+       80.4,
+       0.6,
+       14,
+       1.02
+      ],
+      [
+       0.5,
+       80.4,
+       0.6,
+       22,
+       1.02
+      ],
+      [
+       0.62,
+       80.4,
+       0.6,
+       22,
+       1.4
+      ],
+      [
+       0.74,
+       80.4,
+       0.6,
+       10,
+       1.02
+      ],
+      [
+       "w8",
+       80.4,
+       0.6,
+       10,
+       1.02
+      ],
+      [
+       "w8+0.12",
+       80.4,
+       0.6,
+       20,
+       1.5
+      ],
+      [
+       "w8+0.25",
+       80.4,
+       0.6,
+       12,
+       1.02
+      ]
+     ]
+    },
+    {
+     "prop": "sh_bub_duck",
+     "pos": [
+      81.0,
+      1.2,
+      5.1
+     ],
+     "yaw": 0,
+     "scale": 0.92,
+     "name": "bubble d",
+     "hide": "w7"
+    },
+    {
+     "prop": "sh_bub_quack",
+     "pos": [
+      73.5,
+      0.4,
+      6.6
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "bubble q",
+     "show": "w7+0.1"
+    }
+   ],
+   "sfx": [
+    [
+     "squeak",
+     "w8+0.00",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w7+0.00",
+     0.5
+    ],
+    [
+     "squeak",
+     "w10+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "mayor": "at his podium",
+    "voices": "the duck says HELLO, CITIZENS!",
+    "duck": "with a top hat",
+    "quacks": "his bubble: QUACK!",
+    "speech": "a crowd listens"
+   },
+   "frames": [
+    {
+     "name": "sp",
+     "pos": [
+      78.6,
+      0,
+      0
+     ],
+     "size": [
+      13.4,
+      4,
+      9.6
+     ]
+    },
+    {
+     "name": "sp2",
+     "pos": [
+      75.0,
+      0,
+      1.6
+     ],
+     "size": [
+      8.6,
+      4,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:sp",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:sp2",
+     "size": "medium",
+     "az": -6,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "And there's only one way to get something back.",
+   "place": {
+    "lily": [
+     92.8,
+     2.6,
+     -40
+    ],
+    "dex": [
+     97.6,
+     2.0,
+     30
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "move",
+     "move": "beg",
+     "at": 0.1,
+     "face": "sad"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "dex",
+     "do": "move",
+     "move": "shake_no",
+     "at": 0.4,
+     "face": "smug"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      100.6,
+      3.2,
+      0.1
+     ],
+     "yaw": 64,
+     "scale": 1.0,
+     "name": "bike"
+    },
+    {
+     "prop": "teddy",
+     "pos": [
+      90.6,
+      3.8,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.2,
+     "name": "teddy"
+    }
+   ],
+   "sfx": [
+    [
+     "uhoh",
+     "w3+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "back": "she wants her bike back",
+    "one": "one way",
+    "get": "she begs"
+   },
+   "frames": [
+    {
+     "name": "lb",
+     "pos": [
+      95.4,
+      2.2,
+      0
+     ],
+     "size": [
+      15.4,
+      4,
+      7.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lb",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": 4,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "You have to give up something you love even more.",
+   "place": {
+    "lily": [
+     93.6,
+     3.2,
+     -66
+    ],
+    "dex": [
+     97.4,
+     1.9,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "dex",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "lily",
+     "do": "hold",
+     "at": 0,
+     "item": "teddy"
+    },
+    {
+     "who": "lily",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "lily",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.swing": 86,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "dex",
+     "do": "face",
+     "at": "w8",
+     "face": "sad"
+    },
+    {
+     "who": "lily",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 12
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    2,
+    0
+   ],
+   "props": [
+    {
+     "prop": "bike",
+     "pos": [
+      101.0,
+      3.4,
+      0.1
+     ],
+     "yaw": 24,
+     "scale": 1.0,
+     "name": "bike"
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w3+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "give": "she holds out her teddy",
+    "love": "her tears",
+    "up": "her bear"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "lily",
+     "size": "medium",
+     "az": -40,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "But I didn't love anything. I just wanted more.",
+   "place": {
+    "milo": [
+     76.4,
+     12.2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shake_no",
+     "at": 0.1,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "evil"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "rub_hands",
+     "at": "w5",
+     "face": "evil"
+    }
+   ],
+   "set": "trade_town",
+   "look": "lie_day",
+   "life": [
+    1,
+    0
+   ],
+   "perch": {
+    "milo": 3.35
+   },
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      76.4,
+      13.0,
+      0.08
+     ],
+     "yaw": -24,
+     "scale": 1.0,
+     "name": "car"
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      83.2,
+      9.4,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.2,
+     "name": "gold"
+    },
+    {
+     "prop": "sh_gifts",
+     "pos": [
+      69.8,
+      9.8,
+      0.1
+     ],
+     "yaw": -10,
+     "scale": 1.3,
+     "name": "gifts"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     "w5+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "anything": "his shrug",
+    "more": "greedy hands",
+    "love": "blank face"
+   },
+   "frames": [
+    {
+     "name": "on",
+     "pos": [
+      76.4,
+      12.4,
+      0
+     ],
+     "size": [
+      10.0,
+      5,
+      10.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:on",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "close",
+     "az": -6,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "I traded the race car for a pool. I traded the pool for a castle.",
+   "place": {
+    "milo": [
+     -3.4,
+     15.4,
+     160
+    ],
+    "holly": [
+     3.6,
+     15.4,
+     200
+    ],
+    "mayor": [
+     4.0,
+     15.0,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "holly",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "mayor",
+     "do": "show",
+     "at": "w8"
+    },
+    {
+     "who": "holly",
+     "do": "hide",
+     "at": "w8"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 90,
+      "rarm.raise": 40
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "jump_for_joy",
+     "at": "w6",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w12",
+     "yaw": 172
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w13+0.15",
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -6,
+       -6
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w13",
+     "face": "scream"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": "w13",
+     "face": "shock"
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_day_s",
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "lc_sports",
+     "pos": [
+      0,
+      21.4,
+      0.08
+     ],
+     "yaw": 200,
+     "scale": 1.0,
+     "name": "race car",
+     "hide": "w4+0.2"
+    },
+    {
+     "prop": "sh_poof",
+     "pos": [
+      0,
+      21.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.7,
+     "name": "poof a",
+     "show": "w4",
+     "hide": "w4+0.74",
+     "path": [
+      [
+       "w4+0.00",
+       0,
+       21.0,
+       0,
+       2.8899999999999997,
+       0,
+       0.255
+      ],
+      [
+       "w4+0.12",
+       0,
+       21.0,
+       20,
+       0.0,
+       0,
+       1.7
+      ],
+      [
+       "w4+0.40",
+       0,
+       21.0,
+       50,
+       -0.27200000000000024,
+       0,
+       1.836
+      ],
+      [
+       "w4+0.72",
+       0,
+       21.0,
+       90,
+       3.1959999999999997,
+       0,
+       0.102
+      ]
+     ]
+    },
+    {
+     "prop": "sh_pool",
+     "pos": [
+      0,
+      23.0,
+      0.1
+     ],
+     "yaw": 160,
+     "scale": 0.92,
+     "name": "pool",
+     "show": "w4+0.2",
+     "hide": "w12+0.3"
+    },
+    {
+     "prop": "sh_poof",
+     "pos": [
+      0,
+      26.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 4.6,
+     "name": "poof b",
+     "show": "w12",
+     "hide": "w12+0.84",
+     "path": [
+      [
+       "w12+0.00",
+       0,
+       26.0,
+       0,
+       7.819999999999999,
+       0,
+       0.69
+      ],
+      [
+       "w12+0.12",
+       0,
+       26.0,
+       20,
+       0.0,
+       0,
+       4.6
+      ],
+      [
+       "w12+0.50",
+       0,
+       26.0,
+       50,
+       -0.7360000000000005,
+       0,
+       4.968
+      ],
+      [
+       "w12+0.82",
+       0,
+       26.0,
+       90,
+       8.648,
+       0,
+       0.27599999999999997
+      ]
+     ]
+    },
+    {
+     "prop": "bb_scooter",
+     "pos": [
+      13,
+      24.0,
+      0.1
+     ],
+     "yaw": 20,
+     "scale": 1.0,
+     "name": "scooter"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w13+0.4",
+     [
+      0,
+      27,
+      9
+     ],
+     {
+      "n": 12,
+      "area": 8
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     "w4+0.00",
+     0.9
+    ],
+    [
+     "whoosh",
+     "w4+0.00",
+     0.7
+    ],
+    [
+     "thud",
+     "w4+0.30",
+     0.6
+    ],
+    [
+     "ui_pop",
+     "w12+0.00",
+     1.0
+    ],
+    [
+     "whoosh",
+     "w12+0.00",
+     0.9
+    ],
+    [
+     "boom",
+     "w13+0.00",
+     0.8
+    ],
+    [
+     "sparkle",
+     "w13+0.40",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "race": "the red car",
+    "pool": "it pops up",
+    "castle": "the cloud opens and there it stands",
+    "traded": "handshakes and clouds"
+   },
+   "frames": [
+    {
+     "name": "pl",
+     "pos": [
+      0,
+      18.5,
+      0
+     ],
+     "size": [
+      13.4,
+      5,
+      8.6
+     ]
+    },
+    {
+     "name": "cs",
+     "pos": [
+      0,
+      38,
+      -5
+     ],
+     "size": [
+      32,
+      5,
+      45
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pl",
+     "size": "medium",
+     "az": 176,
+     "height": "chest",
+     "el": 6,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "prop:pl",
+     "size": "medium",
+     "az": 186,
+     "height": "chest",
+     "el": 9,
+     "fov": 54,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w12-0.1",
+     "on": "prop:cs",
+     "size": "medium",
+     "az": 178,
+     "height": "chest",
+     "el": 2,
+     "fov": 68,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "By Friday, I owned half the town.",
+   "place": {
+    "milo": [
+     0,
+     33.6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "superhero",
+     "at": 0.0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "arms_wide_hug",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_day_s",
+   "perch": {
+    "milo": 0.85
+   },
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -6.4,
+      31.0,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      6.4,
+      31.0,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      -3.8,
+      30.0,
+      0.1
+     ],
+     "yaw": 160,
+     "scale": 1.0,
+     "name": "g1"
+    },
+    {
+     "prop": "lc_goldpile",
+     "pos": [
+      3.9,
+      30.2,
+      0.1
+     ],
+     "yaw": 200,
+     "scale": 1.0,
+     "name": "g2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      25.4,
+      0.08
+     ],
+     "yaw": 160,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.6,
+      25.4,
+      0.08
+     ],
+     "yaw": 200,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "friday": "signs everywhere",
+    "town": "castle, cars, statues",
+    "half": "MILO'S signs"
+   },
+   "frames": [
+    {
+     "name": "own",
+     "pos": [
+      0,
+      32,
+      0
+     ],
+     "size": [
+      15.6,
+      5,
+      15.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:own",
+     "size": "medium",
+     "az": 176,
+     "height": "chest",
+     "el": 4,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ]
+  },
+  {
+   "text": "My little brother didn't care. He just wanted to play catch.",
+   "place": {
+    "bro": [
+     -1.4,
+     6.4,
+     0
+    ],
+    "milo": [
+     -7.4,
+     -4.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bro",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_ball"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bro",
+     "do": "move",
+     "move": "jump_for_joy",
+     "at": "w5",
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "throne",
+     "pre": true
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "sh_bub_catch",
+     "pos": [
+      1.4,
+      5.6,
+      5.0
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "bubble",
+     "show": "w8"
+    }
+   ],
+   "sfx": [
+    [
+     "boing",
+     "w5+0.00",
+     0.4
+    ],
+    [
+     "ui_pop",
+     "w8+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "little": "he is small",
+    "brother": "red cap, green shirt",
+    "play": "his bubble",
+    "catch": "PLAY CATCH?"
+   },
+   "frames": [
+    {
+     "name": "br",
+     "pos": [
+      -0.6,
+      6.0,
+      0
+     ],
+     "size": [
+      8.0,
+      4,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bro",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 0,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:br",
+     "size": "medium",
+     "az": -14,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Not now,\" I said.",
+   "place": {
+    "milo": [
+     -7.4,
+     -4.6,
+     0
+    ],
+    "bro": [
+     -3.6,
+     1.6,
+     150
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "throne",
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "rarm.swing": 96,
+      "rarm.raise": 26
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.4,
+     "pose": {
+      "rarm.swing": 70,
+      "rarm.raise": 44
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.1,
+     "turn": 30
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_ball",
+     "pos": [
+      -5.2,
+      2.4,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.9,
+     "name": "ball"
+    }
+   ],
+   "sfx": [
+    [
+     "uhoh",
+     0.2,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "now": "he waves him away",
+    "not": "looks away"
+   },
+   "frames": [
+    {
+     "name": "th",
+     "pos": [
+      -6.6,
+      -4.6,
+      0
+     ],
+     "size": [
+      8.4,
+      3,
+      9.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:th",
+     "size": "medium",
+     "az": -6,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "He's a weird kid. He's never had a birthday. I never even asked why.",
+   "place": {
+    "bro": [
+     -0.6,
+     1.6,
+     0
+    ],
+    "milo": [
+     -7.4,
+     -4.6,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "bro",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "pre": true
+    },
+    {
+     "who": "bro",
+     "do": "look",
+     "at": 0.2,
+     "turn": 0,
+     "nod": 14
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w4",
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "sit",
+     "at": 0,
+     "on": "throne",
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shake_no",
+     "at": "w10",
+     "face": "blank"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_ball",
+     "pos": [
+      0.9,
+      3.2,
+      0.1
+     ],
+     "yaw": 10,
+     "scale": 0.8,
+     "name": "ball",
+     "path": [
+      [
+       0,
+       0.9,
+       3.2,
+       10,
+       0.1
+      ],
+      [
+       0.5,
+       1.5,
+       3.4,
+       60,
+       0.1
+      ],
+      [
+       1.0,
+       0.9,
+       3.2,
+       10,
+       0.1
+      ]
+     ]
+    },
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w6+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "birthday": "his day is crossed out",
+    "weird": "alone with his ball",
+    "kid": "on the floor",
+    "asked": "Milo doesn't even look"
+   },
+   "frames": [
+    {
+     "name": "cal",
+     "pos": [
+      1.25,
+      -7.6,
+      4.3
+     ],
+     "size": [
+      3.5,
+      0.5,
+      3.8
+     ]
+    },
+    {
+     "name": "th",
+     "pos": [
+      -7.4,
+      -4.6,
+      0
+     ],
+     "size": [
+      7.4,
+      3,
+      9.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "bro",
+     "size": "medium",
+     "az": 12,
+     "height": "chest",
+     "el": 6,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "prop:cal",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 40,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w9",
+     "on": "prop:th",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "Then last night, somebody knocked.",
+   "place": {
+    "milo": [
+     1.6,
+     -1.2,
+     215
+    ],
+    "bro": [
+     -6.2,
+     1.8,
+     200
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "walk",
+     "at": 0,
+     "to": [
+      3.4,
+      -2.8
+     ],
+     "until": "w4"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0,
+       4.5,
+       -7.9,
+       0,
+       0
+      ],
+      [
+       "w4",
+       4.5,
+       -7.9,
+       0,
+       0
+      ],
+      [
+       "w4+0.05",
+       4.5,
+       -7.86,
+       -2.2,
+       0
+      ],
+      [
+       "w4+0.14",
+       4.5,
+       -7.9,
+       0,
+       0
+      ],
+      [
+       "w4+0.26",
+       4.5,
+       -7.86,
+       -2.2,
+       0
+      ],
+      [
+       "w4+0.35",
+       4.5,
+       -7.9,
+       0,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "sh_ball",
+     "pos": [
+      -7.8,
+      3.0,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "ball"
+    }
+   ],
+   "sfx": [
+    [
+     "wood_knock",
+     "w4+0.00",
+     1.0
+    ],
+    [
+     "wood_knock",
+     "w4+0.22",
+     1.0
+    ],
+    [
+     "wood_knock",
+     "w4+0.44",
+     1.0
+    ]
+   ],
+   "not_shown": {
+    "night": "torches and stained glass",
+    "knocked": "the big door jumps",
+    "somebody": "next line"
+   },
+   "frames": [
+    {
+     "name": "dr",
+     "pos": [
+      5.6,
+      -6.0,
+      0
+     ],
+     "size": [
+      9.4,
+      4,
+      10.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dr",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "A tall man in a gray suit. And he had no shadow.",
+   "place": {
+    "man": [
+     7.0,
+     -6.2,
+     0
+    ],
+    "milo": [
+     1.9,
+     -1.6,
+     235
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "man",
+     "do": "look",
+     "at": "w3",
+     "turn": 0,
+     "nod": 6
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "terror"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "door",
+     "path": [
+      [
+       0,
+       4.5,
+       -7.9,
+       -30,
+       0
+      ],
+      [
+       0.7,
+       4.5,
+       -7.9,
+       -104,
+       0
+      ]
+     ]
+    },
+    {
+     "prop": "sh_shadow",
+     "pos": [
+      1.9,
+      -1.6,
+      0.125
+     ],
+     "yaw": -32,
+     "scale": 1.0,
+     "name": "shade"
+    }
+   ],
+   "sfx": [
+    [
+     "door_open",
+     0.0,
+     0.8
+    ],
+    [
+     "boom",
+     "w3+0.00",
+     0.6
+    ],
+    [
+     "uhoh",
+     "w10+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "tall": "he fills the doorway",
+    "gray": "suit, tie and hat",
+    "shadow": "Milo has one, he has none"
+   },
+   "frames": [
+    {
+     "name": "dw",
+     "pos": [
+      7.0,
+      -7.0,
+      0
+     ],
+     "size": [
+      7.6,
+      3,
+      10.0
+     ]
+    },
+    {
+     "name": "floor",
+     "pos": [
+      4.8,
+      -1.0,
+      -1.6
+     ],
+     "size": [
+      10.6,
+      4,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:dw",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": -2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:floor",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 19,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"I'll give you the whole town,\" he said. \"And all I want is the thing you never look at.\"",
+   "place": {
+    "man": [
+     7.2,
+     -1.8,
+     20
+    ],
+    "milo": [
+     1.8,
+     1.0,
+     -100
+    ],
+    "bro": [
+     -7.6,
+     5.0,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "arms.swing": [
+       60,
+       60
+      ],
+      "arms.raise": [
+       46,
+       46
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w6",
+     "face": "smug"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w10",
+     "pose": {
+      "arms.swing": [
+       0,
+       0
+      ],
+      "arms.raise": [
+       0,
+       0
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w13",
+     "pose": {
+      "rarm.swing": 80,
+      "rarm.raise": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "evil"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": -104,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "sh_shadow",
+     "pos": [
+      1.8,
+      1.0,
+      0.125
+     ],
+     "yaw": -32,
+     "scale": 1.0,
+     "name": "shade"
+    },
+    {
+     "prop": "sh_ball",
+     "pos": [
+      -5.4,
+      6.4,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "ball"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3+0.00",
+     0.4
+    ],
+    [
+     "rise",
+     "w13+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "give": "his open arms",
+    "town": "the street outside the door",
+    "whole": "his arms open wide",
+    "thing": "next line",
+    "look": "he looks past Milo"
+   },
+   "frames": [
+    {
+     "name": "two",
+     "pos": [
+      4.6,
+      -0.6,
+      0
+     ],
+     "size": [
+      9.4,
+      4,
+      8.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:two",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "man",
+     "size": "medium",
+     "az": -12,
+     "height": "chest",
+     "el": -3,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I looked at the old ball on the floor. \"Deal.\"",
+   "place": {
+    "bro": [
+     -6.4,
+     2.0,
+     -16
+    ],
+    "milo": [
+     1.8,
+     1.0,
+     100
+    ],
+    "man": [
+     7.2,
+     -1.8,
+     58
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "happy"
+    },
+    {
+     "who": "bro",
+     "do": "sit",
+     "at": 0,
+     "on": "floor",
+     "pre": true
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "happy"
+    },
+    {
+     "who": "bro",
+     "do": "wave",
+     "at": 0.4,
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": "w8-0.3",
+     "yaw": 20
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "smug"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": -104,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "sh_shadow",
+     "pos": [
+      1.8,
+      1.0,
+      0.125
+     ],
+     "yaw": -32,
+     "scale": 1.0,
+     "name": "shade"
+    },
+    {
+     "prop": "sh_ball",
+     "pos": [
+      -4.7,
+      4.8,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "ball"
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w8+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "ball": "patched and old",
+    "floor": "his brother sits right behind it",
+    "looked": "Milo's look"
+   },
+   "frames": [
+    {
+     "name": "bl",
+     "pos": [
+      -5.4,
+      3.6,
+      0
+     ],
+     "size": [
+      5.4,
+      4,
+      4.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bl",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 10,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8-0.1",
+     "on": "milo",
+     "size": "medium",
+     "az": 12,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I shook his hand. It was freezing.",
+   "place": {
+    "milo": [
+     2.4,
+     1.0,
+     -64
+    ],
+    "man": [
+     5.9,
+     -0.6,
+     58
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 97,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 111,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 97,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 111,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 97,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 111,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.0,
+     "pose": {
+      "rarm.swing": 55,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 69,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 55,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 69,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 55,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 69,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "shiver",
+     "at": "w5",
+     "face": "terror"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": -104,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "sh_shadow",
+     "pos": [
+      2.4,
+      1.0,
+      0.125
+     ],
+     "yaw": -32,
+     "scale": 1.0,
+     "name": "shade"
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w4",
+     [
+      4.9,
+      0.2,
+      4.0
+     ],
+     {
+      "n": 8,
+      "area": 1.4
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.0,
+     0.5
+    ],
+    [
+     "boom",
+     "w3+0.00",
+     0.5
+    ],
+    [
+     "sparkle",
+     "w4+0.00",
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "hand": "a small hand in a big gray one",
+    "freezing": "he shivers"
+   },
+   "frames": [
+    {
+     "name": "hs",
+     "pos": [
+      4.9,
+      0.2,
+      1.2
+     ],
+     "size": [
+      7.4,
+      3,
+      6.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hs",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "medium",
+     "az": -34,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "But the ball was still there. My brother wasn't.",
+   "place": {
+    "milo": [
+     1.0,
+     2.0,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": 0.0,
+     "yaw": 62
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "look_left_right_fast",
+     "at": "w7",
+     "face": "terror"
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "sh_hall",
+   "props": [
+    {
+     "prop": "sh_door",
+     "pos": [
+      4.5,
+      -7.9,
+      0
+     ],
+     "yaw": -104,
+     "scale": 1.0,
+     "name": "door"
+    },
+    {
+     "prop": "sh_ball",
+     "pos": [
+      -4.7,
+      4.8,
+      0.1
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "ball"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     "w6+0.00",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "ball": "alone on the floor",
+    "brother": "his spot is empty"
+   },
+   "frames": [
+    {
+     "name": "bl",
+     "pos": [
+      -5.4,
+      3.6,
+      0
+     ],
+     "size": [
+      5.4,
+      4,
+      4.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bl",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": 12,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "medium",
+     "az": 10,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I ran outside. The man was walking away, holding his little hand.",
+   "place": {
+    "milo": [
+     0,
+     34.0,
+     180
+    ],
+    "man": [
+     2.2,
+     12.6,
+     180
+    ],
+    "bro": [
+     -2.0,
+     12.6,
+     180
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "run",
+     "at": 0,
+     "to": [
+      0,
+      22.6
+     ],
+     "until": "w3"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "man",
+     "do": "show",
+     "at": "w3-0.05"
+    },
+    {
+     "who": "bro",
+     "do": "show",
+     "at": "w3-0.05"
+    },
+    {
+     "who": "milo",
+     "do": "hide",
+     "at": "w3-0.05"
+    },
+    {
+     "who": "man",
+     "do": "walk",
+     "at": "w3-0.4",
+     "to": [
+      2.2,
+      4.6
+     ]
+    },
+    {
+     "who": "bro",
+     "do": "walk",
+     "at": "w3-0.4",
+     "to": [
+      -2.0,
+      4.6
+     ]
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 64
+     },
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.6
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.51
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.33
+    ],
+    [
+     "step_concrete",
+     "w4+0.00",
+     0.5
+    ],
+    [
+     "step_concrete",
+     "w4+0.22",
+     0.42
+    ],
+    [
+     "step_concrete",
+     "w4+0.44",
+     0.35
+    ],
+    [
+     "step_concrete",
+     "w4+0.66",
+     0.28
+    ]
+   ],
+   "not_shown": {
+    "outside": "sunset over the street",
+    "walking": "from behind",
+    "little": "small hand in the gray one",
+    "hand": "held tight",
+    "man": "no shadow"
+   },
+   "frames": [
+    {
+     "name": "wk",
+     "pos": [
+      0,
+      13.0,
+      0
+     ],
+     "size": [
+      8.4,
+      6,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "wide",
+     "az": 172,
+     "height": "chest",
+     "el": 5,
+     "fov": 52,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": [
+      "man",
+      "bro"
+     ],
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 9,
+     "fov": 52,
+     "follow": true,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Take the castle! Take the whole town!\" I yelled.",
+   "place": {
+    "milo": [
+     -1.4,
+     19.6,
+     184
+    ],
+    "man": [
+     6.4,
+     7.4,
+     14
+    ],
+    "bro": [
+     2.3,
+     6.4,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "scream"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 64
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "arms_wide_hug",
+     "at": 0.0,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       30,
+       30
+      ],
+      "arms.raise": [
+       80,
+       80
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "teary"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     "w3+0.00",
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "castle": "right behind him",
+    "town": "signs and cars",
+    "yelled": "his wide open mouth"
+   },
+   "frames": [
+    {
+     "name": "yl",
+     "pos": [
+      -1.0,
+      20,
+      0
+     ],
+     "size": [
+      10.4,
+      4,
+      12.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:yl",
+     "size": "medium",
+     "az": 168,
+     "height": "chest",
+     "el": 2,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"You don't love those,\" he said.",
+   "place": {
+    "man": [
+     6.4,
+     7.4,
+     14
+    ],
+    "bro": [
+     2.3,
+     6.4,
+     14
+    ],
+    "milo": [
+     -1.4,
+     16.0,
+     168
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 64
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0.2,
+     "face": "talk"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w4",
+     "face": "blank"
+    },
+    {
+     "who": "man",
+     "do": "look",
+     "at": "w1",
+     "turn": 0,
+     "nod": 8
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "love": "he shakes his head",
+    "those": "signs, cars, castle"
+   },
+   "frames": [
+    {
+     "name": "mb",
+     "pos": [
+      4.7,
+      7.0,
+      0
+     ],
+     "size": [
+      9.4,
+      4,
+      9.0
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mb",
+     "size": "medium",
+     "az": -8,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And he was right. I only had one thing left.",
+   "place": {
+    "milo": [
+     -1.4,
+     16.0,
+     168
+    ],
+    "man": [
+     6.4,
+     7.4,
+     14
+    ],
+    "bro": [
+     2.3,
+     6.4,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 64
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 16
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w5",
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "head.nod": 18
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "teary"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      11.2,
+      29.6,
+      0.1
+     ],
+     "yaw": 162,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      16.5,
+      23.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [],
+   "not_shown": {
+    "right": "his head drops",
+    "one": "his own two hands",
+    "left": "last thing"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 158,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "So I held out my hand. \"Then take me.\"",
+   "place": {
+    "milo": [
+     -1.4,
+     14.6,
+     180
+    ],
+    "man": [
+     6.4,
+     7.4,
+     14
+    ],
+    "bro": [
+     2.3,
+     6.4,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 64
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "rarm.swing": 92,
+      "rarm.raise": -4,
+      "head.nod": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      11.2,
+      29.6,
+      0.1
+     ],
+     "yaw": 162,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      16.5,
+      23.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w1+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "hand": "straight out",
+    "take": "he offers himself"
+   },
+   "frames": [
+    {
+     "name": "off",
+     "pos": [
+      0,
+      12,
+      0
+     ],
+     "size": [
+      8.4,
+      6,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 158,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "close",
+     "az": 172,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"Milo, no!\" my brother cried.",
+   "place": {
+    "bro": [
+     2.3,
+     6.4,
+     14
+    ],
+    "man": [
+     6.4,
+     7.4,
+     14
+    ],
+    "milo": [
+     -1.4,
+     14.6,
+     206
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 0,
+      "larm.raise": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 64
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0.05,
+     "pose": {
+      "larm.swing": 100,
+      "larm.raise": 4
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "man",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.0,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "brother": "he reaches out",
+    "cried": "tears"
+   },
+   "frames": [
+    {
+     "name": "mn",
+     "pos": [
+      3.9,
+      7.0,
+      0
+     ],
+     "size": [
+      7.8,
+      4,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:mn",
+     "size": "medium",
+     "az": -6,
+     "height": "chest",
+     "el": 1,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The man reached for me. And then he stopped.",
+   "place": {
+    "man": [
+     4.2,
+     9.8,
+     52
+    ],
+    "milo": [
+     -1.6,
+     12.6,
+     -64
+    ],
+    "bro": [
+     8.2,
+     7.0,
+     24
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "rarm.swing": 62,
+      "rarm.raise": -4
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 96,
+      "rarm.raise": -4
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 8
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w8",
+     "face": "shock"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w8",
+     "pose": {
+      "rarm.swing": 46,
+      "rarm.raise": 6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "teary"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "sfx": [
+    [
+     "rise",
+     0.0,
+     0.5
+    ],
+    [
+     "boom",
+     "w8+0.00",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "reached": "the gray hand comes closer",
+    "stopped": "just before they touch"
+   },
+   "frames": [
+    {
+     "name": "rc",
+     "pos": [
+      1.5,
+      11.0,
+      0.4
+     ],
+     "size": [
+      9.4,
+      4,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:rc",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 1,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "man",
+     "size": "medium",
+     "az": -6,
+     "height": "chest",
+     "el": -1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "He opened a little black book.",
+   "place": {
+    "man": [
+     3.4,
+     10.0,
+     14
+    ],
+    "milo": [
+     -3.2,
+     13.6,
+     230
+    ],
+    "bro": [
+     7.8,
+     7.6,
+     16
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "look",
+     "at": "w2",
+     "turn": 0,
+     "nod": 16
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "hold",
+     "at": "w1",
+     "item": "sh_book_hand"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w1+0.05",
+     "pose": {
+      "rarm.swing": 56,
+      "rarm.raise": -10
+     },
+     "keep": true
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w1+0.00",
+     0.8
+    ]
+   ],
+   "not_shown": {
+    "black": "gold corners",
+    "book": "in his hand",
+    "opened": "open"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"I can't take you,\" he said. \"Somebody already paid for you.\"",
+   "place": {
+    "man": [
+     3.4,
+     10.0,
+     14
+    ],
+    "milo": [
+     -3.2,
+     13.6,
+     196
+    ],
+    "bro": [
+     7.8,
+     7.6,
+     16
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "teary"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "man",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_book_hand"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.02,
+     "pose": {
+      "rarm.swing": 56,
+      "rarm.raise": -10
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "look",
+     "at": "w2",
+     "turn": 0,
+     "nod": 2
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w5",
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "teary"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "look",
+     "at": "w6",
+     "turn": 0,
+     "nod": 16
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     "w8+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "take": "he shakes his head",
+    "paid": "the open book",
+    "somebody": "his brother looks down"
+   },
+   "frames": [
+    {
+     "name": "two",
+     "pos": [
+      -0.2,
+      11.8,
+      0
+     ],
+     "size": [
+      8.6,
+      4,
+      8.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "man",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": -1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "milo",
+     "size": "medium",
+     "az": 160,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I looked at the page. It was my brother's messy handwriting.",
+   "place": {
+    "man": [
+     1.0,
+     9.4,
+     0
+    ],
+    "milo": [
+     1.0,
+     17.0,
+     160
+    ],
+    "bro": [
+     6.4,
+     8.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       66,
+       66
+      ],
+      "arms.raise": [
+       2,
+       2
+      ],
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 18
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    },
+    {
+     "prop": "sh_book_flat",
+     "pos": [
+      1.0,
+      12.7,
+      3.7
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "book page"
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     0.0,
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "page": "the little black book",
+    "handwriting": "blue crayon letters",
+    "brother's": "his drawing"
+   },
+   "frames": [
+    {
+     "name": "pg",
+     "pos": [
+      -0.1,
+      12.7,
+      3.7
+     ],
+     "size": [
+      2.9,
+      3.1,
+      0.8
+     ]
+    },
+    {
+     "name": "bk",
+     "pos": [
+      1.0,
+      12.7,
+      3.7
+     ],
+     "size": [
+      7.6,
+      3.6,
+      0.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 124,
+     "height": "chest",
+     "el": 1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:bk",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 62,
+     "fov": 40,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"The year Milo got sick, I traded all my birthdays. So he could get better.\"",
+   "place": {
+    "man": [
+     1.0,
+     9.4,
+     0
+    ],
+    "milo": [
+     1.0,
+     17.0,
+     160
+    ],
+    "bro": [
+     6.4,
+     8.6,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       66,
+       66
+      ],
+      "arms.raise": [
+       2,
+       2
+      ],
+      "head.nod": 14
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 14
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w12",
+     "face": "cry"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 16
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w6",
+     "face": "cry"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    },
+    {
+     "prop": "sh_book_flat",
+     "pos": [
+      1.0,
+      12.7,
+      3.7
+     ],
+     "yaw": 180,
+     "scale": 1.0,
+     "name": "book page"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w5+0.00",
+     0.4
+    ],
+    [
+     "boom",
+     "w10+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "birthdays": "the crossed out cake",
+    "sick": "his drawing",
+    "traded": "I TRADE ALL MY BIRTHDAYS",
+    "milo": "his face"
+   },
+   "frames": [
+    {
+     "name": "pg",
+     "pos": [
+      -0.1,
+      12.7,
+      3.7
+     ],
+     "size": [
+      2.9,
+      3.1,
+      0.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pg",
+     "size": "medium",
+     "az": 0,
+     "height": "chest",
+     "el": 64,
+     "fov": 38,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "bro",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "el": 2,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w10",
+     "on": "milo",
+     "size": "close",
+     "az": 116,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "My knees hit the road.",
+   "place": {
+    "milo": [
+     0,
+     14.0,
+     180
+    ],
+    "man": [
+     6.4,
+     7.4,
+     20
+    ],
+    "bro": [
+     2.4,
+     7.4,
+     10
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w1",
+     "pose": {
+      "lleg.swing": -84,
+      "rleg.swing": -84,
+      "arms.swing": [
+       10,
+       10
+      ],
+      "head.nod": 16
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": "w1+0.05",
+     "h": -1.5,
+     "dur": 0.22
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "sfx": [
+    [
+     "thud",
+     "w2+0.00",
+     0.9
+    ]
+   ],
+   "not_shown": {
+    "knees": "he drops down",
+    "road": "the street"
+   },
+   "frames": [
+    {
+     "name": "kn",
+     "pos": [
+      0,
+      14,
+      0
+     ],
+     "size": [
+      6.6,
+      4,
+      6.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:kn",
+     "size": "medium",
+     "az": 160,
+     "height": "chest",
+     "el": 4,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I pulled my brother close. And I didn't let go.",
+   "place": {
+    "milo": [
+     -1.3,
+     13.2,
+     -48
+    ],
+    "bro": [
+     0.4,
+     13.8,
+     78
+    ],
+    "man": [
+     6.4,
+     7.6,
+     40
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0,
+     "h": -1.5,
+     "dur": 0.02
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": -84,
+      "rleg.swing": -84,
+      "arms.swing": [
+       88,
+       88
+      ],
+      "arms.raise": [
+       -26,
+       -26
+      ],
+      "head.tilt": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       100,
+       100
+      ],
+      "arms.raise": [
+       -24,
+       -24
+      ],
+      "head.tilt": 8
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w5",
+     "turn": 0,
+     "nod": 8
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    }
+   ],
+   "perch": {
+    "milo": -1.5
+   },
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "milo",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     0.0,
+     0.7
+    ]
+   ],
+   "not_shown": {
+    "brother": "in his arms",
+    "close": "a tight hug",
+    "go": "he holds on"
+   },
+   "frames": [
+    {
+     "name": "hg",
+     "pos": [
+      -0.3,
+      13.8,
+      0
+     ],
+     "size": [
+      6.2,
+      4,
+      5.8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hg",
+     "size": "medium",
+     "az": 8,
+     "height": "chest",
+     "el": 3,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:hg",
+     "size": "medium",
+     "az": 28,
+     "height": "chest",
+     "el": 1,
+     "fov": 38,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "The man looked at us for a long time. Then he tore out the page.",
+   "place": {
+    "milo": [
+     -3.3,
+     13.2,
+     -48
+    ],
+    "bro": [
+     -1.6,
+     13.8,
+     78
+    ],
+    "man": [
+     4.2,
+     9.6,
+     26
+    ]
+   },
+   "do": [
+    {
+     "who": "man",
+     "do": "face",
+     "at": -0.4,
+     "face": "sad"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "cry"
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0,
+     "h": -1.5,
+     "dur": 0.02
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "lleg.swing": -84,
+      "rleg.swing": -84,
+      "arms.swing": [
+       88,
+       88
+      ],
+      "arms.raise": [
+       -26,
+       -26
+      ],
+      "head.tilt": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       100,
+       100
+      ],
+      "arms.raise": [
+       -24,
+       -24
+      ],
+      "head.tilt": 8
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "cry"
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": 0,
+     "face": "sad"
+    },
+    {
+     "who": "man",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 14
+    },
+    {
+     "who": "man",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_book_hand",
+     "until": "w11"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0.02,
+     "pose": {
+      "rarm.swing": 52,
+      "rarm.raise": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "hold",
+     "at": "w11",
+     "item": "sh_page"
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": "w11",
+     "pose": {
+      "rarm.swing": 104,
+      "rarm.raise": 24
+     },
+     "keep": true
+    },
+    {
+     "who": "man",
+     "do": "face",
+     "at": "w11",
+     "face": "happy"
+    }
+   ],
+   "perch": {
+    "milo": -1.5
+   },
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      -7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 194,
+     "scale": 1.0,
+     "name": "s1"
+    },
+    {
+     "prop": "sh_sign",
+     "pos": [
+      7.6,
+      30.6,
+      0.1
+     ],
+     "yaw": 166,
+     "scale": 1.0,
+     "name": "s2"
+    },
+    {
+     "prop": "lc_car_blue",
+     "pos": [
+      -11.6,
+      22.6,
+      0.08
+     ],
+     "yaw": 150,
+     "scale": 1.0,
+     "name": "c1"
+    },
+    {
+     "prop": "lc_car_yellow",
+     "pos": [
+      11.8,
+      22.6,
+      0.08
+     ],
+     "yaw": 208,
+     "scale": 1.0,
+     "name": "c2"
+    }
+   ],
+   "contacts": [
+    [
+     "milo",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w11",
+     [
+      5.8,
+      11.4,
+      4.0
+     ],
+     {
+      "n": 6,
+      "area": 1.6
+     }
+    ]
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w10+0.00",
+     1.0
+    ],
+    [
+     "whoosh",
+     "w11+0.00",
+     0.5
+    ],
+    [
+     "sparkle",
+     "w11+0.10",
+     0.6
+    ]
+   ],
+   "not_shown": {
+    "looked": "his face goes soft",
+    "page": "the torn page",
+    "tore": "in his hand"
+   },
+   "frames": [
+    {
+     "name": "al",
+     "pos": [
+      0.6,
+      11.8,
+      0
+     ],
+     "size": [
+      12.0,
+      6,
+      9.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:al",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 4,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w8",
+     "on": "man",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": -1,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_town",
+   "look": "sh_dusk",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "In the morning, the castle was gone. The cars were gone.",
+   "place": {
+    "grandpa": [
+     -7.6,
+     27.6,
+     200
+    ],
+    "tess": [
+     7.6,
+     27.2,
+     165
+    ]
+   },
+   "do": [
+    {
+     "who": "tess",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandpa",
+     "do": "move",
+     "move": "look_around",
+     "at": 0.1,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "move",
+     "move": "gasp_head",
+     "at": 0.2,
+     "face": "shock"
+    },
+    {
+     "who": "tess",
+     "do": "face",
+     "at": "w7",
+     "face": "happy"
+    }
+   ],
+   "set": "trade_town_gone",
+   "look": "sh_morning",
+   "props": [
+    {
+     "prop": "sh_sign",
+     "pos": [
+      3.6,
+      30.6,
+      0.3
+     ],
+     "yaw": 160,
+     "scale": 1.0,
+     "name": "s1",
+     "path": [
+      [
+       0,
+       4.1,
+       30.0,
+       172,
+       0.3,
+       0,
+       1.0
+      ],
+      [
+       9,
+       4.1,
+       30.0,
+       172,
+       0.3,
+       0,
+       1.0
+      ]
+     ]
+    },
+    {
+     "prop": "bb_scooter",
+     "pos": [
+      -13,
+      22.0,
+      0.1
+     ],
+     "yaw": 160,
+     "scale": 1.0,
+     "name": "scooter"
+    }
+   ],
+   "sfx": [
+    [
+     "bird",
+     0.0,
+     0.5
+    ],
+    [
+     "bird",
+     1.0,
+     0.4
+    ]
+   ],
+   "not_shown": {
+    "morning": "warm sun",
+    "castle": "only flowers now",
+    "cars": "an empty street",
+    "gone": "a bit of red carpet is left"
+   },
+   "frames": [
+    {
+     "name": "lt",
+     "pos": [
+      0,
+      34,
+      0
+     ],
+     "size": [
+      20,
+      5,
+      20
+     ]
+    },
+    {
+     "name": "rd",
+     "pos": [
+      0,
+      27,
+      0
+     ],
+     "size": [
+      16.4,
+      5,
+      12
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lt",
+     "size": "medium",
+     "az": 176,
+     "height": "chest",
+     "el": 8,
+     "fov": 54,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:rd",
+     "size": "medium",
+     "az": 186,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "And I didn't even look. I was busy lighting candles.",
+   "place": {
+    "milo": [
+     55.9,
+     1.0,
+     -34
+    ],
+    "bro": [
+     64.0,
+     1.4,
+     34
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_match"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 112,
+      "rarm.raise": -4,
+      "head.nod": 4
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w6",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_cake",
+     "pos": [
+      60,
+      1.4,
+      2.95
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "cake"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.70845851486293,
+      0.998727570790026,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame2"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.5282759679176,
+      1.553272429209974,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame1",
+     "show": 0.5
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.0,
+      1.896,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame0",
+     "show": 1.0
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.4717240320824,
+      1.5532724292099738,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame4",
+     "show": "w7"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.29154148513707,
+      0.9987275707900259,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame3",
+     "show": "w8+0.2"
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.5,
+     0.3
+    ],
+    [
+     "sparkle",
+     1.0,
+     0.3
+    ],
+    [
+     "sparkle",
+     "w7+0.00",
+     0.4
+    ],
+    [
+     "sparkle",
+     "w8+0.20",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "look": "his back to the window",
+    "candles": "one by one",
+    "lighting": "a long match"
+   },
+   "frames": [
+    {
+     "name": "tb",
+     "pos": [
+      60.0,
+      0.6,
+      1.2
+     ],
+     "size": [
+      10.8,
+      5,
+      8.0
+     ]
+    },
+    {
+     "name": "ck",
+     "pos": [
+      60,
+      1.4,
+      2.7
+     ],
+     "size": [
+      4.6,
+      3,
+      3.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tb",
+     "size": "medium",
+     "az": 6,
+     "height": "chest",
+     "el": 7,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "prop:ck",
+     "size": "medium",
+     "az": -10,
+     "height": "chest",
+     "el": 9,
+     "fov": 40,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "lo_room",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "\"But it's not my birthday,\" he said.",
+   "place": {
+    "bro": [
+     63.4,
+     3.0,
+     18
+    ],
+    "milo": [
+     56.2,
+     1.4,
+     -40
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "bro",
+     "do": "move",
+     "move": "confused_tilt",
+     "at": 0.1,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_cake",
+     "pos": [
+      60,
+      1.4,
+      2.95
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "cake"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.70845851486293,
+      0.998727570790026,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame2"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.5282759679176,
+      1.553272429209974,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame1"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.0,
+      1.896,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame0"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.4717240320824,
+      1.5532724292099738,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame4"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.29154148513707,
+      0.9987275707900259,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame3"
+    }
+   ],
+   "sfx": [],
+   "not_shown": {
+    "birthday": "cake and balloons",
+    "not": "he shakes his head"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "bro",
+     "size": "medium",
+     "az": -4,
+     "height": "chest",
+     "el": 2,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "lo_room",
+   "life": [
+    0,
+    0
+   ]
+  },
+  {
+   "text": "I handed him the old ball. \"It is now.\"",
+   "place": {
+    "milo": [
+     57.3,
+     6.4,
+     -46
+    ],
+    "bro": [
+     60.9,
+     5.9,
+     44
+    ]
+   },
+   "do": [
+    {
+     "who": "bro",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       64,
+       64
+      ],
+      "arms.raise": [
+       -12,
+       -12
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "bro",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "arms.swing": [
+       92,
+       92
+      ],
+      "arms.raise": [
+       -12,
+       -12
+      ]
+     },
+     "keep": true
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w5",
+     "face": "grin"
+    },
+    {
+     "who": "bro",
+     "do": "face",
+     "at": "w7",
+     "face": "happy"
+    }
+   ],
+   "props": [
+    {
+     "prop": "sh_cake",
+     "pos": [
+      60,
+      1.4,
+      2.95
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "cake"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.70845851486293,
+      0.998727570790026,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame2"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      59.5282759679176,
+      1.553272429209974,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame1"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.0,
+      1.896,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame0"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.4717240320824,
+      1.5532724292099738,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame4"
+    },
+    {
+     "prop": "sh_flame",
+     "pos": [
+      60.29154148513707,
+      0.9987275707900259,
+      5.454000000000001
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "flame3"
+    },
+    {
+     "prop": "sh_ball",
+     "pos": [
+      59.1,
+      6.4,
+      2.4
+     ],
+     "yaw": 0,
+     "scale": 0.95,
+     "name": "ball",
+     "path": [
+      [
+       0,
+       58.8,
+       7.3,
+       0,
+       2.1
+      ],
+      [
+       "w4",
+       59.0,
+       7.3,
+       20,
+       2.1
+      ],
+      [
+       "w5",
+       59.7,
+       7.2,
+       40,
+       2.0
+      ]
+     ]
+    }
+   ],
+   "fx": [
+    [
+     "sparkle",
+     "w7",
+     [
+      59,
+      5,
+      7.4
+     ],
+     {
+      "n": 10,
+      "area": 4
+     }
+    ]
+   ],
+   "contacts": [
+    [
+     "milo",
+     "bro",
+     0,
+     "end"
+    ]
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w1+0.00",
+     0.4
+    ],
+    [
+     "sparkle",
+     "w6+0.00",
+     0.8
+    ],
+    [
+     "ding",
+     "w8+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "ball": "patched and old",
+    "handed": "into his arms",
+    "now": "his first birthday"
+   },
+   "frames": [
+    {
+     "name": "end",
+     "pos": [
+      59.2,
+      5.4,
+      0.2
+     ],
+     "size": [
+      8.4,
+      4,
+      8.2
+     ]
+    },
+    {
+     "name": "bf",
+     "pos": [
+      59.0,
+      6.0,
+      0.6
+     ],
+     "size": [
+      7.4,
+      4,
+      6.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:end",
+     "size": "medium",
+     "az": 2,
+     "height": "chest",
+     "el": 4,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w6",
+     "on": "prop:bf",
+     "size": "medium",
+     "az": 4,
+     "height": "chest",
+     "el": 2,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "set": "trade_rooms",
+   "look": "lo_room",
+   "life": [
+    0,
+    0
+   ]
+  }
+ ]
+}

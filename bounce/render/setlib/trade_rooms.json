@@ -1,0 +1,14 @@
+{
+ "use": "NEVER SHAKE HIS HAND rooms: castle hall with a golden throne and a big doorway x 0, family kitchen dressed for a birthday x 60",
+ "look": "lo_room",
+ "surface": "tile",
+ "ambience": null,
+ "stage": [
+  -10,
+  -3,
+  10,
+  10
+ ],
+ "lanes": [],
+ "spots": []
+}

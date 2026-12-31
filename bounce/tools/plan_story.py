@@ -701,6 +701,8 @@ def build_beat(plan, i):
         elif verb == "hop":
             J.hop(a, t, scene=S)
         elif verb == "pose":
+            if d.get("pre") and t <= 0.01:           # already held in the first frame of the shot
+                t = -0.6
             A.pose(a, t, d["pose"], face=d.get("face"))
             reactions.append((t, a))
         elif verb == "move":                         # {"move": any of the 100 in moves/library.py, "times", "until", "speed", "face", "mirror"}
@@ -756,6 +758,8 @@ def build_beat(plan, i):
         elif verb == "hold":                         # {"item": any propinfo.HAND item, "until", "arm": "down"}
             t_end = at(d["until"]) if "until" in d else dur
             item = d.get("item", "phone")
+            if d.get("pre") and t <= 0.01:           # already in the hand in the first frame of the shot
+                t = -0.9
             hold_item(a, item, t, t_end)
             if item not in ("phone", "camera") and d.get("arm") != "down":   # classic Roblox tool hold
                 A.pose(a, t, {"rarm.swing": 88, "rarm.raise": -4}, face=d.get("face"))

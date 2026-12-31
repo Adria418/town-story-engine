@@ -16,24 +16,24 @@
    "text": "In this town, if you shake someone's hand, you have to trade.",
    "place": {
     "theo": [
-     47.9,
-     2.3,
-     -44
+     47.56,
+     3.39,
+     -50
     ],
     "gary": [
-     51.9,
-     1.1,
-     56
+     50.31,
+     1.09,
+     50
     ],
     "milo": [
-     56.0,
-     -2.4,
-     30
+     54.9,
+     -1.4,
+     26
     ],
     "tess": [
-     44.2,
-     -2.2,
-     -30
+     43.6,
+     -1.8,
+     -26
     ]
    },
    "do": [
@@ -64,12 +64,24 @@
     {
      "who": "theo",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "theo",
+     "do": "pose",
+     "at": 0,
      "pose": {
       "rarm.swing": 77,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "theo",
@@ -114,12 +126,24 @@
     {
      "who": "gary",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "gary",
+     "do": "pose",
+     "at": 0,
      "pose": {
       "rarm.swing": 77,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "gary",
@@ -298,8 +322,8 @@
     {
      "prop": "sh_poof",
      "pos": [
-      50.0,
-      1.5,
+      49.7,
+      3.6,
       0.6
      ],
      "yaw": 0,
@@ -310,8 +334,8 @@
      "path": [
       [
        0.42,
-       50.0,
-       1.5,
+       49.7,
+       3.6,
        0,
        2.215,
        0,
@@ -319,8 +343,8 @@
       ],
       [
        0.54,
-       50.0,
-       1.5,
+       49.7,
+       3.6,
        20,
        0.6,
        0,
@@ -328,8 +352,8 @@
       ],
       [
        0.76,
-       50.0,
-       1.5,
+       49.7,
+       3.6,
        50,
        0.44799999999999984,
        0,
@@ -337,8 +361,8 @@
       ],
       [
        1.08,
-       50.0,
-       1.5,
+       49.7,
+       3.6,
        90,
        2.3859999999999997,
        0,
@@ -411,11 +435,11 @@
      "name": "bd",
      "pos": [
       50.0,
-      0.6,
+      1.0,
       0.0
      ],
      "size": [
-      12.6,
+      13.6,
       3,
       10.6
      ]
@@ -483,17 +507,19 @@
      "who": "milo",
      "do": "hold",
      "at": 0,
-     "item": "sh_potato"
+     "item": "sh_potato",
+     "pre": true
     },
     {
      "who": "milo",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
      "pose": {
       "rarm.swing": 118,
       "rarm.raise": 16
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -592,12 +618,12 @@
     {
      "name": "deal",
      "pos": [
-      76.8,
-      10.6,
+      76.2,
+      10.8,
       0
      ],
      "size": [
-      13.8,
+      14.8,
       5,
       8.6
      ]
@@ -624,14 +650,14 @@
    "text": "I shook the baker's hand, and POOF.",
    "place": {
     "milo": [
-     75.0,
-     12.2,
-     -72
+     74.68,
+     12.92,
+     -58
     ],
     "baker": [
-     79.0,
-     10.9,
-     72
+     77.73,
+     10.37,
+     58
     ]
    },
    "do": [
@@ -650,12 +676,24 @@
     {
      "who": "milo",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
      "pose": {
       "rarm.swing": 77,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -730,12 +768,24 @@
     {
      "who": "baker",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "baker",
+     "do": "pose",
+     "at": 0,
      "pose": {
       "rarm.swing": 77,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "baker",
@@ -847,8 +897,8 @@
     {
      "prop": "sh_potato",
      "pos": [
-      74.2,
-      15.2,
+      73.2,
+      15.4,
       0.1
      ],
      "yaw": 0,
@@ -938,14 +988,14 @@
     {
      "name": "hs",
      "pos": [
-      77.0,
+      76.3,
       11.6,
       0.2
      ],
      "size": [
-      8.0,
+      8.6,
       4,
-      7.4
+      7.8
      ]
     }
    ],
@@ -1027,7 +1077,8 @@
       ],
       "head.nod": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "baker",
@@ -1262,19 +1313,22 @@
      "who": "kai",
      "do": "hold",
      "at": 0,
-     "item": "sh_sign_trade"
+     "item": "sh_sign_trade",
+     "pre": true
     },
     {
      "who": "nora",
      "do": "hold",
      "at": 0,
-     "item": "sh_sign_cat"
+     "item": "sh_sign_cat",
+     "pre": true
     },
     {
      "who": "gary",
      "do": "hold",
      "at": 0,
-     "item": "sh_sign_socks"
+     "item": "sh_sign_socks",
+     "pre": true
     },
     {
      "who": "kai",
@@ -1355,14 +1409,14 @@
     {
      "name": "mk",
      "pos": [
-      76.8,
+      77.2,
       3.4,
-      0.6
+      0.4
      ],
      "size": [
-      15.4,
+      17.6,
       4,
-      10.0
+      10.4
      ]
     }
    ],
@@ -1415,7 +1469,8 @@
      "who": "gpa",
      "do": "hold",
      "at": 0,
-     "item": "sh_sandwich"
+     "item": "sh_sandwich",
+     "pre": true
     },
     {
      "who": "gpa",
@@ -1482,12 +1537,12 @@
     {
      "name": "gp",
      "pos": [
-      58.1,
+      59.0,
       0.2,
       0
      ],
      "size": [
-      13.6,
+      14.8,
       4,
       7.6
      ]
@@ -2039,7 +2094,8 @@
      "who": "lily",
      "do": "hold",
      "at": 0,
-     "item": "teddy"
+     "item": "teddy",
+     "pre": true
     },
     {
      "who": "lily",
@@ -2350,7 +2406,8 @@
       "rarm.swing": 90,
       "rarm.raise": 40
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -2878,7 +2935,8 @@
      "who": "bro",
      "do": "hold",
      "at": 0,
-     "item": "sh_ball"
+     "item": "sh_ball",
+     "pre": true
     },
     {
      "who": "bro",
@@ -4122,13 +4180,13 @@
    "text": "I shook his hand. It was freezing.",
    "place": {
     "milo": [
-     2.4,
-     1.0,
-     -64
+     2.08,
+     1.52,
+     -58
     ],
     "man": [
-     5.9,
-     -0.6,
+     5.27,
+     -1.71,
      58
     ]
    },
@@ -4148,19 +4206,31 @@
     {
      "who": "milo",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
      "pose": {
-      "rarm.swing": 97,
+      "rarm.swing": 92,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 85,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
      "do": "pose",
      "at": 0.17,
      "pose": {
-      "rarm.swing": 111,
+      "rarm.swing": 99,
       "rarm.raise": -6
      },
      "keep": true
@@ -4170,7 +4240,7 @@
      "do": "pose",
      "at": 0.34,
      "pose": {
-      "rarm.swing": 97,
+      "rarm.swing": 85,
       "rarm.raise": -6
      },
      "keep": true
@@ -4180,7 +4250,7 @@
      "do": "pose",
      "at": 0.51,
      "pose": {
-      "rarm.swing": 111,
+      "rarm.swing": 99,
       "rarm.raise": -6
      },
      "keep": true
@@ -4190,7 +4260,7 @@
      "do": "pose",
      "at": 0.68,
      "pose": {
-      "rarm.swing": 97,
+      "rarm.swing": 85,
       "rarm.raise": -6
      },
      "keep": true
@@ -4200,7 +4270,7 @@
      "do": "pose",
      "at": 0.85,
      "pose": {
-      "rarm.swing": 111,
+      "rarm.swing": 99,
       "rarm.raise": -6
      },
      "keep": true
@@ -4208,12 +4278,24 @@
     {
      "who": "man",
      "do": "pose",
-     "at": 0.0,
+     "at": 0,
+     "pose": {
+      "rarm.swing": 62,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "man",
+     "do": "pose",
+     "at": 0,
      "pose": {
       "rarm.swing": 55,
       "rarm.raise": -6
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -4308,8 +4390,8 @@
     {
      "prop": "sh_shadow",
      "pos": [
-      2.4,
-      1.0,
+      2.1,
+      1.6,
       0.125
      ],
      "yaw": -32,
@@ -4357,14 +4439,14 @@
     {
      "name": "hs",
      "pos": [
-      4.9,
+      4.2,
       0.2,
-      1.2
+      0.8
      ],
      "size": [
-      7.4,
+      8.2,
       3,
-      6.8
+      7.6
      ]
     }
    ],
@@ -4864,7 +4946,8 @@
       "larm.swing": 0,
       "larm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -4874,7 +4957,8 @@
       "rarm.swing": 0,
       "rarm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -5074,7 +5158,8 @@
       "larm.swing": 0,
       "larm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -5084,7 +5169,8 @@
       "rarm.swing": 0,
       "rarm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -5273,7 +5359,8 @@
       "larm.swing": 0,
       "larm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -5283,7 +5370,8 @@
       "rarm.swing": 0,
       "rarm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -5463,7 +5551,8 @@
       "larm.swing": 0,
       "larm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -5473,7 +5562,8 @@
       "rarm.swing": 0,
       "rarm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -5680,7 +5770,8 @@
       "larm.swing": 0,
       "larm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -5690,7 +5781,8 @@
       "rarm.swing": 0,
       "rarm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -5886,7 +5978,8 @@
       "rarm.swing": 96,
       "rarm.raise": -4
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -6247,7 +6340,8 @@
      "who": "man",
      "do": "hold",
      "at": 0,
-     "item": "sh_book_hand"
+     "item": "sh_book_hand",
+     "pre": true
     },
     {
      "who": "man",
@@ -6258,12 +6352,13 @@
     {
      "who": "man",
      "do": "pose",
-     "at": 0.02,
+     "at": 0,
      "pose": {
       "rarm.swing": 56,
       "rarm.raise": -10
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -6467,7 +6562,8 @@
       ],
       "head.nod": 14
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -6688,7 +6784,8 @@
       ],
       "head.nod": 14
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -7112,7 +7209,8 @@
       ],
       "head.tilt": 10
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -7129,7 +7227,8 @@
       ],
       "head.tilt": 8
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -7340,7 +7439,8 @@
       ],
       "head.tilt": 10
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -7357,7 +7457,8 @@
       ],
       "head.tilt": 8
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "milo",
@@ -7389,17 +7490,19 @@
      "do": "hold",
      "at": 0,
      "item": "sh_book_hand",
-     "until": "w11"
+     "until": "w11",
+     "pre": true
     },
     {
      "who": "man",
      "do": "pose",
-     "at": 0.02,
+     "at": 0,
      "pose": {
       "rarm.swing": 52,
       "rarm.raise": 0
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "man",
@@ -7788,7 +7891,8 @@
      "who": "milo",
      "do": "hold",
      "at": 0,
-     "item": "sh_match"
+     "item": "sh_match",
+     "pre": true
     },
     {
      "who": "milo",
@@ -7811,7 +7915,8 @@
       "rarm.raise": -4,
       "head.nod": 4
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
@@ -8186,7 +8291,8 @@
        -12
       ]
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",

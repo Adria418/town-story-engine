@@ -58,8 +58,18 @@ def shake(a, b, t, until=None, sa=84, sb=84, ra=-6, rb=-6, n=4, step=.17):
     """a handshake: both right arms out, pumping up and down"""
     out = []
     for who, s, r in ((a, sa, ra), (b, sb, rb)):
+        out.append(D(who, "pose", -0.4, pose={"rarm.swing": s, "rarm.raise": r}, keep=True))
         for i in range(n):
             out.append(D(who, "pose", plus(t, i * step), pose={"rarm.swing": s + (7 if i % 2 else -7), "rarm.raise": r}, keep=True))
+    return out
+
+
+def clasp(cx, cy, ya, yb, sa=1.0, sb=1.0, la=1.8, lb=1.8):
+    """where two people must stand so that their two right hands really meet at (cx, cy)"""
+    out = []
+    for yaw, sc, reach in ((ya, sa, la), (yb, sb, lb)):
+        a = math.radians(yaw); fx, fy, rx, ry = -math.sin(a), math.cos(a), math.cos(a), math.sin(a)
+        out.append([round(cx - 1.5 * sc * rx - reach * sc * fx, 2), round(cy - 1.5 * sc * ry - reach * sc * fy, 2), yaw])
     return out
 
 
@@ -67,25 +77,27 @@ down = lambda who, t: D(who, "pose", t, pose={"rarm.swing": 0, "rarm.raise": 0},
 RAISE = {"arms.swing": (172, 172), "arms.raise": (-6, -6)}
 
 # 1 HOOK: right under the town rule board a cookie turns into a pile of gold
-beat("In this town, if you shake someone's hand, you have to trade.", {"theo": [47.9, 2.3, -44], "gary": [51.9, 1.1, 56], "milo": [56.0, -2.4, 30], "tess": [44.2, -2.2, -30]},
+TH, GA = clasp(49.9, 3.4, -50, 50)
+beat("In this town, if you shake someone's hand, you have to trade.", {"theo": TH, "gary": GA, "milo": [54.9, -1.4, 26], "tess": [43.6, -1.8, -26]},
      shake("theo", "gary", 0.0, n=5) + [F("theo", 0, "happy"), F("gary", 0, "neutral"), down("theo", 0.85), F("theo", 0.85, "grin"), D("theo", "turn", 0.9, yaw=-10), M("theo", "jump_for_joy", 1.2, face="grin"), F("gary", 0.8, "shock"), D("gary", "turn", 1.1, yaw=12), D("gary", "hold", 0.75, item="cookie"), F("gary", "w8", "happy"),
       F("milo", 0, "neutral"), F("milo", 0.7, "shock"), F("milo", "w8", "grin"), F("tess", 0, "happy"), F("tess", 0.7, "shock"), M("tess", "clap", "w8", face="happy")],
-     set=TOWN, look=DAY, life=[1, 0], props=[P("lc_goldpile", 55.2, 3.0, .15, 10, 1.05, "gold1", hide=0.75), P("lc_goldpile", 44.6, 3.6, .15, -10, 1.25, "gold2", show=0.72), poof("poof1", 50.0, 1.5, 0.42, .95, .6), P("sh_potato", 57.7, -1.2, 2.2, 0, .9, "spud") if 0 else P("sh_gifts", 40.8, -3.0, .15, 10, 1.0, "gifts")],
+     set=TOWN, look=DAY, life=[1, 0], props=[P("lc_goldpile", 55.2, 3.0, .15, 10, 1.05, "gold1", hide=0.75), P("lc_goldpile", 44.6, 3.6, .15, -10, 1.25, "gold2", show=0.72), poof("poof1", 49.7, 3.6, 0.42, .95, .6), P("sh_potato", 57.7, -1.2, 2.2, 0, .9, "spud") if 0 else P("sh_gifts", 40.8, -3.0, .15, 10, 1.0, "gifts")],
      fx=[["sparkle", 0.55, [50, 1.5, 4], {"n": 8, "area": 3}]], sfx=[["cloth", 0.0, .7], ["ui_pop", .42, .9], ["whoosh", .42, .7], ["sparkle", .75, .7], ["ding", "w8", .5]],
      not_shown={"town": "main street and the TOWN RULE board", "shake": "first frame", "hand": "two hands", "trade": "a cookie for a pile of gold"},
-     frames=[box("bd", 50.0, .6, 0.0, 12.6, 3, 10.6)], shots=[S(0, "prop:bd", "medium", 4, el=4, fov=50), S("w8", "prop:bd", "medium", -8, el=7, fov=46)])
+     frames=[box("bd", 50.0, 1.0, 0.0, 13.6, 3, 10.6)], shots=[S(0, "prop:bd", "medium", 4, el=4, fov=50), S("w8", "prop:bd", "medium", -8, el=7, fov=46)])
 # 2
 CARY = [77.0, 7.4]
 beat("So I traded a potato for a race car.", {"milo": [73.0, 12.0, -30], "baker": [79.6, 11.6, 26]},
      [D("milo", "pose", 0.0, pose={"rarm.swing": 118, "rarm.raise": 16}, keep=True), D("milo", "pose", "w4", pose={"rarm.swing": 96, "rarm.raise": 4}, keep=True), F("milo", 0, "smug"), F("milo", "w4", "grin"), F("baker", 0, "happy"), M("baker", "hands_on_hips_tap", 0.1, face="happy"), F("baker", "w4", "shock")], held={"milo": "sh_potato"},
      set=TOWN, look=DAY, life=[1, 0], props=[P("lc_sports", 77.4, 6.2, .08, 62, 1.0, "race car")], sfx=[["footsteps", 0.0, .4], ["ding", "w7", .5]], not_shown={"potato": "in his hand", "race": "the shiny red car", "traded": "next line"},
-     frames=[box("deal", 76.8, 10.6, 0, 13.8, 5, 8.6)], shots=[S(0, "prop:deal", "medium", -4, el=6, fov=48)])
+     frames=[box("deal", 76.2, 10.8, 0, 14.8, 5, 8.6)], shots=[S(0, "prop:deal", "medium", -4, el=6, fov=48)])
 # 3
-beat("I shook the baker's hand, and POOF.", {"milo": [75.0, 12.2, -72], "baker": [79.0, 10.9, 72]},
+MI, BA = clasp(77.0, 12.6, -58, 58)
+beat("I shook the baker's hand, and POOF.", {"milo": MI, "baker": BA},
      shake("milo", "baker", 0.0, n=8) + [F("milo", 0, "grin"), F("baker", 0, "happy"), F("baker", "w6", "shock")],
-     set=TOWN, look=DAY, life=[2, 0], props=[P("lc_sports", 77.4, 4.6, .08, 62, 1.0, "race car"), P("sh_potato", 74.2, 15.2, .1, 0, .9, "potato"), poof("poof", 77.0, 12.6, "w6", 1.45, 0.0, .5)],
+     set=TOWN, look=DAY, life=[2, 0], props=[P("lc_sports", 77.4, 4.6, .08, 62, 1.0, "race car"), P("sh_potato", 73.2, 15.4, .1, 0, .9, "potato"), poof("poof", 77.0, 12.6, "w6", 1.45, 0.0, .5)],
      sfx=[["cloth", 0.0, .5], ["ui_pop", "w6", 1.0], ["whoosh", "w6", .8], ["sparkle", "w6", .6]], not_shown={"baker's": "chef hat and apron", "hand": "a handshake", "poof": "a big cloud"},
-     frames=[box("hs", 77.0, 11.6, .2, 8.0, 4, 7.4)], shots=[S(0, "prop:hs", "medium", 6, el=2, fov=46)])
+     frames=[box("hs", 76.3, 11.6, .2, 8.6, 4, 7.8)], shots=[S(0, "prop:hs", "medium", 6, el=2, fov=46)])
 # 4
 beat("I got his car. And he really loved that potato.", {"milo": [76.6, 12.4, 0], "baker": [82.6, 13.6, 14]},
      [F("milo", 0, "joy"), M("milo", "fist_pump", 0.0, face="joy"), F("baker", 0, "happy"), D("baker", "pose", 0, pose={"arms.swing": (86, 86), "arms.raise": (-24, -24), "head.nod": 12}, keep=True), M("baker", "sway_slow", "w4", face="happy") if 0 else D("baker", "look", "w5", turn=0, nod=14), D("baker", "look", "w7", turn=0, nod=2), F("milo", "w5", "neutral")],
@@ -96,12 +108,12 @@ beat("I got his car. And he really loved that potato.", {"milo": [76.6, 12.4, 0]
 beat("You see, people here will trade anything.", {"kai": [72.5, 3.6, -4], "nora": [76.1, 2.6, 0], "gary": [79.7, 3.6, 4], "grandma": [73.6, -1.2, -10], "tess": [79.0, -1.6, 10]},
      [F(w, 0, "happy") for w in ("kai", "nora", "gary", "grandma", "tess")] + [M("grandma", "wave_both", 0.1, face="happy"), M("tess", "clap", 0.2, face="happy"), F("nora", "w4", "grin"), F("gary", "w4", "grin")], held={"kai": "sh_sign_trade", "nora": "sh_sign_cat", "gary": "sh_sign_socks"},
      set=TOWN, look=DAY, life=[3, 0], sfx=[["ding", "w5", .4]], not_shown={"people": "five neighbours with signs and full tables", "trade": "the signs", "anything": "socks, a cat"},
-     frames=[box("mk", 76.8, 3.4, .6, 15.4, 4, 10.0)], shots=[S(0, "prop:mk", "medium", 3, el=5, fov=50)])
+     frames=[box("mk", 77.2, 3.4, .4, 17.6, 4, 10.4)], shots=[S(0, "prop:mk", "medium", 3, el=5, fov=50)])
 # 6
 beat("Grandpa traded his hair for a sandwich.", {"gpa": [59.8, .6, -14], "chef": [55.4, -.4, 16]},
      [F("gpa", 0, "happy"), D("gpa", "eat", "w5", until="w7") if 0 else F("gpa", "w5", "grin"), F("chef", 0, "smug"), M("chef", "hair" if 0 else "sway_slow", 0.0, face="smug"), D("chef", "pose", 0.2, pose={"larm.swing": 160, "larm.raise": -24, "head.tilt": 8}, keep=True), F("chef", "w3", "happy")], held={"gpa": "sh_sandwich"},
      set=TOWN, look=DAY, life=[2, 0], sfx=[["ui_pop", "w3", .5]], not_shown={"grandpa": "bald and happy", "hair": "it is on the sandwich man now", "sandwich": "in his hand"},
-     frames=[box("gp", 58.1, .2, 0, 13.6, 4, 7.6), box("gs", 61.3, .6, .4, 6.6, 3, 6.4)], shots=[S(0, "prop:gp", "medium", 0, el=3, fov=46), S("w5", "prop:gs", "medium", 8, el=1, fov=42)])
+     frames=[box("gp", 59.0, .2, 0, 14.8, 4, 7.6), box("gs", 61.3, .6, .4, 6.6, 3, 6.4)], shots=[S(0, "prop:gp", "medium", 0, el=3, fov=46), S("w5", "prop:gs", "medium", 8, el=1, fov=42)])
 # 7
 beat("The mayor traded voices with a duck. Now he quacks every speech.", {"mayor": [76, -2.2, 0], "lily": [70.0, 6.0, 215], "dex": [84.9, 6.2, 140], "holly": [65.6, 3.0, 235], "jax": [88.8, 3.0, 125]},
      [F("mayor", 0, "talk"), M("mayor", "arms_wide_hug", 0.1, face="talk"), F("mayor", "w7", "shock"), D("mayor", "pose", "w8", pose={"rarm.swing": 160, "larm.swing": 20}, keep=True), D("mayor", "pose", "w10", pose={"rarm.swing": 100, "larm.swing": 130}, keep=True)] + [F(w, 0, "happy") for w in ("lily", "dex", "holly", "jax")] + [M("lily", "clap", 0.1, face="happy"), M("dex", "clap", 0.3, face="happy"), M("jax", "belly_laugh", "w8", face="happy")],
@@ -177,10 +189,10 @@ beat("I looked at the old ball on the floor. \"Deal.\"", {"bro": [-6.4, 2.0, -16
      frames=[box("bl", -5.4, 3.6, 0, 5.4, 4, 4.4)], shots=[S(0, "prop:bl", "medium", -8, el=10, fov=42), S("w8-0.1", "milo", "medium", 12, el=0, fov=42)])
 # 20
 ICE = lambda t: [["sparkle", t, [4.9, .2, 4.0], {"n": 8, "area": 1.4}], ["mist", t, [4.9, .2, 3.6], {"n": 5, "spread": 1.6}]][:1]
-beat("I shook his hand. It was freezing.", {"milo": [2.4, 1.0, -64], "man": [5.9, -.6, 58]},
-     shake("milo", "man", 0.0, sa=104, sb=62, n=6) + [F("milo", 0, "smug"), F("man", 0, "smug"), F("milo", "w4", "terror"), D("milo", "ink", 99) if 0 else M("milo", "shiver", "w5", face="terror")],
-     set=RMS, look=HALL, props=[OPEN, SHD(2.4, 1.0)], fx=ICE("w4"), sfx=[["cloth", 0.0, .5], ["boom", "w3", .5], ["shimmer", "w4", .7]], not_shown={"hand": "a small hand in a big gray one", "freezing": "he shivers"},
-     frames=[box("hs", 4.9, .2, 1.2, 7.4, 3, 6.8)], shots=[S(0, "prop:hs", "medium", 6, el=2, fov=46), S("w4", "milo", "medium", -34, el=1, fov=42)])
+beat("I shook his hand. It was freezing.", dict(zip(("milo", "man"), clasp(4.4, 1.2, -58, 58, 1.0, 1.34, 1.8, 1.7))),
+     shake("milo", "man", 0.0, sa=92, sb=62, n=6) + [F("milo", 0, "smug"), F("man", 0, "smug"), F("milo", "w4", "terror"), D("milo", "ink", 99) if 0 else M("milo", "shiver", "w5", face="terror")],
+     set=RMS, look=HALL, props=[OPEN, SHD(2.1, 1.6)], fx=ICE("w4"), sfx=[["cloth", 0.0, .5], ["boom", "w3", .5], ["shimmer", "w4", .7]], not_shown={"hand": "a small hand in a big gray one", "freezing": "he shivers"},
+     frames=[box("hs", 4.2, .2, .8, 8.2, 3, 7.6)], shots=[S(0, "prop:hs", "medium", 6, el=2, fov=46), S("w4", "milo", "medium", -34, el=1, fov=42)])
 # 21
 beat("But the ball was still there. My brother wasn't.", {"milo": [1.0, 2.0, 60]},
      [F("milo", 0, "neutral"), D("milo", "turn", 0.0, yaw=62), F("milo", "w4", "shock"), F("milo", "w7", "terror"), M("milo", "look_left_right_fast", "w7", face="terror")],
@@ -230,7 +242,7 @@ beat("He opened a little black book.", {"man": [3.4, 10.0, 14], "milo": [-3.2, 1
      [F("man", 0, "neutral"), D("man", "look", "w2", turn=0, nod=16), F("milo", 0, "teary"), F("bro", 0, "sad")] + BKH, props=TREAS, sfx=[["paper", "w1", .8]], not_shown={"black": "gold corners", "book": "in his hand", "opened": "open"}, shots=[S(0, "man", "medium", 8, el=0, fov=42)], **N)
 # 30
 beat("\"I can't take you,\" he said. \"Somebody already paid for you.\"", {"man": [3.4, 10.0, 14], "milo": [-3.2, 13.6, 196], "bro": [7.8, 7.6, 16]},
-     [F("man", 0, "talk"), D("man", "pose", 0.02, pose={"rarm.swing": 56, "rarm.raise": -10}, keep=True), D("man", "look", "w2", turn=0, nod=2), F("man", "w5", "sad"), F("milo", 0, "teary"), F("milo", "w6", "shock"), F("bro", 0, "sad"), D("bro", "look", "w6", turn=0, nod=16)], held={"man": "sh_book_hand"},
+     [F("man", 0, "talk"), D("man", "pose", 0, pose={"rarm.swing": 56, "rarm.raise": -10}, keep=True), D("man", "look", "w2", turn=0, nod=2), F("man", "w5", "sad"), F("milo", 0, "teary"), F("milo", "w6", "shock"), F("bro", 0, "sad"), D("bro", "look", "w6", turn=0, nod=16)], held={"man": "sh_book_hand"},
      props=TREAS, sfx=[["boom", "w8", .5]], not_shown={"take": "he shakes his head", "paid": "the open book", "somebody": "his brother looks down"}, frames=[box("two", -.2, 11.8, 0, 8.6, 4, 8.8)], shots=[S(0, "man", "medium", 4, el=-1, fov=42), S("w6", "milo", "medium", 160, el=0, fov=42)], **N)
 # 31, 32 the page
 PG = lambda **k: P("sh_book_flat", 1.0, 12.7, 3.7, 180, 1.0, "book page", **k)
@@ -255,7 +267,7 @@ beat("I pulled my brother close. And I didn't let go.", {"milo": [-1.3, 13.2, -4
      props=TREAS, contacts=[["milo", "bro", 0, "end"]], sfx=[["cloth", 0.0, .7]], not_shown={"brother": "in his arms", "close": "a tight hug", "go": "he holds on"}, frames=[box("hg", -.3, 13.8, 0, 6.2, 4, 5.8)], shots=[S(0, "prop:hg", "medium", 8, el=3, fov=44), S("w5", "prop:hg", "medium", 28, el=1, fov=38)], **N)
 # 35
 beat("The man looked at us for a long time. Then he tore out the page.", {"milo": [-3.3, 13.2, -48], "bro": [-1.6, 13.8, 78], "man": [4.2, 9.6, 26]},
-     [D("milo", "fly", 0, h=-1.5, dur=.02), at0("milo", dict(KN, **HUGM)), at0("bro", HUGB), F("milo", 0, "cry"), F("bro", 0, "cry"), F("man", 0, "sad"), D("man", "look", 0, turn=0, nod=14), D("man", "hold", 0, item="sh_book_hand", until="w11"), D("man", "pose", 0.02, pose={"rarm.swing": 52, "rarm.raise": 0}, keep=True), D("man", "hold", "w11", item="sh_page"), D("man", "pose", "w11", pose={"rarm.swing": 104, "rarm.raise": 24}, keep=True), F("man", "w11", "happy")], perch={"milo": -1.5},
+     [D("milo", "fly", 0, h=-1.5, dur=.02), at0("milo", dict(KN, **HUGM)), at0("bro", HUGB), F("milo", 0, "cry"), F("bro", 0, "cry"), F("man", 0, "sad"), D("man", "look", 0, turn=0, nod=14), D("man", "hold", 0, item="sh_book_hand", until="w11"), D("man", "pose", 0, pose={"rarm.swing": 52, "rarm.raise": 0}, keep=True), D("man", "hold", "w11", item="sh_page"), D("man", "pose", "w11", pose={"rarm.swing": 104, "rarm.raise": 24}, keep=True), F("man", "w11", "happy")], perch={"milo": -1.5},
      props=TREAS, contacts=[["milo", "bro", 0, "end"]], fx=[["sparkle", "w11", [5.8, 11.4, 4.0], {"n": 6, "area": 1.6}]], sfx=[["paper", "w10", 1.0], ["whoosh", "w11", .5], ["sparkle", "w11+0.1", .6]], not_shown={"looked": "his face goes soft", "page": "the torn page", "tore": "in his hand"},
      frames=[box("al", .6, 11.8, 0, 12.0, 6, 9.2)], shots=[S(0, "prop:al", "medium", 4, el=4, fov=48), S("w8", "man", "medium", -4, el=-1, fov=42)], **N)
 # 36 morning
@@ -299,6 +311,12 @@ for b in B:                                                              # the f
             seen.add(d["who"])
             if isinstance(d.get("at", 0), (int, float)) and -0.3 <= d.get("at", 0) <= 0.35:
                 b["do"].insert(0, F(d["who"], -0.4, f))
+for b in B:                                                              # starting poses are already held in the first frame
+    for d in b["do"]:
+        if d.get("do") == "pose" and d.get("at") in (0, -0.4) and d.get("keep"):
+            d["at"], d["pre"] = 0, True
+        if d.get("do") == "hold" and d.get("at") == 0:
+            d["pre"] = True
 plan = {"cast": CAST, "belly": False, "no_wear": [], "no_shadow": ["man"], "beats": B}
 out = sys.argv[1] if len(sys.argv) > 1 else "."
 json.dump(plan, open(os.path.join(out, "plan.json"), "w"), indent=1, ensure_ascii=False)

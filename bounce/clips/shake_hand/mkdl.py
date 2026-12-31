@@ -143,7 +143,7 @@ beat("I traded the race car for a pool. I traded the pool for a castle.", {"milo
      set=TOWN, look="sh_day_turn", life=[0, 0], props=[P("lc_sports", -3.4, 9.6, .08, 24, 1.0, "race car", hide="w4+0.2"), poof("poof a", -3.4, 10.4, "w4", 1.7, 0, .4), P("sh_pool", -3.6, 8.4, .1, 20, .92, "pool", show="w4+0.2", hide="w12+0.3"), poof("poof b", 0, 26.0, "w12", 4.6, 0, .5), P("bb_scooter", 13, 24.0, .1, 20, 1.0, "scooter")],
      fx=[["sparkle", "w13+0.4", [0, 27, 9], {"n": 12, "area": 8}]], sfx=[["ui_pop", "w4", .9], ["whoosh", "w4", .7], ["thud", "w4+0.3", .6], ["ui_pop", "w12", 1.0], ["whoosh", "w12", .9], ["boom", "w13", .8], ["sparkle", "w13+0.4", .7]],
      not_shown={"race": "the red car", "pool": "it pops up", "castle": "the cloud opens and there it stands", "traded": "handshakes and clouds"},
-     frames=[box("pl", -.6, 12.0, 0, 15.4, 5, 9.4), box("cs", 0, 38, -5, 32, 5, 45)], shots=[S(0, "prop:pl", "medium", -4, el=6, fov=52), S("w8", "prop:pl", "medium", 5, el=9, fov=54), S("w12-0.1", "prop:cs", "medium", 178, el=2, fov=68)])
+     frames=[box("pl", -.6, 12.0, 0, 15.4, 5, 9.4), box("pl1", 1.5, 12.0, 0, 16.0, 5, 9.4), box("cs", 0, 38, -5, 32, 5, 45)], shots=[S(0, "prop:pl1", "medium", -4, el=6, fov=52), S("w8", "prop:pl", "medium", 5, el=9, fov=54), S("w12-0.1", "prop:cs", "medium", 178, el=2, fov=68)])
 # 12
 beat("By Friday, I owned half the town.", {"milo": [0, 33.6, 180]},
      [F("milo", 0, "smug"), M("milo", "superhero", 0.0, face="smug"), M("milo", "arms_wide_hug", "w4", face="joy"), F("milo", "w4", "joy")],
@@ -171,7 +171,7 @@ beat("Then last night, somebody knocked.", {"milo": [1.6, -1.2, 215], "bro": [-6
      sfx=[["wood_knock", "w4", 1.0], ["wood_knock", "w4+0.22", 1.0], ["wood_knock", "w4+0.44", 1.0]], not_shown={"night": "torches and stained glass", "knocked": "the big door jumps", "somebody": "next line"},
      frames=[box("dr", 5.6, -6.0, 0, 9.4, 4, 10.6)], shots=[S(0, "prop:dr", "medium", -10, el=2, fov=48)])
 # 17
-SHD = lambda x, y, yaw=-32: P("sh_shadow", x, y, .125, yaw, 1.0, "shade")
+SHD = lambda x, y, yaw=8: P("sh_shadow", x, y, .125, yaw, 1.0, "shade")      # Milo has a shadow, the man has none
 OPEN = P("sh_door", 4.5, -7.9, 0, -104, 1.0, "door")
 beat("A tall man in a gray suit. And he had no shadow.", {"man": [7.0, -6.2, 0], "milo": [1.9, -1.6, 235]},
      [F("man", 0, "smug"), F("milo", 0, "shock"), D("man", "look", "w3", turn=0, nod=6), F("milo", "w7", "terror")],

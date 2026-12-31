@@ -250,7 +250,7 @@ PG = lambda **k: P("sh_book_flat", 1.0, 12.7, 3.7, 180, 1.0, "book page", **k)
 HOLDB = {"arms.swing": (66, 66), "arms.raise": (2, 2), "head.nod": 14}
 beat("I looked at the page. It was my brother's messy handwriting.", {"man": [1.0, 9.4, 0], "milo": [1.0, 18.8, 160], "bro": [7.1, 8.6, 10]},
      [at0("man", HOLDB), F("man", 0, "sad"), F("milo", 0, "neutral"), D("milo", "look", 0, turn=0, nod=18), F("milo", "w4", "shock"), F("bro", 0, "sad")],
-     props=TREAS2 + [PG()], sfx=[["paper", 0.0, .6]], not_shown={"page": "the little black book", "handwriting": "blue crayon letters", "brother's": "his drawing"}, frames=[box("pg", -.1, 12.7, 3.7, 2.9, 3.1, .8), box("bk", 1.0, 12.7, 3.7, 7.6, 3.6, .8)],
+     props=TREAS2 + [PG()], sfx=[["paper", 0.0, .6]], not_shown={"page": "the little black book", "handwriting": "blue crayon letters", "brother's": "his drawing"}, frames=[box("pg", -.1, 12.7, 3.7, 2.9, 3.1, .8), box("bk", 0.8, 12.7, 3.7, 8.6, 4.4, .8)],
      shots=[S(0, "milo", "medium", 124, el=1, fov=42), S("w5", "prop:bk", "medium", 0, el=62, fov=40)], **N)
 beat("\"The year Milo got sick, I traded all my birthdays. So he could get better.\"", {"man": [1.0, 9.4, 0], "milo": [1.0, 18.8, 160], "bro": [7.1, 8.6, 10]},
      [at0("man", HOLDB), F("man", 0, "sad"), F("milo", 0, "shock"), D("milo", "look", 0, turn=0, nod=14), F("milo", "w12", "cry"), F("bro", 0, "sad"), D("bro", "look", 0, turn=0, nod=16), F("bro", "w6", "cry")],

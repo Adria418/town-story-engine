@@ -263,7 +263,7 @@ beat("My knees hit the road.", {"milo": [0, 14.0, 180], "man": [6.4, 7.4, 20], "
      props=TREAS, sfx=[["thud", "w2", .9]], not_shown={"knees": "he drops down", "road": "the street"}, frames=[box("kn", 0, 14, 0, 6.6, 4, 6.4)], shots=[S(0, "prop:kn", "medium", 160, el=4, fov=46)], **N)
 # 34
 HUGM, HUGB = {"arms.swing": (88, 88), "arms.raise": (-26, -26), "head.tilt": 10}, {"arms.swing": (100, 100), "arms.raise": (-24, -24), "head.tilt": 8}
-beat("I pulled my brother close. And I didn't let go.", {"milo": [-1.3, 13.2, -48], "bro": [.4, 13.8, 78], "man": [6.4, 7.6, 40]},
+beat("I pulled my brother close. And I didn't let go.", {"milo": [-1.3, 13.2, -48], "bro": [.4, 13.8, 78], "man": [13.5, 8.6, 40]},
      [D("milo", "fly", 0, h=-1.5, dur=.02), at0("milo", dict(KN, **HUGM)), at0("bro", HUGB), F("milo", 0, "cry"), F("bro", 0, "cry"), D("milo", "look", "w5", turn=0, nod=8), F("man", 0, "sad")], perch={"milo": -1.5},
      props=TREAS, contacts=[["milo", "bro", 0, "end"]], sfx=[["cloth", 0.0, .7]], not_shown={"brother": "in his arms", "close": "a tight hug", "go": "he holds on"}, frames=[box("hg", -.3, 13.8, 0, 6.2, 4, 5.8)], shots=[S(0, "prop:hg", "medium", 8, el=3, fov=44), S("w5", "prop:hg", "medium", 28, el=1, fov=38)], **N)
 # 35

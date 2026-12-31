@@ -267,15 +267,15 @@ beat("I pulled my brother close. And I didn't let go.", {"milo": [-1.3, 13.2, -4
      [D("milo", "fly", 0, h=-1.5, dur=.02), at0("milo", dict(KN, **HUGM)), at0("bro", HUGB), F("milo", 0, "cry"), F("bro", 0, "cry"), D("milo", "look", "w5", turn=0, nod=8), F("man", 0, "sad")], perch={"milo": -1.5},
      props=TREAS, contacts=[["milo", "bro", 0, "end"]], sfx=[["cloth", 0.0, .7]], not_shown={"brother": "in his arms", "close": "a tight hug", "go": "he holds on"}, frames=[box("hg", -.3, 13.8, 0, 6.2, 4, 5.8)], shots=[S(0, "prop:hg", "medium", 8, el=3, fov=44), S("w5", "prop:hg", "medium", 28, el=1, fov=38)], **N)
 # 35
-beat("The man looked at us for a long time. Then he tore out the page.", {"milo": [-3.3, 13.2, -48], "bro": [-1.6, 13.8, 78], "man": [4.2, 9.6, 26]},
+beat("The man looked at us for a long time. Then he tore out the page.", {"milo": [-3.3, 13.2, -48], "bro": [-1.6, 13.8, 78], "man": [3.3, 9.4, 26]},
      [D("milo", "fly", 0, h=-1.5, dur=.02), at0("milo", dict(KN, **HUGM)), at0("bro", HUGB), F("milo", 0, "cry"), F("bro", 0, "cry"), F("man", 0, "sad"), D("man", "look", 0, turn=0, nod=14), D("man", "hold", 0, item="sh_book_hand", until="w11"), D("man", "pose", 0, pose={"rarm.swing": 52, "rarm.raise": 0}, keep=True), D("man", "hold", "w11", item="sh_page"), D("man", "pose", "w11", pose={"rarm.swing": 104, "rarm.raise": 24}, keep=True), F("man", "w11", "happy")], perch={"milo": -1.5},
-     props=TREAS, contacts=[["milo", "bro", 0, "end"]], fx=[["sparkle", "w11", [5.8, 11.4, 4.0], {"n": 6, "area": 1.6}]], sfx=[["paper", "w10", 1.0], ["whoosh", "w11", .5], ["sparkle", "w11+0.1", .6]], not_shown={"looked": "his face goes soft", "page": "the torn page", "tore": "in his hand"},
-     frames=[box("al", .6, 11.8, 0, 12.0, 6, 9.2)], shots=[S(0, "prop:al", "medium", 4, el=4, fov=48), S("w8", "man", "medium", -4, el=-1, fov=42)], **N)
+     props=TREAS, contacts=[["milo", "bro", 0, "end"]], fx=[["sparkle", "w11", [4.9, 11.2, 4.0], {"n": 6, "area": 1.6}]], sfx=[["paper", "w10", 1.0], ["whoosh", "w11", .5], ["sparkle", "w11+0.1", .6]], not_shown={"looked": "his face goes soft", "page": "the torn page", "tore": "in his hand"},
+     frames=[box("al", -.4, 11.8, 0, 17.0, 6, 9.7)], shots=[S(0, "prop:al", "medium", 4, el=4, fov=48), S("w8", "man", "medium", -4, el=-1, fov=42)], **N)
 # 36 morning
-beat("In the morning, the castle was gone. The cars were gone.", {"grandpa": [-7.6, 27.6, 200], "tess": [7.6, 27.2, 165]},
+beat("In the morning, the castle was gone. The cars were gone.", {"grandpa": [-5.4, 27.6, 200], "tess": [6.6, 27.0, 165]},
      [F("grandpa", 0, "shock"), F("tess", 0, "shock"), M("grandpa", "look_around", 0.1, face="shock"), M("tess", "point_up" if 0 else "gasp_head", 0.2, face="shock"), F("tess", "w7", "happy")],
-     set=GONE, look="sh_morning", props=[P("sh_sign", 3.6, 30.6, .3, 160, 1.0, "s1", path=[[0, 4.1, 30.0, 172, .3, 0, 1.0], [9, 4.1, 30.0, 172, .3, 0, 1.0]]), P("bb_scooter", -13, 22.0, .1, 160, 1.0, "scooter")], sfx=[["bird", 0.0, .5], ["bird", 1.0, .4]], not_shown={"morning": "warm sun", "castle": "only flowers now", "cars": "an empty street", "gone": "a bit of red carpet is left"},
-     frames=[box("lt", 0, 34, 0, 20, 5, 20), box("rd", 0, 27, 0, 16.4, 5, 12)], shots=[S(0, "prop:lt", "medium", 176, el=8, fov=54), S("w7", "prop:rd", "medium", 186, el=5, fov=50)])
+     set=GONE, look="sh_morning", props=[P("sh_sign", 2.9, 30.4, .3, 176, 1.0, "s1", path=[[0, 2.9, 30.4, 176, .3, 0, 1.0], [9, 2.9, 30.4, 176, .3, 0, 1.0]]), P("bb_scooter", -13, 22.0, .1, 160, 1.0, "scooter")], sfx=[["bird", 0.0, .5], ["bird", 1.0, .4]], not_shown={"morning": "warm sun", "castle": "only flowers now", "cars": "an empty street", "gone": "a bit of red carpet is left"},
+     frames=[box("lt", 0, 34, 0, 20, 5, 20), box("rd", .5, 27, 0, 21.5, 5, 13.2)], shots=[S(0, "prop:lt", "medium", 176, el=8, fov=54), S("w7", "prop:rd", "medium", 186, el=5, fov=50)])
 # 37
 CZ, CK = 2.95, .8
 CAKE = P("sh_cake", 60, 1.4, CZ, 0, CK, "cake")

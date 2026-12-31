@@ -1128,7 +1128,9 @@ def build_beat(plan, i):
         for sk, sh in enumerate(b["shots"]):
             if _is_still(plan, i, sk, sh):
                 sh = dict({q: v for q, v in sh.items() if q not in ("dutch", "roll", "orbit", "orbit_drift", "dolly")},
-                          move="hold", amount=0.0, drift=0.0, tilt=False)
+                          move="push", amount=STILL_ZOOM, drift=0.0, tilt=False)
+            if os.path.exists(os.path.join(plan.clip, "new_tilt")) and (sh.get("move") == "hold" or sh.get("amount") == 0):
+                sh = dict(sh, move="push", amount=sh.get("amount") or STILL_ZOOM)      # no shot is ever fully still
             on = sh.get("on")
             if isinstance(on, dict):                 # frame a spot (e.g. a turkey): invisible stand-in actor there
                 px = S.actor("_spot%d" % len(S.actors), avatar="red", x=on["x"], y=on["y"], yaw=on.get("yaw", 0))
@@ -1246,11 +1248,12 @@ def _blocked(S, t, others, samples=(0.05, 0.5)):
     return False
 
 
+STILL_ZOOM = 0.25      # how far a normal level shot zooms in
 MOVING = ("tilt", "dutch", "roll", "punch", "kick", "follow", "orbit", "move", "over")
 
 
 def _is_still(plan, i, k, sh):
-    """Normal shot = level, no zoom, no move. "still": true / false on a shot decides; otherwise, in new videos (new_tilt),
+    """Normal shot = level, no tilt or turn, but it always slowly zooms in (user, 2026-12-31: "it cannot js be still"). "still": true / false on a shot decides; otherwise, in new videos (new_tilt),
     every third shot with no camera setting of its own is a normal one (user, 2026-12-30: "use a mix of the camera
     shots ... but also the normal shots"). The hook (first shot) always moves."""
     if "still" in sh:
@@ -1301,8 +1304,8 @@ def _auto_shots(S, i, group, falls, walkers, reactions, dur, mix=False):
             continue
         hook = i == 0 and k == 0
         r = next((t for t, a in reactions if c <= t < c + 1.0), None)
-        if mix and not hook and not walker and r is None and (i + k) % 3 == 1:       # a normal shot: level, does not move
-            C.shot(S, c, subj, size=size, height=height, az=az, move="hold", amount=0.0, drift=0.0).tilt_mode = None
+        if mix and not hook and not walker and r is None and (i + k) % 3 == 1:       # a normal shot: level, only zooms in
+            C.shot(S, c, subj, size=size, height=height, az=az, move="push", amount=STILL_ZOOM, drift=0.0).tilt_mode = None
             continue
         sh = C.shot(S, c, subj, size="medium" if hook else size, height=height, az=az,
                     move="push", amount=0.45 if hook else 0.25, follow=bool(walker))

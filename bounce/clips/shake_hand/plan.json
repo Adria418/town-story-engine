@@ -4998,12 +4998,12 @@
     ],
     "man": [
      2.2,
-     12.6,
+     15.4,
      180
     ],
     "bro": [
      -2.0,
-     12.6,
+     15.4,
      180
     ]
    },
@@ -5059,21 +5059,25 @@
     },
     {
      "who": "man",
-     "do": "walk",
-     "at": "w3-0.4",
+     "do": "stroll",
+     "at": "w3-0.3",
      "to": [
       2.2,
-      4.6
-     ]
+      5.0
+     ],
+     "step": 0.46,
+     "leg": 24
     },
     {
      "who": "bro",
-     "do": "walk",
-     "at": "w3-0.4",
+     "do": "stroll",
+     "at": "w3-0.3",
      "to": [
       -2.0,
-      4.6
-     ]
+      5.0
+     ],
+     "step": 0.33,
+     "leg": 27
     },
     {
      "who": "man",
@@ -5090,22 +5094,24 @@
     {
      "who": "man",
      "do": "pose",
-     "at": "w3",
+     "at": 0,
      "pose": {
       "rarm.swing": 0,
       "rarm.raise": 12
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     },
     {
      "who": "bro",
      "do": "pose",
-     "at": "w3",
+     "at": 0,
      "pose": {
       "larm.swing": 0,
       "larm.raise": 64
      },
-     "keep": true
+     "keep": true,
+     "pre": true
     }
    ],
    "props": [

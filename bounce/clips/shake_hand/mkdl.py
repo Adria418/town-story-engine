@@ -208,8 +208,8 @@ MAN, BRO, MIL = [6.4, 7.4, 14], [2.3, 6.4, 14], [-1.4, 16.0, 168]
 HANDS = [D("man", "pose", 0, pose={"larm.swing": 0, "larm.raise": 12}, keep=True), D("bro", "pose", 0, pose={"rarm.swing": 0, "rarm.raise": 64}, keep=True)]
 HB = [["man", "bro", 0, "end"]]
 # 22
-beat("I ran outside. The man was walking away, holding his little hand.", {"milo": [0, 34.0, 180], "man": [2.2, 12.6, 180], "bro": [-2.0, 12.6, 180]},
-     [D("milo", "run", 0, to=[0, 22.6], until="w3"), F("milo", 0, "terror"), D("man", "show", "w3-0.05"), D("bro", "show", "w3-0.05"), D("milo", "hide", "w3-0.05"), walk("man", 2.2, 4.6, "w3-0.4"), walk("bro", -2.0, 4.6, "w3-0.4"), F("man", 0, "blank"), F("bro", 0, "sad"), D("man", "pose", "w3", pose={"rarm.swing": 0, "rarm.raise": 12}, keep=True), D("bro", "pose", "w3", pose={"larm.swing": 0, "larm.raise": 64}, keep=True)],
+beat("I ran outside. The man was walking away, holding his little hand.", {"milo": [0, 34.0, 180], "man": [2.2, 15.4, 180], "bro": [-2.0, 15.4, 180]},
+     [D("milo", "run", 0, to=[0, 22.6], until="w3"), F("milo", 0, "terror"), D("man", "show", "w3-0.05"), D("bro", "show", "w3-0.05"), D("milo", "hide", "w3-0.05"), D("man", "stroll", "w3-0.3", to=[2.2, 5.0], step=.46, leg=24), D("bro", "stroll", "w3-0.3", to=[-2.0, 5.0], step=.33, leg=27), F("man", 0, "blank"), F("bro", 0, "sad"), D("man", "pose", 0, pose={"rarm.swing": 0, "rarm.raise": 12}, keep=True), D("bro", "pose", 0, pose={"larm.swing": 0, "larm.raise": 64}, keep=True)],
      props=TREAS, contacts=HB, sfx=[["footsteps_run", 0.0, .6], ["footsteps", "w4", .5]], not_shown={"outside": "sunset over the street", "walking": "from behind", "little": "small hand in the gray one", "hand": "held tight", "man": "no shadow"},
      frames=[box("wk", 0, 13.0, 0, 8.4, 6, 8.6)], shots=[S(0, "milo", "wide", 172, el=5, fov=52, follow=True), S("w3", ["man", "bro"], "medium", 8, el=9, fov=52, follow=True)], **N)
 # 23

@@ -700,6 +700,21 @@ def build_beat(plan, i):
             J.jump(a, t, dx=d.get("dx", 0.0), dy=d.get("dy", 0.0), height=d.get("height"), scene=S)
         elif verb == "hop":
             J.hop(a, t, scene=S)
+        elif verb == "stroll":                       # {"to": [x, y], "until", "step": s per step}: a steady slow walk, arms stay free (hand in hand)
+            t_end = at(d["until"]) if "until" in d else dur + 0.4
+            sx, sy = a.value("root.x", t), a.value("root.y", t)
+            step = d.get("step", 0.42)
+            amp = d.get("leg", 24)
+            a.hold(t, ["root.x", "root.y"])
+            a.ch["root.x"].key(t_end, d["to"][0], lambda u: u)
+            a.ch["root.y"].key(t_end, d["to"][1], lambda u: u)
+
+            def _stroll(actor, tt, t0=t, t1=t_end, st=step, am=amp):
+                if tt < t0 - 0.05 or tt > t1:
+                    return {}
+                s_ = math.sin(math.pi * (tt - t0) / st)
+                return {"lleg.swing": am * s_, "rleg.swing": -am * s_, "root.z": -0.12 * s_ * s_, "head.nod": 2.0 * s_ * s_}
+            a.layer(_stroll)
         elif verb == "pose":
             if d.get("pre") and t <= 0.01:           # already held in the first frame of the shot
                 t = -0.6

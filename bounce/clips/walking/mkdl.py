@@ -132,7 +132,7 @@ beat("Nobody knows.", q, e + [F("milo", 0, "derp"), F("lily", 0, "worried"), D("
      look=DAY, props=pq + [bulb()], not_shown={"nobody": "they shrug", "knows": "they shrug"}, frames=[box("shrug", -31, 2, 0, 11, 9, 8)], shots=[S(0, ["milo", "lily"], .58, 44, el=3, fov=50)], sfx=[["ui_question", 0, .5]])
 q, e, pq = crew({"yellow": "milo", "green": "mayor"}, dict(), None)
 beat("It comes out from under a giant wall,", q, e, look=DAY, props=pq + [bulb()], not_shown={"comes": "the road slides out of the gap", "under": "the dark gap", "giant": "it fills the picture"},
-     frames=[box("gap", -76, 4, -1, 6, 34, 17), box("wal", -78, 0, 0, 8, 62, 66)], shots=[S(0, "prop:gap", .5, -52, el=8, fov=52), S("w5", "prop:wal", .78, -42, el=7, fov=56)], sfx=[["rumble", 0, .5]])
+     frames=[box("gap", -76, 4, -1, 6, 34, 17), box("wal", -78, 0, 0, 8, 62, 66)], shots=[S(0, "prop:gap", .2, -58, el=13, fov=56), S("w5", "prop:wal", .78, -42, el=7, fov=56)], sfx=[["rumble", 0, .5]])
 q = {"milo": [-58, 6, 90], "kai": [-60, 11.5, 90]}
 beat("and nobody's ever seen the other side.", q, [D("milo", "tread", 0, yaw=90, v=V, phase=0), D("kai", "tread", 0, yaw=90, v=V, phase=.7), F("milo", 0, "neutral"), F("milo", "w3", "sus"), D("milo", "look", 0, turn=0, nod=-26), D("kai", "look", 0, turn=0, nod=-26)],
      look=DAY, props=houses() + [bulb()], not_shown={"nobody's": "they only look up", "seen": "they look up", "other": "behind the wall", "side": "behind the wall"},

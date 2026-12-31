@@ -21,6 +21,9 @@ PRESETS = {
     # v2 (user 2026-11-18: "slightly brighter, slightly less contrast and saturation, don't change it a lot")
     "vivid": dict(clarity=0.35, clarity_sigma=0.022, contrast=0.30, black=0.012, gamma=0.93, vibrance=0.55,
                   sat=1.05, warm=0.04, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
+    # for sets that are already lit bright and vibrant (EVERY LIE COMES TRUE): a light touch, no blown whites or black faces
+    "vivid_soft": dict(clarity=0.18, clarity_sigma=0.022, contrast=0.10, black=0.004, gamma=0.94, vibrance=0.18,
+                       sat=1.04, warm=0.02, shadow_cool=0.0, green_damp=0.1, green_warm=0.05),
     "vivid_v1": dict(clarity=0.45, clarity_sigma=0.022, contrast=0.42, black=0.025, gamma=1.0, vibrance=0.75,
                      sat=1.12, warm=0.05, shadow_cool=0.0, green_damp=0.3, green_warm=0.10),
     # SUSPECT (user 2026-12-27 "Make this one cinematic"): film-noir teal shadows / amber highlights, muted colour,

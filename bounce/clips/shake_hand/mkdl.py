@@ -129,20 +129,21 @@ beat("And there's only one way to get something back.", LB,
 beat("You have to give up something you love even more.", {"lily": [93.6, 3.2, -66], "dex": [97.4, 1.9, 60]},
      [F("lily", 0, "cry"), F("dex", 0, "neutral"), D("lily", "pose", "w3", pose={"rarm.swing": 86, "rarm.raise": -6}, keep=True), F("dex", "w4", "shock"), F("dex", "w8", "sad"), D("lily", "look", 0, turn=0, nod=12)], held={"lily": "teddy"},
      set=TOWN, look=DAY, life=[2, 0], props=[P("bike", 101.0, 3.4, .1, 24, 1.0, "bike")], sfx=[["cloth", "w3", .4]], not_shown={"give": "she holds out her teddy", "love": "her tears", "up": "her bear"},
-     shots=[S(0, "lily", "medium", -40, el=1, fov=42)])
+     frames=[box("lt", 94.6, 3.6, 0, 8.0, 3, 7.0)], shots=[S(0, "prop:lt", "medium", -40, el=1, fov=42)])
 # 10
 beat("But I didn't love anything. I just wanted more.", {"milo": [76.4, 12.2, 0]},
      [F("milo", 0, "neutral"), M("milo", "shake_no", 0.1, face="neutral"), F("milo", "w5", "evil"), M("milo", "rub_hands", "w5", face="evil")],
      set=TOWN, look=DAY, life=[1, 0], perch={"milo": 3.35}, props=[P("lc_sports", 76.4, 13.0, .08, -24, 1.0, "car"), P("lc_goldpile", 83.2, 9.4, .1, 20, 1.2, "gold"), P("sh_gifts", 69.8, 9.8, .1, -10, 1.3, "gifts")], sfx=[["rise", "w5", .5]], not_shown={"anything": "his shrug", "more": "greedy hands", "love": "blank face"},
      frames=[box("on", 76.4, 12.4, 0, 10.0, 5, 10.0)], shots=[S(0, "prop:on", "medium", 8, el=4, fov=50), S("w5", "milo", "close", -6, el=0, fov=44)])
 # 11 car -> pool -> castle
-beat("I traded the race car for a pool. I traded the pool for a castle.", {"milo": [-3.4, 15.4, 160], "holly": [3.6, 15.4, 200], "mayor": [4.0, 15.0, 200]},
-     [F("milo", 0, "grin"), F("holly", 0, "happy"), F("mayor", 0, "happy"), D("mayor", "hide", 0) if 0 else D("mayor", "show", "w8"), D("holly", "hide", "w8"), D("milo", "pose", 0, pose={"rarm.swing": 90, "rarm.raise": 40}, keep=True), F("milo", "w4", "shock"), F("milo", "w6", "joy"), M("milo", "jump_for_joy", "w6", face="joy"),
-      D("milo", "turn", "w12", yaw=172), D("milo", "pose", "w13+0.15", pose=RAISE, keep=True), F("milo", "w13", "scream"), F("mayor", "w13", "shock")],
-     set=TOWN, look=SOUTH, life=[0, 0], props=[P("lc_sports", 0, 21.4, .08, 200, 1.0, "race car", hide="w4+0.2"), poof("poof a", 0, 21.0, "w4", 1.7, 0, .4), P("sh_pool", 0, 23.0, .1, 160, .92, "pool", show="w4+0.2", hide="w12+0.3"), poof("poof b", 0, 26.0, "w12", 4.6, 0, .5), P("bb_scooter", 13, 24.0, .1, 20, 1.0, "scooter")],
+MC, HO = clasp(3.2, 14.6, 58, -58)
+beat("I traded the race car for a pool. I traded the pool for a castle.", {"milo": MC, "holly": HO, "mayor": HO},
+     shake("milo", "holly", 0.0, n=6) + [down("milo", "w4+0.1"), down("holly", "w4+0.1")] + shake("milo", "mayor", "w8-0.3", n=8)[1:] + [down("mayor", "w12+0.2"), F("milo", 0, "grin"), F("holly", 0, "happy"), F("mayor", 0, "happy"), D("mayor", "hide", 0) if 0 else D("mayor", "show", "w8"), D("holly", "hide", "w8"), F("milo", "w4", "shock"), F("milo", "w6", "joy"), M("milo", "jump_for_joy", "w6", face="joy"),
+      D("milo", "turn", "w12", yaw=172), D("mayor", "turn", "w12", yaw=192), D("milo", "pose", "w13+0.15", pose=RAISE, keep=True), F("milo", "w13", "scream"), F("mayor", "w13", "shock")],
+     set=TOWN, look="sh_day_turn", life=[0, 0], props=[P("lc_sports", -3.4, 9.6, .08, 24, 1.0, "race car", hide="w4+0.2"), poof("poof a", -3.4, 10.4, "w4", 1.7, 0, .4), P("sh_pool", -3.6, 8.4, .1, 20, .92, "pool", show="w4+0.2", hide="w12+0.3"), poof("poof b", 0, 26.0, "w12", 4.6, 0, .5), P("bb_scooter", 13, 24.0, .1, 20, 1.0, "scooter")],
      fx=[["sparkle", "w13+0.4", [0, 27, 9], {"n": 12, "area": 8}]], sfx=[["ui_pop", "w4", .9], ["whoosh", "w4", .7], ["thud", "w4+0.3", .6], ["ui_pop", "w12", 1.0], ["whoosh", "w12", .9], ["boom", "w13", .8], ["sparkle", "w13+0.4", .7]],
      not_shown={"race": "the red car", "pool": "it pops up", "castle": "the cloud opens and there it stands", "traded": "handshakes and clouds"},
-     frames=[box("pl", 0, 18.5, 0, 13.4, 5, 8.6), box("cs", 0, 38, -5, 32, 5, 45)], shots=[S(0, "prop:pl", "medium", 176, el=6, fov=52), S("w8", "prop:pl", "medium", 186, el=9, fov=54), S("w12-0.1", "prop:cs", "medium", 178, el=2, fov=68)])
+     frames=[box("pl", -.6, 12.0, 0, 15.4, 5, 9.4), box("cs", 0, 38, -5, 32, 5, 45)], shots=[S(0, "prop:pl", "medium", -4, el=6, fov=52), S("w8", "prop:pl", "medium", 5, el=9, fov=54), S("w12-0.1", "prop:cs", "medium", 178, el=2, fov=68)])
 # 12
 beat("By Friday, I owned half the town.", {"milo": [0, 33.6, 180]},
      [F("milo", 0, "smug"), M("milo", "superhero", 0.0, face="smug"), M("milo", "arms_wide_hug", "w4", face="joy"), F("milo", "w4", "joy")],

@@ -2170,10 +2170,25 @@
     "love": "her tears",
     "up": "her bear"
    },
+   "frames": [
+    {
+     "name": "lt",
+     "pos": [
+      94.6,
+      3.6,
+      0
+     ],
+     "size": [
+      8.0,
+      3,
+      7.0
+     ]
+    }
+   ],
    "shots": [
     {
      "at": 0,
-     "on": "lily",
+     "on": "prop:lt",
      "size": "medium",
      "az": -40,
      "height": "chest",
@@ -2336,19 +2351,19 @@
    "text": "I traded the race car for a pool. I traded the pool for a castle.",
    "place": {
     "milo": [
-     -3.4,
-     15.4,
-     160
+     3.93,
+     12.37,
+     58
     ],
     "holly": [
-     3.6,
-     15.4,
-     200
+     0.88,
+     14.92,
+     -58
     ],
     "mayor": [
-     4.0,
-     15.0,
-     200
+     0.88,
+     14.92,
+     -58
     ]
    },
    "do": [
@@ -2369,6 +2384,351 @@
      "do": "face",
      "at": -0.4,
      "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4+0.1",
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "holly",
+     "do": "pose",
+     "at": "w4+0.1",
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8-0.30",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8-0.13",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.04",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.21",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.38",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.55",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.72",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w8+0.89",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -6
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8-0.30",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8-0.13",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.04",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.21",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.38",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.55",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.72",
+     "pose": {
+      "rarm.swing": 77,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w8+0.89",
+     "pose": {
+      "rarm.swing": 91,
+      "rarm.raise": -6
+     },
+     "keep": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": "w12+0.2",
+     "pose": {
+      "rarm.swing": 0,
+      "rarm.raise": 0
+     },
+     "keep": true
     },
     {
      "who": "milo",
@@ -2400,17 +2760,6 @@
     },
     {
      "who": "milo",
-     "do": "pose",
-     "at": 0,
-     "pose": {
-      "rarm.swing": 90,
-      "rarm.raise": 40
-     },
-     "keep": true,
-     "pre": true
-    },
-    {
-     "who": "milo",
      "do": "face",
      "at": "w4",
      "face": "shock"
@@ -2433,6 +2782,12 @@
      "do": "turn",
      "at": "w12",
      "yaw": 172
+    },
+    {
+     "who": "mayor",
+     "do": "turn",
+     "at": "w12",
+     "yaw": 192
     },
     {
      "who": "milo",
@@ -2464,7 +2819,7 @@
     }
    ],
    "set": "trade_town",
-   "look": "sh_day_s",
+   "look": "sh_day_turn",
    "life": [
     0,
     0
@@ -2473,11 +2828,11 @@
     {
      "prop": "lc_sports",
      "pos": [
-      0,
-      21.4,
+      -3.4,
+      9.6,
       0.08
      ],
-     "yaw": 200,
+     "yaw": 24,
      "scale": 1.0,
      "name": "race car",
      "hide": "w4+0.2"
@@ -2485,8 +2840,8 @@
     {
      "prop": "sh_poof",
      "pos": [
-      0,
-      21.0,
+      -3.4,
+      10.4,
       0
      ],
      "yaw": 0,
@@ -2497,8 +2852,8 @@
      "path": [
       [
        "w4+0.00",
-       0,
-       21.0,
+       -3.4,
+       10.4,
        0,
        2.8899999999999997,
        0,
@@ -2506,8 +2861,8 @@
       ],
       [
        "w4+0.12",
-       0,
-       21.0,
+       -3.4,
+       10.4,
        20,
        0.0,
        0,
@@ -2515,8 +2870,8 @@
       ],
       [
        "w4+0.40",
-       0,
-       21.0,
+       -3.4,
+       10.4,
        50,
        -0.27200000000000024,
        0,
@@ -2524,8 +2879,8 @@
       ],
       [
        "w4+0.72",
-       0,
-       21.0,
+       -3.4,
+       10.4,
        90,
        3.1959999999999997,
        0,
@@ -2536,11 +2891,11 @@
     {
      "prop": "sh_pool",
      "pos": [
-      0,
-      23.0,
+      -3.6,
+      8.4,
       0.1
      ],
-     "yaw": 160,
+     "yaw": 20,
      "scale": 0.92,
      "name": "pool",
      "show": "w4+0.2",
@@ -2671,14 +3026,14 @@
     {
      "name": "pl",
      "pos": [
-      0,
-      18.5,
+      -0.6,
+      12.0,
       0
      ],
      "size": [
-      13.4,
+      15.4,
       5,
-      8.6
+      9.4
      ]
     },
     {
@@ -2700,7 +3055,7 @@
      "at": 0,
      "on": "prop:pl",
      "size": "medium",
-     "az": 176,
+     "az": -4,
      "height": "chest",
      "el": 6,
      "fov": 52,
@@ -2714,7 +3069,7 @@
      "at": "w8",
      "on": "prop:pl",
      "size": "medium",
-     "az": 186,
+     "az": 5,
      "height": "chest",
      "el": 9,
      "fov": 54,

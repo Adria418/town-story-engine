@@ -2024,6 +2024,7 @@ LOOKS["lie_day_b"] = dict(LOOKS["lie_day"], sun=dict(LOOKS["lie_day"]["sun"], az
 LOOKS["lie_bath"] = dict(LOOKS["lo_room"], exposure=0.0, sat=1.3, contrast=0.2, bloom=0.3)     # the mirror glass washes the picture out: deeper, richer
 # NEVER SHAKE HIS HAND (2026-12-31): south = the sun stands on the castle's side; dusk = the vibrant sunset with every lamp and window lit; hall = bright, rich castle hall
 LOOKS["sh_day_s"] = dict(LOOKS["lie_day"], dof=((18.0, 0.0), (10.0, 1.0), (5.5, 2.0)), sun=dict(LOOKS["lie_day"]["sun"], az=205.0))
+LOOKS["sh_day_turn"] = dict(LOOKS["sh_day_s"], sun_turn=LOOKS["lie_day"]["sun"].get("az", -38))      # the sun stays behind the camera when a beat cuts to the other side of the street
 LOOKS["sh_morning"] = dict(LOOKS["lie_day"], sun=dict(energy=2.7, elev=34.0, az=212.0, color="#ffe6b8", angle=3.0), sat=1.15)
 LOOKS["sh_dusk"] = dict(LOOKS["lo_dusk"], lit=True, exposure=0.02, sat=1.24, contrast=0.12, sun=dict(energy=2.7, elev=19.0, az=-58.0, color="#ffc48a", angle=3.0), dof=((18.0, 0.0), (10.0, 2.0), (5.5, 4.0)),
                         ambient=dict(color="#b8a4e0", strength=0.9))

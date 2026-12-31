@@ -1045,6 +1045,11 @@ for i, fr in enumerate(frames):
     c = fr["cam"]
     cam.location = c["pos"]
     cam.rotation_quaternion = cam_quat(c["pos"], c["target"], c["roll"])
+    if LOOK.get("sun_turn") is not None and bpy.data.objects.get("sun"):
+        _s, _el = bpy.data.objects["sun"], math.radians(LOOK["sun"].get("elev", 52))
+        _az = math.radians(LOOK["sun_turn"] if c["pos"][1] > c["target"][1] else LOOK["sun"]["az"])
+        _s.rotation_quaternion = Vector((-math.sin(_az) * math.cos(_el), math.cos(_az) * math.cos(_el), math.sin(_el))).to_track_quat("Z", "Y")
+        _s.keyframe_insert("rotation_quaternion", frame=f)
     cam.data.angle = math.radians(c["fov"])
     cam.data.shift_x, cam.data.shift_y = c["sx"], c["sy"]
     cam.keyframe_insert("location", frame=f)

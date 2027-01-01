@@ -132,14 +132,19 @@ def s7b():
     def go(t): kn=max(0,math.sin(t*15))*9 if t<.3 else 0;a.pose(t,0,.25,yaw=4,ra=(K(t,(.2,112+kn),(1.1,104)),8),la=(12,2),lean=5,head=(3,K(t,(.4,0),(1.3,6)),-3));a.face(smile=-.25,sad=1,open_=eye(t,.9,2.),gy=-.2);s.rotation_euler=(0,.05*math.sin(t*2.4),0);u=t/2.5;shoot((.3*u,10.6,4.8),(0,.3,4.55),47+5*u,focus=(0,.7,4.6))
     return go,dict(mom=a)
 def box_in_hands(a,g): a.hold(g,'Torso',(0,1.42,.02),(0,0,0));g.scale=(.92,)*3
+CAR=1.9
 def street(near=False,car_=True):
-    crossing(near);storm(-38.5,0);g,b=sky_storm(0,42.5,PI/2);b.location=(-8.,1.8,1);BOLTS.append(b)
-    return car() if car_ else (None,[])
+    crossing(near)
+    for a,b_ in (((-38.5,0),None),((0,42.5,PI/2),-8.)):
+        g,b=sky_storm(*a);g.scale=(TOWN,)*3;g.location=Vector(g.location)*TOWN;BOLTS.append(b)
+        if b_: b.location=(b_,1.8,1)
+    if not car_: return None,[]
+    g,w=car();g.scale=(CAR,)*3;return g,w
 def s8a():
-    g,wh=street();area((3,9,9),(0,0,3),420,'#a9c2ff',4);area((-9,2,7),(0,0,3.4),240,'#ffdcae',2.5);world('#6f8cd8',.2);a=mm();b=gift();a.hold(b,'Torso',(0,2.4,.6),(0,0,0));b.scale=(1.15,)*3;hl=area((20,-.6,1.5),(0,0,3),0,'#fff6e0',1.5)
+    g,wh=street();area((3,13,9),(0,5,3),420,'#a9c2ff',4);area((-9,6,7),(0,4,3.4),240,'#ffdcae',2.5);world('#6f8cd8',.2);a=mm();b=gift();a.hold(b,'Torso',(0,2.4,.6),(0,0,0));b.scale=(1.15,)*3;hl=area((40,.8,2.6),(0,3,3),0,'#fff6e0',2.5)
     def go(t):
-        y=2.3-1.25*t;a.walk(t,1.05,25,x=0,y=y,yaw=180,la=(72,-26),ra=(72,-26),lean=2,head=(K(t,(.3,-4),(.9,-13)),4,0),calm=.5);a.face(smile=.8,gy=.7);g.location=(K(t,(0,40),(2.25,21)),-.4,0);hl.location.x=g.location.x-4;hl.data.energy=900*K(t,(1.,0),(2.25,1))
-        w=K(t,(0,0.),(2.25,1.));an=math.radians(112+52*w);r=12.6-1.4*w;shoot((r*math.cos(an)*1.0,y+r*math.sin(an),5.9-2.*w),(.2+.7*w,y-.5,2.9),30+3*w,fstop=2.)
+        y=6.6-1.5*t;a.walk(t,1.05,25,x=0,y=y,yaw=180,la=(72,-26),ra=(72,-26),lean=2,head=(K(t,(.3,-4),(.9,-13)),4,0),calm=.5);a.face(smile=.8,gy=.7);g.location=(K(t,(0,70),(2.25,33)),.6,0);hl.location.x=g.location.x-8;hl.data.energy=2600*K(t,(1.,0),(2.25,1))
+        w=K(t,(0,0.),(2.25,1.));an=math.radians(112+52*w);r=12.6-1.4*w;shoot((r*math.cos(an)*1.0,y+r*math.sin(an),4.9-1.6*w),(.2+.7*w,y-.5,3.5+.3*w),33+2*w,fstop=2.)
     return go,{}
 def keyed(o,path,a,b,n,ax=None):
     for k in (-1,n+1):
@@ -151,16 +156,16 @@ def curves(o):
     if hasattr(A,'fcurves'): return list(A.fcurves)
     return [f for l in A.layers for s in l.strips for b in s.channelbags for f in b.fcurves]
 def s8b():
-    g,wh=street();area((6,9,7),(10,0,1),500,'#a9c2ff',3);area((9,5,2.2),(9,0,.9),90,'#ffdcae',1.2);world('#6f8cd8',.25);n=S.NF['8b']
-    keyed(g,'location',16,9.5,n,0);g.location.y=-.6;keyed(CO,'location',16-3.4,9.5-3.1,n,0)
+    g,wh=street();k=CAR;area((6*k,9*k,7*k),(10*k,0,k),1800,'#a9c2ff',5);area((9*k,5*k,2.2*k),(9*k,0,.9*k),330,'#ffdcae',2.2);world('#6f8cd8',.25);n=S.NF['8b']
+    keyed(g,'location',16*k,9.5*k,n,0);g.location.y=.4;keyed(CO,'location',12.6*k,6.4*k,n,0)
     for w in wh: keyed(w,'rotation_euler',0,-26,n,1)
-    def go(t): x=CO.location.x;cx=Vector((x,4.6,1.0));shoot(tuple(cx),(x+1.15,.74,.95),46,roll=5,fstop=3.)
+    def go(t): x=CO.location.x;shoot((x,5.2*k,1.0*k),(x+1.15*k,.74*k,.95*k),46,roll=5,fstop=3.)
     return go,{}
 def s8c():
-    g,wh=street();area((-2,3,6),(8,-.5,1),260,'#a9c2ff',3);world('#6f8cd8',.22);n=S.NF['8c'];keyed(g,'location',19,9.5,n,0);g.location.y=-.4;[keyed(w,'rotation_euler',0,-20,n,1) for w in wh];h=[area((0,-.4+s,1.3),(-6,-.4+s,0),700,'#fff6e0',.5) for s in (-1,1)]
+    g,wh=street();k=CAR;area((-2*k,3*k,6*k),(8*k,0,k),940,'#a9c2ff',5);world('#6f8cd8',.22);n=S.NF['8c'];keyed(g,'location',19*k,9.5*k,n,0);g.location.y=.4;[keyed(w,'rotation_euler',0,-20,n,1) for w in wh];h=[area((0,.4+s*k,1.3*k),(-12,.4+s*k,0),2500,'#fff6e0',1.) for s in (-1,1)]
     def go(t):
-        for s,l in zip((-1,1),h): l.location.x=g.location.x-3.6
-        shoot((-4.2,-.2,1.25),(6,-.4,1.75),42,roll=-3,fstop=.5,focus=(1.5,-.4,1))
+        for l in h: l.location.x=g.location.x-3.7*k
+        shoot((-4.2*k,.6,1.1*k),(6*k,.4,1.85*k),42,roll=-3,fstop=.4,focus=(1.5*k,.4,k))
     return go,{}
 def s8d():
     street(True,False);area((-4,-9,8),(0,-1,4),170,'#ffdcae',2.5);area((3,3.5,8),(0,-1,4.3),320,'#86aaff',2.);area((-6,-7,4),(0,-1,4),70,'#8fb0ff',4);world('#6f8cd8',.2);a=mm();b=gift();box_in_hands(a,b);h=[area((9.5,-5.2+s,2.3),(0,-1.1,4.3),0,'#fffaf0',.7) for s in (-1,1)]

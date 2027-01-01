@@ -226,15 +226,15 @@ def puddle(*a): pass
 def bus_stop():
     box(0,-4,-.06,40,7,.1,mat('#566275',.16,0,'stone'),0);box(0,-.1,.02,40,2.2,.24,mat('#c9ccd2',.35,0,'stone'),.04);box(0,4.5,.0,40,7.2,.28,mat('#c9ccd2',.35,0,'stone'),.02)
     for i in range(-9,10): box(i*2.1,1.,.15,.03,1.9,.03,mat('#9aa0aa',.6),0);box(i*2.1,4.4,.15,.04,7,.03,mat('#9aa0aa',.6),0);box(i*2.1,-4.2,0,1.1,.16,.03,mat('#f5efe0',.5),0)
-    box(0,2.6,.15,40,.04,.03,mat('#9aa0aa',.6),0);box(0,-9,.05,40,3,.3,mat('#c9ccd2',.4,0,'stone'),.02);houses_row(-12,7,2,.75,1.5);box(0,-30,12,120,.1,44,mat('#16264d',.9,.5),0);cityback(-19,9,12)
-    for x in (-6.5,6.2,1.2): tree(x,-8.6,2.6,1.)
+    box(0,2.6,.15,40,.04,.03,mat('#9aa0aa',.6),0);box(0,-9,.05,40,3,.3,mat('#c9ccd2',.4,0,'stone'),.02);big(lambda:houses_row(0,7,2,.75,1.5),2.5,(1.,-15,0));box(0,-30,12,120,.1,44,mat('#16264d',.9,.5),0);cityback(-25,11,12)
+    for x in (-8.5,7.6): tree(x,-9.4,5.2,1.9)
     # the shelter
     st=mat('#2f7d78',.35);
     for x in (-2.9,2.9): box(x,-.95,3.3,.2,.2,6.6,st,.03)
     box(0,-.2,6.7,6.8,2.9,.28,mat('#e0913a',.4),.05);box(0,1.2,6.55,6.8,.12,.5,mat('#c97a28',.4),.03);box(0,-1.05,1.15,5.6,.1,1.7,mat('#d9eef2',.3),.03);box(0,-1.0,2.05,5.8,.16,.14,st,.02);box(0,-1.0,5.9,5.8,.16,.14,st,.02)
     box(-2.0,-.98,3.9,1.35,.12,2.0,mat('#ffffff',.5),.02);box(-2.0,-.9,3.9,1.2,.03,1.85,mat('#ffe9b0',.6,1.1),0);txt('BUS',-2.0,-.86,4.45,.42,mat('#2f4a7a',.6));[box(-2.0,-.87,3.85-j*.24,.9,.02,.07,mat('#7a8aa8',.6),0) for j in range(4)]
     box(1.3,-.45,1.05,2.7,.8,.14,WOOD(),.03);[box(1.3+k,-.45,.55,.14,.6,.9,st,.02) for k in (-1,1)]
-    box(3.9,.5,2.6,.14,.14,5.2,mat('#8a95a5',.3),.02);box(3.9,.6,5.0,1.0,.1,1.0,mat('#2f6fd0',.35),.04);txt('BUS',3.9,.67,5.0,.36,mat('#ffffff',.5));puddle(-1.5,-2.6,2.2,1.);puddle(2.4,3.6,1.6,.9);puddle(-2.6,3.0,1.2,.7);box(0,-.1,6.5,3.2,.3,.1,mat('#fff0c9',.4,5.),.02);lamp(5.2,-2.0,7.,260,-1);lamp(-6.2,-7.9,6.8,200,1);puddle(.6,3.3,1.5,.6)
+    box(3.9,.5,2.6,.14,.14,5.2,mat('#8a95a5',.3),.02);box(3.9,.6,5.0,1.0,.1,1.0,mat('#2f6fd0',.35),.04);txt('BUS',3.9,.67,5.0,.36,mat('#ffffff',.5));puddle(-1.5,-2.6,2.2,1.);puddle(2.4,3.6,1.6,.9);puddle(-2.6,3.0,1.2,.7);box(0,-.1,6.5,3.2,.3,.1,mat('#fff0c9',.4,5.),.02);lamp(5.2,-2.0,9.5,420,-1);lamp(-6.2,-7.9,10.5,480,1);puddle(.6,3.3,1.5,.6)
     box(-3.9,.3,.75,.9,.8,1.3,mat('#3f6a7c',.4),.05);box(-3.9,.3,1.48,1.,.9,.16,mat('#33566a',.4),.03);many([(1.3+k*.55,-.43,1.14,.5,.72,.04) for k in range(-2,3)],mat('#b8683c',.4))
 def wall_clock(h,m,s=1.):
     """a square hanging clock, handle at its middle, facing +y"""
@@ -331,7 +331,7 @@ def bakery():
     o=grp(lambda:txt('CLOSED',0,0,0,.24,mat('#c8353a',.5)));o.location=(D+.31,W+1.9,3.55);o.rotation_euler=(0,0,-PI/2)
     point((-2.3,W+2.4,6.0),38,'#ffc98a',.2);puddle(1.2,.9,1.8,.8);puddle(3.5,2.4,1.5,.7)
 def street_glass():
-    box(0,-4,-.06,40,9,.1,mat('#3d4a64',.12,0,'stone'),0);cityback(-11,8,9);lamp(3.6,-4,7.,260,-1);tree(-4.2,-5,2.6,1.);cr=CREAM()
+    box(0,-4,-.06,40,9,.1,mat('#3d4a64',.12,0,'stone'),0);cityback(-11,8,9);lamp(3.6,-4,7.,260,-1);tree(-5.2,-6,4.6,1.7);cr=CREAM()
     for x in (-3.0,3.0): box(x,1.9,4,.34,.3,9,cr,.04)
     box(0,1.9,1.35,6.2,.3,2.7,mat('#2f6f74',.45),.05);box(0,1.95,2.75,6.2,.42,.2,cr,.03);box(0,1.9,7.6,6.2,.3,.5,cr,.03)
     s=grp(lambda:(box(0,0,0,1.3,.08,.54,WOOD(),.03),txt('CLOSED',0,.06,0,.25,mat('#fff3df',.5))));s.location=(-1.3,2.1,6.05);[box(-1.3+k,2.1,6.95,.03,.03,1.1,mat('#d9a441',.3),0) for k in (-.5,.5)];return s
@@ -345,13 +345,22 @@ def sky_storm(y=-34,x=0,turn=0):
         p=[(0,19),(-.9,16.6),(.3,15.9),(-.8,13.2),(.2,12.6),(-.9,9.2)];m=mat('#e8f0ff',.5,14.)
         for (a,b),(c,d) in zip(p,p[1:]): o=box((a+c)/2,0,(b+d)/2,.26,.26,math.hypot(c-a,d-b)+.1,m,0);o.rotation_euler=(0,math.atan2(c-a,d-b),0)
     b=grp(bolt);b.parent=g;b.location=(7,1.8,0);return g,b
-def car():
+def car(paint='#c5283a',lights=True):
     """a square red car facing -x, handle on the road under its middle; wheels can spin"""
     W_=[]
     def mk():
-        r=mat('#c5283a',.14);k=mat('#1a2030',.1);s_=mat('#c9d2dc',.15)
+        r=mat(paint,.14);k=mat('#1a2030',.1);s_=mat('#c9d2dc',.15);dk=mat('#10141f',.4)
         box(0,0,1.05,6.6,3.0,1.0,r,.12);box(-2.6,0,1.25,1.6,2.9,.7,r,.1);box(.5,0,2.0,3.5,2.6,1.1,r,.14);box(-1.33,0,2.02,.12,2.3,.8,k,.04).rotation_euler=(0,-.25,0);box(2.3,0,2.02,.1,2.3,.8,k,.04)
-        for s in (-1,1): box(.5,s*1.31,2.05,2.9,.05,.72,k,.03);box(.45,s*1.33,2.05,.12,.06,.8,r,0);box(-3.44,s*1.0,1.25,.1,.66,.38,mat('#fffbe8',.3,26.),.04);box(-3.46,s*1.0,.86,.1,.5,.14,mat('#ffb84a',.3,2.),.02)
+        for s in (-1,1): box(.5,s*1.31,2.05,2.9,.05,.72,k,.03);box(.45,s*1.33,2.05,.12,.06,.8,r,0);box(-3.44,s*1.0,1.25,.1,.66,.38,mat('#fffbe8',.3,26. if lights else .3),.04);box(-3.46,s*1.0,.86,.1,.5,.14,mat('#ffb84a',.3,2.),.02)
+        # the real parts: bonnet lines, doors, handles, mirrors, wheel arches, bumpers, wipers, roof rails, tail lights, plate
+        for s in (-1,1):
+            box(-2.5,s*.85,1.62,1.5,.07,.05,mat(paint,.2),.01);box(.15,s*1.5,1.1,.03,.03,.95,dk,0);box(1.55,s*1.5,1.1,.03,.03,.95,dk,0);box(-1.25,s*1.5,1.1,.03,.03,.95,dk,0)
+            box(-.15,s*1.53,1.42,.32,.06,.08,s_,.02);box(1.25,s*1.53,1.42,.32,.06,.08,s_,.02);box(-1.1,s*1.62,1.72,.16,.34,.26,mat(paint,.16),.04);box(-1.01,s*1.62,1.72,.03,.26,.18,s_,.01)
+            box(0,s*1.52,.72,2.7,.07,.16,s_,.02);box(0,s*1.515,.95,6.3,.04,.05,s_,.01);box(.5,s*1.02,2.62,3.0,.08,.08,s_,.02)
+            for w in (-2.1,2.1): [box(w+a,s*1.5,z,sx,.1,sz,dk,.03) for a,z,sx,sz in ((0,1.46,1.5,.12),(-.76,1.1,.12,.75),(.76,1.1,.12,.75))]
+            box(3.33,s*1.1,1.25,.08,.5,.34,mat('#ff3a3a',.3,1.6 if lights else .3),.03);box(-3.46,s*1.38,1.25,.08,.14,.3,mat('#ffb84a',.3,.6),.02)
+        box(3.36,0,.62,.16,3.0,.26,s_,.05);box(3.34,0,1.05,.05,.9,.26,mat('#fff3df',.4),.02);[box(-1.42,y,1.72,.04,.8,.04,dk,0).__setattr__('rotation_euler',(.35,0,0)) for y in (-.5,.45)];box(2.0,.8,2.85,.03,.03,.5,dk,0)
+        for y in (-.5,.5): box(.05,y,1.95,.3,.62,.8,mat('#3a3f52',.7),.05)
         box(-3.42,0,1.1,.1,1.1,.5,k,.03);[box(-3.48,0,.95+j*.15,.04,1.0,.04,s_,0) for j in range(3)];box(-3.46,0,.6,.16,3.0,.26,s_,.05);box(-3.55,0,.62,.06,.9,.26,mat('#fff3df',.4),.02)
     g=grp(mk)
     for x in (-2.1,2.1):
@@ -367,21 +376,67 @@ def front_row(y,x0,n,face,seed,w=5.):
         x=x0+k*w;h=9+R.random()*4;f=y+face*1.5;c=mat(C[(k+seed)%5],.7,0,'plaster');box(x,y,h/2,w*.98,3,h,c,.05);box(x,y+face*.15,h+.15,w*1.02,3.2,.3,mat('#2a3350',.7),.03);box(x,f,3.5,w*.98,.24,.22,cr,.02)
         L=R.random()<.75;e=mat('#ffc98a' if L else '#25365c',.4,1.15 if L else .06);box(x+.7,f+face*.02,1.85,2.5,.1,2.2,cr,.03);box(x+.7,f+face*.06,1.85,2.3,.1,2.0,e,0);box(x+.7,f+face*.1,1.85,.09,.1,2.0,cr,0);box(x-1.5,f+face*.03,1.45,1.15,.12,2.9,mat('#33405f',.4),.03);box(x-1.5,f+face*.09,1.9,.7,.06,1.3,e,0)
         for j in range(6): o=box(x+.7-1.12+j*.45,f+face*.5,3.15,.44,1.0,.09,mat(('#e8566a','#4f9ac0','#e0a040')[(k+seed)%3] if j%2 else '#e9e0d0',.5),.01);o.rotation_euler=(-face*.35,0,0)
+        shopfront(k+seed,x,f,face,c,L,random.Random(seed*50+k))
         for zz in range(int((h-4.4)/2.1)):
-            for q in (-1.45,0,1.45): l=R.random()<.42;z=5.1+zz*2.1;box(x+q,f+face*.03,z,1.0,.1,1.3,cr,.02);box(x+q,f+face*.07,z,.82,.08,1.1,mat('#ffc76a' if l else '#22325a',.3,1.2 if l else .06),0);box(x+q,f+face*.1,z,.06,.08,1.1,cr,0);box(x+q,f+face*.16,z-.72,1.15,.3,.12,cr,.02)
-def crossing(near=False):
+            for q in (-1.45,0,1.45): l=R.random()<.42;z=5.35+zz*2.1;box(x+q,f+face*.03,z,1.0,.1,1.3,cr,.02);box(x+q,f+face*.07,z,.82,.08,1.1,mat('#ffc76a' if l else '#22325a',.3,1.2 if l else .06),0);box(x+q,f+face*.1,z,.06,.08,1.1,cr,0);box(x+q,f+face*.16,z-.72,1.15,.3,.12,cr,.02)
+def big(mk,k,loc=(0,0,0),en=1.):
+    """everything mk builds, k times bigger, its lamps brighter to match"""
+    g=grp(mk);g.scale=(k,)*3;g.location=loc
+    for o in g.children:
+        if o.type=='LIGHT': o.data.energy*=k*k*en;o.data.shadow_soft_size*=k
+    return g
+TOWN=2.4        # a door is a bit taller than Mom
+def shopfront(k,x,f,d,c,lit,R):
+    """street-level detail for one building: sign, goods in the window, door, steps, lamps, brick, pipe"""
+    cr=mat('#c9c2b4',.6);br=mat('#d8a850',.25);dk=mat('#1b2338',.4);wd=mat('#6b3f2a',.5,0,'wood');X=x+.7;g=lambda y,*a,**q:box(a[0],f+d*y,*a[1:],**q)
+    def sign(w,cx,cz,s,m): o=grp(lambda:txt(w,0,0,0,s,m));o.location=(cx,f+d*.24,cz);o.rotation_euler=(0,0,0 if d>0 else PI);return o
+    box(x,f+d*.1,3.92,4.7,.16,.66,mat(('#7a2f3c','#2c5a63','#8a5a2a','#38508a','#4f6a3a')[k%5],.45,.12),.03);box(x,f+d*.12,4.3,4.8,.3,.1,cr,.02);sign(('BOOKS','FLOWERS','TOYS','CAFE','SHOES')[k%5],x,3.9,.46,mat('#fff3df',.5,1.1))
+    for s in (-1,1): box(x+s*1.9,f+d*.34,4.42,.06,.5,.06,dk,.01);box(x+s*1.9,f+d*.56,4.3,.26,.2,.14,mat('#ffdf9c',.4,5. if lit else .4),.03)
+    # goods behind the glass
+    for z in (1.3,2.05):
+        box(X,f+d*.13,z-.05,2.2,.14,.05,wd,0);px=X-.95
+        while px<X+.95:
+            w=R.uniform(.12,.26);h=R.uniform(.2,.48);box(px+w/2,f+d*.15,z+h/2,w,.12,h,mat(R.choice(('#c8485a','#3f8fb0','#d8a53a','#4f9a62','#8a5aa8','#e8dcc8')),.5,.25 if lit else .03),.015);px+=w+R.uniform(.03,.12)
+    box(X,f+d*.17,1.85,.07,.1,2.0,cr,0);box(X,f+d*.17,1.85,2.3,.1,.06,cr,0);box(X,f+d*.2,.62,2.7,.4,.14,cr,.02);box(X,f+d*.06,.3,2.6,.14,.5,c,.02);[box(X+q*.62,f+d*.14,.3,1.0,.04,.3,cr,.02) for q in (-1,1)]
+    # door: frame, panels, handle, letter slot, steps, mat
+    D=x-1.5;box(D-.66,f+d*.1,1.55,.14,.2,3.0,cr,.02);box(D+.66,f+d*.1,1.55,.14,.2,3.0,cr,.02);box(D,f+d*.1,3.06,1.46,.24,.16,cr,.02);box(D,f+d*.14,1.9,.06,.06,1.3,cr,0);box(D,f+d*.14,1.9,.7,.06,.06,cr,0);[box(D+q*.25,f+d*.11,.72,.4,.05,.62,dk,.02) for q in (-1,1)];box(D+.44,f+d*.18,1.35,.07,.1,.34,br,.02);box(D,f+d*.16,1.14,.34,.03,.07,br,.01)
+    box(D,f+d*.34,.24,1.5,.6,.16,mat('#8a92a6',.3,0,'stone'),.02);box(D,f+d*.5,.19,1.1,.4,.06,mat('#4a3a34',.9),.01)
+    # brick and a drainpipe
+    many([(x-2.3+i*.5+(j%2)*.25,f+d*.03,.35+j*.22,.45,.05,.17) for j in range(52) for i in range(10) if (i*7+j*5+k)%6==0 and j*.22+.35<9.2],mat(('#5a6a98','#6c5a84','#4e7b8e','#7c5a6c','#566892')[k%5],.7))
+    box(x+2.36,f+d*.16,5,.13,.13,9.6,mat('#39435e',.4),.02);[box(x+2.36,f+d*.16,z,.2,.2,.1,mat('#4a5675',.4),.02) for z in (1.4,3.4,5.6,7.8)]
+    # flower boxes, curtains
+    for q in (-1.45,1.45):
+        box(x+q,f+d*.34,4.58,1.05,.26,.2,wd,.02);[box(x+q-.38+i*.19,f+d*.36,4.76+.04*(i%2),.16,.16,.18,mat(('#4f9a55','#d8566a','#57a860','#e8b84a','#4f9a55')[i],.6),.03) for i in range(5)]
+def street_bits(near):
+    """things that stand on the pavement and little things set into the road"""
+    ir=mat('#2a3446',.3);st=mat('#9aa4bc',.25,0,'stone')
+    for y in (-6.06,3.06): box(0,y,.08,80,.2,.22,st,.03);many([(i*1.1,y,.18,.03,.21,.04) for i in range(-34,35)],mat('#3c465e',.5))
+    for x,y in ((-6.5,-5.75),(6.8,-5.75),(5.2,2.75)): box(x,y,-.015,.8,.34,.03,ir,.01);many([(x-.3+i*.1,y,.003,.04,.26,.01) for i in range(7)],mat('#0c1018',.6))
+    for x,y in ((5.6,-.3),(-7.5,-3.)): cyl(x,y,-.012,.42,.02,mat('#39455c',.35),.0);many([(x-.24+i*.12,y-.24+j*.12,.002,.07,.07,.01) for i in range(5) for j in range(5)],mat('#55617a',.3))
+    for X,Y,t in ((6.2,-7.6,0),(-10,-7.6,0)):                 # benches
+        [box(X,Y-.2+i*.17,.66,1.9,.14,.07,mat('#8a5230',.5,0,'wood'),.02) for i in range(3)];[box(X,Y-.34,.86+i*.2,1.9,.07,.15,mat('#8a5230',.5,0,'wood'),.02) for i in range(2)];[box(X+q*.75,Y-.05,.4,.1,.5,.5,ir,.02) for q in (-1,1)]
+    for X,Y in ((2.45,-7.1),(-8.6,-7.2)): box(X,Y,.62,.5,.5,.92,mat('#2f6f5a',.4),.04);box(X,Y,1.12,.58,.58,.1,ir,.03);[box(X-.18+i*.12,Y+.26,.62,.05,.03,.7,mat('#3f8a70',.4),0) for i in range(4)]
+    # crossing lights and a sign on each side
+    for X,Y,d in ((-2.3,-6.5,1),(2.3,3.5,-1)):
+        box(X,Y,1.9,.13,.13,3.6,ir,.02);box(X,Y,3.35,.5,.4,1.25,mat('#1b2338',.35),.04);[box(X+q*.26,Y,3.35+i*.38,.06,.26,.26,mat(c,.3,e),.03) for q in (-1,1) for i,(c,e) in enumerate((('#3fd07a',.15),('#ffb84a',.15),('#ff4a4a',6.)))];box(X,Y+d*.07,2.1,.5,.06,.5,mat('#2f6fb0',.3,.5),.02)
+    # parked cars further down
+    for X,Y,c in (((-9.5,-5.0,'#3f8fb0'),(12.5,-5.0,'#d8a53a')) if not near else ((-9.5,-5.0,'#3f8fb0'),)):
+        g,_=car(c,False);g.scale=(.72,)*3;g.location=(X,Y,0)
+def crossing(near=False): return big(lambda:_crossing(near),TOWN)
+def _crossing(near=False):
     """wet street along x with a zebra crossing along y"""
     box(0,-1.5,-.08,80,9.,.12,mat('#2c3850',.07,0,'stone'),0);pv=mat('#7a849e',.16,0,'stone')
     for y in (-8.5,5.5): box(0,y,.06,80,5,.2,pv,.03)
     many([(i*2.,y,.165,.03,4.9,.01) for i in range(-20,20) for y in (-8.5,5.5)],mat('#58617a',.3))
-    for k in range(9): box(0,-5.3+k*.98,.0,3.3,.5,.05,mat('#eef2f6',.12,0,'stone'),.01)
+    for k in range(9): box(0,-5.3+k*.98,.0,3.3,.5,.03,mat('#dfe6ee',.14,0,'stone'),.005)
     for x in (-3.0,3.0): box(x,-1.5,.0,.28,8.4,.04,mat('#dfe5ec',.14),0)
     many([(x*2.2,-1.5+s*.14,-.01,1.9,.1,.03) for x in list(range(-16,-1))+list(range(2,17)) for s in (-1,1)],mat('#e8b84a',.2))
     front_row(-12.5,-20,12,1,2)
     if near: front_row(9.5,-20,12,-1,5)
     else: front_row(9.5,16,4,-1,5)
-    for x in ((-7.5,9.5) if near else (-7.5,4.2,13,22)): lamp(x,-6.7,6.6,240 if abs(x)<9 else 120,1 if x<0 else -1)
-    for x in (-3.8,8.2,17): tree(x,-8.2,2.8,.95)
+    for x in ((-9.,9.5) if near else (-9.,4.2,13,22)): lamp(x,-6.7,6.6,240 if abs(x)<9 else 120,1 if x<0 else -1)
+    street_bits(near)
+    for x in (-3.8,8.2,17): tree(x,-8.2,2.8,.95);box(x,-8.2,.2,1.1,1.1,.14,mat('#4a3a34',.9),.02);[box(x+a*.62,-8.2+b*.62,.25,.14 if a else 1.38,.14 if b else 1.38,.2,mat('#8a92a6',.3),.02) for a,b in ((1,0),(-1,0),(0,1),(0,-1))]
     box(44,-1,12,.1,80,40,mat('#16264d',.9,.5),0);box(0,-40,12,160,.1,40,mat('#16264d',.9,.5),0)
     if near: box(0,40,12,160,.1,40,mat('#16264d',.9,.5),0)
     R=random.Random(6);B=[]

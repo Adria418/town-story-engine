@@ -1,0 +1,12753 @@
+{
+ "cast": {
+  "milo": "noob",
+  "grandma": "grandma",
+  "dad": "dad",
+  "mayor": "mayor",
+  "zoe": "zoe",
+  "remy": "remy",
+  "alien": "alien",
+  "cowboy": "cowboy",
+  "fire": "firefighter",
+  "pizza": "pizza_worker",
+  "officer": "officer",
+  "giant": "nora_giant"
+ },
+ "face_set": "classic",
+ "belly": false,
+ "no_wear": [],
+ "beats": [
+  {
+   "text": "In this town, you can never stop walking.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "happy",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_armchair",
+     "pos": [
+      60,
+      9,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.25,
+     "name": "armchair",
+     "path": [
+      [
+       -0.5,
+       60.5,
+       9,
+       0,
+       0,
+       0,
+       1.25
+      ],
+      [
+       0.55,
+       67.8,
+       9,
+       6,
+       0,
+       0,
+       1.25
+      ],
+      [
+       0.8,
+       71,
+       9,
+       14,
+       -1.6,
+       34,
+       1.25
+      ],
+      [
+       1.1,
+       74,
+       9,
+       26,
+       -12,
+       95,
+       1.25
+      ],
+      [
+       1.45,
+       76.5,
+       9,
+       40,
+       -36,
+       190,
+       1.25
+      ],
+      [
+       1.75,
+       78,
+       9,
+       52,
+       -70,
+       280,
+       1.25
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "town": "four houses on a rolling road",
+    "stop": "everybody walks"
+   },
+   "frames": [
+    {
+     "name": "cliff",
+     "pos": [
+      60,
+      0,
+      -74
+     ],
+     "size": [
+      66,
+      60,
+      96
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.0,
+     0.4
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.34
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.28
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.22
+    ],
+    [
+     "whoosh",
+     0.6,
+     0.8
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cliff",
+     "size": 0.84,
+     "az": -30,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "move": "pull",
+     "amount": 0.62,
+     "drift": 0.12,
+     "decay": 0.93,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Because our road rolls backwards, straight toward a cliff.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "happy",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "sfx": [
+    [
+     "wind",
+     "w5+0.00",
+     0.5
+    ]
+   ],
+   "not_shown": {
+    "road": "the rolling road",
+    "rolls": "it slides under their feet"
+   },
+   "frames": [
+    {
+     "name": "feet",
+     "pos": [
+      -27.7,
+      2,
+      -0.2
+     ],
+     "size": [
+      9,
+      8,
+      6.6
+     ]
+    },
+    {
+     "name": "edge",
+     "pos": [
+      60,
+      1,
+      -7
+     ],
+     "size": [
+      20,
+      22,
+      25
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 38,
+     "height": "chest",
+     "el": 5,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:edge",
+     "size": 0.72,
+     "az": -38,
+     "height": "chest",
+     "el": 10,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "So we tie ropes to our houses, and we walk.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "happy",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w8",
+     "face": "happy"
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "frames": [
+    {
+     "name": "tie",
+     "pos": [
+      -14.5,
+      -3,
+      0
+     ],
+     "size": [
+      31,
+      10,
+      17
+     ]
+    },
+    {
+     "name": "row",
+     "pos": [
+      -24,
+      3,
+      0
+     ],
+     "size": [
+      14,
+      14,
+      9
+     ]
+    }
+   ],
+   "sfx": [
+    [
+     "cloth",
+     "w2+0.00",
+     0.5
+    ],
+    [
+     "step_concrete",
+     "w7+0.00",
+     0.5
+    ],
+    [
+     "step_concrete",
+     "w7+0.22",
+     0.42
+    ],
+    [
+     "step_concrete",
+     "w7+0.44",
+     0.35
+    ],
+    [
+     "step_concrete",
+     "w7+0.66",
+     0.28
+    ]
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tie",
+     "size": 0.44,
+     "az": 24,
+     "height": "chest",
+     "el": 9,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": 0.56,
+     "az": 50,
+     "height": "chest",
+     "el": 6,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "After school, you walk.",
+   "place": {
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "zoe": [
+     -24,
+     5,
+     90
+    ],
+    "alien": [
+     -21,
+     10,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "zoe",
+     "do": "hold",
+     "at": 0,
+     "item": "sh_book_hand",
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "school": "kids with a school book",
+    "walk": "walking"
+   },
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.35
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.28
+    ]
+   ],
+   "frames": [
+    {
+     "name": "kids",
+     "pos": [
+      -28,
+      3,
+      0
+     ],
+     "size": [
+      14,
+      12,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "zoe",
+      "alien"
+     ],
+     "size": 0.56,
+     "az": 48,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "After work, you walk.",
+   "place": {
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "officer": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "pizza": [
+     13,
+     5,
+     90
+    ],
+    "cowboy": [
+     1,
+     9,
+     90
+    ],
+    "fire": [
+     20,
+     11,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "officer",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.65
+    },
+    {
+     "who": "pizza",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.3
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "work": "the pizza worker, the cowboy, dad",
+    "walk": "walking"
+   },
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.35
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.28
+    ]
+   ],
+   "frames": [
+    {
+     "name": "wk",
+     "pos": [
+      4,
+      3,
+      0
+     ],
+     "size": [
+      14,
+      12,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "pizza",
+      "cowboy"
+     ],
+     "size": 0.56,
+     "az": 46,
+     "height": "chest",
+     "el": 6,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Day shift.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "proud",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "day": "bright sun",
+    "shift": "everybody walks"
+   },
+   "frames": [
+    {
+     "name": "day",
+     "pos": [
+      -14,
+      0,
+      0
+     ],
+     "size": [
+      44,
+      20,
+      18
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:day",
+     "size": 0.42,
+     "az": 40,
+     "height": "chest",
+     "el": 13,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Night shift.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "proud",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "night": "stars, lamps, lit windows",
+    "shift": "still walking"
+   },
+   "frames": [
+    {
+     "name": "day",
+     "pos": [
+      -14,
+      0,
+      0
+     ],
+     "size": [
+      44,
+      20,
+      18
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:day",
+     "size": 0.42,
+     "az": 40,
+     "height": "chest",
+     "el": 13,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "click",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Even Grandma has a shift.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "tired",
+     "phase": 0.35,
+     "amp": 25
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": "w3",
+     "face": "angry"
+    },
+    {
+     "who": "grandma",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -24
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "shift": "she pulls her house along"
+   },
+   "frames": [
+    {
+     "name": "gm",
+     "pos": [
+      48,
+      -3,
+      0
+     ],
+     "size": [
+      26,
+      12,
+      18
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "grandma",
+     "size": 0.5,
+     "az": 64,
+     "height": "chest",
+     "el": -1,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.5
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.42
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.35
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.28
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Why does the road move?",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "zoe": [
+     -23.5,
+     4.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "sus"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.2,
+     "turn": 0,
+     "nod": 12
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "road": "it rolls under his feet",
+    "move": "it rolls"
+   },
+   "frames": [
+    {
+     "name": "why",
+     "pos": [
+      -27.7,
+      0,
+      0
+     ],
+     "size": [
+      9,
+      8,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.6,
+     "az": 46,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Nobody knows.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "zoe": [
+     -23.5,
+     4.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "derp"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "derp"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       40,
+       40
+      ],
+      "arms.raise": [
+       48,
+       48
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       40,
+       40
+      ],
+      "arms.raise": [
+       48,
+       48
+      ]
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "nobody": "they shrug",
+    "knows": "they shrug"
+   },
+   "frames": [
+    {
+     "name": "shrug",
+     "pos": [
+      -31,
+      2,
+      0
+     ],
+     "size": [
+      11,
+      9,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "zoe"
+     ],
+     "size": 0.58,
+     "az": 44,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "ui_question",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "It comes out from under a giant wall,",
+   "place": {
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    }
+   ],
+   "look": "wk_day_wall",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "comes": "the road slides out of the gap",
+    "under": "the dark gap",
+    "giant": "it fills the picture"
+   },
+   "frames": [
+    {
+     "name": "gap",
+     "pos": [
+      -76,
+      4,
+      -1
+     ],
+     "size": [
+      6,
+      34,
+      17
+     ]
+    },
+    {
+     "name": "wal",
+     "pos": [
+      -78,
+      0,
+      0
+     ],
+     "size": [
+      8,
+      62,
+      66
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gap",
+     "size": 0.2,
+     "az": -58,
+     "height": "chest",
+     "el": 13,
+     "fov": 56,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "prop:wal",
+     "size": 0.78,
+     "az": -42,
+     "height": "chest",
+     "el": 7,
+     "fov": 56,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "and nobody's ever seen the other side.",
+   "place": {
+    "milo": [
+     -58,
+     6,
+     90
+    ],
+    "remy": [
+     -60,
+     11.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.7
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -26
+    },
+    {
+     "who": "remy",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -26
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "nobody's": "they only look up",
+    "seen": "they look up",
+    "other": "behind the wall",
+    "side": "behind the wall"
+   },
+   "frames": [
+    {
+     "name": "look",
+     "pos": [
+      -59,
+      8.5,
+      0
+     ],
+     "size": [
+      9,
+      8,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": 0.58,
+     "az": 48,
+     "height": "chest",
+     "el": 3,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "But everyone says there's another town back there, walking just like us.",
+   "place": {
+    "remy": [
+     -28,
+     8,
+     90
+    ],
+    "milo": [
+     -23,
+     11.3,
+     90
+    ],
+    "alien": [
+     -23,
+     4.7,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.7
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.0
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.45
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w6",
+     "face": "grin"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "remy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       78,
+       78
+      ],
+      "arms.raise": [
+       -2,
+       -2
+      ]
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "look": "wk_day",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_drawing",
+     "pos": [
+      -30.2,
+      8,
+      1.35
+     ],
+     "yaw": 90,
+     "scale": 0.86,
+     "name": "drawing"
+    }
+   ],
+   "not_shown": {
+    "everyone": "the kids",
+    "another": "the crayon drawing",
+    "town": "the drawing",
+    "walking": "the drawing"
+   },
+   "frames": [
+    {
+     "name": "trio",
+     "pos": [
+      -52,
+      9,
+      0
+     ],
+     "size": [
+      14,
+      9,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "remy",
+      "milo",
+      "alien"
+     ],
+     "size": 0.56,
+     "az": 95,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": [
+      "remy",
+      "milo",
+      "alien"
+     ],
+     "size": 0.8,
+     "az": 88,
+     "height": "chest",
+     "el": 6,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w4+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "We hear them every night.",
+   "place": {
+    "milo": [
+     -31,
+     9.5,
+     90
+    ],
+    "zoe": [
+     -25,
+     13,
+     90
+    ],
+    "dad": [
+     -21,
+     7,
+     90
+    ],
+    "fire": [
+     -28,
+     4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "fire",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.0
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.2
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.6
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.9
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.1,
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.raise": 26,
+      "rarm.twist": 0
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.2,
+     "turn": -20,
+     "nod": 0
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "hear": "hand to his ear",
+    "them": "behind the wall"
+   },
+   "frames": [
+    {
+     "name": "hear",
+     "pos": [
+      -51,
+      9,
+      0
+     ],
+     "size": [
+      13,
+      9,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "zoe",
+      "fire"
+     ],
+     "size": 0.54,
+     "az": 56,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "THUMP. THUMP.",
+   "place": {
+    "milo": [
+     -31,
+     9.5,
+     90
+    ],
+    "zoe": [
+     -25,
+     13,
+     90
+    ],
+    "dad": [
+     -21,
+     7,
+     90
+    ],
+    "fire": [
+     -28,
+     4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "fire",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.0
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.2
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.6
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.9
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0.02,
+     "h": 1.7,
+     "dur": 0.09
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.04,
+     "h": 1.3,
+     "dur": 0.09
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.06,
+     "h": 1.7,
+     "dur": 0.09
+    },
+    {
+     "who": "fire",
+     "do": "fly",
+     "at": 0.08,
+     "h": 1.3,
+     "dur": 0.09
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0.15,
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.17,
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.19,
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "fire",
+     "do": "fly",
+     "at": 0.21,
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": "w1+0.00",
+     "h": 1.7,
+     "dur": 0.09
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": "w1+0.02",
+     "h": 1.3,
+     "dur": 0.09
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": "w1+0.04",
+     "h": 1.7,
+     "dur": 0.09
+    },
+    {
+     "who": "fire",
+     "do": "fly",
+     "at": "w1+0.06",
+     "h": 1.3,
+     "dur": 0.09
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": "w1+0.13",
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": "w1+0.15",
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": "w1+0.17",
+     "h": 0.0,
+     "dur": 0.12
+    },
+    {
+     "who": "fire",
+     "do": "fly",
+     "at": "w1+0.19",
+     "h": 0.0,
+     "dur": 0.12
+    }
+   ],
+   "look": "wk_night",
+   "perch": {
+    "milo": 0,
+    "zoe": 0,
+    "dad": 0,
+    "fire": 0
+   },
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "thump": "everybody bounces"
+   },
+   "frames": [
+    {
+     "name": "thp",
+     "pos": [
+      -52,
+      9,
+      0
+     ],
+     "size": [
+      16,
+      9,
+      10
+     ]
+    },
+    {
+     "name": "wal",
+     "pos": [
+      -78,
+      0,
+      0
+     ],
+     "size": [
+      8,
+      62,
+      66
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:wal",
+     "size": 0.74,
+     "az": -34,
+     "height": "chest",
+     "el": 6,
+     "fov": 56,
+     "punch": 0.02,
+     "punch_amount": 0.1,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w1",
+     "on": [
+      "milo",
+      "zoe",
+      "fire"
+     ],
+     "size": 0.5,
+     "az": 58,
+     "height": "chest",
+     "el": 2,
+     "fov": 50,
+     "punch": "w1",
+     "punch_amount": 0.1,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     1.0
+    ],
+    [
+     "boom",
+     "w1+0.00",
+     1.0
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "And sometimes, a big grunt.",
+   "place": {
+    "milo": [
+     -31,
+     9.5,
+     90
+    ],
+    "zoe": [
+     -25,
+     13,
+     90
+    ],
+    "dad": [
+     -21,
+     7,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.0
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.2
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w3",
+     "face": "shock"
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "grunt": "scared faces",
+    "big": "scared faces"
+   },
+   "frames": [
+    {
+     "name": "gr",
+     "pos": [
+      -49.5,
+      9,
+      0
+     ],
+     "size": [
+      11,
+      9,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "zoe",
+      "dad"
+     ],
+     "size": 0.56,
+     "az": 60,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     "w4+0.00",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "\"They never get tired,\" my dad said. \"So we can't either.\"",
+   "place": {
+    "dad": [
+     -21,
+     8,
+     90
+    ],
+    "milo": [
+     -26.5,
+     4,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "tired",
+     "amp": 25,
+     "phase": 0.2
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.7
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": "w7",
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w7",
+     "face": "sad"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "turn": 22,
+     "nod": 6
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.1,
+     "turn": -14,
+     "nod": -14
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "never": "tired steps",
+    "get": "tired steps",
+    "tired": "tired steps",
+    "said": "he talks"
+   },
+   "frames": [
+    {
+     "name": "dm",
+     "pos": [
+      -23.5,
+      6,
+      0
+     ],
+     "size": [
+      9.5,
+      8,
+      8.2
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "milo"
+     ],
+     "size": 0.6,
+     "az": 52,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w7",
+     "on": "milo",
+     "size": "close",
+     "az": 74,
+     "height": "chest",
+     "el": 2,
+     "fov": 44,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.4
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.34
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.28
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.22
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Then one night, the light on top of the wall went out.",
+   "place": {
+    "milo": [
+     -52,
+     7,
+     90
+    ],
+    "zoe": [
+     -46,
+     12,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.4
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb",
+     "hide": "w9"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb",
+     "show": "w9"
+    }
+   ],
+   "not_shown": {
+    "night": "stars",
+    "top": "up there",
+    "wall": "the giant wall",
+    "went": "it goes dark"
+   },
+   "frames": [
+    {
+     "name": "lt",
+     "pos": [
+      -79,
+      0,
+      47
+     ],
+     "size": [
+      14,
+      22,
+      18
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:lt",
+     "size": 0.56,
+     "az": -52,
+     "height": "chest",
+     "el": 1,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "click",
+     "w9+0.00",
+     0.9
+    ],
+    [
+     "ui_glitch",
+     "w8+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "And it was my turn to fix it.",
+   "place": {
+    "milo": [
+     -46,
+     11,
+     60
+    ],
+    "mayor": [
+     -42,
+     15.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "wk_bulb_hand",
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 58,
+     "v": 7.0,
+     "amp": 24
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.5
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w5",
+     "face": "terror"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb"
+    }
+   ],
+   "not_shown": {
+    "turn": "he gets the new bulb",
+    "fix": "the new bulb in his hand"
+   },
+   "frames": [
+    {
+     "name": "ft",
+     "pos": [
+      -67,
+      11.5,
+      0
+     ],
+     "size": [
+      9,
+      8,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "mayor"
+     ],
+     "size": 0.6,
+     "az": 45,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "uhoh",
+     "w4+0.00",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "\"Change the bulb,\" said the mayor.",
+   "place": {
+    "mayor": [
+     -59,
+     7,
+     90
+    ],
+    "milo": [
+     -54,
+     9.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "hold",
+     "at": 0,
+     "item": "wk_bulb_hand",
+     "pre": true
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 30,
+     "v": 7.0,
+     "phase": 0.5,
+     "amp": 22
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 20,
+     "v": 7.0,
+     "amp": 20
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 150,
+      "rarm.raise": 6
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb"
+    }
+   ],
+   "not_shown": {
+    "change": "he points up"
+   },
+   "frames": [
+    {
+     "name": "mm",
+     "pos": [
+      -66.5,
+      9,
+      0
+     ],
+     "size": [
+      11,
+      9,
+      9.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "mayor",
+      "milo"
+     ],
+     "size": 0.6,
+     "az": 14,
+     "height": "chest",
+     "el": 3,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "\"But never look over the other side.\"",
+   "place": {
+    "mayor": [
+     -59,
+     7,
+     90
+    ],
+    "milo": [
+     -54,
+     9.5,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 30,
+     "v": 7.0,
+     "phase": 0.5,
+     "amp": 22
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 20,
+     "v": 7.0,
+     "amp": 20
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 112,
+      "rarm.raise": 4
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "mayor",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 8
+    }
+   ],
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb"
+    }
+   ],
+   "not_shown": {
+    "over": "the wall behind them",
+    "other": "behind the wall",
+    "side": "behind the wall",
+    "look": "a stern finger"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mayor",
+     "size": "close",
+     "az": 36,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w4",
+     "on": "milo",
+     "size": "close",
+     "az": 12,
+     "height": "chest",
+     "el": 4,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "uhoh",
+     "w1+0.00",
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "So I climbed.",
+   "place": {
+    "milo": [
+     -73.1,
+     11,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 112,
+      "rarm.swing": 168,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 12,
+      "rleg.swing": 48
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.17,
+     "pose": {
+      "larm.swing": 168,
+      "rarm.swing": 112,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 48,
+      "rleg.swing": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.34,
+     "pose": {
+      "larm.swing": 112,
+      "rarm.swing": 168,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 12,
+      "rleg.swing": 48
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.51,
+     "pose": {
+      "larm.swing": 168,
+      "rarm.swing": 112,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 48,
+      "rleg.swing": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.68,
+     "pose": {
+      "larm.swing": 112,
+      "rarm.swing": 168,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 12,
+      "rleg.swing": 48
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.85,
+     "pose": {
+      "larm.swing": 168,
+      "rarm.swing": 112,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 48,
+      "rleg.swing": 12
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 1.02,
+     "pose": {
+      "larm.swing": 112,
+      "rarm.swing": 168,
+      "arms.raise": [
+       -4,
+       -4
+      ],
+      "lleg.swing": 12,
+      "rleg.swing": 48
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0.02,
+     "h": 44,
+     "dur": 1.3
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -16
+    }
+   ],
+   "perch": {
+    "milo": 34
+   },
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cl",
+     "pos": [
+      -75,
+      11,
+      33
+     ],
+     "size": [
+      8,
+      8,
+      19
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cl",
+     "size": 0.95,
+     "az": -46,
+     "height": "chest",
+     "el": -7,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "step_wood",
+     0.0,
+     0.7
+    ],
+    [
+     "step_wood",
+     0.3,
+     0.7
+    ],
+    [
+     "step_wood",
+     0.6,
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "I changed the bulb.",
+   "place": {
+    "milo": [
+     -79,
+     -4.4,
+     -14
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "joy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       128,
+       128
+      ],
+      "arms.raise": [
+       -12,
+       -12
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w3+0.10",
+     "pose": {
+      "arms.swing": [
+       60,
+       60
+      ],
+      "arms.raise": [
+       30,
+       30
+      ]
+     },
+     "keep": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_night",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_off",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "deadbulb",
+     "hide": "w3"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb",
+     "show": "w3"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cb",
+     "pos": [
+      -79,
+      -2.4,
+      56.2
+     ],
+     "size": [
+      9,
+      10,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:cb",
+     "size": 0.6,
+     "az": -66,
+     "height": "chest",
+     "el": 1,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "squeak",
+     0.0,
+     0.5
+    ],
+    [
+     "ding",
+     "w3+0.00",
+     0.8
+    ],
+    [
+     "sparkle",
+     "w3+0.00",
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "And I looked.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": 0.05,
+     "yaw": 90
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "looked": "he turns to the other side"
+   },
+   "frames": [
+    {
+     "name": "lk",
+     "pos": [
+      -79.5,
+      5,
+      56.2
+     ],
+     "size": [
+      6,
+      6,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 66,
+     "height": "chest",
+     "el": -4,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.0,
+     0.4
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "There was no other town.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 6,
+     "nod": -4
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": "w3",
+     "turn": -14,
+     "nod": -2
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "town": "nothing there",
+    "other": "nothing there"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 74,
+     "height": "chest",
+     "el": -5,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.0,
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "There was just one giant, reading a book.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ],
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "frames": [
+    {
+     "name": "gi",
+     "pos": [
+      -122,
+      0,
+      0
+     ],
+     "size": [
+      50,
+      40,
+      72
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:gi",
+     "size": 0.72,
+     "az": 50,
+     "height": "chest",
+     "el": 3,
+     "fov": 52,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     1.0
+    ],
+    [
+     "boom",
+     "w5+0.00",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "And she was walking.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ],
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "frames": [
+    {
+     "name": "ft",
+     "pos": [
+      -115,
+      4,
+      -6
+     ],
+     "size": [
+      34,
+      34,
+      28
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ft",
+     "size": 0.5,
+     "az": 40,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.8
+    ],
+    [
+     "boom",
+     "w3+0.00",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Then I saw the buttons.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "sus"
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0.2,
+     "turn": 0,
+     "nod": 8
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "frames": [
+    {
+     "name": "cn",
+     "pos": [
+      -158,
+      0,
+      30
+     ],
+     "size": [
+      6,
+      34,
+      36
+     ]
+    }
+   ],
+   "not_shown": {
+    "saw": "his view"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 70,
+     "height": "chest",
+     "el": 3,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "prop:cn",
+     "size": 0.7,
+     "az": -72,
+     "height": "chest",
+     "el": 0,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "SLOW. FAST. FASTER.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "frames": [
+    {
+     "name": "b1",
+     "pos": [
+      -156,
+      0,
+      51.2
+     ],
+     "size": [
+      4,
+      26,
+      8
+     ]
+    },
+    {
+     "name": "b2",
+     "pos": [
+      -156,
+      0,
+      42.6
+     ],
+     "size": [
+      4,
+      26,
+      8
+     ]
+    },
+    {
+     "name": "b3",
+     "pos": [
+      -156,
+      0,
+      34
+     ],
+     "size": [
+      4,
+      26,
+      8
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:b1",
+     "size": 0.165,
+     "az": -88,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w1",
+     "on": "prop:b2",
+     "size": 0.165,
+     "az": -88,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w2",
+     "on": "prop:b3",
+     "size": 0.165,
+     "az": -88,
+     "height": "chest",
+     "el": 0,
+     "fov": 42,
+     "punch": "w2",
+     "punch_amount": 0.12,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "ui_pop",
+     0.0,
+     0.8
+    ],
+    [
+     "ui_pop",
+     "w1+0.00",
+     0.8
+    ],
+    [
+     "ui_error",
+     "w2+0.00",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "That's when I got it.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0.3,
+     "pose": {
+      "arms.swing": [
+       158,
+       158
+      ],
+      "arms.raise": [
+       -20,
+       -20
+      ]
+     },
+     "keep": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 66,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w3+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Our road wasn't a road.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "tired",
+     "phase": 0.35,
+     "amp": 25
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    }
+   ],
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "wasn't": "the belt with its end roller",
+    "road": "the rolling belt"
+   },
+   "frames": [
+    {
+     "name": "rl",
+     "pos": [
+      62,
+      6,
+      -8
+     ],
+     "size": [
+      20,
+      30,
+      26
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:rl",
+     "size": 0.66,
+     "az": -34,
+     "height": "chest",
+     "el": 8,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0.0,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Our whole town was living on her treadmill.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ],
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ],
+    "giant": [
+     -116.0,
+     0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "tired",
+     "phase": 0.35,
+     "amp": 25
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "not_shown": {
+    "treadmill": "the whole machine",
+    "living": "the tiny houses",
+    "town": "the tiny houses"
+   },
+   "frames": [
+    {
+     "name": "all",
+     "pos": [
+      -50,
+      0,
+      -26
+     ],
+     "size": [
+      180,
+      50,
+      96
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:all",
+     "size": 0.46,
+     "az": -48,
+     "height": "chest",
+     "el": 18,
+     "fov": 52,
+     "move": "pull",
+     "amount": 0.45,
+     "drift": 0.15,
+     "decay": 0.94,
+     "world_az": true,
+     "lock": true
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     1.0
+    ],
+    [
+     "whoosh",
+     0.0,
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "I yelled down, \"It's just one giant!",
+   "place": {
+    "milo": [
+     -77.5,
+     5.5,
+     -90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       138,
+       138
+      ],
+      "arms.raise": [
+       -26,
+       -26
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "milo",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 14
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "giant": "behind him",
+    "yelled": "hands at his mouth"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -66,
+     "height": "chest",
+     "el": -3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "She doesn't even know we're here!\"",
+   "place": {
+    "dad": [
+     -24,
+     3.5,
+     90
+    ],
+    "zoe": [
+     -32,
+     7,
+     90
+    ],
+    "mayor": [
+     -20,
+     12.5,
+     90
+    ],
+    "remy": [
+     -28,
+     13,
+     90
+    ],
+    "pizza": [
+     -14,
+     15.5,
+     90
+    ],
+    "officer": [
+     -15.5,
+     8.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "officer",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.6
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.2
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.7
+    },
+    {
+     "who": "pizza",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.3
+    },
+    {
+     "who": "officer",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.65
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "zoe",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "mayor",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "remy",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "pizza",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "officer",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": -30
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": "w4",
+     "face": "happy"
+    }
+   ],
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "know": "they look up",
+    "here": "tiny town"
+   },
+   "frames": [
+    {
+     "name": "cu",
+     "pos": [
+      -47,
+      7.5,
+      0
+     ],
+     "size": [
+      17,
+      11,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "zoe",
+      "mayor",
+      "remy"
+     ],
+     "size": 0.5,
+     "az": 52,
+     "height": "chest",
+     "el": 15,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Everybody cheered.",
+   "place": {
+    "dad": [
+     -24,
+     3.5,
+     90
+    ],
+    "zoe": [
+     -32,
+     7,
+     90
+    ],
+    "mayor": [
+     -20,
+     12.5,
+     90
+    ],
+    "remy": [
+     -28,
+     13,
+     90
+    ],
+    "pizza": [
+     -14,
+     15.5,
+     90
+    ],
+    "officer": [
+     -15.5,
+     8.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "officer",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.6
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.2
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.8
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.7
+    },
+    {
+     "who": "pizza",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.3
+    },
+    {
+     "who": "officer",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "phase": 0.65
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "dad",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "zoe",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -19,
+       -19
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "mayor",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "remy",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -19,
+       -19
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "pizza",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -14,
+       -14
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "officer",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       172,
+       172
+      ],
+      "arms.raise": [
+       -19,
+       -19
+      ]
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.1,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.6,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.21,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.71,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 0.32,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 0.82,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "remy",
+     "do": "fly",
+     "at": 0.1,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "remy",
+     "do": "fly",
+     "at": 0.6,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "pizza",
+     "do": "fly",
+     "at": 0.21,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "pizza",
+     "do": "fly",
+     "at": 0.71,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "officer",
+     "do": "fly",
+     "at": 0.32,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "officer",
+     "do": "fly",
+     "at": 0.82,
+     "h": 1.5,
+     "dur": 0.16
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.28,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "dad",
+     "do": "fly",
+     "at": 0.78,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.39,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "zoe",
+     "do": "fly",
+     "at": 0.89,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 0.5,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "mayor",
+     "do": "fly",
+     "at": 1.0,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "remy",
+     "do": "fly",
+     "at": 0.28,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "remy",
+     "do": "fly",
+     "at": 0.78,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "pizza",
+     "do": "fly",
+     "at": 0.39,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "pizza",
+     "do": "fly",
+     "at": 0.89,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "officer",
+     "do": "fly",
+     "at": 0.5,
+     "h": 0,
+     "dur": 0.16
+    },
+    {
+     "who": "officer",
+     "do": "fly",
+     "at": 1.0,
+     "h": 0,
+     "dur": 0.16
+    }
+   ],
+   "perch": {
+    "dad": 0,
+    "zoe": 0,
+    "mayor": 0,
+    "remy": 0,
+    "pizza": 0,
+    "officer": 0
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "frames": [
+    {
+     "name": "ch",
+     "pos": [
+      -47,
+      7.5,
+      0
+     ],
+     "size": [
+      17,
+      11,
+      9.5
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "dad",
+      "zoe",
+      "mayor",
+      "remy"
+     ],
+     "size": 0.5,
+     "az": 52,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     0.0,
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "And I had the best idea ever.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     20
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w4",
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "rarm.swing": 172,
+      "rarm.raise": 6
+     },
+     "keep": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 24,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "ding",
+     "w5+0.00",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "I'd just ask her nicely.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ],
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "not_shown": {
+    "nicely": "a sweet smile",
+    "ask": "next line",
+    "her": "the smiling giant"
+   },
+   "frames": [
+    {
+     "name": "fg",
+     "pos": [
+      -118,
+      1,
+      38
+     ],
+     "size": [
+      22,
+      28,
+      28
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fg",
+     "size": 0.44,
+     "az": 58,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "\"Excuse me, miss!",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ],
+    "milo": [
+     -81,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "wave",
+     "at": 0.0,
+     "side": "r",
+     "face": "happy"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "not_shown": {
+    "excuse": "he waves",
+    "miss": "the giant"
+   },
+   "frames": [
+    {
+     "name": "ex",
+     "pos": [
+      -110,
+      2,
+      28
+     ],
+     "size": [
+      70,
+      30,
+      48
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ex",
+     "size": 0.44,
+     "az": 14,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "Could you please stop walking?\"",
+   "place": {
+    "milo": [
+     -81,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "talk"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w3",
+     "face": "happy"
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       96,
+       96
+      ],
+      "arms.raise": [
+       -30,
+       -30
+      ]
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "stop": "hands together",
+    "walking": "hands together",
+    "please": "hands together"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "close",
+     "az": 74,
+     "height": "chest",
+     "el": 2,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town",
+   "belt": 7.0
+  },
+  {
+   "text": "The thumps stopped.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "amp": 10,
+     "phase": 0.2,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       74,
+       74
+      ],
+      "arms.raise": [
+       -15,
+       -15
+      ],
+      "head.nod": 13
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": [
+    [
+     0,
+     7.0
+    ],
+    [
+     0.45,
+     7.0
+    ],
+    [
+     0.62,
+     0
+    ]
+   ],
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -141.5,
+      0,
+      33.0
+     ],
+     "yaw": 90,
+     "scale": 1.35,
+     "name": "redvol"
+    }
+   ],
+   "not_shown": {
+    "thumps": "her giant shoes stand still"
+   },
+   "frames": [
+    {
+     "name": "ft",
+     "pos": [
+      -115,
+      4,
+      -6
+     ],
+     "size": [
+      34,
+      34,
+      28
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ft",
+     "size": 0.5,
+     "az": 40,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     0.9
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "The road stopped.",
+   "place": {
+    "grandma": [
+     40.3,
+     -1.5,
+     90
+    ],
+    "dad": [
+     6.300000000000001,
+     -1.5,
+     90
+    ],
+    "milo": [
+     -27.7,
+     -1.5,
+     90
+    ],
+    "mayor": [
+     -61.7,
+     -1.5,
+     90
+    ],
+    "remy": [
+     -22,
+     8.5,
+     90
+    ],
+    "zoe": [
+     -14,
+     5.5,
+     90
+    ],
+    "cowboy": [
+     14,
+     11,
+     90
+    ],
+    "alien": [
+     26,
+     7.5,
+     90
+    ],
+    "fire": [
+     36,
+     14,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.35,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.6,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.0,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.8,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.7,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.2,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.1,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.45,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 7.0,
+     "style": "walk",
+     "phase": 0.9,
+     "until": 0.5,
+     "stop": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": [
+    [
+     0,
+     7.0
+    ],
+    [
+     0.45,
+     7.0
+    ],
+    [
+     0.62,
+     0
+    ]
+   ],
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      49.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_pink"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      15.3,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_blue"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -18.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_yellow"
+    },
+    {
+     "prop": "wk_rope",
+     "pos": [
+      -52.7,
+      -1.5,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "rope_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "frames": [
+    {
+     "name": "rs",
+     "pos": [
+      -26,
+      4,
+      0
+     ],
+     "size": [
+      16,
+      14,
+      8.6
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "remy"
+     ],
+     "size": 0.5,
+     "az": 46,
+     "height": "chest",
+     "el": 8,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "squeak",
+     0.4,
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "For the first time ever, nobody had to walk.",
+   "place": {
+    "milo": [
+     -24,
+     9,
+     14
+    ],
+    "alien": [
+     -16.6,
+     7,
+     8
+    ],
+    "officer": [
+     -30,
+     7,
+     20
+    ],
+    "grandma": [
+     -20.2,
+     2.6,
+     0
+    ],
+    "fire": [
+     -25.5,
+     1.2,
+     14
+    ]
+   },
+   "do": [
+    {
+     "who": "fire",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "neutral"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "joy"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "neutral"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "officer",
+     "do": "move",
+     "move": "jump_for_joy",
+     "at": 0.1,
+     "face": "grin"
+    },
+    {
+     "who": "grandma",
+     "do": "move",
+     "move": "big_sigh",
+     "at": 0.2,
+     "face": "happy"
+    },
+    {
+     "who": "fire",
+     "do": "move",
+     "move": "dance_floss",
+     "at": 0.2,
+     "face": "grin",
+     "times": 3
+    },
+    {
+     "who": "alien",
+     "do": "move",
+     "move": "stretch_up",
+     "at": 0.1,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "move",
+     "move": "fist_pump",
+     "at": "w4",
+     "face": "joy"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "walk": "they dance and rest",
+    "time": "they dance and rest"
+   },
+   "frames": [
+    {
+     "name": "fr",
+     "pos": [
+      -24,
+      8,
+      0
+     ],
+     "size": [
+      28,
+      8,
+      9
+     ]
+    },
+    {
+     "name": "fm",
+     "pos": [
+      -24,
+      8,
+      0
+     ],
+     "size": [
+      13,
+      7,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": [
+      "milo",
+      "alien",
+      "officer"
+     ],
+     "size": 0.46,
+     "az": 14,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w5",
+     "on": "milo",
+     "size": "medium",
+     "az": 18,
+     "height": "chest",
+     "el": 3,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "sparkle",
+     "w3+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "She turned around.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     90
+    ],
+    "milo": [
+     -77.5,
+     8.5,
+     70
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "grin"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "turn",
+     "at": 0.08,
+     "yaw": -62
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "grin"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "larm.swing": 60,
+      "larm.raise": 6
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "not_shown": {
+    "around": "she turns"
+   },
+   "frames": [
+    {
+     "name": "tu",
+     "pos": [
+      -114,
+      0,
+      26
+     ],
+     "size": [
+      30,
+      36,
+      44
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:tu",
+     "size": 0.6,
+     "az": -62,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.8
+    ],
+    [
+     "rumble",
+     0.2,
+     0.5
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "She looked at our tiny town.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     -72
+    ],
+    "milo": [
+     -77.5,
+     8.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "smug"
+    },
+    {
+     "who": "giant",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 24
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "not_shown": {
+    "tiny": "the little houses",
+    "town": "the little houses",
+    "looked": "her giant face"
+   },
+   "frames": [
+    {
+     "name": "tv",
+     "pos": [
+      -14,
+      0,
+      0
+     ],
+     "size": [
+      90,
+      40,
+      18
+     ]
+    },
+    {
+     "name": "fc",
+     "pos": [
+      -112,
+      1,
+      44
+     ],
+     "size": [
+      20,
+      26,
+      24
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fc",
+     "size": 0.5,
+     "az": -64,
+     "height": "chest",
+     "el": 8,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    },
+    {
+     "at": "w3",
+     "on": "prop:tv",
+     "size": 0.92,
+     "az": 74,
+     "height": "chest",
+     "el": 30,
+     "fov": 62,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "sfx": [],
+   "set": "walk_town"
+  },
+  {
+   "text": "And she didn't say a word.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     -72
+    ],
+    "milo": [
+     -77.5,
+     9.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "giant",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 14
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "not_shown": {
+    "say": "her mouth stays shut",
+    "word": "her mouth stays shut"
+   },
+   "frames": [
+    {
+     "name": "fc",
+     "pos": [
+      -112,
+      2,
+      46
+     ],
+     "size": [
+      20,
+      30,
+      22
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:fc",
+     "size": 0.52,
+     "az": -58,
+     "height": "chest",
+     "el": 0,
+     "fov": 46,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "heartbeat",
+     0.0,
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "She just closed her book.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     30
+    ],
+    "milo": [
+     -79.5,
+     8,
+     60
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "blank"
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       62,
+       62
+      ],
+      "arms.raise": [
+       -13,
+       -13
+      ],
+      "head.nod": 8
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "blank"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": "w4",
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_book",
+     "pos": [
+      -128.5,
+      21.65,
+      28
+     ],
+     "yaw": 30,
+     "scale": 1.35,
+     "name": "redvol",
+     "hide": "w4"
+    },
+    {
+     "prop": "wk_book_shut",
+     "pos": [
+      -128.5,
+      21.65,
+      28
+     ],
+     "yaw": 30,
+     "scale": 1.35,
+     "name": "redvol2",
+     "show": "w4"
+    }
+   ],
+   "not_shown": {
+    "closed": "it snaps shut",
+    "book": "the red book"
+   },
+   "frames": [
+    {
+     "name": "bo",
+     "pos": [
+      -125.5,
+      13.649999999999999,
+      26
+     ],
+     "size": [
+      26,
+      24,
+      38
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:bo",
+     "size": 0.72,
+     "az": 22,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "paper",
+     "w2+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "BOOM.",
+   "place": {
+    "milo": [
+     -79.5,
+     5.5,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0.03,
+     "h": 58.0,
+     "dur": 0.1
+    },
+    {
+     "who": "milo",
+     "do": "fly",
+     "at": 0.2,
+     "h": 56.2,
+     "dur": 0.13
+    },
+    {
+     "who": "milo",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "arms.swing": [
+       150,
+       150
+      ],
+      "arms.raise": [
+       30,
+       30
+      ]
+     },
+     "keep": true,
+     "pre": true
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "not_shown": {
+    "boom": "it blows him off his feet"
+   },
+   "fx": [
+    [
+     "dust",
+     0.02,
+     [
+      -80,
+      5.5,
+      56.2
+     ],
+     {
+      "n": 14,
+      "spread": 4
+     }
+    ]
+   ],
+   "frames": [
+    {
+     "name": "bm",
+     "pos": [
+      -79.5,
+      5.5,
+      56.2
+     ],
+     "size": [
+      6,
+      6,
+      8.4
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": 62,
+     "height": "chest",
+     "el": 0,
+     "fov": 50,
+     "punch": 0.02,
+     "punch_amount": 0.16,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "boom",
+     0.0,
+     1.0
+    ],
+    [
+     "thunder",
+     0.0,
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "Then she let out one big, angry grunt.",
+   "place": {
+    "giant": [
+     -116.0,
+     0,
+     -60
+    ]
+   },
+   "do": [
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": "w4",
+     "face": "angry"
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": "w4",
+     "pose": {
+      "torso.pitch": 7,
+      "arms.raise": [
+       24,
+       24
+      ],
+      "head.nod": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "giant",
+     "do": "look",
+     "at": 0,
+     "turn": 0,
+     "nod": 10
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "not_shown": {
+    "grunt": "her angry face",
+    "let": "her angry face"
+   },
+   "frames": [
+    {
+     "name": "an",
+     "pos": [
+      -114,
+      2,
+      44
+     ],
+     "size": [
+      20,
+      28,
+      26
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:an",
+     "size": 0.5,
+     "az": -52,
+     "height": "chest",
+     "el": 7,
+     "fov": 46,
+     "punch": "w5",
+     "punch_amount": 0.1,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "growl",
+     "w5+0.00",
+     1.0
+    ],
+    [
+     "rumble",
+     "w5+0.00",
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "And she reached for the buttons.",
+   "place": {
+    "milo": [
+     -81,
+     5.5,
+     90
+    ],
+    "giant": [
+     -128,
+     0,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "terror"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0.15,
+     "pose": {
+      "rarm.swing": 84,
+      "rarm.raise": -4,
+      "torso.pitch": 10
+     },
+     "keep": true
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "terror"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    }
+   ],
+   "not_shown": {
+    "reached": "her giant arm"
+   },
+   "frames": [
+    {
+     "name": "re",
+     "pos": [
+      -143,
+      0,
+      26
+     ],
+     "size": [
+      40,
+      34,
+      44
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:re",
+     "size": 0.62,
+     "az": 24,
+     "height": "chest",
+     "el": 4,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.2,
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "She didn't press SLOW.",
+   "place": {
+    "giant": [
+     -134,
+     -27,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "giant",
+     "do": "face",
+     "at": -0.4,
+     "face": "angry"
+    },
+    {
+     "who": "giant",
+     "do": "face",
+     "at": 0,
+     "face": "angry"
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": 0,
+     "pose": {
+      "rarm.swing": 70,
+      "rarm.raise": -4,
+      "torso.pitch": 10
+     },
+     "keep": true,
+     "pre": true
+    },
+    {
+     "who": "giant",
+     "do": "pose",
+     "at": "w3",
+     "pose": {
+      "rarm.swing": 82,
+      "rarm.raise": -4,
+      "torso.pitch": 10
+     },
+     "keep": true
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_console",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "console"
+    },
+    {
+     "prop": "wk_press",
+     "pos": [
+      -160,
+      0,
+      0
+     ],
+     "yaw": -90,
+     "scale": 1.0,
+     "name": "lit",
+     "show": "w3+0.12"
+    }
+   ],
+   "not_shown": {
+    "press": "her hand",
+    "didn't": "her hand is on FASTER"
+   },
+   "frames": [
+    {
+     "name": "pb",
+     "pos": [
+      -156,
+      2,
+      34
+     ],
+     "size": [
+      6,
+      30,
+      30
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:pb",
+     "size": 0.74,
+     "az": -70,
+     "height": "chest",
+     "el": 7,
+     "fov": 74,
+     "punch": "w3+0.12",
+     "punch_amount": 0.12,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "ui_error",
+     "w3+0.12",
+     1.0
+    ],
+    [
+     "boom",
+     "w3+0.12",
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "I looked back.",
+   "place": {
+    "milo": [
+     -77.5,
+     5.5,
+     -5
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "turn",
+     "at": 0.1,
+     "yaw": -60
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "worried"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": "w2",
+     "face": "terror"
+    }
+   ],
+   "perch": {
+    "milo": 56.2
+   },
+   "look": "wk_dusk",
+   "belt": 18,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink"
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue"
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": "medium",
+     "az": -58,
+     "height": "chest",
+     "el": 2,
+     "fov": 48,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "whoosh",
+     0.1,
+     0.6
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "Grandma's house was already hanging off the cliff.",
+   "place": {
+    "grandma": [
+     45,
+     -1.5,
+     90
+    ],
+    "dad": [
+     36,
+     6,
+     90
+    ],
+    "alien": [
+     40,
+     12,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.35
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.6
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.45
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 20.0,
+   "props": [
+    {
+     "prop": "wk_house_pink",
+     "pos": [
+      58,
+      -6.0,
+      0
+     ],
+     "yaw": 90,
+     "scale": 1.0,
+     "name": "h_pink",
+     "path": [
+      [
+       -0.5,
+       66,
+       -6.0,
+       90,
+       0,
+       14,
+       1
+      ],
+      [
+       "w4",
+       71,
+       -6.0,
+       90,
+       -1.4,
+       30,
+       1
+      ],
+      [
+       "w9",
+       74,
+       -6.0,
+       90,
+       -3.6,
+       44,
+       1
+      ],
+      [
+       "w9+1.0",
+       75,
+       -6.0,
+       90,
+       -5.0,
+       52,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue",
+     "path": [
+      [
+       -0.5,
+       26,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       "w7+1.2",
+       32,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow"
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_streaks",
+     "pos": [
+      40,
+      4,
+      0.3
+     ],
+     "yaw": 0,
+     "scale": 1,
+     "name": "streaks"
+    }
+   ],
+   "not_shown": {
+    "already": "it tips over the edge",
+    "hanging": "it tips over the edge",
+    "cliff": "the ocean below"
+   },
+   "frames": [
+    {
+     "name": "hg",
+     "pos": [
+      76,
+      0,
+      -34
+     ],
+     "size": [
+      42,
+      30,
+      58
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:hg",
+     "size": 0.74,
+     "az": -28,
+     "height": "chest",
+     "el": 5,
+     "fov": 50,
+     "world_az": true,
+     "lock": true,
+     "amount": 0.1,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "rumble",
+     0.0,
+     0.7
+    ],
+    [
+     "wood_break",
+     "w5+0.00",
+     0.9
+    ],
+    [
+     "squeak",
+     "w7+0.00",
+     0.7
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "\"EVERYBODY RUN!\"",
+   "place": {
+    "milo": [
+     -52,
+     8.5,
+     90
+    ],
+    "officer": [
+     -46,
+     4,
+     90
+    ],
+    "zoe": [
+     -42,
+     11,
+     90
+    ],
+    "remy": [
+     -39,
+     7.5,
+     90
+    ],
+    "grandma": [
+     -35,
+     2.8,
+     90
+    ],
+    "mayor": [
+     -34,
+     11.5,
+     90
+    ],
+    "cowboy": [
+     -28,
+     7,
+     90
+    ],
+    "alien": [
+     -29,
+     13.5,
+     90
+    ],
+    "pizza": [
+     -25,
+     3,
+     90
+    ],
+    "fire": [
+     -22,
+     10.5,
+     90
+    ],
+    "dad": [
+     -18,
+     6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "scream"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.65
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.2
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.7
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.35
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.8
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.45
+    },
+    {
+     "who": "pizza",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.3
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.9
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.6
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 20.0,
+   "props": [
+    {
+     "prop": "wk_house_blue",
+     "pos": [
+      24,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_blue",
+     "path": [
+      [
+       -0.5,
+       36,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       1.5,
+       46,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow",
+     "path": [
+      [
+       -0.5,
+       2,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       1.5,
+       12,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_streaks",
+     "pos": [
+      -30,
+      18,
+      0.3
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "streaks"
+    }
+   ],
+   "not_shown": {
+    "everybody": "the whole town",
+    "run": "running"
+   },
+   "frames": [
+    {
+     "name": "rn",
+     "pos": [
+      -44,
+      9,
+      0
+     ],
+     "size": [
+      16,
+      12,
+      9
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.46,
+     "az": 74,
+     "height": "chest",
+     "el": 1,
+     "fov": 56,
+     "amount": 0.2,
+     "world_az": true,
+     "lock": true,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.8
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.68
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.56
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.44
+    ],
+    [
+     "rumble",
+     0.0,
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  },
+  {
+   "text": "We all started running.",
+   "place": {
+    "milo": [
+     -52,
+     8.5,
+     90
+    ],
+    "officer": [
+     -46,
+     4,
+     90
+    ],
+    "zoe": [
+     -42,
+     11,
+     90
+    ],
+    "remy": [
+     -39,
+     7.5,
+     90
+    ],
+    "grandma": [
+     -35,
+     2.8,
+     90
+    ],
+    "mayor": [
+     -34,
+     11.5,
+     90
+    ],
+    "cowboy": [
+     -28,
+     7,
+     90
+    ],
+    "alien": [
+     -29,
+     13.5,
+     90
+    ],
+    "pizza": [
+     -25,
+     3,
+     90
+    ],
+    "fire": [
+     -22,
+     10.5,
+     90
+    ],
+    "dad": [
+     -18,
+     6,
+     90
+    ]
+   },
+   "do": [
+    {
+     "who": "dad",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": -0.4,
+     "face": "shock"
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": -0.4,
+     "face": "scream"
+    },
+    {
+     "who": "milo",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.0
+    },
+    {
+     "who": "officer",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.65
+    },
+    {
+     "who": "zoe",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.2
+    },
+    {
+     "who": "remy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.7
+    },
+    {
+     "who": "grandma",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.35
+    },
+    {
+     "who": "mayor",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.8
+    },
+    {
+     "who": "cowboy",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.1
+    },
+    {
+     "who": "alien",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.45
+    },
+    {
+     "who": "pizza",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "panic",
+     "phase": 0.3
+    },
+    {
+     "who": "fire",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.9
+    },
+    {
+     "who": "dad",
+     "do": "tread",
+     "at": 0,
+     "yaw": 90,
+     "v": 20.0,
+     "style": "run",
+     "phase": 0.6
+    },
+    {
+     "who": "milo",
+     "do": "face",
+     "at": 0,
+     "face": "scream"
+    },
+    {
+     "who": "officer",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "zoe",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "remy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "mayor",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "cowboy",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "alien",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "pizza",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "fire",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    },
+    {
+     "who": "dad",
+     "do": "face",
+     "at": 0,
+     "face": "shock"
+    }
+   ],
+   "look": "wk_dusk",
+   "belt": 20.0,
+   "props": [
+    {
+     "prop": "wk_house_yellow",
+     "pos": [
+      -10,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_yellow",
+     "path": [
+      [
+       -0.5,
+       8,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ],
+      [
+       2.5,
+       40,
+       -6.0,
+       0,
+       0,
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "prop": "wk_house_green",
+     "pos": [
+      -44,
+      -6.0,
+      0
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "h_green"
+    },
+    {
+     "prop": "wk_bulb_on",
+     "pos": [
+      -79,
+      0,
+      56.2
+     ],
+     "yaw": 0,
+     "scale": 1.0,
+     "name": "bulb"
+    },
+    {
+     "prop": "wk_streaks",
+     "pos": [
+      -30,
+      18,
+      0.3
+     ],
+     "yaw": 0,
+     "scale": 0.8,
+     "name": "streaks"
+    }
+   ],
+   "not_shown": {
+    "started": "running"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "milo",
+     "size": 0.36,
+     "az": 72,
+     "height": "chest",
+     "el": 9,
+     "fov": 50,
+     "amount": 0.14,
+     "world_az": true,
+     "lock": true,
+     "drift": 0.3,
+     "decay": 0.96
+    }
+   ],
+   "sfx": [
+    [
+     "step_concrete",
+     0.0,
+     0.8
+    ],
+    [
+     "step_concrete",
+     0.22,
+     0.68
+    ],
+    [
+     "step_concrete",
+     0.44,
+     0.56
+    ],
+    [
+     "step_concrete",
+     0.66,
+     0.44
+    ],
+    [
+     "step_concrete",
+     0.9,
+     0.8
+    ],
+    [
+     "step_concrete",
+     1.12,
+     0.68
+    ],
+    [
+     "step_concrete",
+     1.34,
+     0.56
+    ],
+    [
+     "step_concrete",
+     1.56,
+     0.44
+    ],
+    [
+     "rumble",
+     0.0,
+     0.8
+    ]
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "set": "walk_town"
+  }
+ ]
+}

@@ -274,6 +274,10 @@ for r, x, y, st in (("milo", -52, 8.5, "run"), ("officer", -46, 4, "run"), ("zoe
 beat("\"EVERYBODY RUN!\"", q, e + [F(r, 0, "shock") for r in q if r != "milo"] + [F("milo", 0, "scream")], look=DUSK, belt=FV, props=houses(pink=None, blue=dict(path=[[-.5, 36, HY, 0, 0, 0, 1], [1.5, 46, HY, 0, 0, 0, 1]]), yellow=dict(path=[[-.5, 2, HY, 0, 0, 0, 1], [1.5, 12, HY, 0, 0, 0, 1]])) + [bulb(), P("wk_streaks", -30, 18, .3, 0, .8, "streaks")], not_shown={"everybody": "the whole town", "run": "running"},
      frames=[box("rn", -44, 9, 0, 16, 12, 9)], shots=[S(0, "milo", .46, 74, el=1, fov=56, amount=.2)], sfx=[["footsteps_run", 0, .8], ["rumble", 0, .8]])
 
+if "We all started running." in open(os.path.join(sys.argv[1] if len(sys.argv) > 1 else ".", "script.txt"), encoding="utf8").read():      # 26, new last line (user 2027-01-01)
+    beat("We all started running.", dict(q), e + [F(r, 0, "scream" if r == "milo" else "shock") for r in q], look=DUSK, belt=FV, props=houses(pink=None, blue=None, yellow=dict(path=[[-.5, 8, HY, 0, 0, 0, 1], [2.5, 40, HY, 0, 0, 0, 1]])) + [bulb(), P("wk_streaks", -30, 18, .3, 0, .8, "streaks")],
+         not_shown={"started": "running"}, shots=[S(0, "milo", .36, 72, el=9, fov=50, amount=.14)], sfx=[["footsteps_run", 0, .8], ["footsteps_run", .9, .8], ["rumble", 0, .8]])
+
 CAST = {"milo": "noob", "grandma": "grandma", "dad": "dad", "mayor": "mayor", "zoe": "zoe", "remy": "remy", "alien": "alien", "cowboy": "cowboy", "fire": "firefighter", "pizza": "pizza_worker", "officer": "officer", "giant": "nora_giant"}
 SND = {"car_pass": "bus_pass", "footsteps": "step_concrete", "footsteps_run": "step_concrete", "shimmer": "sparkle"}
 for b in B:                                                              # real sound file names; walking and running get several steps

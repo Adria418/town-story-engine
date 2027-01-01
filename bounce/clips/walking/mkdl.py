@@ -138,11 +138,11 @@ beat("and nobody's ever seen the other side.", q, [D("milo", "tread", 0, yaw=90,
      look=DAY, props=houses() + [bulb()], not_shown={"nobody's": "they only look up", "seen": "they look up", "other": "behind the wall", "side": "behind the wall"},
      frames=[box("look", -59, 8.5, 0, 9, 8, 8)], shots=[S(0, ["milo", "remy"], .58, 48, el=3, fov=52)])
 # 6 the other town
-q = {"remy": [-28, 8, 90], "milo": [-23.5, 11.5, 90], "alien": [-28.5, 3.5, 90]}
+q = {"remy": [-28, 8, 90], "milo": [-23, 11.3, 90], "alien": [-23, 4.7, 90]}
 beat("But everyone says there's another town back there, walking just like us.", q,
      [D(r, "tread", 0, yaw=y, v=V, phase=PH[r]) for r, y in (("remy", 90), ("milo", 90), ("alien", 90))] + [F("remy", 0, "neutral"), F("milo", 0, "neutral"), F("milo", "w6", "grin"), F("alien", 0, "talk"), D("remy", "pose", 0, pose={"arms.swing": (78, 78), "arms.raise": (-2, -2)}, keep=True)],
      look=DAY, props=houses() + [bulb(), P("wk_drawing", -30.2, 8, 1.35, 90, .86, "drawing")], not_shown={"everyone": "the kids", "another": "the crayon drawing", "town": "the drawing", "walking": "the drawing"},
-     frames=[box("trio", -52, 9, 0, 14, 9, 8.6)], shots=[S(0, ["remy", "milo", "alien"], .56, 62, el=5, fov=50), S("w5", "remy", .62, 82, el=6, fov=46)], sfx=[["paper", "w4", .6]])
+     frames=[box("trio", -52, 9, 0, 14, 9, 8.6)], shots=[S(0, ["remy", "milo", "alien"], .56, 95, el=5, fov=50), S("w5", ["remy", "milo", "alien"], .8, 88, el=6, fov=46)], sfx=[["paper", "w4", .6]])
 # 7 thumps at night
 TH = {"milo": [-31, 9.5, 90], "zoe": [-25, 13, 90], "dad": [-21, 7, 90], "fire": [-28, 4, 90]}
 beat("We hear them every night.", TH, [D(r, "tread", 0, yaw=90, v=V, phase=PH.get(r, .5)) for r in TH] + [F("milo", 0, "sus"), F("zoe", 0, "worried"), F("dad", 0, "worried"), F("fire", 0, "worried"), D("milo", "pose", .1, pose={"rarm.swing": 150, "rarm.raise": 26, "rarm.twist": 0}, keep=True), D("milo", "look", .2, turn=-20, nod=0)],
@@ -223,7 +223,7 @@ gs = [D("giant", "tread", 0, yaw=90, v=V, amp=10, phase=.2, until=.5, stop=True)
 beat("The thumps stopped.", GI, gs, look=DUSK, belt=[[0, V], [.45, V], [.62, 0]], props=houses() + [bulb(), CON(), BOOK()], not_shown={"thumps": "her giant shoes stand still"}, frames=[box("ft", -115, 4, -6, 34, 34, 28)], shots=[S(0, "prop:ft", .50, 40, el=9, fov=50)], sfx=[["boom", 0, .9]])
 q, e, pq = crew(WHO, dict(), FRONT, until=.5, stop=True)
 beat("The road stopped.", q, e + [F("milo", 0, "neutral"), F("milo", "w2", "shock"), F("mayor", 0, "neutral")], look=DUSK, belt=[[0, V], [.45, V], [.62, 0]], props=pq + [bulb()], frames=[box("rs", -26, 4, 0, 16, 14, 8.6)], shots=[S(0, ["milo", "remy"], .5, 46, el=8, fov=50)], sfx=[["squeak", .4, .7]])
-q, e, pq = crew(WHO, dict(), FRONT, ropes=False); q = {"milo": [-24, 9, 14], "alien": [-19, 7, 8], "officer": [-29, 7, 20], "grandma": [-14.5, 10, 0], "fire": [-33.5, 10, 20]}
+q, e, pq = crew(WHO, dict(), FRONT, ropes=False); q = {"milo": [-24, 9, 14], "alien": [-16.6, 7, 8], "officer": [-30, 7, 20], "grandma": [-20.2, 2.6, 0], "fire": [-25.5, 1.2, 14]}
 beat("For the first time ever, nobody had to walk.", q, [F("milo", 0, "shock"), F("milo", "w2", "joy"), F("alien", 0, "grin"), F("officer", 0, "grin"), F("grandma", 0, "neutral"), F("fire", 0, "grin"), M("officer", "jump_for_joy", .1, face="grin"), D("grandma", "sit", "w4", on="floor") if 0 else M("grandma", "big_sigh", .2, face="happy"), M("fire", "dance_floss", .2, face="grin", times=3), M("alien", "stretch_up", .1, face="grin"), M("milo", "fist_pump", "w4", face="joy")],
      look=DUSK, belt=0, props=houses() + [bulb()], not_shown={"walk": "they dance and rest", "time": "they dance and rest"}, frames=[box("fr", -24, 8, 0, 28, 8, 9), box("fm", -24, 8, 0, 13, 7, 8.4)], shots=[S(0, ["milo", "alien", "officer"], .46, 14, el=5, fov=50), S("w5", "milo", "medium", 18, el=3, fov=48)], sfx=[["sparkle", "w3", .6]])
 # 20 she turns

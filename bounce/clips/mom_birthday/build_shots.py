@@ -13,7 +13,8 @@ class Storm:
 def storm(*a,**k): g,b=sky_storm(*a,**k);BOLTS.append(b)
 def fill(l,to,en,c='#ffe9cc',size=1.6): area(l,to,en,c,size)
 def warm(to=(0,.3,3.6),k=1.,side=1,rim=1.):                       # approved night light: warm on the people, cool from behind, room falls dark
-    area((5.5*side,8,8.5),to,560*k,'#ffe2bd',2.2);area((-7*side,6,6),to,170*k,'#b9cbff',5);area((-1,-3.1,9.3),(0,.3,3.4),330*rim,'#7fb0ff',2.4);area((3.5,-2.2,9.4),(0,.6,3),230*k*rim,'#ffb866',3);world('#8a9fd8',.17)
+    area((5.5*side,8,8.5),to,560*k,'#ffe2bd',2.2);area((-7*side,6,6),to,170*k,'#b9cbff',5);rl=[area((-1,-3.1,9.3),(0,.3,3.4),330*rim,'#7fb0ff',2.4),area((3.5,-2.2,9.4),(0,.6,3),230*k*rim,'#ffb866',3)];world('#8a9fd8',.17)
+    for o in rl: o.visible_glossy=rim==1.                      # no white glare on raised arms
 def cool(to,k=1.,side=1,en=620):
     area((5.*side,7.5,8.5),to,en*k,'#fff0dc',2.4);area((-6.5*side,6,5.5),to,200*k,'#d6e8ff',4);area((-2*side,-2.4,8.),to,150*k,'#c4dcff',2.);world('#c2d2e4',.24)
 def halls(to): area((2.,7.3,7.4),to,520,'#fff0dc',1.8);area((-2.9,6.5,4.5),to,120,'#dbe8ff',2.);area((-1,to[1]-3.2,7.6),to,230,'#cfe2ff',1.6);world('#c2d2e4',.26)

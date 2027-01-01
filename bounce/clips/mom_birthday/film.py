@@ -21,8 +21,8 @@ class Who:
             for ms in getattr(o,'material_slots',[]):
                 b=ms.material.node_tree.nodes.get('Principled BSDF')
                 if b and 'acc' not in ms.material.name: b.inputs['Roughness'].default_value=.3;b.inputs['Coat Weight'].default_value=.45;b.inputs['Coat Roughness'].default_value=.14
-                if o.name.endswith('_Head'): s.tex=[n for n in ms.material.node_tree.nodes if n.type=='TEX_IMAGE']
-        s.top=max((o.matrix_local@v.co).z if o.parent==r['parts']['Head'] else v.co.z for o in r['collection'].objects if o.type=='MESH' and (o.name.endswith('_Head') or o.parent==r['parts']['Head']) for v in o.data.vertices)
+                if o==r['parts']['Head']: s.tex=[n for n in ms.material.node_tree.nodes if n.type=='TEX_IMAGE']
+        s.top=max((o.matrix_local@v.co).z if o.parent==r['parts']['Head'] else v.co.z for o in r['collection'].objects if o.type=='MESH' and (o==r['parts']['Head'] or o.parent==r['parts']['Head']) for v in o.data.vertices)
     def face(s,**k):
         k={a:round(float(v),2) for a,v in k.items() if v is not None};key=s.kind+'_'+'_'.join(f'{a}{v}' for a,v in sorted(k.items()));f=TMP+key+'.png'
         if key not in s.img:

@@ -1,0 +1,18 @@
+{
+  "name": "dad_work",
+  "role": "Milo's dad (yellow skin, bald, orange work vest, blue checked shirt, jeans, boots)",
+  "height": 1.2,
+  "body_colors": {
+    "head": "#F5CD30",
+    "torso": "#F5CD30",
+    "left_arm": "#F5CD30",
+    "right_arm": "#F5CD30",
+    "left_leg": "#F5CD30",
+    "right_leg": "#F5CD30"
+  },
+  "face": "assets/avatars_classic/dad_work/face.png",
+  "accessories": [],
+  "shirt": null,
+  "pants": null,
+  "built_by": "tools/worker_dad.py"
+}

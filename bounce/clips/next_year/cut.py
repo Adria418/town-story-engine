@@ -93,24 +93,24 @@ def c4b():
     return f,P
 # 5
 def c5a():
-    sunk();a,b=dad(2,.98),mi();belt(a,1);lit((2.5,4,2),1.5)
+    sunk();a,b=dad(2,.98),mi();hurt(a);belt(a,1);lit((2.5,4,2),1.5)
     def f(t,u):
         k=K(t,(.25,0.),(1.7,1.));a.pose(t,.55,1.75+.25*k,-2.5,yaw=-8-24*k,lean=8+5*k,la=(66+14*k,10),ra=(64+14*k,-6),head=(4,0,-10));a.face(smile=-.4,sad=1,gx=.8);b.pose(t,2.0+2.3*k,2.9+2.1*k,-1.6+.9*math.sin(PI*k)-.15*k,yaw=10+14*k,lean=-4,roll=-9*math.sin(PI*k),la=(112-60*k,26),ra=(104-40*k,18),head=(9,0,4),ll=14*math.sin(t*6),rl=-14*math.sin(t*6));b.face(smile=-.7,sad=1,mouth=.5,gx=-.8)
         shoot((3.2-1.2*u,17.5,2.6),(1.9+.3*u,3,1.9),36+4*u,roll=-2.5+2*u,fstop=2.2,focus=(2.5,4,1.6))
     return f,dict(milo=b,dad=a)
 def c5b():
-    go,P=n5a()
+    go,P=n5a();hurt(P['dad'])
     def f(t,u): go(t);shoot((2.2-.6*u,18,2.0),(2.3,3,1.9),37+4*u,roll=2,fstop=1.8,focus=(3.6,4.5,1.6))
     return f,P
 def c5c():
-    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((0,0,2.,1.4,.35,0),));far(-120);a=dad(2,.98);belt(a,1);lit((1.,2,3),1.25);gm,st=mat(GREEN,.16),mat('#8a5a3c',.7,0,'cloth')
+    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((0,0,2.,1.4,.35,0),));far(-120);a=dad(2,.98);hurt(a);belt(a,1);lit((1.,2,3),1.25);gm,st=mat(GREEN,.16),mat('#8a5a3c',.7,0,'cloth')
     box(0,-1.35,2.3,3.9,.8,4.6,st,.12);box(0,-1.25,5.3,1.9,.6,1.3,st,.1);box(0,-.6,7.1,11,4.6,.5,gm,.12);[box(x,-2.2,3.6,.5,.5,7.2,gm,.05) for x in (-4.3,4.3)];box(0,-2.5,1.4,11,.5,2.8,gm,.08);fizz(0,1.4,2.6,1.2,60,size=.06)
     def f(t,u):
         on=t<1.0;j=(math.sin(t*25)+.6*math.sin(t*41))*(.35+.65*max(0,math.sin(t*6)))*on;e=ez(min(1,max(0,(u-.52)/.24)));a.pose(t,0,0,-1.55,yaw=2,lean=4+2.5*j*.4,la=(40+6*j,-9-27*e),ra=(30,6),head=(20-18*e,-5,6-8*e));upd();c=part(a,'Torso',(-.78,.64,-.86));h=head(a,.5)
         aim=mix(c+Vector((.12,0,.30)),h-Vector((0,0,.55)),e);a.face(smile=-.55+.95*e,sad=1,gx=-.1,gy=.7*(1-e),open_=1);shoot((aim[0]+1.2-.9*e,aim[1]+8.,aim[2]+1.9-1.7*e),aim,98-34*e+4*u,roll=5-5*e,fstop=.4,focus=mix(c,h+Vector((0,.5,0)),e))           # the belt that won't open, then up to his smile
     return f,dict(dad=a)
 def c5d():
-    go,P=n5b()
+    go,P=n5b();hurt(P['dad'])
     def f(t,u): go(t);shoot((.5-.3*u,13.6-3*ez(u),2.5),(.6,2,2.1),48+2*u,fstop=.9,focus=(.55,2.4,2.4))               # very slow push-in
     return f,P
 # 6

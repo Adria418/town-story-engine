@@ -97,8 +97,38 @@ def n4():
     def go(t): g.location.z=-3.9-.45*t;g.rotation_euler=(q(-4),q(-7-2.2*t),q(-24));u=t/3;shoot((-15+3*u,36,6.5),(-1.5,0,8.6),31+3*u,fstop=5)
     return go,{}
 # 5 ------------------------------------------------ save Milo
+def wreck(g):
+    """Dad's side after the crash: caved-in door, scraped paint down to the metal, bent window post, broken glass left in the frame"""
+    import crash as X
+    bare,dark,gl_=mat('#8d989c',.42),mat('#0a2519',.6),ST.GL[0] if ST.GL else ST.glass();R=random.Random(4);L=[]
+    for i in range(34):                                                                    # a bundle of thin scrapes running back along the door
+        z=R.uniform(1.50,1.93);l=R.uniform(.12,.75)*(1.2-abs(z-1.72)*1.6);x=R.uniform(-.75,1.15);o=box(x,-1.5495,z,l,.006,R.choice((.006,.009,.013,.018)),R.choice((bare,bare,dark)),0);o.rotation_euler=(0,q(R.uniform(2,8)),0);L.append(o)
+    x=-1.30
+    while x<.36:                                                                           # small jagged glass left along the bottom of the window
+        w_=R.uniform(.05,.13);h_=R.uniform(.03,.12);L.append(ST._new([(x,-1.44,2.0),(x+w_,-1.44,2.0),(x+w_*R.uniform(.1,.9),-1.43,2.0+h_)],[(0,1,2)],(0,0,0),(0,0,0),gl_,0));x+=w_*R.uniform(.9,1.7)
+    for o in L: o.parent=g
+    H=[((.05,-1.55,1.66),(.02,.24,-.03),(.42,.5,.24)),((1.0,-1.55,1.62),(0,.20,0),(.38,.5,.26)),((-1.05,-1.33,2.62),(.07,.09,-.02),(.3,.35,.3)),((-1.12,-1.74,2.18),(.08,.10,-.07),(.25,.35,.25))]
+    for k in X.crumple(g,H,seed=9): k.value=1.
+def hurt(a):
+    """bruises and small cuts on a face (no blood), drawn under the eyes and mouth"""
+    from PIL import Image,ImageDraw,ImageFilter
+    old,C_=a.face,{}
+    def face(**k):
+        old(**k);p=bpy.path.abspath(a.tex[0].image.filepath)
+        if p not in C_:
+            f=p[:-4]+'_hurt.png'
+            if not os.path.exists(f):
+                I=Image.open(p).convert('RGBA');W=I.size[0];u=W/512;o=Image.new('RGBA',I.size,(112,44,92,0));B=Image.new('L',I.size,0);D=ImageDraw.Draw(B)
+                for x,y,rx,ry,v in ((196,182,50,36,120),(186,214,40,26,150),(392,250,34,40,95)): D.ellipse([(x-rx)*u,(y-ry)*u,(x+rx)*u,(y+ry)*u],fill=v)
+                o.putalpha(B.filter(ImageFilter.GaussianBlur(11*u)));c=Image.new('RGBA',I.size,(0,0,0,0));D=ImageDraw.Draw(c)
+                for P,w in (([(322,92),(338,108),(350,128)],6),([(158,232),(176,246),(198,254)],6),([(166,252),(186,266)],5),([(388,222),(404,240)],5)):
+                    D.line([(x*u,y*u) for x,y in P],fill=(214,120,96,150),width=int((w+6)*u),joint='curve');D.line([(x*u,y*u) for x,y in P],fill=(134,28,30,255),width=int(w*u),joint='curve')
+                o=Image.alpha_composite(o,c.filter(ImageFilter.GaussianBlur(.8*u)));o=Image.alpha_composite(o,I);g=f+f'.{os.getpid()}.png';o.save(g);os.replace(g,f)
+            C_[p]=bpy.data.images.load(f)
+        for n in a.tex: n.image=C_[p]
+    a.face=face
 def sunk():
-    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((.3,0,9,3.7,.16,0),(4.3,5,1.9,1.1,.16,0)));far(-120);g,w=car(0,0,-4.05,yaw=180,pitch=4,roll=3,open_=('L',));foam(1,3.6,11,3.2,.8,.2,sc_=1.3);fizz(-.8,4.2,7,1.4,90,size=.09);return g
+    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((.3,0,9,3.7,.16,0),(4.3,5,1.9,1.1,.16,0)));far(-120);g,w=car(0,0,-3.72,yaw=180,pitch=4,roll=3,open_=('L',));wreck(g);foam(1,3.6,11,3.2,.8,.2,sc_=1.3);fizz(-.8,4.2,7,1.4,90,size=.09);return g
 def n5a():
     sunk();a,b=dad(2,.98),mi();belt(a,1);lit((2.5,4,2),1.5)
     def go(t):

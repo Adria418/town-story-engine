@@ -1,5 +1,5 @@
 # all.sh   draws every picture of the final square video (4 at once). Safe to start again: it skips what is already drawn
-D=/dev/shm/kl/final; mkdir -p $D
+D=/dev/shm/kl/final; mkdir -p $D; cp -n drawn/*.j* $D/ 2>/dev/null   # carry on from what was saved
 /opt/tse/bin/python - > /dev/shm/kl/jobs.final 2>/dev/null <<'P'
 import cut as X
 J=[]

@@ -143,7 +143,7 @@ def street(near=False,car_=True):
 def s8a():
     g,wh=street();area((3,13,9),(0,5,3),420,'#a9c2ff',4);area((-9,6,7),(0,4,3.4),240,'#ffdcae',2.5);world('#6f8cd8',.2);a=mm();b=gift();a.hold(b,'Torso',(0,2.4,.6),(0,0,0));b.scale=(1.15,)*3;hl=area((40,.8,2.6),(0,3,3),0,'#fff6e0',2.5)
     def go(t):
-        y=6.6-1.5*t;a.walk(t,1.05,25,x=0,y=y,yaw=180,la=(72,-26),ra=(72,-26),lean=2,head=(K(t,(.3,-4),(.9,-13)),4,0),calm=.5);a.face(smile=.8,gy=.7);g.location=(K(t,(0,70),(2.25,33)),.6,0);hl.location.x=g.location.x-8;hl.data.energy=2600*K(t,(1.,0),(2.25,1))
+        y=6.6-1.5*t;a.walk(t,1.05,25,x=0,y=y,yaw=180,la=(72,-26),ra=(72,-26),lean=2,head=(K(t,(.3,-4),(.9,-13)),4,0),calm=.5);a.face(smile=.8,gy=.7);g.location=(K(t,(0,70),(2.25,33)),.6,0);hl.location.x=g.location.x-8;[setattr(q,'rotation_euler',(0,(g.location.x-70)/CAR/.69,0)) for q in wh];hl.data.energy=2600*K(t,(1.,0),(2.25,1))
         w=K(t,(0,0.),(2.25,1.));an=math.radians(112+52*w);r=12.6-1.4*w;shoot((r*math.cos(an)*1.0,y+r*math.sin(an),4.9-1.6*w),(.2+.7*w,y-.5,3.5+.3*w),33+2*w,fstop=2.)
     return go,{}
 def keyed(o,path,a,b,n,ax=None):
@@ -179,7 +179,7 @@ def s8d():
     return go,{}
 BX=(0,-2.1,.03)
 def boxscene():
-    street(False,False);area((3,6,7),(0,-2,.8),330,'#ffdcae',2.);area((-4,-6,6),(0,-2,.8),420,'#86aaff',2.);area((-5,5,4),(0,-2,.8),90,'#a9c2ff',3);world('#6f8cd8',.2);g=openbox(*BX,1.25);c=cake(0,0,0);c.parent=g;c.location=(0,0,.06);return g,cherry(0,0,0)
+    street(False,False);area((3,6,7),(0,-2,.8),330,'#ffdcae',2.);area((-4,-6,6),(0,-2,.8),420,'#86aaff',2.);area((-5,5,4),(0,-2,.8),90,'#a9c2ff',3);world('#6f8cd8',.2);g=openbox(*BX,1.25);c=cake(0,0,0);c.parent=g;c.location=(0,-.05,.12);c.scale=(.66,)*3;h=cherry(0,0,0);h.scale=(.85,)*3;return g,h
 def s8e():
     g,c=boxscene();c.location=(0,-2.1,-9)
     def go(t):
@@ -213,11 +213,11 @@ def note(s=1.):
     def mk(): box(0,0,0,1.5*s,.03,1.15*s,mat('#fff8e6',.8),0);m=mat('#33507a',.7);txt('Save me a seat.',0,.022,.2*s,.185*s,m);txt('Love, Mom',-.0,.022,-.14*s,.17*s,m);heart(0,.022,-.4*s,.045*s)
     return grp(mk)
 def s10a():
-    kitchen();table();chair(MX,1.15);chair(-1.55,1.15);warm((.2,1.6,2.8),.95,rim=.5);fill((1.5,8,3),(1.5,0,3.4),110);openbox(CX+.1,CY-.35,TZ+.1);cake(CX+.1,CY-.35,TZ+.18);n=note(1.05);n.location=(CX-1.15,CY+.9,TZ+.72);n.rotation_euler=(q(14),0,q(-6));b=mi()
+    kitchen();table();chair(MX,1.15);chair(-1.55,1.15);warm((.2,1.6,2.8),.95,rim=.5);fill((1.5,8,3),(1.5,0,3.4),110);openbox(CX+.1,CY-.35,TZ+.1);c_=cake(CX+.1,CY-.4,TZ+.22);c_.scale=(.66,)*3;n=note(1.05);n.location=(CX-1.15,CY+.9,TZ+.72);n.rotation_euler=(q(14),0,q(-6));b=mi()
     def go(t): sit(b,t,yaw=10,la=(62,2),ra=(62,2),head=(-14,0,16));b.face(smile=-.5,sad=1,gx=-.7,gy=.8,open_=eye(t,1.2),tear=.5);u=t/2.3;shoot((-.4,9.8,4.7),(.1,1.3,3.2),43+4*u,focus=(CX-.9,CY+.2,2.7),fstop=2.)
     return go,dict(milo=b)
 def s10b():
-    kitchen();table();chair(.95,1.15);chair(-1.2,1.15);g=cake(-1.2,CY-.1,CZ+.05);_,f,l=candle(-1.2,CY-.1,CZ+1.21);warm((0,.5,3.1),.8,rim=.35);fill((0,8,2.9),(.6,0,3.4),70);n=note(.62);n.location=(-.1,CY+.45,TZ+.46);n.rotation_euler=(q(16),0,0);b=mi()
+    kitchen();table();chair(.95,1.15);chair(-1.2,1.15);g=cake(-1.5,CY-.1,CZ+.05);g.scale=(.72,)*3;_,f,l=candle(-1.5,CY-.1,CZ+.05+1.16*.72);warm((0,.5,3.1),.8,rim=.35);fill((0,8,2.9),(.6,0,3.4),70);n=note(.62);n.location=(-.1,CY+.45,TZ+.46);n.rotation_euler=(q(16),0,0);b=mi()
     def go(t):
         on=K(t,(.25,0.),(.6,1.));flick(f,l,t,on);l.data.energy*=1.35;b.pose(t,.95,-.05,seated(b,1.15),ll=88,rl=88,yaw=18,la=(K(t,(0,72),(.9,60)),4),ra=(60,3),head=(K(t,(.6,-4),(2.,-7)),K(t,(.8,0),(2.4,-7)),K(t,(.5,20),(1.4,34))));b.face(smile=K(t,(.8,-.5),(2.4,.3)),sad=K(t,(.8,1),(2.5,.55)),gx=-.9,gy=.1,open_=eye(t,1.5,3.1),tear=.85);u=t/3.7;shoot((.1,13.-.5*u,4.5),(-.12,.3,3.45),44+6*u)
     return go,dict(milo=b)

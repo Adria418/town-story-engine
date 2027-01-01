@@ -392,7 +392,7 @@ def instance(root):
     bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get();G={}
     for o in root.children_recursive:
         if o.type!='MESH' or o.data.shape_keys or o.animation_data: continue
-        d=o.data;key=(tuple(tuple(round(c,4) for c in v.co) for v in d.vertices),tuple(tuple(p.vertices) for p in d.polygons),tuple(m.as_pointer() if m else 0 for m in d.materials),tuple((m.type,getattr(m,'width',0),getattr(m,'segments',0),getattr(m,'render_levels',0)) for m in o.modifiers));G.setdefault(key,[]).append(o)
+        d=o.data;key=(tuple(tuple(round(c,4) for c in v.co) for v in d.vertices),tuple(tuple(p.vertices) for p in d.polygons),tuple(m.as_pointer() if m else 0 for m in d.materials),tuple((m.type,getattr(m,'width',0),getattr(m,'segments',0),getattr(m,'render_levels',0),getattr(m,'limit_method',0),getattr(m,'harden_normals',0)) for m in o.modifiers));G.setdefault(key,[]).append(o)
     G=[v for v in G.values() if len(v)>1];new=[bpy.data.meshes.new_from_object(v[0].evaluated_get(dg)) if v[0].modifiers else v[0].data for v in G]
     for v,me in zip(G,new):
         for o in v: o.modifiers.clear();o.data=me

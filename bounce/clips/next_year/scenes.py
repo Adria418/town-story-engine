@@ -59,22 +59,31 @@ def n3b():
         a.pose(t,-2.3,0,seated(a,1.7),yaw=-14,ll=80,rl=80,la=(70,-6),ra=(66,42),head=(0,4,-30));a.face(smile=-.7,sad=.9,mouth=.6,gx=.5);b.pose(t,2.4,-.1,seated(b,2.2),yaw=14,ll=80,rl=80,la=(30,10),ra=(30,10),head=(9,0,6));b.face(smile=-.5,sad=1,mouth=.5,gx=-.9)
         u=t/1.5;shoot((.6,14,4.9),(0,0,4.5),38+5*u,roll=5,fstop=1.2,focus=(0,0,4.6))
     return go,dict(dad=a,milo=b)
-def n3d():
-    night_sky();moon(-120,-250,70,17);city(-300,-260,260,-45);water(-45);bridge(hurt=(-9,13));g,w=car(2,15.5,-1.2,yaw=-90,pitch=-34,roll=0);m=mat('#8b98b4',.35);R=random.Random(4)
-    for i in range(14): o=box(R.uniform(-10,14),R.uniform(13,22),R.uniform(-9,4),R.uniform(.3,2.8),.28,.28,m,.02);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3))
-    def sh(i,t,R): u=t+.15;return (2+R.uniform(-11,11),12+R.uniform(-1,6)+R.uniform(0,7)*u,-1+R.uniform(0,7)+R.uniform(-2,8)*u-9*u*u,R.uniform(.05,.2))
-    Bits(170,sh,'shard',4);Bits(60,lambda i,t,R:(2+R.uniform(-11,11)+R.uniform(-4,4)*t,11+R.uniform(0,6)*t,.5+R.uniform(0,9)*t-8*t*t,R.uniform(.05,.1)),'spark',6)
-    area((26,44,22),(2,14,0),26000,'#9fb8ff',10);area((-24,34,10),(2,14,0),12000,'#ffdcae',8);area((2,4,16),(2,14,2),5000,'#ffc98a',4)
-    def go(t): u=t/1.5;shoot((33-2*u,42,1.5),(1,13,1.),32+4*u,roll=-6,fstop=8)
-    return go,{}
+def crash(k=1.):
+    """the bridge, the truck, the car with Dad and Milo inside, all moved by the physics"""
+    import crash as X
+    night_sky();moon(-62,-250,88,17);city(-300,-260,260,-45);water(-45);B=grp(lambda:bridge(broken=True));g,w=wagon();a,b=dad(),mi();T=ST.truck('#d5dbe6')[0];c=X.Crash(g,T);seat=[]
+    e=bpy.data.objects.new('seats',None);sc.collection.objects.link(e);e.rotation_mode='QUATERNION';e.scale=(.84,)*3
+    for p in (a,b): p.r['root'].parent=e
+    tl=[point((0,0,0),900*k,'#fff3d8',.4) for _ in (0,1)]
+    def at(s):
+        c.at(s);B.location.z=c.shake(s);M=c.car(s);e.location=M@Vector((.1,0,.55));e.rotation_quaternion=M.to_quaternion();h=max(0,min(1,(s-X.HIT)/.15));j=math.sin(s*9)*h
+        a.pose(s,1.25,-1.3+.65*h,seated(a,1.9),yaw=90,lean=-4+14*h,roll=16*h,ll=80,rl=80,la=(70-35*h,-10),ra=(66+20*h,40),head=(8*h,18*h*math.cos(s*7),-20));a.face(smile=-.7,sad=.9,mouth=.6);b.pose(s,1.3,1.5,seated(b,2.4),yaw=90,lean=2+10*h,roll=12*h+5*j,ll=80,rl=80,la=(60+20*j,16),ra=(60-20*j,16),head=(6,14*h,0));b.face(smile=-.5,sad=1,mouth=.6)
+        F_=X.frame('truck',s)
+        for o,y in zip(tl,(-1,1)): o.location=F_@Vector((-4.6*X.SZ['truck'],y*1.14*X.SZ['truck'],1.42*X.SZ['truck']))
+    return at,c,X,dict(dad=a,milo=b)
+def slow(t,X):
+    """full speed up to the hit, then slow motion so you see everything"""
+    s0=X.HIT-.16;return s0+t if t<.18 else s0+.18+(t-.18)*.42
 def n3c():
-    """how it happens: a truck slides over the middle line and shoves the car sideways through the railing"""
-    night_sky();moon(-62,-250,88,17);city(-300,-260,260,-45);water(-45);bridge(hurt=(-9,13));g,w=car(1.5,9.6,.25,yaw=-7,roll=7);T=ST.truck('#d5dbe6');T=T[0] if isinstance(T,tuple) else T;T.scale=(3.1,)*3;T.location=(-3.4,-5.6,0);T.rotation_euler=(0,0,q(-114))
-    R=random.Random(4);m=mat('#8b98b4',.35)
-    for i in range(12): o=box(R.uniform(-10,13),R.uniform(12.5,19),R.uniform(-1,6),R.uniform(.4,3.),.28,.28,m,.02);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3))
-    Bits(130,lambda i,t,R:(1.5+R.uniform(-8,8)+R.uniform(-5,5)*t,11+R.uniform(0,2)+R.uniform(1,10)*t,3+R.uniform(0,2)+R.uniform(0,10)*t-9*t*t,R.uniform(.05,.18)),'shard',4);Bits(90,lambda i,t,R:(1.5+R.uniform(-8,8)+R.uniform(-5,5)*t,10.5+R.uniform(0,8)*t,1+R.uniform(0,10)*t-8*t*t,R.uniform(.05,.1)),'spark',6)
-    area((-14,40,24),(2,8,3),30000,'#ffdcae',8);area((26,34,22),(2,8,3),14000,'#9fb8ff',10)
-    def go(t): g.location.y=9.3+1.1*t;T.location.y=-6.7+1.1*t;g.rotation_euler=(q(4+6*t),0,q(-7-5*t));u=t/1.2;shoot((-17+2*u,42,17),(1.5,4,4.5),31+3*u,roll=3,fstop=8)
+    at,c,X,P=crash();area((-14,42,18),(0,6,3),24000,'#ffdcae',8);area((26,36,16),(0,8,3),12000,'#9fb8ff',10)
+    def go(t):
+        s=slow(t,X);at(s);p=X.body('car',s).translation;k=max(0,s-X.HIT);j=.5*math.exp(-9*k)*(k>0);u=min(1,t/2);shoot((-20+3*u,44,18+j*math.sin(70*t)),(p.x*.6-1,5.2+.25*(p.y-5),4.6+j*math.cos(61*t)),30+4*u,roll=3+3*j*math.sin(50*t),fstop=8)
+    return go,{}
+def n3d():
+    at,c,X,P=crash();area((26,44,22),(-4,14,0),30000,'#9fb8ff',10);area((-26,38,12),(-4,16,0),17000,'#ffdcae',8);area((0,4,18),(-4,14,2),6000,'#ffc98a',4)
+    def go(t):
+        s=X.HIT+.62+t*.62;at(s);p=X.body('car',s).translation;u=min(1,t/1.6);shoot((24-3*u,54,3.5-2*u),(p.x+1.5,p.y*.8+1.5,p.z*.93+2.5),31+3*u,roll=-5,fstop=8)
     return go,{}
 # 4 ------------------------------------------------ the water
 def far(y=-95,z=36,hurt=(-9,13),people=False,light=True):
@@ -105,26 +114,27 @@ def n5b():
 def sink(x,y,k=1.):
     """the car's two lamps still shining, deep under the water"""
     [pool(x+s*2.6,y,7,4.4,'#2fbfc8',1.1*k,.06+.01*s) for s in (-1,1)];[pool(x+s*2.6,y,2.6,1.7,'#b8fff4',1.3*k,.09) for s in (-1,1)]
-BYAW=-40
-def bpos(t): u=min(t,3.6);return (19-2.9*u+.30*u*u,-33+4.2*u-.44*u*u)                                # the boat comes in and slows down
+def bpos(t): u=1-min(1,t/4.5);d=36*u**1.6;return (12.4+.40*d-.0035*d*d,-23.6-.80*d)                    # the boat comes in from far off, slower and slower
+def byaw(t): u=1-min(1,t/4.5);return -42-20*u
 def chop(gx,gy,t,np):
-    """waves rolling off the boat towards Milo, a V of white water at its bow, and foam round him"""
-    bx,by=bpos(t);a=q(BYAW);c,s=math.cos(a),math.sin(a);dx,dy=gx-bx,gy-by;lx,ly=(dx*c+dy*s)/1.7,(-dx*s+dy*c)/1.7                        # boat's own frame, bow at -9
-    w=np.where(lx>-2.5,3.,np.maximum(.2,3.*(1-np.clip((-2.5-lx)/7.2,0,1)**2.3)));gap=np.abs(ly)-w;inside=(lx>-9.3)&(lx<8.4);near=np.exp(-np.clip(np.where(inside,gap,np.hypot(np.maximum(-9.3-lx,lx-8.4),np.maximum(gap,0))),0,None)*1.1)
-    d=np.hypot(gx-(bx-9*1.7*c),gy-(by-9*1.7*s));k=.82;ph=k*d-3.3*t;cr=(.5+.5*np.sin(ph+.5*np.sin(gx*.21+gy*.1)));amp=.95*np.exp(-np.clip(d-4,0,None)/30)*np.clip(d/3,0,1);h=amp*(cr**1.7*1.6-.55)
-    vee=np.exp(-((np.abs(ly)-np.clip((lx+9.3)*.46,0,None))/.55)**2)*np.clip((lx+10)/2,0,1)*np.exp(-np.clip(lx+9,0,None)/16);h=h+vee*.55+near*.28;m=np.hypot(gx,gy*1.35);h=h-.20*np.exp(-(m/1.5)**2)+.07*np.sin(3.1*m-5*t)*np.exp(-m/4)
-    wh=np.clip((cr-.70)*3.,0,1)*np.clip(amp*1.6,0,1)*.80+near*1.1+vee*.95+np.exp(-((m-1.9)/.8)**2)*.45+np.where((lx>8)&(np.abs(ly)<3),np.exp(-(lx-8)/7),0);return h,np.clip(wh,0,1.1)
+    """small slow ripples that spread from the boat and take their time to reach Milo, a thin V of white water at the bow, a little foam round him"""
+    bx,by=bpos(t);a=q(byaw(t));c,s=math.cos(a),math.sin(a);dx,dy=gx-bx,gy-by;lx,ly=(dx*c+dy*s)/1.7,(-dx*s+dy*c)/1.7                        # boat's own frame, bow at -9
+    w=np.where(lx>-2.5,3.,np.maximum(.2,3.*(1-np.clip((-2.5-lx)/7.2,0,1)**2.3)));gap=np.abs(ly)-w;inside=(lx>-9.3)&(lx<8.4);near=np.exp(-np.clip(np.where(inside,gap,np.hypot(np.maximum(-9.3-lx,lx-8.4),np.maximum(gap,0))),0,None)*1.9)
+    x0,y0=bpos(0);d=np.hypot(gx-(x0-11.7),gy-(y0+9.8));front=16+9.*t;env=1/(1+np.exp(-(front-d)/1.6))*np.exp(-np.clip(front-d,0,None)/26)                                 # the front of the wave train rolls out at a slow walk
+    wob=.9*np.sin(gx*.23+gy*.12)+.5*np.sin(gx*.55-gy*.31+1);cr=.5+.5*np.sin(1.75*d-3.4*t+wob);patch=.55+.45*np.sin(gx*.37+gy*.19+.6*t)*np.sin(gy*.43-gx*.13);h=.27*env*(cr**1.5*1.5-.55)*(.6+.4*patch)
+    vee=np.exp(-((np.abs(ly)-np.clip((lx+9.3)*.40,0,None))/.32)**2)*np.clip((lx+10)/2,0,1)*np.exp(-np.clip(lx+9,0,None)/11);run=.35+.65*(1-min(1,t/4.5));h=h+vee*.3*run+near*.14;m=np.hypot(gx,gy*1.35);h=h-.10*np.exp(-(m/1.5)**2)+.05*np.sin(3.4*m-3.5*t)*np.exp(-m/3.5)
+    wh=np.clip((cr-.80)*4.5,0,1)*env*np.clip(patch+.1,0,1)*.78+near*1.0+vee*.9*run+np.exp(-((m-1.8)/.5)**2)*.38+np.where((lx>8)&(np.abs(ly)<2.4),np.exp(-(lx-8)/9)*run,0);return h,np.clip(wh,0,1.05)
 def lift(x,y,t):
     import numpy as np
     return float(chop(np.array([x]),np.array([y]),t,np)[0][0])
 def n6a():
-    night_sky();city(-260,-240,240,0);water(0,see=.35,scale=.3,bump=.24,sheet=(-34,40,-62,14,chop));far(-120);b=mi();B_=boat();beam_=ray((0,0,0),(0,0,-22),.8,3.6,.55,'#fff6dd');area((3,-9,9),(0,0,.8),2600,'#fff3dc',1.5);lit((0,0,1),.75);dull()
-    spray(lambda u,s_,t:hull(u,s_,bpos(t),BYAW),420,v=6.5,out=4.,size=.15);spray(lambda u,s_,t:((math.cos(u*6.28)*1.5,math.sin(u*6.28)*1.0),(math.cos(u*6.28),math.sin(u*6.28))),40,21,2.2,1.2,.06)
+    night_sky();city(-260,-240,240,0);water(0,see=.35,scale=.3,bump=.24,sheet=(-30,48,-84,13,chop));far(-120);b=mi();B_=boat();beam_=ray((0,0,0),(0,0,-22),.8,3.6,.55,'#fff6dd');area((3,-9,9),(0,0,.8),2600,'#fff3dc',1.5);lit((0,0,1),.75);dull()
+    spray(lambda u,s_,t:hull(u,s_,bpos(t),byaw(t)),420,v=4.2,out=2.6,size=.10);spray(lambda u,s_,t:((math.cos(u*6.28)*1.5,math.sin(u*6.28)*1.0),(math.cos(u*6.28),math.sin(u*6.28))),40,21,2.2,1.2,.06)
     bl=[point((0,0,0),e,c,.5) for e,c in ((1500,'#ff4040'),(1700,'#4080ff'))]
     def go(t):
-        x,y=bpos(t);B_.location=(x,y,.25*math.sin(t*2.2)-.1);B_.rotation_euler=(q(1.4*math.sin(t*1.9)),q(1.6*math.sin(t*2.2+.6)),q(BYAW));a=q(BYAW);p=Vector((x-13.2*math.cos(a),y-13.2*math.sin(a),7.1));to=Vector((0,.5,.9));beam_.location=p;beam_.rotation_euler=(to-p).to_track_quat('Z','Y').to_euler();beam_.scale=(1,1,(to-p).length/22)
+        x,y=bpos(t);B_.location=(x,y,.25*math.sin(t*2.2)-.1);B_.rotation_euler=(q(1.4*math.sin(t*1.9)),q(1.6*math.sin(t*2.2+.6)),q(byaw(t)));a=q(byaw(t));p=Vector((x-13.2*math.cos(a),y-13.2*math.sin(a),7.1));to=Vector((0,.5,.9));beam_.location=p;beam_.rotation_euler=(to-p).to_track_quat('Z','Y').to_euler();beam_.scale=(1,1,(to-p).length/22)
         for o,s_,f in zip(bl,(-1,1),(0,1)): o.location=(x+6*math.cos(a),y+6*math.sin(a),13);o.data.energy=1700 if int(t*3.2)%2==f else 60
-        h=lift(0,0,t);b.pose(t,0,0,-2.1+h*.9,yaw=-8,lean=3*math.cos(t*3.6),roll=4*math.sin(t*2.4),la=(62+14*math.sin(t*5),38),ra=(62-14*math.sin(t*5),38),head=(19,0,4));b.face(smile=-.5,sad=1,gx=.6,tear=.5);u=t/3;shoot((-2.2,17,6.2),(1.6,-3,2.6),30+4*u,roll=-2,fstop=3.,focus=(0,0,1.2))
+        h=lift(0,0,t);b.pose(t,0,0,-2.1+h*.9,yaw=-8,lean=3*math.cos(t*2.2),roll=4*math.sin(t*1.7),la=(62+14*math.sin(t*5),38),ra=(62-14*math.sin(t*5),38),head=(19,0,4));b.face(smile=-.5,sad=1,gx=.6,tear=.5);u=t/4.5;shoot((-2.2,17,6.2),(1.9,-3,2.8),30+4*u,roll=-2,fstop=3.,focus=(0,0,1.2))
     return go,dict(milo=b)
 def deck(people=False,fire=()):
     night_sky();city(-260,-240,240,0);water(0,see=.35,rip=((-.5,0,15.5,5.6,.45,0),));B_=boat();foam(-.5,0,22,9.5,.85,.52,sc_=.7);spray(lambda u,s_,t:hull(u,s_,(0,0),0),150,13,1.7,1.2,.07);far(-130,people=people)

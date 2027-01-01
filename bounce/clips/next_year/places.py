@@ -242,7 +242,7 @@ def blamp(x,y,s=1,en=900):
     """tall bridge lamp: square post, arm over the road, warm lamp and its beam"""
     m=mat('#3a4864',.35);box(x,y,6.5,.34,.34,13,m,.03);box(x,y,.5,.8,.8,1,m,.05);box(x,y+s*1.4,12.9,.24,3.,.24,m,.02);box(x,y+s*2.6,12.55,.8,1.3,.3,emit('#ffdf9c',10.),.04);box(x,y+s*2.6,12.8,1.0,1.5,.2,m,.03);ray((x,y+s*2.6,12.4),(x,y+s*2.9,.2),.5,4.,.13)
     if en: point((x,y+s*2.6,11.7),en,'#ffc98a',.5)
-def bridge(x0=-120,x1=120,towers=(-62,62),hurt=None,lit=(-20,20),near=True):
+def bridge(x0=-120,x1=120,towers=(-62,62),hurt=None,lit=(-20,20),near=True,broken=False):
     """the big suspension bridge along x, deck top z=0: thick riveted towers on concrete piers, a deep truss under the road, fat cables with clamps, paired hangers, lamps, railings"""
     a=mat('#2a3550',.28,0,'stone');st=steel();sd=steel('#8f3526',6,2.1);cb=steel('#b84a36',2.5,9);L_=x1-x0;X=(x0+x1)/2
     box(X,0,-.1,L_,20,.2,a,0);box(X,0,-1.4,L_,21.4,2.4,concrete('#56617a'),.05)
@@ -257,7 +257,8 @@ def bridge(x0=-120,x1=120,towers=(-62,62),hurt=None,lit=(-20,20),near=True):
     for x in range(int(x0),int(x1),7): T+=[((x,-9.8,Z1),(x,9.8,Z1),.6),((x,-9.8,Z0),(x,9.8,Z0),.9)]
     bars(T,st);many(J,sd)
     rail(x0,x1,-10.4)
-    if near: rail(x0,x1,10.4,hurt)
+    if broken: rail(x0,-28.3,10.4);rail(32.3,x1,10.4);box(2,10.4,.16,60.6,.8,.32,mat('#5d6a86',.5),.03)                       # this stretch of railing belongs to the crash physics
+    elif near: rail(x0,x1,10.4,hurt)
     for t in towers:
         for s in (-1,1):
             box(t,s*13.2,18,5.8,4.2,122,st,.15);[box(t+q_*2.6,s*13.2,18,.9,5.,122,sd,.08) for q_ in (-1,1)];[box(t,s*13.2,z,7.2,5.6,1.5,cb,.1) for z in (-8,8,24,40,56,72)];box(t,s*13.2,79.6,7.6,6.,1.6,cb,.15);box(t,s*13.2,81.2,4.6,3.6,2.,st,.15)
@@ -269,7 +270,7 @@ def bridge(x0=-120,x1=120,towers=(-62,62),hurt=None,lit=(-20,20),near=True):
         if towers[0]<=x<=towers[1]: u=(x-towers[0])/(towers[1]-towers[0]);return 17+62*(2*u-1)**2
         d=min(abs(x-towers[0]),abs(x-towers[1]));return max(1,79-d*1.15)
     xs=list(range(int(x0),int(x1)+1,6));H=[x for x in xs if all(abs(x-t)>4 for t in towers)]
-    bars([((a_,s*13,cab(a_)),(b_,s*13,cab(b_)),1.35) for s in (-1,1) for a_,b_ in zip(xs,xs[1:])],cb);many([(x,s*13,cab(x)-.15,1.,1.9,2.) for s in (-1,1) for x in H],sd);many([(x+q_,s*12.1+s*.9,(cab(x)-1)/2,.12,.12,cab(x)+1) for x in H for s in (-1,1) for q_ in (-.28,.28)],mat('#b9745f',.35,0,'paint'));many([(x,s*12.1,-.6,1.5,2.6,1.3) for x in H for s in (-1,1)],sd)
+    bars([((a_,s*13,cab(a_)),(b_,s*13,cab(b_)),1.35) for s in (-1,1) for a_,b_ in zip(xs,xs[1:])],cb);many([(x,s*13,cab(x)-.15,1.,1.9,2.) for s in (-1,1) for x in H],sd);many([(x+q_,s*12.1+s*.9,(cab(x)-1)/2,.12,.12,cab(x)+1) for x in H for s in (-1,1) for q_ in (-.28,.28) if not(broken and s>0 and -31<x<37)],mat('#b9745f',.35,0,'paint'));many([(x,s*12.1,-.6,1.5,2.6,1.3) for x in H for s in (-1,1)],sd)
     many([(x,s*13,cab(x)-1.35,.4,.4,.4) for s in (-1,1) for x in xs],emit('#ffe3a0',6.))
     for x in range(-100,101,20):
         if x0<x<x1: blamp(x,-10.,1,2600 if lit and lit[0]<=x<=lit[1] else 0)
@@ -498,3 +499,8 @@ def dash():
     def ph(): box(0,0,0,1.5,.06,1.9,mat('#fff8e6',.7),.01);box(0,.04,.18,1.24,.03,1.3,mat('#7ec3f0',.6),0);box(.26,.06,.0,.46,.03,.5,mat('#ff7a1f',.6),0);box(.26,.07,.38,.3,.03,.3,mat('#f5cd30',.6),0);box(.26,.08,.56,.34,.03,.1,mat('#5a3a22',.6),0);box(-.26,.06,-.12,.38,.03,.4,mat('#e5352b',.6),0);box(-.26,.07,.18,.25,.03,.25,mat('#f5cd30',.6),0);box(-.26,.08,.33,.28,.03,.08,mat('#3f78c4',.6),0)
     g=grp(ph);g.location=(-3.0,.45,3.1);g.rotation_euler=(q(-12),0,q(8))
     h=grp(lambda:(cyl(0,0,0,.16,1.3,mat('#ff5d8f',.35,.1),.02,(0,PI/2,0)),box(-.95,0,0,.7,.7,.7,mat('#ffd24a',.35,.1),.05),box(.8,0,0,.35,.18,.18,mat('#ffffff',.4),.03)));h.location=(2.9,.3,2.65);h.rotation_euler=(0,q(8),q(20))
+def share():
+    """instancing for the whole scene: pieces with the same shape, edges and material all use one finished model. Moving water and loose bits keep their own"""
+    names={x[0].name for x in SEA}
+    class Root: children_recursive=[o for o in sc.objects if o.type=='MESH' and o.data.name not in names and not o.name.startswith(('bits','strand','skid')) and not o.data.uv_layers and len(o.data.vertices)<400 and all(m.type in('BEVEL','WEIGHTED_NORMAL','SUBSURF') for m in o.modifiers)]
+    return ST.instance(Root)

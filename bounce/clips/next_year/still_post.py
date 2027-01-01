@@ -9,7 +9,8 @@ NAMES=dict(P.NAMES,dad='Dad');yy,xx=np.mgrid[0:H,0:W].astype(np.float32);X,Y=xx/
 def grade(a):
     """film look: corners and creases a little darker, soft glow round lights, gentle contrast, rich colours, dark screen edges"""
     q=(W//4,H//4);sm=cv2.resize(a.mean(2),q,interpolation=cv2.INTER_AREA);ao=sum(np.clip(cv2.GaussianBlur(sm,(0,0),r)-sm,0,.25)*w for r,w in ((4,.9),(11,.7)));a=a*(1-.9*cv2.resize(ao,(W,H)))[...,None]
-    hi=cv2.resize(np.clip(a-.72,0,1),q,interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(hi,(0,0),9)*.8+cv2.GaussianBlur(hi,(0,0),30)*.25;h=cv2.GaussianBlur(hi.max(2),(0,0),14)[...,None]*np.array([.10,.28,.75],np.float32)*.55
+    pk=a.max(2,keepdims=True);hi=cv2.resize(a*np.clip((pk-.66)/.30,0,1)**1.6,q,interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(hi,(0,0),3)*.16+cv2.GaussianBlur(hi,(0,0),10)*.26+cv2.GaussianBlur(hi,(0,0),30)*.24+cv2.GaussianBlur(hi,(0,0),70)*.14          # bloom: bright lights spill a soft glow, small to very wide
+    h=cv2.GaussianBlur(hi.max(2),(0,0),14)[...,None]*np.array([.10,.28,.75],np.float32)*.16
     a=np.clip(a+cv2.resize(g+h,(W,H)),0,1.2);a=a/(1+np.clip(a-.8,0,1)*.45);h=cv2.cvtColor(np.clip(a,0,1).astype(np.float32),cv2.COLOR_BGR2HSV);h[...,1]=np.clip(h[...,1]*(1+.15*(1-h[...,1])),0,.97);a=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)**.87;a=a*.72+smooth(a,-.02,1.02)*.28
     L=a.mean(2,keepdims=True);sh=(1-np.clip(L*2.4,0,1))**1.3;hl=smooth(L,.35,.95);a=a+sh*np.array([.034,.020,-.004],np.float32)+hl*np.array([-.055,.0,.022],np.float32);a=a*.965+.012
     v=np.clip(1.04-np.abs(X*2-1)**3*.42,0,1)*np.clip(1.03-np.abs(Y*2-1)**4*.5,0,1);return np.clip(a,0,1)*v[...,None]

@@ -78,12 +78,12 @@ def slow(t,X):
 def n3c():
     at,c,X,P=crash();area((-14,42,18),(0,6,3),24000,'#ffdcae',8);area((26,36,16),(0,8,3),12000,'#9fb8ff',10)
     def go(t):
-        s=slow(t,X);at(s);p=X.body('car',s).translation;k=max(0,s-X.HIT);j=.5*math.exp(-9*k)*(k>0);u=min(1,t/2);shoot((-20+3*u,44,18+j*math.sin(70*t)),(p.x*.6-1,5.2+.25*(p.y-5),4.6+j*math.cos(61*t)),30+4*u,roll=3+3*j*math.sin(50*t),fstop=8)
+        s=slow(t,X);at(s);p=X.body('car',s).translation;k=max(0,s-X.HIT);j=.5*math.exp(-9*k)*(k>0);u=min(1,t/2);shoot((-20+3*u,44,18+j*math.sin(70*t)),(p.x*.6-1,5.2+.25*(p.y-5),4.6+.85*min(0,p.z-2.)+j*math.cos(61*t)),30+4*u-3.5*max(0,t-1),roll=3+3*j*math.sin(50*t),fstop=8)
     return go,{}
 def n3d():
     at,c,X,P=crash();area((26,44,22),(-4,14,0),30000,'#9fb8ff',10);area((-26,38,12),(-4,16,0),17000,'#ffdcae',8);area((0,4,18),(-4,14,2),6000,'#ffc98a',4)
     def go(t):
-        s=X.HIT+.62+t*.62;at(s);p=X.body('car',s).translation;u=min(1,t/1.6);shoot((24-3*u,54,3.5-2*u),(p.x+1.5,p.y*.8+1.5,p.z*.93+2.5),31+3*u,roll=-5,fstop=8)
+        s=X.HIT+.62+t*.62;at(s);p=X.body('car',s).translation;u=min(1,t/1.6);shoot((24-3*u,54,3.5-2*u),(p.x-3.2*(1-.25*u),p.y*.8+1.5,p.z*.93+2.5),31+3*u,roll=-5,fstop=8)
     return go,{}
 # 4 ------------------------------------------------ the water
 def far(y=-95,z=36,hurt=(-9,13),people=False,light=True):

@@ -1,6 +1,6 @@
 """finishing: cold grade, glow, rain, breath, sparks, speech bubbles, name tags, words.  python post.py FRAMES OUT n,n,n   (1080x1920 pictures)"""
 import sys,json,math,os,numpy as np,cv2
-from PIL import Image,ImageDraw,ImageFont
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
 import story as ST
 E='/home/user/cocajolaoffical/town-story-engine/';W,H=1080,1920;FO=E+'assets/fonts/'
 def font(f,s,w=None):
@@ -63,8 +63,8 @@ def text(im,n,s,d):
         if o<1: B.putalpha(B.getchannel('A').point(lambda v:int(v*max(0,o))))
         ov.alpha_composite(B)
     if s['age']:
-        first=i in (1,13);a=min(1,max(0,t-.3)/.5) if first else 1;D=ImageDraw.Draw(ov);c=(40,46,58) if s.get('day') else (255,255,255)
-        if s.get('white',0)<.5: D.text((70,1500),s['age'],font=AF,fill=c+(int(235*a),))
+        first=i in (1,13);a=min(1,max(0,t-.3)/.5) if first else 1;D=ImageDraw.Draw(ov);c=(255,255,255)
+        if s.get('white',0)<.5: sh=Image.new('RGBA',(W,H),(10,14,26,0));ImageDraw.Draw(sh).text((72,1503),s['age'],font=AF,fill=(10,14,26,int(255*a)));z=sh.crop((20,1470,420,1620)).filter(ImageFilter.GaussianBlur(7));ov.alpha_composite(z,(20,1470));ov.alpha_composite(z,(20,1470));D.text((70,1500),s['age'],font=AF,fill=c+(int(235*a),))
     if i==12: a=min(1,t/.5,(s['T']-t)/.3);ImageDraw.Draw(ov).text((W/2,H*.46),'25 years later',font=YF,fill=(44,54,72,int(255*max(0,a))),anchor='mm')
     return Image.alpha_composite(I,ov).convert('RGB')
 def finish(im,n,d):

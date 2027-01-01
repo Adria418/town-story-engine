@@ -27,6 +27,8 @@ def belt():
     uv = nt.nodes.new("ShaderNodeUVMap"); mp = nt.nodes.new("ShaderNodeMapping"); mp.label = "BELT"; mp["tile"] = 48.0
     tx = nt.nodes.new("ShaderNodeTexImage"); tx.image = bpy.data.images.load(os.path.join(S.TEX, "wk_belt.png"), check_existing=True)
     nt.links.new(uv.outputs[0], mp.inputs[0]); nt.links.new(mp.outputs[0], tx.inputs[0]); nt.links.new(tx.outputs[0], b.inputs["Base Color"])
+    s4 = nt.nodes.new("ShaderNodeVectorMath"); s4.operation = "MULTIPLY"; s4.inputs[1].default_value = (4, 4, 1); nt.links.new(mp.outputs[0], s4.inputs[0]); an = nt.nodes.new("ShaderNodeTexImage"); an.image = bpy.data.images.load(os.path.join(S.TEX, "asphalt_nrm.jpg"), check_existing=True); an.image.colorspace_settings.name = "Non-Color"
+    nm = nt.nodes.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = .8; nt.links.new(s4.outputs[0], an.inputs[0]); nt.links.new(an.outputs[0], nm.inputs["Color"]); nt.links.new(nm.outputs[0], b.inputs["Normal"])
     R = 3.2; pts = [(X0, 0.0, X0)]                                      # (x, z, arc length)
     n = 40
     for i in range(1, n + 1):
@@ -83,22 +85,30 @@ def cliff(rng):
     ma = nt.nodes.new("ShaderNodeMath"); ma.operation = "MULTIPLY_ADD"; nt.links.new(nz.outputs["Fac"], ma.inputs[0]); ma.inputs[1].default_value = 9.0; nt.links.new(sp.outputs["Z"], ma.inputs[2])
     mr = nt.nodes.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -74; mr.inputs["From Max"].default_value = 4; nt.links.new(ma.outputs[0], mr.inputs["Value"])
     rp = nt.nodes.new("ShaderNodeValToRGB"); rp.color_ramp.interpolation = "LINEAR"; e = rp.color_ramp.elements
-    st = [(0.0, "#6d4a3a"), (.07, "#a4683f"), (.2, "#c98546"), (.215, "#a8663a"), (.33, "#cf8a4a"), (.45, "#e0a45e"), (.465, "#b87440"), (.6, "#d08c4c"), (.72, "#e6ae68"), (.735, "#b06c3a"), (.88, "#c98348"), (.93, "#7d4a2c"), (1.0, "#6a3d25")]
+    st = [(0.0, "#3f3a35"), (.06, "#5c5247"), (.15, "#8b7a64"), (.19, "#6f6152"), (.30, "#94826a"), (.38, "#a8967b"), (.41, "#77685a"), (.55, "#9a876d"), (.66, "#b09d80"), (.69, "#7b6b59"), (.84, "#937f65"), (.93, "#6a5744"), (1.0, "#4e3e2e")]
     while len(e) < len(st):
         e.new(.5)
     for q, (p, c) in zip(e, st):
         q.position = p; q.color = hexcol(c)
-    nt.links.new(mr.outputs[0], rp.inputs[0]); nt.links.new(rp.outputs[0], b.inputs["Base Color"])
-    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = .5; n2.inputs["Detail"].default_value = 2; nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
-    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .22; bp.inputs["Distance"].default_value = .8; nt.links.new(n2.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
-    me = bpy.data.meshes.new("wk_cliff"); me.from_pydata(v, [], f); me.materials.append(m); me.update(); S._link(bpy.data.objects.new("wk_cliff", me))
+    nt.links.new(mr.outputs[0], rp.inputs[0])
+    ph = nt.nodes.new("ShaderNodeTexImage"); ph.projection = "BOX"; ph.projection_blend = .4; ph.image = bpy.data.images.load(os.path.join(S.TEX, "concrete_col.jpg"), check_existing=True); pm = nt.nodes.new("ShaderNodeMapping"); pm.inputs["Scale"].default_value = (.055, .055, .11); nt.links.new(tc.outputs["Object"], pm.inputs[0]); nt.links.new(pm.outputs[0], ph.inputs[0])
+    n3 = nt.nodes.new("ShaderNodeTexNoise"); n3.inputs["Detail"].default_value = 9; n3.inputs["Roughness"].default_value = .68; n3.inputs["Scale"].default_value = .16; m3 = nt.nodes.new("ShaderNodeMapping"); m3.inputs["Scale"].default_value = (1, 1, 2.6); nt.links.new(tc.outputs["Object"], m3.inputs[0]); nt.links.new(m3.outputs[0], n3.inputs["Vector"])
+    k3 = nt.nodes.new("ShaderNodeMapRange"); k3.inputs["From Min"].default_value = .32; k3.inputs["From Max"].default_value = .66; k3.inputs["To Min"].default_value = .42; k3.inputs["To Max"].default_value = 1.25; nt.links.new(n3.outputs["Fac"], k3.inputs["Value"])
+    bw = nt.nodes.new("ShaderNodeRGBToBW"); nt.links.new(ph.outputs[0], bw.inputs[0]); k4 = nt.nodes.new("ShaderNodeMath"); k4.operation = "MULTIPLY_ADD"; nt.links.new(bw.outputs[0], k4.inputs[0]); k4.inputs[1].default_value = 1.1; k4.inputs[2].default_value = .62; k5 = nt.nodes.new("ShaderNodeMath"); k5.operation = "MULTIPLY"; nt.links.new(k3.outputs[0], k5.inputs[0]); nt.links.new(k4.outputs[0], k5.inputs[1])
+    vs3 = nt.nodes.new("ShaderNodeVectorMath"); vs3.operation = "SCALE"; nt.links.new(rp.outputs[0], vs3.inputs[0]); nt.links.new(k5.outputs[0], vs3.inputs["Scale"]); nt.links.new(vs3.outputs[0], b.inputs["Base Color"])
+    n2 = nt.nodes.new("ShaderNodeTexNoise"); n2.inputs["Scale"].default_value = .38; n2.inputs["Detail"].default_value = 8; nt.links.new(tc.outputs["Object"], n2.inputs["Vector"])
+    bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .9; bp.inputs["Distance"].default_value = 1.6; nt.links.new(n2.outputs["Fac"], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    me = bpy.data.meshes.new("wk_cliff"); me.from_pydata(v, [], f); me.materials.append(m); me.update(); rk = S._link(bpy.data.objects.new("wk_cliff", me))
+    rk.modifiers.new("w", "WELD"); sb = rk.modifiers.new("s", "SUBSURF"); sb.subdivision_type = "SIMPLE"; sb.levels = sb.render_levels = 3
+    for nm_, ty, sz, st_ in (("a", "VORONOI", 9.0, 2.6), ("b", "CLOUDS", 3.2, 2.0)):                  # broken ledges, then lumps
+        t = bpy.data.textures.new("wk_rk" + nm_, ty); t.noise_scale = sz; dm = rk.modifiers.new(nm_, "DISPLACE"); dm.texture = t; dm.texture_coords = "LOCAL"; dm.strength = st_; dm.mid_level = .6
     # the grass on top, with a fat lip that drips over the edge
-    top = outline(68.5, 46.2, n=80); g = _noise_mat("wk_grass", "#5cc235", "#74d844", scale=9, rough=.95, bump=.0, detail=1.5); g2 = _noise_mat("wk_grass2", "#54b631", "#6fd23f", scale=9, rough=.9, bump=.0, detail=1.5)
+    top = outline(68.5, 46.2, n=80); g = creatures_wk.texture(mat("wk_grass", "#6f9a42", .95), "photo:grass_col.jpg", 11.0, .6, .7); g2 = creatures_wk.texture(mat("wk_grass2", "#64883c", .95), "photo:grass_col.jpg", 13.0, .45, .5)
     n = len(top); vs = [(x, y, -1.0) for x, y in top]; fs = [tuple(reversed(range(n)))]
     me = bpy.data.meshes.new("wk_top"); me.from_pydata(vs, [], fs); me.materials.append(g); S._link(bpy.data.objects.new("wk_top", me))
     vs, fs = [], []
     for i, (x, y) in enumerate(top):
-        q = 2.4 + 1.7 * abs(math.sin(i * 1.9)) + 1.6 * (random.Random(i).random() > .6)
+        q = -.3 + .9 * random.Random(i).random() + .5 * abs(math.sin(i * 1.3))
         vs += [(x, y, -1.0), (x + (1.0 if x > 28 else 0), y * 1.022, -2.0), (x + (.6 if x > 28 else 0), y * 1.012, -1.6 - q)]
     for i in range(n - 1):
         for k in (0, 1):
@@ -108,7 +118,7 @@ def cliff(rng):
 
 
 def ocean(rng, night, dusk):
-    deep, mid, near = ("#0d2a5c", "#174a86", "#2f7fb0") if night else (("#3b3f8f", "#8a4f9a", "#e58a8a") if dusk else ("#0f6fc4", "#17a3dc", "#4fe0dc"))
+    deep, mid, near = ("#0a1c3d", "#10305a", "#1c4a72") if night else (("#2b2f63", "#4b3d74", "#7d5a80") if dusk else ("#0b3f63", "#12607f", "#2f8c98"))
     m = bpy.data.materials.new("wk_sea"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .22
     tc = nt.nodes.new("ShaderNodeTexCoord"); sp = nt.nodes.new("ShaderNodeSeparateXYZ"); nt.links.new(tc.outputs["Object"], sp.inputs[0])
 
@@ -133,26 +143,31 @@ def ocean(rng, night, dusk):
     for q, (p, c) in zip(e, st):
         q.position = p; q.color = hexcol(c)
     nt.links.new(mr.outputs[0], rp.inputs[0])
-    vo = nt.nodes.new("ShaderNodeTexVoronoi"); vo.feature = "DISTANCE_TO_EDGE"; vo.voronoi_dimensions = "4D"; vo.inputs["Scale"].default_value = .055      # cartoon foam net
-    d = vo.inputs["W"].driver_add("default_value").driver; d.type = "SCRIPTED"; d.expression = "frame*0.012"
-    mx = nt.nodes.new("ShaderNodeVectorMath"); mx.operation = "ADD"; nt.links.new(tc.outputs["Object"], mx.inputs[0]); sc = nt.nodes.new("ShaderNodeVectorMath"); sc.operation = "SCALE"; sc.inputs["Scale"].default_value = 14.0
-    nt.links.new(nz.outputs["Color"], sc.inputs[0]); nt.links.new(sc.outputs[0], mx.inputs[1]); nt.links.new(mx.outputs[0], vo.inputs["Vector"])
-    line = ma("LESS_THAN", vo.outputs["Distance"], ma("MULTIPLY", ma("SUBTRACT", 1.0, ma("MINIMUM", ma("DIVIDE", wob, 210.0), 1.0)), .085))
-    ring = ma("LESS_THAN", ma("ABSOLUTE", ma("SUBTRACT", wob, 9.0)), 5.0)
-    foam = ma("MINIMUM", ma("ADD", ma("MULTIPLY", line, .34 if night or dusk else .5), ma("MULTIPLY", ring, .95)), 1.0)
-    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; nt.links.new(foam, mix.inputs[0]); nt.links.new(rp.outputs[0], mix.inputs[6]); mix.inputs[7].default_value = hexcol("#9fb9e0" if night else "#ffffff")
+    def wave(sc, det, sp_, stretch=(1, 1, 1)):
+        mm = nt.nodes.new("ShaderNodeMapping"); mm.inputs["Scale"].default_value = stretch; mm.inputs["Rotation"].default_value = (0, 0, .5); nt.links.new(tc.outputs["Object"], mm.inputs[0])
+        q = nt.nodes.new("ShaderNodeTexNoise"); q.noise_dimensions = "4D"; q.inputs["Scale"].default_value = sc; q.inputs["Detail"].default_value = det; q.inputs["Roughness"].default_value = .6; nt.links.new(mm.outputs[0], q.inputs["Vector"])
+        d = q.inputs["W"].driver_add("default_value").driver; d.type = "SCRIPTED"; d.expression = "frame*%g" % sp_; return q.outputs["Fac"]
+    w1, w2, w3 = wave(.035, 3, .012, (1, .45, 1)), wave(.16, 5, .03, (1, .5, 1)), wave(.11, 7, .02)
+    far = ma("SUBTRACT", 1.0, ma("MINIMUM", ma("DIVIDE", dist, 900.0), .85))
+    shore = ma("SUBTRACT", 1.0, ma("MINIMUM", ma("DIVIDE", wob, 42.0), 1.0))                           # broken surf round the rock, a few white caps further out
+    surf = ma("MINIMUM", ma("MAXIMUM", ma("MULTIPLY", ma("SUBTRACT", ma("ADD", w3, ma("MULTIPLY", shore, .30)), .64), 9.0), 0.0), 1.0)
+    caps = ma("MINIMUM", ma("MAXIMUM", ma("MULTIPLY", ma("SUBTRACT", w2, .665), 9.0), 0.0), .55)
+    foam = ma("MINIMUM", ma("ADD", surf, ma("MULTIPLY", caps, far)), .92)
+    lw = nt.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = .25
+    sk = nt.nodes.new("ShaderNodeMix"); sk.data_type = "RGBA"; nt.links.new(ma("MULTIPLY", lw.outputs["Facing"], .55), sk.inputs[0]); nt.links.new(rp.outputs[0], sk.inputs[6]); sk.inputs[7].default_value = hexcol("#33488a" if night else ("#e08a78" if dusk else "#8fc3e4"))
+    mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; nt.links.new(foam, mix.inputs[0]); nt.links.new(sk.outputs[2], mix.inputs[6]); mix.inputs[7].default_value = hexcol("#8ea4cc" if night else "#f4f8f8")
     nt.links.new(mix.outputs[2], b.inputs["Base Color"])
-    b2 = nt.nodes.new("ShaderNodeBump"); b2.inputs["Strength"].default_value = .35; b2.inputs["Distance"].default_value = 3.0; nt.links.new(nz.outputs["Fac"], b2.inputs["Height"]); nt.links.new(b2.outputs[0], b.inputs["Normal"])
+    b2 = nt.nodes.new("ShaderNodeBump"); b2.inputs["Distance"].default_value = 7.0; nt.links.new(ma("MULTIPLY", far, .75), b2.inputs["Strength"]); nt.links.new(ma("ADD", ma("MULTIPLY", w1, 1.2), ma("MULTIPLY", w2, .55)), b2.inputs["Height"]); nt.links.new(b2.outputs[0], b.inputs["Normal"])
     plane("wk_sea", -2600, -2600, 2600, 2600, SEA, m)
     # rocks standing in the foam, two little islands, two sail boats
-    B = Batch("wk_far"); R1, R2 = mat("wk_r1", "#a9693f", .95), mat("wk_r2", "#c98748", .95); gr = mat("wk_ig", "#5fb636", .9); wh, rd = mat("wk_sail", "#fffaf0", .8), mat("wk_sail2", "#ef4b3d", .7)
+    B = Batch("wk_far"); X = creatures_wk.texture; R1, R2 = X(mat("wk_r1", "#6b5f52", .95), "photo:concrete_col.jpg", 14.0, .6, .9), X(mat("wk_r2", "#8a7a66", .95), "photo:concrete_col.jpg", 14.0, .6, .9); gr = X(mat("wk_ig", "#5c7f3c", .9), "photo:grass_col.jpg", 40.0, .6, .8); wh, rd = mat("wk_sail", "#fffaf0", .8), mat("wk_sail2", "#ef4b3d", .7)
     for x, y, s in ((46, 30, 6), (55, 18, 4), (60, -14, 5.5), (40, 52, 4.5), (6, 58, 5), (-40, 56, 6), (76, 4, 3.5), (30, -58, 6), (70, -40, 4)):
-        B.sphere((x, y, SEA), s * 1.15, R1, seg=9, rings=6, scale=(1, .9, 1.25), jitter=rng); B.sphere((x + s, y + s * .5, SEA), s * .75, R2, seg=8, rings=5, scale=(1.1, 1, .9), jitter=rng)
+        B.sphere((x, y, SEA), s * 1.15, R1, seg=14, rings=9, scale=(1, .9, 1.25), jitter=rng); B.sphere((x + s, y + s * .5, SEA), s * .75, R1, seg=12, rings=8, scale=(1.1, 1, .9), jitter=rng)
     for x, y, s in ((330, -420, 1.0), (-120, -620, 1.5), (620, -160, 1.3), (520, 330, 1.2), (-160, 640, 1.4)):
-        B.cone((x, y, SEA - 4), 62 * s, 48 * s, 14 * s, R2, sides=14); B.sphere((x, y, SEA + 9 * s), 47 * s, gr, seg=16, rings=8, scale=(1, 1, .42))
+        B.sphere((x, y, SEA - 4), 60 * s, R2, seg=30, rings=16, scale=(1, 1, .36), jitter=rng); B.sphere((x, y, SEA + 9 * s), 48 * s, gr, seg=24, rings=12, scale=(1, 1, .40), jitter=rng)
         for i in range(7):
             a = i * 2.4; q = 20 * s * math.sqrt(i / 3)
-            B.cone((x + q * math.cos(a), y + q * math.sin(a), SEA + 20 * s), 7 * s, 0, 26 * s, gr, sides=8)
+            put_tree(x + q * math.cos(a), y + q * math.sin(a), SEA + 22 * s, 1.5 * s, i)
     for x, y, s, c in ((190, -170, 1.0, rd), (240, 120, 1.0, wh), (60, 260, 1.1, rd), (120, -330, 1.3, wh)):
         B.box((x, y, SEA + 1.5 * s), (16 * s, 5 * s, 3.6 * s), mat("wk_hull", "#7a4a2b", .8)); B.box((x, y, SEA + 13 * s), (.6 * s, .6 * s, 22 * s), wh)
         vs, fs = B.parts.setdefault(c, ([], [])); o = len(vs); vs += [(x + .8 * s, y, SEA + 5 * s), (x + 10 * s, y, SEA + 5 * s), (x + .8 * s, y, SEA + 23 * s), (x - .8 * s, y, SEA + 5 * s), (x - 7 * s, y, SEA + 5 * s), (x - .8 * s, y, SEA + 19 * s)]; fs += [(o, o + 1, o + 2), (o + 3, o + 5, o + 4)]
@@ -262,34 +277,133 @@ def wall(rng, night):
         s = r.choice((-1, 1)); y = s * r.uniform(27.6, 33.6); x = -79 + r.choice((-1, 1)) * r.uniform(4.7, 5.4)
         for k in range(4):
             I.cone((x + r.uniform(-.4, .4), y + r.uniform(-.4, .4), -1.1), .16, 0, r.uniform(1.0, 2.1), r.choice((g, g2)), sides=4)
+    creatures_wk.texture(w1, "grain_z", 1.0, .32, .5); creatures_wk.texture(w2, "grain_x", 1.0, .32, .5)
     B.build(); L.build(); I.build()
 
 
+_T = {}
+
+
+def card_mat(name, img, tint=(1, 1, 1)):
+    m = bpy.data.materials.new(name); m.use_nodes = True; m.surface_render_method = "DITHERED"; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Roughness"].default_value = .9; b.inputs["Specular IOR Level"].default_value = .08; L = nt.links
+    t = nt.nodes.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(os.path.join(S.TEX, img), check_existing=True); g = nt.nodes.new("ShaderNodeMath"); g.operation = "GREATER_THAN"; g.inputs[1].default_value = .3; L.new(t.outputs[1], g.inputs[0]); L.new(g.outputs[0], b.inputs["Alpha"])
+    tc = nt.nodes.new("ShaderNodeTexCoord"); n = nt.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = .33; L.new(tc.outputs["Object"], n.inputs["Vector"]); r = nt.nodes.new("ShaderNodeMapRange"); r.inputs["From Min"].default_value, r.inputs["From Max"].default_value, r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = .3, .7, .8, 1.75
+    L.new(n.outputs["Fac"], r.inputs["Value"]); v = nt.nodes.new("ShaderNodeVectorMath"); v.operation = "SCALE"; L.new(t.outputs[0], v.inputs[0]); L.new(r.outputs[0], v.inputs["Scale"]); w = nt.nodes.new("ShaderNodeVectorMath"); w.operation = "MULTIPLY"; w.inputs[1].default_value = tint; L.new(v.outputs[0], w.inputs[0]); L.new(w.outputs[0], b.inputs["Base Color"])
+    return m
+
+
+def cards(name, items, m):
+    """items: (centre, size, outward normal, spin, tip) -> one mesh of leafy pictures, shaded like a round crown"""
+    from mathutils import Vector
+    v, f, uv, nr = [], [], [], []
+    for c, s, n, a, face in items:
+        n = Vector(n).normalized(); face = Vector(face).normalized(); u = face.cross(Vector((.013, .02, 1))).normalized(); w = u.cross(face).normalized(); u2 = u * math.cos(a) + w * math.sin(a); w2 = w * math.cos(a) - u * math.sin(a); o = len(v); c = Vector(c)
+        for p, q in ((-.5, -.5), (.5, -.5), (.5, .5), (-.5, .5)):
+            v.append(tuple(c + u2 * p * s + w2 * q * s)); uv.append((p + .5, q + .5)); nr.append(tuple(n))
+        f.append((o, o + 1, o + 2, o + 3))
+    me = bpy.data.meshes.new(name); me.from_pydata(v, [], f); me.materials.append(m); ul = me.uv_layers.new(name="UVMap")
+    for i, l in enumerate(me.loops):
+        ul.data[i].uv = uv[l.vertex_index]
+    me.normals_split_custom_set_from_vertices(nr); return me
+
+
+def tree_parts(k):
+    """three real-looking broadleaf trees, made once and placed many times"""
+    if k in _T:
+        return _T[k]
+    r = random.Random(40 + k); B = Batch("wk_trunk"); bark = _T.get("bark") or creatures_wk.texture(mat("wk_bark", "#6a5544", .95), "grain_z", 1.3, .5, 1.4); _T["bark"] = bark; lm = _T.get("leaf") or card_mat("wk_leafcard", "wk_leaves.png"); _T["leaf"] = lm
+    vs, fs = B.parts.setdefault(bark, ([], [])); tips = []
+
+    def limb(p, d, L, r0, dep):
+        n = 5 if dep == 0 else 3; ring = None
+        for i in range(n + 1):
+            t = i / n; rr = r0 * (1 - .45 * t) * (1.35 if dep == 0 and i == 0 else 1); a = d.orthogonal().normalized(); b = d.cross(a).normalized(); o = len(vs); S_ = 10 if dep == 0 else 6
+            vs.extend(tuple(p + (a * math.cos(q * 2 * math.pi / S_) + b * math.sin(q * 2 * math.pi / S_)) * rr * r.uniform(.92, 1.08)) for q in range(S_))
+            if ring is not None:
+                fs.extend((ring + q, ring + (q + 1) % S_, o + (q + 1) % S_, o + q) for q in range(S_))
+            ring = o
+            if i < n:
+                p = p + d * (L / n); d = (d + Vector((r.uniform(-.12, .12), r.uniform(-.12, .12), .05))).normalized()
+        if dep < 2:
+            for q in range(5 if dep == 0 else 3):
+                a = q * 2.4 + r.uniform(-.4, .4); e = Vector((math.cos(a), math.sin(a), r.uniform(.45, .95) if dep == 0 else r.uniform(.2, .8))); limb(p - d * L * (.22 * q / 3 if dep == 0 else 0), (e + d * .5).normalized(), L * r.uniform(.5, .66), r0 * .5, dep + 1)
+        else:
+            tips.append(p)
+    from mathutils import Vector
+    limb(Vector((0, 0, -.6)), Vector((r.uniform(-.06, .06), r.uniform(-.06, .06), 1)).normalized(), 8.2, .85, 0)
+    c = sum(tips, Vector()) / len(tips); it = []
+    for p in tips:
+        for _ in range(34):
+            q = p + Vector((r.gauss(0, 1.35), r.gauss(0, 1.35), r.gauss(.3, 1.0))); n = (q - c) * Vector((1, 1, 1.25)) if 0 else Vector(((q - c).x, (q - c).y, (q - c).z * 1.2 + 1.2)); e = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .5)))
+            it.append((q, r.uniform(1.9, 3.1), n, r.uniform(-1.2, 1.2), e))
+    core = _T.get("core") or mat("wk_core", "#26381a", 1.0, 0.0, 0.0); _T["core"] = core; C = Batch("c")          # dark middle of the crown: no bright holes
+    for p in tips:
+        C.sphere(tuple(p + Vector((0, 0, .2))), 1.35, core, seg=8, rings=6, scale=(1, 1, .8), jitter=r)
+    cv, cf = C.parts[core]
+    me = cards("wk_crown", it, lm); tr = bpy.data.meshes.new("wk_trunk"); o = len(vs); nf = len(fs); tr.from_pydata(vs + cv, [], fs + [tuple(o + i for i in q) for q in cf]); tr.materials.append(bark); tr.materials.append(core); tr.polygons.foreach_set("material_index", [0] * nf + [1] * len(cf))
+    for p in tr.polygons:
+        p.use_smooth = True
+    _T[k] = (tr, me); return _T[k]
+
+
+def put_tree(x, y, z, s, k=0, yaw=0.0):
+    for me in tree_parts(k % 3):
+        ob = S._link(bpy.data.objects.new("wk_tree", me)); ob.location = (x, y, z); ob.scale = (s, s, s); ob.rotation_euler[2] = yaw or k * 1.3
+
+
 def ptree(B, K, rng, x, y, s=1.0):
-    """a cartoon lollipop tree: a fat bent trunk under big smooth puffs, lighter on top"""
-    b = rng.uniform(-1.1, 1.1) * s; n = 6
-    for i in range(n):
-        t = i / n; B["bark"].cone((x + b * t * t, y, 9.5 * s * t - .3), (1.35 - .75 * t ** .6) * s, (1.35 - .75 * ((i + 1) / n) ** .6) * s, 9.5 * s / n + .35, K["bark"], sides=14)
-    for dx, dy, dz, q, l in ((0, 0, 13.2, 4.6, 0), (-3.7, .6, 11.0, 3.2, 2), (3.6, -.4, 11.3, 3.3, 0), (.4, 2.4, 11.0, 3.3, 0), (0, -2.6, 11.2, 3.0, 2), (-1.9, .8, 16.3, 3.1, 1), (2.0, .3, 15.9, 2.9, 1), (.2, .6, 18.2, 2.3, 1)):
-        B["puff"].sphere((x + b + (dx + rng.uniform(-.4, .4)) * s, y + dy * s, dz * s), q * s, K["leaf%d" % l], seg=22, rings=14, scale=(1, 1, .9))
+    put_tree(x, y, -.6, s * 1.05, int(abs(x) + abs(y)), rng.uniform(0, 6.2))
 
 
 def pbush(B, K, rng, x, y, s=1.0):
-    for dx, q, l in ((-1.7, 1.35, 2), (1.6, 1.45, 0), (0, 1.95, 1)):
-        B["puff"].sphere((x + dx * s, y + rng.uniform(-.2, .3), q * .62 * s - .9), q * s, K["leaf%d" % l], seg=18, rings=12, scale=(1, .9, .92))
+    from mathutils import Vector
+    tree_parts(0)
+    if "bush" not in _T:
+        r = random.Random(8); it = []
+        for i in range(150):
+            a, e = r.uniform(0, 6.28), math.asin(r.uniform(-.05, 1)); n = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); q = Vector((n.x * 2.5, n.y * 1.7, n.z * 1.9 + .1)) * r.uniform(.55, 1)
+            it.append((q, r.uniform(1.2, 1.9), n + Vector((0, 0, .5)), r.uniform(-.7, .7), n + Vector((r.gauss(0, .7), r.gauss(0, .7), r.gauss(0, .4)))))
+        _T["bush"] = cards("wk_bush", it, _T["leaf"])
+    ob = S._link(bpy.data.objects.new("wk_bush", _T["bush"])); ob.location = (x, y, -1.0); ob.scale = (s, s, s * rng.uniform(.85, 1.1)); ob.rotation_euler[2] = rng.choice((0, 3.14)) + rng.uniform(-.3, .3)
+
+
+def lawn(rng):
+    """tufts of real grass on the strips beside the road and hanging over the cliff edge, with a few wild flowers"""
+    from mathutils import Vector
+    r = random.Random(17); B = Batch("wk_wild"); pet = [mat("wk_pet%d" % i, c, .8) for i, c in enumerate(("#f4f1ea", "#d98aa8", "#e8c65a"))]; st = mat("wk_stalk", "#5d7f3a", .9)
+    vs, fs, nr = [], [], []
+
+    def tuft(x, y, z, h, lean=(0, 0), n=9, down=0.0):
+        """a bunch of single bent blades"""
+        for _ in range(n):
+            a = r.uniform(0, 6.283); q = h * r.uniform(.55, 1.15); w = r.uniform(.035, .06); bx, by = math.cos(a) * q * r.uniform(.1, .5) + lean[0] * q, math.sin(a) * q * r.uniform(.1, .5) + lean[1] * q; px, py = x + r.gauss(0, .2), y + r.gauss(0, .2); ux, uy = -math.sin(a + .6) * w, math.cos(a + .6) * w; o = len(vs)
+            vs.extend([(px - ux, py - uy, z), (px + ux, py + uy, z), (px + bx * .35 + ux * .8, py + by * .35 + uy * .8, z + q * .55), (px + bx * .35 - ux * .8, py + by * .35 - uy * .8, z + q * .55), (px + bx, py + by, z + q * (1 - down))]); fs.extend([(o, o + 1, o + 2, o + 3), (o + 3, o + 2, o + 4)]); nr.extend([(bx * .2, by * .2, 1)] * 5)
+    for side in (1, -1):
+        for i in range(3600 if side > 0 else 1500):
+            tuft(r.uniform(-75, 50), side * (25.5 + 19.8 * r.random() ** (1.3 if side > 0 else 1)), -1.02, r.uniform(.3, .75))
+    for i, (x, y) in enumerate(outline(68.5, 46.2, n=160)):
+        if x > -80:
+            for k in range(5):
+                o = Vector((1 if x > 30 else 0, .9 if y > 0 else -.9, 0)).normalized(); tuft(x + r.uniform(-.9, .9) + o.x * .25, y + r.uniform(-.5, .5) + o.y * .25, -1.15, r.uniform(.6, 1.2), (o.x * .7, o.y * .7), 7, .75)
+    gm = _noise_mat("wk_blade", "#4f7a2a", "#86a84a", scale=55, rough=.9, detail=3); me = bpy.data.meshes.new("wk_lawn"); me.from_pydata(vs, [], fs); me.materials.append(gm); me.normals_split_custom_set_from_vertices([tuple(Vector(q).normalized()) for q in nr]); S._link(bpy.data.objects.new("wk_lawn", me)).visible_shadow = False
+    for i in range(70):
+        x, y = r.uniform(-72, 48), 27.5 + 16 * r.random(); h = r.uniform(.5, .95); c = pet[r.randrange(3)]; B.box((x, y, -1 + h / 2), (.05, .05, h), st); B.sphere((x, y, -1 + h), .1, pet[2], seg=8, rings=5)
+        for k in range(6):
+            a = k * 1.047; B.sphere((x + .17 * math.cos(a), y + .17 * math.sin(a), -1 + h), .12, c, seg=7, rings=4, scale=(1, 1, .4))
+    B.build(shadows=False)
 
 
 def build(rng, lk):
     nm = str(lk.get("name", "")); night = bool(lk.get("night")); dusk = "dusk" in nm
-    lit = night or dusk; creatures_wk.NIGHT = lit
-    belt(); cliff(rng); ocean(rng, night, dusk); clouds(night, dusk); wall(rng, night)
+    lit = night or dusk; creatures_wk.NIGHT = lit; creatures_wk.GLOW = .55 if dusk else 1.0
+    belt(); cliff(rng); ocean(rng, night, dusk); wall(rng, night)
     K = {}
-    leaf = [mat("wk_leaf%d" % i, a, .8) for i, a in enumerate(("#4fbf34", "#86df48", "#2fa03c"))]
-    K = dict(bark=mat("wk_bark", "#7a5236", .95), leaf0=leaf[0], leaf1=leaf[1], leaf2=leaf[2], fl_w=mat("wk_flw", "#ffffff"), fl_p=mat("wk_flp", "#ff6fa5"), fl_y=mat("wk_fly", "#ffd23e"),
-             iron=mat("wk_iron", "#2b2f3a", .4), lamp_on=emit_mat("wk_lampon", "#ffd98a", 7.0), lamp_off=mat("wk_lampoff", "#f6eeda", .3), fence=mat("wk_fence", "#fffaf0", .7), deck=mat("wk_deck", "#a06c3e", .8))
+    X = creatures_wk.texture; leaf = [X(mat("wk_leaf%d" % i, a, .8), "leaf", 2.6, .30, .55) for i, a in enumerate(("#4fbf34", "#86df48", "#2fa03c"))]
+    K = dict(bark=X(mat("wk_bark", "#7a5236", .95), "grain_z", 1.3, .42, 1.0), leaf0=leaf[0], leaf1=leaf[1], leaf2=leaf[2], fl_w=mat("wk_flw", "#ffffff"), fl_p=mat("wk_flp", "#ff6fa5"), fl_y=mat("wk_fly", "#ffd23e"),
+             iron=mat("wk_iron", "#2b2f3a", .4), lamp_on=emit_mat("wk_lampon", "#ffd98a", 7.0), lamp_off=mat("wk_lampoff", "#f6eeda", .3), fence=X(mat("wk_fence", "#fffaf0", .7), "grain_z", 1.0, .14, .3), deck=X(mat("wk_deck", "#a06c3e", .8), "grain_x", 1.0, .34, .5))
     B = {k: Batch("wk_" + k) for k in ("bark", "leaf", "flower", "puff", "iron", "lamp", "fence", "deck", "rail")}
     # the frame of the treadmill: to the town it is just a kerb
-    r1, r2, sv = mat("wk_rail", "#3a3e4b", .5), mat("wk_rail2", "#565c6d", .45), mat("wk_silver", "#cfd4de", .3)
+    r1, r2, sv = X(mat("wk_rail", "#3a3e4b", .5), "photo:concrete_col.jpg", 9.0, .25, .3), X(mat("wk_rail2", "#686e7e", .6), "photo:concrete_col.jpg", 7.0, .4, .5), mat("wk_silver", "#cfd4de", .3)
     for s in (-1, 1):
         B["rail"].box(((X0 + X1) / 2, s * 23.6, -2.6), (X1 - X0 + 2, 3.0, 6.4), r1); B["rail"].box(((X0 + X1) / 2, s * 23.6, .68), (X1 - X0 + 2, 3.2, .3), r2)
         for i in range(20):
@@ -311,17 +425,15 @@ def build(rng, lk):
         B["deck"].box((x, -28.6, .8), (5, 1.4, .3), K["deck"]); B["deck"].box((x, -29.4, 1.8), (5, .25, 1.4), K["deck"])
         for s in (-1, 1):
             B["iron"].box((x + s * 2, -28.8, 0), (.3, 1.2, 1.7), K["iron"])
-    for i in range(26):                                              # flowers in the near strip, low so they never block a shot
-        x = -70 + i * 5.2; B["leaf"].sphere((x, 33 + 5 * math.sin(i * 2.1), -.9), .9, leaf[i % 3], seg=8, rings=5, scale=(1, 1, .6)); B["flower"].box((x + .2, 33.3 + 5 * math.sin(i * 2.1), -.2), (.55, .55, .5), K[("fl_w", "fl_p", "fl_y")[i % 3]])
+    lawn(rng)
     # keep-walking road sign beside the kerb
     # land behind the wall: hills and pines, so the giant's side is a place too
-    H = Batch("wk_hills"); hill = _noise_mat("wk_hill", "#58a83c", "#79c650", scale=8, rough=.95)
+    H = Batch("wk_hills"); hill = X(mat("wk_hill", "#5f8540", .95), "photo:grass_col.jpg", 22.0, .6, .8)
     for x, y, r, h in ((-260, -34, 40, .5), (-290, 20, 46, .6), (-215, -40, 22, .5), (-330, -30, 60, .8), (-235, 36, 20, .5)):
-        H.sphere((x, y, -4), r, hill, seg=20, rings=10, scale=(1, 1, h))
+        H.sphere((x, y, -4), r, hill, seg=36, rings=18, scale=(1, 1, h), jitter=None)
     for i in range(16):
         a = rng.uniform(-215, -300); y = rng.choice((-1, 1)) * rng.uniform(18, 42); s = rng.uniform(.9, 1.6)
-        for t in range(3):
-            H.cone((a, y, 2 + t * 5 * s), (6 - 1.5 * t) * s, 0, 9 * s, leaf[2], sides=9)
+        put_tree(a, y, 0, s * 1.25, i)
     H.build()
     for x, y, s in ((-100, -36, 1.2), (-128, -38, 1.0), (-160, -36, 1.2), (-190, -34, 1.0)):
         ptree(B, K, rng, x, y, s)

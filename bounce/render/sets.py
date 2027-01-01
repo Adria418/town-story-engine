@@ -2029,7 +2029,8 @@ LOOKS["sh_morning"] = dict(LOOKS["lie_day"], sun=dict(energy=2.7, elev=34.0, az=
 LOOKS["sh_dusk"] = dict(LOOKS["lo_dusk"], lit=True, exposure=0.02, sat=1.24, contrast=0.12, sun=dict(energy=2.7, elev=19.0, az=-58.0, color="#ffc48a", angle=3.0), dof=((18.0, 0.0), (10.0, 2.0), (5.5, 4.0)),
                         ambient=dict(color="#b8a4e0", strength=0.9))
 # NEVER STOP WALKING (2026-12-31): the cliff town. Clear air far out (the ocean must be seen), sharp backgrounds
-LOOKS["wk_day"] = dict(LOOKS["lie_day"], sat=1.28, haze=dict(color="#c4e8ff", start=230.0, scale=700.0, max=0.6), dof=((18.0, 0.0), (5.0, 0.0)), sun=dict(energy=2.7, elev=42.0, az=24.0, color="#fff0d2", angle=0.5))
-LOOKS["wk_night"] = dict(LOOKS["lo_night"], exposure=0.78, sat=1.3, contrast=0.1, haze=dict(color="#3f5496", start=150.0, scale=420.0, max=0.6), dof=((18.0, 0.0), (5.0, 0.0)), sun=dict(energy=1.35, elev=40.0, az=30.0, color="#b4c6ff", angle=0.5), ambient=dict(color="#5f74c0", strength=0.95))
-LOOKS["wk_dusk"] = dict(LOOKS["sh_dusk"], sat=1.24, dof=((18.0, 0.0), (5.0, 0.0)), haze=dict(color="#e89a92", start=260.0, scale=700.0, max=0.5), sun=dict(energy=2.8, elev=22.0, az=44.0, color="#ffc48a", angle=0.5))
+LOOKS["wk_day"] = dict(LOOKS["lie_day"], sat=1.08, haze=dict(color="#c4e8ff", start=230.0, scale=700.0, max=0.6), dof=((18.0, 0.0), (10.0, 1.5), (5.5, 4.0)), contrast=0.13, bloom=0.5, bloom_threshold=0.85, sun=dict(energy=3.15, elev=40.0, az=24.0, color="#ffedcf", angle=0.5), ambient=dict(color="#b4c6f6", strength=0.9))
+LOOKS["wk_night"] = dict(LOOKS["lo_night"], exposure=0.78, sat=1.14, contrast=0.1, haze=dict(color="#3f5496", start=150.0, scale=420.0, max=0.6), dof=((18.0, 0.0), (10.0, 1.5), (5.5, 4.0)), bloom=0.9, sun=dict(energy=1.55, elev=40.0, az=-38.0, color="#b4c8ff", angle=0.5, fixed=True), ambient=dict(color="#5f74c0", strength=0.95))
+LOOKS["wk_dusk"] = dict(LOOKS["sh_dusk"], sat=1.16, dof=((18.0, 0.0), (10.0, 1.5), (5.5, 4.0)), haze=dict(color="#e89a92", start=260.0, scale=700.0, max=0.5), contrast=0.14, bloom=0.7, sun=dict(energy=3.1, elev=22.0, az=44.0, color="#ffb469", angle=0.5))
+LOOKS["wk_day_wall"] = dict(LOOKS["wk_day"], sun=dict(LOOKS["wk_day"]["sun"], az=-48.0, elev=46.0))     # the sun rakes over the stones of the wall
 LOOKS["sh_hall"] = dict(LOOKS["lo_room"], sat=1.18, contrast=0.08)

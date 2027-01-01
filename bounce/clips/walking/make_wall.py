@@ -53,5 +53,5 @@ mc = np.array([92, 128, 52], np.float32) * (.72 + .55 * fine + .45 * (mid - .5))
 cv2.imwrite(T + "/wk_wall_col.jpg", np.clip(col[..., ::-1] * 1.12, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
 hb = cv2.GaussianBlur(hgt, (0, 0), 1.1); gx = cv2.Sobel(hb, cv2.CV_32F, 1, 0, ksize=3) / 8 * P * .34; gy = cv2.Sobel(hb, cv2.CV_32F, 0, 1, ksize=3) / 8 * P * .34
 n = np.stack([-gx, gy, np.ones_like(gx)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); cv2.imwrite(T + "/wk_wall_nrm.png", ((n[..., ::-1] * .5 + .5) * 255).astype(np.uint8))
-cv2.imwrite(T + "/wk_wall_h.png", np.clip(cv2.resize(cv2.GaussianBlur(hgt, (0, 0), 2), (W * 6 + 1, H * 6 + 1), interpolation=cv2.INTER_AREA) * 160, 0, 255).astype(np.uint8))
+cv2.imwrite(T + "/wk_wall_h.png", np.clip(cv2.resize(cv2.GaussianBlur(hgt, (0, 0), 2), (W * 3 + 1, H * 3 + 1), interpolation=cv2.INTER_AREA) * 160, 0, 255).astype(np.uint8))
 json.dump([[round(float(v), 3) for v in q] for q in st], open(os.path.join(T, "wk_wall_stones.json"), "w")); print(len(st), "stones", w, h)

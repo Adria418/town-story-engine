@@ -11,6 +11,7 @@ from creatures_mr import img_mat, mesh
 from creatures_pizza import picture, tube, _mat
 
 NIGHT = False
+GLOW = 1.0
 _M = {}
 
 
@@ -18,6 +19,46 @@ def M(name, col, rough=.6, emit=0.0):
     if name not in _M:
         _M[name] = mat("wk_" + name, col, rough, emit)
     return _M[name]
+
+
+def texture(m, kind, size=1.0, amt=.25, bump=.3):
+    """surface detail on top of a plain colour, fixed to the object so nothing crawls or flickers.
+    grain_x / grain_z: wood with the grain lying down / standing up; tiles: roof tiles; brick; leaf: leafy clumps; photo:<file>: a real photo's light and dark"""
+    nt = m.node_tree; b = nt.nodes["Principled BSDF"]; col = tuple(b.inputs["Base Color"].default_value); L = nt.links
+    N = lambda t, **k: [n := nt.nodes.new("ShaderNode" + t), [setattr(n, a, v) for a, v in k.items()]][0]
+    tc = N("TexCoord").outputs["Object"]; mp = N("Mapping"); L.new(tc, mp.inputs[0]); sc = mp.inputs["Scale"]
+    if kind in ("tiles", "brick"):
+        sp = N("SeparateXYZ"); L.new(tc, sp.inputs[0]); cb = N("CombineXYZ"); br = N("TexBrick")
+        ab = N("Math", operation="ABSOLUTE"); L.new(sp.outputs["X"], ab.inputs[0]); ad = N("Math", operation="ADD"); L.new(sp.outputs["X"], ad.inputs[0]); L.new(sp.outputs["Y"], ad.inputs[1])
+        L.new(sp.outputs["Y"] if kind == "tiles" else ad.outputs[0], cb.inputs[0]); L.new(ab.outputs[0] if kind == "tiles" else sp.outputs["Z"], cb.inputs[1]); L.new(cb.outputs[0], br.inputs["Vector"])
+        br.inputs["Scale"].default_value = 1.0; br.inputs["Brick Width"].default_value = 1.55 * size; br.inputs["Row Height"].default_value = (1.383 if kind == "tiles" else .62) * size
+        br.inputs["Mortar Size"].default_value = .05 * size; br.inputs["Mortar Smooth"].default_value = .6; br.inputs["Bias"].default_value = 0
+        f = lambda q: tuple(min(1, c * q) for c in col[:3]) + (1,)
+        br.inputs["Color1"].default_value, br.inputs["Color2"].default_value, br.inputs["Mortar"].default_value = f(1 + amt * .7), f(1 - amt), f(.42) if kind == "tiles" else S.hexcol("#d8c3ae")
+        out, h, inv = br.outputs[0], br.outputs["Fac"], True
+    else:
+        inv = False
+        if kind == "leaf":
+            sc.default_value = (1.15 / size,) * 3; nz = N("TexNoise"); nz.inputs["Scale"].default_value = 1.2; L.new(mp.outputs[0], nz.inputs["Vector"]); mx = N("VectorMath", operation="ADD"); L.new(mp.outputs[0], mx.inputs[0]); L.new(nz.outputs["Color"], mx.inputs[1])
+            t = N("TexVoronoi", feature="F1"); L.new(mx.outputs[0], t.inputs["Vector"]); h = N("Math", operation="SUBTRACT"); h.inputs[0].default_value = 1; L.new(t.outputs["Distance"], h.inputs[1]); h = h.outputs[0]
+        elif kind.startswith("photo:"):
+            import os
+            sc.default_value = (1 / size,) * 3; t = N("TexImage", projection="BOX", projection_blend=.3); t.image = bpy.data.images.load(os.path.join(S.TEX, kind[6:]), check_existing=True); L.new(mp.outputs[0], t.inputs[0]); bw = N("RGBToBW"); L.new(t.outputs[0], bw.inputs[0]); h = bw.outputs[0]
+        else:
+            k = {"grain_x": (.22, .22, 4.2), "grain_z": (3.6, 3.6, .2)}[kind]; sc.default_value = tuple(q / size for q in k); t = N("TexNoise"); t.inputs["Detail"].default_value = 4; t.inputs["Distortion"].default_value = .7; L.new(mp.outputs[0], t.inputs["Vector"]); h = t.outputs["Fac"]
+        mr = N("MapRange"); L.new(h, mr.inputs["Value"]); lo, hi = ((.25, .9) if kind == "leaf" else (.3, .7) if "grain" in kind else (.16, .55)); mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = lo, hi
+        mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 1 - amt, 1 + amt * .55
+        vm = N("VectorMath", operation="SCALE"); vm.inputs[0].default_value = col[:3]; L.new(mr.outputs[0], vm.inputs["Scale"]); out = vm.outputs[0]
+    L.new(out, b.inputs["Base Color"]); bp = N("Bump", invert=inv); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = .12 if kind != "leaf" else .5; L.new(h, bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+    return m
+
+
+def T(name, kind, size=1.0, amt=.25, bump=.3):
+    """texture a library material once"""
+    m = _M[name]
+    if not m.get("tex"):
+        texture(m, kind, size, amt, bump); m["tex"] = 1
+    return m
 
 
 def _pic(k, tex, corners, em=.2):
@@ -31,14 +72,7 @@ def _shade(h, f):
 
 def _wobble(ob, key, z0, h, d, hw, zt):
     """cartoon shape: narrow feet, wide shoulders, a pointy roof with swooping eaves, a crooked lean"""
-    ln = {"pink": .55, "blue": -.5, "yellow": .5, "green": -.6}.get(key, .4)
-    for v in ob.data.vertices:
-        x, y, z = v.co
-        t = max(0.0, min(1.0, (z - z0) / h)); s = .90 + .20 * t
-        if z > zt - 1.2:                                          # the roof: concave sides, tall tip
-            q = max(0.0, 1 - abs(x) / hw); z += 2.6 * q * q + .25 * (1 - q)
-        u = max(0.0, (z - z0) / h); v.co = (x * s + ln * u * u * .55, y * s, z + (.35 * math.sin(x * .42) if z < zt + 1.4 and z > zt - 2 and abs(y) > d / 2 + 1.1 else 0))
-    ob.data.update()
+    return                                                        # 2026-12-31: realistic again, straight walls
 
 
 def _house(k, key, wall, roof, door, tip=False, sign=None):
@@ -51,20 +85,28 @@ def _house(k, key, wall, roof, door, tip=False, sign=None):
     RF, RF2, TR = M(key + "_r", roof, .75), M(key + "_r2", _shade(roof, .82), .75), M("trim", "#fffaf0", .6)
     WD, WD2, DR = M("wood", "#8a5a34", .85), M("wood2", "#6b4326", .85), M(key + "_d", door, .5)
     GL = M("glassN", "#ffcf6b", .3, 3.0) if NIGHT else M("glassD", "#8fdcff", .08)
-    ST, GR, FL = M("stone", "#a9a4a0", .9), M("leaf", "#4fae3c", .8), [M("f1", "#ff5d8f"), M("f2", "#ffd23e"), M("f3", "#ffffff")]
+    ST, GR, FL = M("stone", "#a9a4a0", .9), M("leaf", "#4f7a36", .8), [M("f1", "#d9557c"), M("f2", "#e9bd4a"), M("f3", "#f6f2ea")]
+    T(key + "_w", "grain_x", 1.0, .16, .35); T(key + "_w2", "grain_x", 1.0, .16, .3); T("trim", "grain_z", 1.2, .10, .25); T(key + "_d", "grain_z", 1.0, .2, .35)
+    T("wood", "grain_x", .9, .36, .5); T("wood2", "grain_x", .9, .36, .5); T(key + "_r", "tiles", 1.0, .2, .8); T(key + "_r2", "tiles", 1.0, .2, .8); T("stone", "photo:concrete_col.jpg", 5.0, .3, .4)
+    M("brick", "#b5563f", .9); T("brick", "brick", 1.0, .28, .7)
+    IR = M("iron", "#3a3d45", .4); W2D = M(key + "_d2", _shade(door, .8), .5)
     w, d, h, z0 = 15.0, 12.0, 9.0, 1.1
     for y in (-4.4, 4.4):                                          # sled runners and deck
         B.box((0, y, .35), (w + 2.4, .9, .7), WD2)
     for i in range(9):
         B.box((-w / 2 - .4 + i * (w + .8) / 8, 0, .86), (1.75, d + 1.0, .42), WD if i % 2 else WD2)
     B.box((0, 0, z0 + h / 2), (w, d, h), W)
-    for i in range(1, 7):                                          # board lines, all round
-        z = z0 + i * h / 7
-        B.box((0, 0, z), (w + .1, d + .1, .1), W2)
+    for i in range(15):                                            # lapped boards, all round: every board stands out at its foot
+        z = z0 + .7 + i * (h - .7) / 15; o = B.parts.setdefault(W, ([], [])); v, f = o; q = len(v); bh = (h - .7) / 15; a, b = .13, .03
+        v += [(-w / 2 - a, -d / 2 - a, z), (w / 2 + a, -d / 2 - a, z), (w / 2 + a, d / 2 + a, z), (-w / 2 - a, d / 2 + a, z), (-w / 2 - b, -d / 2 - b, z + bh), (w / 2 + b, -d / 2 - b, z + bh), (w / 2 + b, d / 2 + b, z + bh), (-w / 2 - b, d / 2 + b, z + bh)]
+        f += [(q, q + 3, q + 2, q + 1), (q, q + 1, q + 5, q + 4), (q + 1, q + 2, q + 6, q + 5), (q + 2, q + 3, q + 7, q + 6), (q + 3, q, q + 4, q + 7)]
+    gt = M("gutter", "#e8e4da", .4)
+    for sx in (-1, 1):                                             # gutters and a down pipe
+        B.box((sx * (w / 2 + 1.25), 0, z0 + h - 1.05), (.34, d + 2.4, .3), gt); B.box((sx * (w / 2 + .32), d / 2 - .9, z0 + h / 2 - .3), (.26, .26, h - .8), gt); B.box((sx * (w / 2 + .75), d / 2 - .9, z0 + h - .95), (1.0, .24, .24), gt)
     B.box((0, 0, z0 + .35), (w + .4, d + .4, .7), ST)
     for sx in (-1, 1):
         for sy in (-1, 1):
-            B.box((sx * w / 2, sy * d / 2, z0 + h / 2), (.8, .8, h), TR)
+            B.box((sx * w / 2, sy * d / 2, z0 + h / 2), (.95, .95, h), TR)
     zt, rise, ov = z0 + h, 6.4, 1.3                                # gable faces the street
     hw = w / 2 + ov
     for ob, col in ((1, RF), (-1, RF)):
@@ -95,13 +137,18 @@ def _house(k, key, wall, roof, door, tip=False, sign=None):
         bx(0, .6, -hh / 2 - .5, ww + 1.0, 1.0, .75, WD)
         for i in range(4):
             q = -ww / 2 + .3 + i * (ww - .5) / 3
-            bx(q, .65, -hh / 2 + .05, .7, .7, .55, GR); bx(q, .75, -hh / 2 + .42, .5, .5, .4, FL[(i + len(key)) % 3])
+            for _ in range(5):
+                u, c, t = q + r.uniform(-.4, .4), .65 + r.uniform(-.25, .3), -hh / 2 + r.uniform(0, .5); pt = (x + u, y + sy * c, z + t) if sy else (x + sx * c, y + u, z + t)
+                B.sphere(pt, r.uniform(.16, .26), GR, seg=7, rings=5, scale=(1, 1, .7), jitter=r)
+            for _ in range(3):
+                u, c, t = q + r.uniform(-.35, .35), .72 + r.uniform(-.2, .35), -hh / 2 + r.uniform(.35, .75); pt = (x + u, y + sy * c, z + t) if sy else (x + sx * c, y + u, z + t)
+                B.sphere(pt, r.uniform(.11, .17), FL[(i + len(key)) % 3], seg=8, rings=5, scale=(1, 1, .75))
         for s in (-1, 1):
             bx(s * (ww / 2 + 1.0), .12, 0, 1.1, .3, hh + .5, DR)
     y = d / 2
     window(-4.4, y, z0 + 5.0, 0, 1); window(4.4, y, z0 + 5.0, 0, 1)
     window(-w / 2, 0, z0 + 5.0, -1, 0); window(w / 2, 0, z0 + 5.0, 1, 0)
-    B.box((0, y + .12, z0 + 3.5), (4.0, .4, 7.0), TR); B.box((0, y + .3, z0 + 3.3), (3.1, .4, 6.4), DR)
+    B.box((0, y + .12, z0 + 3.5), (4.0, .4, 7.0), TR); B.box((0, y + .3, z0 + 3.3), (3.1, .4, 6.4), DR); [B.box((u * .72, y + .52, z0 + q), (1.05, .1, e), W2D) for u in (-1, 1) for q, e in ((1.35, 1.9),)]; B.box((2.75, y + .35, z0 + 5.6), (.5, .5, .95), IR); B.box((2.75, y + .42, z0 + 5.5), (.34, .5, .6), M("porch", "#ffdf9a", .4, 3.0 if NIGHT else 0))
     B.box((0, y + .52, z0 + 5.0), (1.5, .2, 1.7), GL); B.sphere((1.1, y + .65, z0 + 3.0), .24, M("brass", "#e6b43c", .3))
     B.box((0, y + 1.1, z0 + .2), (4.8, 2.2, .5), ST)
     for i in range(8):                                             # striped awning over the door
@@ -113,17 +160,20 @@ def _house(k, key, wall, roof, door, tip=False, sign=None):
     B.box((-w / 2 - 1.0, 4.5, 1.3), (1.4, .5, .5), M("iron", "#3a3d45", .4))               # the hook the rope hangs on
     for ob in B.build():
         ob.parent = g; _wobble(ob, key, z0, h, d, hw, zt)
+    if NIGHT:                                                     # the windows really light the street in front and beside the house
+        for px, py, pz, e in ((-4.4, d / 2 + 3.2, 5.6, 1.0), (4.4, d / 2 + 3.2, 5.6, 1.0), (-w / 2 - 3.2, 0, 5.6, .8), (w / 2 + 3.2, 0, 5.6, .8)):
+            L = S.point((px, py, pz), "#ffb55e", 480.0 * e * GLOW, 1.2); L.parent = g; L.data.use_shadow = False
     if sign:
-        q = z0 + 8.75; SG = (.3, .72, .75); s = Batch("wk_sg"); s.box((0, y + .35, q), (8.6, .4, 1.9), WD2)
+        q = z0 + 8.75; SG = (0, 0, 0); s = Batch("wk_sg"); s.box((0, y + .35, q), (8.6, .4, 1.9), WD2)
         for ob in s.build():
             ob.parent = g; ob.location = SG                       # the sign stays a flat board
         p = _pic(k, sign, [(4.1, y + .57, q - .75), (-4.1, y + .57, q - .75), (-4.1, y + .57, q + .75), (4.1, y + .57, q + .75)], .25); p.parent = g; p.location = SG
 
 
-def house_pink(k): _house(k, "pink", "#ff9cc4", "#c2356b", "#8d2f5b", tip=True, sign="wk_grandma")
-def house_blue(k): _house(k, "blue", "#7cc4f5", "#2f5fc4", "#f28c28")
-def house_yellow(k): _house(k, "yellow", "#ffdf6e", "#d9512c", "#2f7fd1", sign="wk_milo")
-def house_green(k): _house(k, "green", "#9be08a", "#7a4bc2", "#e8483f")
+def house_pink(k): _house(k, "pink", "#dba3b4", "#7c4352", "#6b2f42", tip=True, sign="wk_grandma")
+def house_blue(k): _house(k, "blue", "#8fb4cf", "#45586f", "#b06a35")
+def house_yellow(k): _house(k, "yellow", "#e6cb7d", "#96503a", "#3c6489", sign="wk_milo")
+def house_green(k): _house(k, "green", "#a5bf96", "#5c5068", "#9c423a")
 
 
 def _rope(k, L):
@@ -156,6 +206,10 @@ def _bulb(k, on):
             p.use_smooth = True
     if on:
         L = S.point((0, 0, 10.4), "#ffd98a", 1500.0 if NIGHT else 300.0, 2.0); L.parent = k.root; L.data.use_shadow = False
+        if NIGHT:                                                 # its light runs down both sides of the wall
+            for sx in (-1, 1):
+                for dy in (-7, 7):
+                    L = S.point((sx * 9.5, dy, -1.5), "#ffc061", 3000.0 * GLOW, 2.5); L.parent = k.root; L.data.use_shadow = False
 
 
 def bulb_on(k): _bulb(k, True)

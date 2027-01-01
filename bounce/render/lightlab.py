@@ -45,7 +45,7 @@ def before_set(lk):
     lk["ambient"]["strength"] *= s["fill"]
     lk["sun"]["energy"] *= s["sun"]
     for k in ("az", "elev"):
-        if k in s:
+        if k in s and not lk["sun"].get("fixed"):          # "fixed": the look chose its own sun / moon direction
             lk["sun"][k] = s[k]
     lk["sat"] = lk.get("sat", 1.0) * s.get("sat", 1.0)
     if lk.get("bloom"):

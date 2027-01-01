@@ -126,6 +126,8 @@ def text(im,n,s,d):
         first=i in (1,13);a=min(1,max(0,t-.3)/.5) if first else 1;D=ImageDraw.Draw(ov);c=(255,255,255)
         if s.get('white',0)<.5: sh=Image.new('RGBA',(W,H),(10,14,26,0));ImageDraw.Draw(sh).text((72,1503),s['age'],font=AF,fill=(10,14,26,int(255*a)));z=sh.crop((20,1470,420,1620)).filter(ImageFilter.GaussianBlur(7));ov.alpha_composite(z,(20,1470));ov.alpha_composite(z,(20,1470));D.text((70,1500),s['age'],font=AF,fill=c+(int(235*a),))
     if i==12: a=min(1,t/.5,(s['T']-t)/.3);ImageDraw.Draw(ov).text((W/2,H*.46),'25 years later',font=YF,fill=(44,54,72,int(255*max(0,a))),anchor='mm')
+    w=s.get('white',0) if i!=12 else 0
+    if w>0: ov.putalpha(ov.getchannel('A').point(lambda v:int(v*max(0,1-w)**1.5)))   # names and bubbles fade away with the picture
     return Image.alpha_composite(I,ov).convert('RGB')
 def finish(im,n,d):
     """im: float BGR 0..1 at 1080x1920"""

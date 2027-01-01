@@ -18,6 +18,6 @@ class Foam:
         for h in (0.,.5):                                                                                                                                                 # two copies take turns, so the foam flows for ever without stretching
             p=(t*.55+h)%1;q=(p-.5)*1.8;u=((s.X-s.vx*q*px)*sc+h*190)%(maps.N-1);v=((s.Y-s.vy*q*px)*sc+h*77)%(maps.N-1);o=o+cv2.remap(s.pat,u.astype(np.float32),v.astype(np.float32),cv2.INTER_LINEAR)*(1-abs(2*p-1))
         g=cv2.remap(s.low,((s.X*sc*.5+t*6)%(maps.N-1)).astype(np.float32),((s.Y*sc*.5)%(maps.N-1)).astype(np.float32),cv2.INTER_LINEAR)
-        ring=np.exp(-np.maximum(s.d-(.7+.9*np.sin(t*1.7+g*6)),0)/s.width*1.6);D=np.maximum(ring*.98,s.W*.95)+s.streak*np.clip(g-.45,0,1)
+        ring=np.exp(-np.maximum(s.d-(.7+.9*np.sin(t*1.7+g*6)),0)/s.width*1.6);D=np.maximum(ring*(.98 if s.size>100 else .74),s.W*.95)+s.streak*np.clip(g-.45,0,1)
         if extra is not None: D=np.maximum(D,extra)
         f=np.clip((o+D-1.)/.30,0,1);f=f*f*(3-2*f);e=.5*s.size*px;ed=np.clip((e-np.hypot(s.X-e,s.Y-e))/(e*.2),0,1);return (f*ed).astype(np.float32)

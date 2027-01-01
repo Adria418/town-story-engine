@@ -55,10 +55,13 @@ def spray(im,n,P,boat):
             k=math.floor(t/per+j*.37)-c;age=t-(k-j*.37)*per;r=np.random.RandomState(abs(int(k*31+j*7))%99991)
             if age<0: continue
             pw=r.uniform(.35,1.)*(.38 if boat else 1.)
-            for q in range(22 if boat else 46):
-                a=r.normal(0,.5);v=r.uniform(3.,9.5)*pw;px=X+math.sin(a)*v*.55*age*u;py=Y-(math.cos(a)*v*age-5.6*age*age)*u
-                if py>Y+u or age>1.6: continue
-                cv2.circle(S,(int(px*8),int(py*8)),int(8*max(.7,u*.055*r.uniform(.5,1.5))),int(210*max(0,1-age/1.5)),-1,cv2.LINE_AA,3)
+            for q in range(26 if boat else 90):                 # every drop is a tiny streak along its own path
+                a=r.normal(0,.62);v=r.gamma(4.,1.5)*pw;st_=r.uniform(0,.35);sx=r.normal(0,.9);sz=r.uniform(.25,1.)
+                g=age-st_
+                if g<=0 or g>1.5: continue
+                P2=[(X+(sx+math.sin(a)*v*.6*e)*u,Y-(math.cos(a)*v*e-5.6*e*e)*u) for e in (max(0,g-.045),g)]
+                if P2[1][1]>Y+u*.6: continue
+                cv2.line(S,tuple(int(c*8) for c in P2[0]),tuple(int(c*8) for c in P2[1]),int(190*sz*max(0,1-g/1.4)),1 if u*sz<22 else 2,cv2.LINE_AA,3)
             if age<2. and pw>.2:
                 for q in range(4): puff(L,X+(r.rand()-.5)*7*u+age*u*1.4,Y-(1.1+2.3*pw*min(1,age*1.6)-.7*age*age*.3)*u*(1.2 if not boat else .5),u*(2.4+2.6*age)*(1 if not boat else .45),(.26 if not boat else .22)*pw*min(1,age/.15)*max(0,1-age/2.),q+j+int(k)%9,age)
     v=np.clip(L+cv2.GaussianBlur(S,(0,0),.8).astype(np.float32)/255,0,.9)[...,None];return im*(1-v)+np.array([.96,.90,.78],np.float32)*v

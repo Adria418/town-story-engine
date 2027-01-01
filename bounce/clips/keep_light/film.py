@@ -340,7 +340,7 @@ BOAT=bpy.data.objects.new('boat',None);SEA.objects.link(BOAT);hull=tmat('hull','
 def hullmesh():
     V=[];F=[];n=9
     for i in range(n):
-        u=i/(n-1);y=-3.4+6.8*u;w=1.55*(1-(.45 if u<.5 else 1)*abs(2*u-1)**2.6)+.06-.14;k=.55*abs(2*u-1)**2
+        u=i/(n-1);y=-3.4+6.8*u;w=1.55*(1-(.45 if u>.5 else 1)*abs(2*u-1)**2.6)+.06-.14;k=.55*abs(2*u-1)**2
         V+=[(-w,y,1.15+k),(-w*.55,y,.05+k*.5),(w*.55,y,.05+k*.5),(w,y,1.15+k),(w*.86,y,1.12+k),(w*.45,y,.25+k*.5),(-w*.45,y,.25+k*.5),(-w*.86,y,1.12+k)]
     for i in range(n-1):
         for j in range(8): F.append((i*8+j,i*8+(j+1)%8,(i+1)*8+(j+1)%8,(i+1)*8+j))
@@ -348,21 +348,21 @@ def hullmesh():
 bo=[hullmesh(),box(0,.9,.85,2.5,.6,.12,hw),box(0,-1.2,.85,2.4,.6,.12,hw),cyl(.95,2.2,2.4,.07,3.2,hw,v=8),box(.95,2.2,4.25,.72,.72,.07,dk),cyl(.95,2.2,3.85,.27,.62,mat('blamp','#ffcf85',.3,e=16,ec='#ffbe5e'),v=12)]
 ym=mat('ycoat','#f2c31d',.5,fog=SF);sm=mat('yskin',skh,.6,fog=SF);bo+=[box(0,.9,1.9,1.5,.9,1.7,ym),box(0,.9,3.25,.95,.95,.95,sm,bev=.2),cyl(0,.9,3.75,1.0,.12,ym,v=24),cyl(0,.9,3.95,.62,.5,ym,r2=.5,v=24),box(-1.05,.5,1.9,.5,1.5,.5,ym),box(1.05,.5,1.9,.5,1.5,.5,ym)]
 OARS=[]
-for s in (-1,1): o=cyl(s*2.3,-.1,1.3,.07,3.6,hw,v=8,rot=(0,s*1.25,0));OARS.append((o,s));bo.append(o);b_=box(s*3.9,-.1,.75,.9,.5,.08,hw,rz=0);bo.append(b_)
+for s in (-1,1): o=cyl(s*2.3,-.1,1.3,.07,3.9,hw,v=12,rot=(0,s*2.0,0));OARS.append((o,s));bo.append(o);b_=box(0,0,2.3,.12,.62,1.15,hw,bev=.05);b_.parent=o
 def strake(s_,k):
     V=[];n=17;t=k/5
     for i in range(n):
-        u=i/(n-1);y=-3.4+6.8*u;w=1.58*(1-(.45 if u<.5 else 1)*abs(2*u-1)**2.6)+.08;h=.55*abs(2*u-1)**2;f=.5+.5*t**.7;zz=.10+1.05*t+h*(.5+.5*t)
+        u=i/(n-1);y=-3.4+6.8*u;w=1.58*(1-(.45 if u>.5 else 1)*abs(2*u-1)**2.6)+.08;h=.55*abs(2*u-1)**2;f=.5+.5*t**.7;zz=.10+1.05*t+h*(.5+.5*t)
         for dx,dz in ((.07,0),(.0,.26),(-.05,.26),(.0,0)): V.append((s_*(w*f+dx),y,zz+dz-.05))
     return meshob('strake',V,[(i*4+j,i*4+(j+1)%4,(i+1)*4+(j+1)%4,(i+1)*4+j) for i in range(n-1) for j in range(4)]+[(0,1,2,3),((n-1)*4+3,(n-1)*4+2,(n-1)*4+1,(n-1)*4)],hull if k<4 else hw,bev=.02)
-bo+=[(lambda q:(setattr(q,'rotation_euler',(math.pi/2,0,0)),q)[1])(prism([(-.93,1.72),(.93,1.72),(.90,1.35),(.55,.25),(.0,.12),(-.55,.25),(-.90,1.35)],.14,hull,(0,-3.42,0),.03)),box(0,-3.5,1.72,1.95,.2,.13,hw,bev=.03)];bo+=[strake(s_,k) for s_ in (-1,1) for k in range(5)];bst=tmat('bst','iron','#a8b6c2',met=.6,fog=SF)
+bo+=[(lambda q:(setattr(q,'rotation_euler',(math.pi/2,0,0)),q)[1])(prism([(-.93,1.72),(.93,1.72),(.90,1.35),(.55,.25),(.0,.12),(-.55,.25),(-.90,1.35)],(.14),hull,(0,3.42,0),.03)),box(0,3.5,1.72,1.95,.2,.13,hw,bev=.03)];bo+=[strake(s_,k) for s_ in (-1,1) for k in range(5)];bst=tmat('bst','iron','#a8b6c2',met=.6,fog=SF)
 for s_ in (-1,1): bo+=[box(s_*1.45,-.1,1.38,.2,.34,.16,bst,bev=.03),torus(s_*1.5,-.1,1.56,.14,.035,bst,rot=(0,math.pi/2,0))]
 bo+=[box(.95+dx,2.2+dy,3.86,.06,.06,.74,bst,bev=.01) for dx in (-.28,.28) for dy in (-.28,.28)]+[box(.95,2.2,3.46,.68,.68,.09,bst,bev=.03),lathe([(.42,0),(.42,.07),(.16,.28),(.16,.38),(0,.42)],.95,2.2,4.28,bst,24),torus(.95,2.2,4.78,.11,.025,bst,rot=(math.pi/2,0,0))]
 for o in bo: o.parent=BOAT
 BL=light('POINT',(.95,2.9,3.9),2600,'#ffb04f',.4);BL.parent=BOAT
 # planar reflection: an upside-down twin of the boat under the water line; the sea is see-through only there, broken up by ripples
 TWIN=bpy.data.objects.new('twin',None);SEA.objects.link(TWIN)
-for o in bo+[BL]:
+for o in [q for q in bo if q not in [a for a,_ in OARS]]+[BL]:
     q=o.copy();SEA.objects.link(q);q.parent=TWIN;q.visible_shadow=False
     if o.type=='LIGHT': q.data=o.data.copy();q.data.energy=5200;q.data.use_shadow=False
 _o=bpy.data.meshes.new('deep');_o.from_pydata([(-400,-150,-14),(400,-150,-14),(400,60,-14),(-400,60,-14)],[],[(0,1,2,3)]);_d=bpy.data.objects.new('deep',_o);_o.materials.append(mat('deepm','#000000',1.,e=.9,ec='#0e3b47'));SEA.objects.link(_d)
@@ -392,7 +392,7 @@ def foam_ext(t):
 def foam_sea(t,x,y):
     n=512;S=64.
     if 'b' not in FOAM:
-        yy,xx=np.mgrid[0:n,0:n];X=(xx/n-.5)*S;Y=(yy/n-.5)*S;FOAM['b']=SEAF.Foam((X/1.7)**2+(Y/4.)**2<1,S,(0.,6.),wake=.66,streak=.34,width=.8);FOAM['bX']=(X,Y)
+        yy,xx=np.mgrid[0:n,0:n];X=(xx/n-.5)*S;Y=(yy/n-.5)*S;FOAM['b']=SEAF.Foam((X/1.7)**2+(Y/4.)**2<1,S,(0.,6.),wake=.56,streak=.34,width=.7);FOAM['bX']=(X,Y)
     X,Y=FOAM['bX'];k=max(0,math.sin(t*3.));ex=sum(np.exp(-((X-s_*5.4)**2+(Y-.3-3*(1-k))**2)/(.8+1.6*(1-k))**2)*(.35+.6*k) for s_ in (-1,1));cl=np.exp(-(np.maximum(np.abs(X)-4,0)**2+np.maximum(np.abs(Y-7)-9,0)**2)/9)*.62;foam_to(W2,FOAM['b'].frame(t,ex),cl,x,y,S);ripple(W2,t)
 def ride(x,y):
     """height and slope of the real waves under the boat"""
@@ -427,7 +427,7 @@ def setup(s,n):
         BOAT.location=(x,y,h-.15);BOAT.rotation_euler=(.75*math.atan(sy),-.75*math.atan(sx),math.radians(3+4*math.sin(t*.6)));BOAT.scale=(1.35,)*3;foam_sea(t,x,y)
         p_=BOAT.location;TWIN.location=(p_.x,p_.y,p_.z-.2);e_=BOAT.rotation_euler;TWIN.rotation_euler=(-e_.x,-e_.y,e_.z);TWIN.scale=(1.35,1.35,-1.35)
         aim((2,10,19),(x*.9,y*.97,2.5),-1+.6*u);cd.dof.focus_distance=60;cd.dof.aperture_fstop=64
-        for o,sg in OARS: o.rotation_euler=(.35*math.sin(t*3.),sg*(1.25+.1*math.sin(t*3+1)),0)
+        for o,sg in OARS: o.rotation_euler=(.35*math.sin(t*3.),sg*(2.0+.13*math.sin(t*3+1)),0)
 def points(s,n):
     bpy.context.view_layer.update();o={}
     for k in s['actors']:
@@ -437,7 +437,7 @@ def points(s,n):
     f=lambda p:[round(float(q),4) for q in w2c(sc,CAM,Vector(p))]
     if s['set']=='room': o['_glass']=[f((x,0,z)) for x,z in ((GX[0],GZ[0]),(GX[1],GZ[0]),(GX[1],GZ[1]),(GX[0],GZ[1]))]
     if s['set']=='ext': o['_spray']=[f(p)+[round(abs(f((p[0],p[1],p[2]+1))[1]-f(p)[1]),5)] for p in SPRAY]
-    if s['set']=='sea': o['_spray']=[f(BOAT.matrix_world@Vector(p))+[round(abs(f((0,BOAT.location.y,1))[1]-f((0,BOAT.location.y,0))[1]),5)] for p in ((0,-3.4,.4),(-1.2,-2.4,.2),(1.2,-2.4,.2),(-3.9,-.1,0),(3.9,-.1,0))]
+    if s['set']=='sea': o['_spray']=[f(BOAT.matrix_world@Vector(p))+[round(abs(f((0,BOAT.location.y,1))[1]-f((0,BOAT.location.y,0))[1]),5)] for p in ((-1.5,1.5,.1),(1.5,1.5,.1),(-4.3,0,0),(4.3,0,0))]
     return o
 def want():
     o=[]

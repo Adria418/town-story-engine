@@ -135,7 +135,7 @@ def s7b():
 def box_in_hands(a,g): a.hold(g,'Torso',(0,1.42,.02),(0,0,0));g.scale=(.92,)*3
 CAR=1.9
 def street(near=False,car_=True):
-    crossing(near)
+    instance(crossing(near))
     for a,b_ in (((-38.5,0),None),((0,42.5,PI/2),-8.)):
         g,b=sky_storm(*a);g.scale=(TOWN,)*3;g.location=Vector(g.location)*TOWN;BOLTS.append(b)
         if b_: b.location=(b_,1.8,1)

@@ -150,9 +150,15 @@ def city(y=-260,x0=-230,x1=230,z=0,seed=4,k=1.,hi=62):
     S_={0:[],1:[],2:[]};t=x0
     while t<x1: w=R.uniform(2,5)*k;S_[R.choice((0,0,1,2))].append((t,f-4.2*k,z+2.1*k,w*.86,.1,1.1*k));t+=w*R.uniform(1.,2.1)
     for i,(c,e) in enumerate((('#ffc27a',2.),('#ff9a6a',1.7),('#a9d4ff',1.5))): many(S_[i],emit(c,e))
-def water(z=0.,size=700,see=.0,rough=.045,bump=.30,scale=.16,rip=()):
+def water(z=0.,size=700,see=.0,rough=.045,bump=.30,scale=.16,rip=(),sheet=None):
     """calm night water that mirrors everything; see = how far you can look into it; rip = things touching it (x, y, rx, ry, strength, turn): the water presses in round them and rings run outwards"""
-    o=many([(0,0,z-.05,size,size,.1)],None or mat('#071a33',rough,0));m=bpy.data.materials.new('water');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;L=nt.links.new;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=rgb('#06182f');b.inputs['Roughness'].default_value=rough;b.inputs['IOR'].default_value=1.5;b.inputs['Specular IOR Level'].default_value=.75
+    if sheet:
+        import numpy as np
+        x0,x1,y0,y1,fn=sheet;st=.34;nx,ny=int((x1-x0)/st),int((y1-y0)/st);gx,gy=np.meshgrid(np.linspace(x0,x1,nx),np.linspace(y0,y1,ny));V=np.stack([gx.ravel(),gy.ravel(),np.full(nx*ny,z)],1);I=np.arange((nx-1)*(ny-1));I=I+I//(nx-1);F_=np.stack([I,I+1,I+nx+1,I+nx],1);S_=size/2;n=len(V)
+        R_=[(-S_,-S_,S_,y0),(-S_,y1,S_,S_),(-S_,y0,x0,y1),(x1,y0,S_,y1)];V2=[(a_,b_,z) for a,b,c,d in R_ for a_,b_ in ((a,b),(c,b),(c,d),(a,d))]
+        me=bpy.data.meshes.new('sea');me.from_pydata(V.tolist()+V2,[],F_.tolist()+[tuple(n+i*4+k for k in range(4)) for i in range(4)]);me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));o=bpy.data.objects.new('sea',me);sc.collection.objects.link(o);me.materials.append(None);at=me.attributes.new('white','FLOAT','POINT');SEA.append((me,at,V,fn,len(V2),z,(gx.ravel(),gy.ravel()),(x0,x1,y0,y1)))
+    else: o=many([(0,0,z-.05,size,size,.1)],mat('#071a33',rough,0))
+    m=bpy.data.materials.new('water');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;L=nt.links.new;b=N['Principled BSDF'];b.inputs['Base Color'].default_value=rgb('#06182f');b.inputs['Roughness'].default_value=rough;b.inputs['IOR'].default_value=1.5;b.inputs['Specular IOR Level'].default_value=.75
     g=N.new('ShaderNodeNewGeometry');hs=[];WAVES.clear()
     for sc_,st,dt in ((scale,1.,2),(scale*3.1,.35,3)):
         mp=N.new('ShaderNodeMapping');L(g.outputs['Position'],mp.inputs[0]);mp.inputs['Scale'].default_value=(.55,1,1);n=N.new('ShaderNodeTexNoise');n.noise_dimensions='4D';n.inputs['Scale'].default_value=sc_;n.inputs['Detail'].default_value=dt;n.inputs['Distortion'].default_value=.6;L(mp.outputs[0],n.inputs['Vector']);x=N.new('ShaderNodeMath');x.operation='MULTIPLY';L(n.outputs[0],x.inputs[0]);x.inputs[1].default_value=st;hs.append(x.outputs[0]);WAVES.append((n.inputs['W'],.5*dt))
@@ -163,7 +169,14 @@ def water(z=0.,size=700,see=.0,rough=.045,bump=.30,scale=.16,rip=()):
     bp=N.new('ShaderNodeBump');bp.inputs['Strength'].default_value=bump;bp.inputs['Distance'].default_value=1.6;L(H_,bp.inputs['Height']);L(bp.outputs[0],b.inputs['Normal'])
     if see:
         t=N.new('ShaderNodeBsdfTransparent');t.inputs[0].default_value=rgb('#4f9fc0');lw=N.new('ShaderNodeFresnel');lw.inputs[0].default_value=1.33;L(bp.outputs[0],lw.inputs['Normal']);q1=N.new('ShaderNodeMath');q1.operation='SUBTRACT';q1.inputs[0].default_value=1;L(lw.outputs[0],q1.inputs[1]);q2=N.new('ShaderNodeMath');q2.operation='MULTIPLY';L(q1.outputs[0],q2.inputs[0]);q2.inputs[1].default_value=see;mx=N.new('ShaderNodeMixShader');L(q2.outputs[0],mx.inputs[0]);L(b.outputs[0],mx.inputs[1]);L(t.outputs[0],mx.inputs[2]);L(mx.outputs[0],N['Material Output'].inputs[0]);many([(0,0,z-60,size,size,.1)],mat('#04101f',.9))
+    if sheet:
+        w=Nodes(m);at=N.new('ShaderNodeAttribute');at.attribute_name='white';fo=N.new('ShaderNodeBsdfDiffuse');fo.inputs[0].default_value=rgb('#dbe9f6');n1=w.noise(g.outputs['Position'],1.5,8,lo=.3,hi=.7);n2=w.noise(g.outputs['Position'],7.,3,lo=.3,hi=.7,a=.6,b=1.);f=w.m('MULTIPLY',w.map(w.m('ADD',n1,at.outputs['Fac']),.95,1.25,0,.92),n2);mx=N.new('ShaderNodeMixShader');ot=N['Material Output'].inputs[0];L(ot.links[0].from_socket,mx.inputs[1]);L(fo.outputs[0],mx.inputs[2]);L(f,mx.inputs[0]);L(mx.outputs[0],ot)
     o.data.materials[0]=m;return o
+SEA=[]
+def sea(t):
+    import numpy as np
+    for me,at,V,fn,extra,z,(gx,gy),(x0,x1,y0,y1) in SEA:
+        h,wh=fn(gx,gy,t,np);ed=np.minimum(np.minimum(gx-x0,x1-gx),np.minimum(gy-y0,y1-gy));ed=np.clip(ed/5,0,1);ed=ed*ed*(3-2*ed);W=V.copy();W[:,2]=z+h*ed;me.vertices.foreach_set('co',np.concatenate([W.ravel(),np.array([c for v in me.vertices[len(V):] for c in v.co])]));at.data.foreach_set('value',np.concatenate([wh,np.zeros(extra)]));me.update()
 WAVES,PHASE=[],[]
 def waves(t): [setattr(s,'default_value',t*3.4) for s in PHASE];[setattr(s,'default_value',t*v) for s,v in WAVES]
 def prism(P,a,b,m,bev,seg=4):
@@ -283,7 +296,7 @@ def boat():
         F_+=[tuple(range(7,-1,-1)),tuple(range((n-1)*8,n*8))];ST._new(V,F_,(0,0,0),(0,0,0),rb,0)
         for s in (-1,1):
             for x in (7.6,3.6,-1.6): box(x,s*3.26,2.0,.34,1.5,1.5,mat('#2b313d',.5),.12)                 # bands round the tube
-            say('POLICE',1.1,s*3.93,2.0,.95,mat('#ffffff',.4,.35),180 if s>0 else 0)
+            say('POLICE',.5,s*3.93,2.0,.95,mat('#ffffff',.4,.35),180 if s>0 else 0)
             P=[(-3.4,2.9),(-5.2,2.5),(-6.8,1.85),(-8.1,1.2)];T=[((a[0],s*a[1],3.75+up(a[0])),(b[0],s*b[1],3.75+up(b[0])),.13) for a,b in zip(P,P[1:])]+[((a[0],s*a[1],2.5+up(a[0])),(a[0],s*a[1],3.8+up(a[0])),.12) for a in P];bars(T,ch)
             bars([((7.1,s*2.5,2.4),(7.1,s*2.5,3.7),.12),((7.1,s*2.5,3.7),(8.1,s*2.5,3.7),.12),((8.1,s*2.5,3.7),(8.1,s*2.5,2.4),.12)],ch)
         prism([(2.55,2.4),(1.7,6.0),(6.75,6.0),(6.95,2.4)],1.9,-1.9,wh,.07)                                # cabin leaning forward
@@ -335,6 +348,14 @@ class Bits:
             for b in B: C+=[x+b.x*k,y+b.y*k,z+b.z*k]
         s.o.data.vertices.foreach_set('co',C);s.o.data.update()
 def bits(t): [b.at(t) for b in Bits.ALL]
+def spray(at_,n=240,seed=11,v=5.,out=3.5,size=.11):
+    """water thrown up along a moving hull, all the time. at_(u, side, t) gives a point on the hull (x, y) and which way is out"""
+    def f(i,t,R):
+        life=R.uniform(.5,.95);b=(t+R.uniform(0,life))/life;u=b%1*life;Q=random.Random(int(b)*97+i*13+seed);p,o=at_(Q.random()**1.6,Q.choice((-1,1)),t-u);k=size*(.3+Q.random()**2);vz=v*Q.uniform(.4,1.);sp=out*Q.uniform(.4,1.1);z=.1+vz*u-6.5*u*u;return (p[0]+o[0]*sp*u,p[1]+o[1]*sp*u,z,k if z>0 else 0)
+    return Bits(n,f,'drop',seed)
+def hull(u,side,loc,yaw):
+    """a point on the boat's waterline: u=0 at the bow, 1 at the stern"""
+    x=-9.0+u*17;w=3.0 if x>-2.5 else max(.5,3.0*(1-((-2.5-x)/7.2)**2.3));a=q(yaw);c,s=math.cos(a),math.sin(a);X_,Y_=x*1.7,side*w*1.7;o=Vector((-.45,side*1.,0)).normalized();return (loc[0]+X_*c-Y_*s,loc[1]+X_*s+Y_*c),(o.x*c-o.y*s,o.x*s+o.y*c)
 def splash(x,y,rx,ry,t0=0.,n=900,v=17.,g=21.,seed=3):
     """water thrown up all round when something heavy hits, falling back as drops"""
     def f(i,t,R):
@@ -407,7 +428,7 @@ def blanket(w,c='#c9543f'):
     """a thick square blanket around the shoulders"""
     m,k=mat(c,.9,0,'cloth'),mat('#f0dcb8',.9,0,'cloth')
     def mk():
-        box(0,-.66,-.25,4.3,.3,2.7,m,.08);[box(s*1.98,0,-.25,.36,1.5,2.7,m,.08) for s in (-1,1)];[box(s*1.32,.66,-.25,1.6,.3,2.7,m,.08) for s in (-1,1)];box(0,.04,1.2,4.36,1.9,.5,m,.12)
+        box(0,-.66,-.25,4.3,.3,2.7,m,.08);[box(s*1.98,0,-.25,.36,1.5,2.7,m,.08) for s in (-1,1)];[box(s*1.32,.66,-.25,1.6,.3,2.7,m,.08) for s in (-1,1)];box(0,.02,1.07,4.34,1.85,.34,m,.1)
         for z in (-1.1,-1.35): [box(s*1.32,.82,z,1.62,.02,.1,k,0) for s in (-1,1)]
     g=grp(mk);w.hold(g,'Torso',(0,0,0));g.scale=(1,1,1);return g
 
@@ -438,6 +459,8 @@ def cabin(belts=True,blast=0.,rail_=True):
     for s in (-1,1): box(s*2.6,2.35,6.85,3.4,.25,.55,hd,.06)
     box(0,2.3,6.62,1.9,.16,.55,dk,.06);beam((0,2.35,6.95),(0,2.3,6.7),.1,.1,dk,0);many([(0,2.2,5.95-i*.13,.7-abs(i-1)*.2,.06,.14) for i in range(3)],mat('#4fbf6a',.6,.1));box(0,2.2,6.2,.03,.03,.4,dk,0)
     box(0,3.6,1.55,10.6,1.5,1.7,dk,.12);box(0,3.0,2.42,10.4,.7,.14,mat('#232c42',.5),.05)
+    hg=mat(GREEN,.16);box(0,9.2,1.3,11.2,10.6,1.6,hg,.35);box(0,9.2,2.14,4.4,10.2,.14,hg,.06);box(0,4.15,2.16,9.6,.5,.12,dk,.03);many([(-4+i*.5,4.15,2.24,.22,.34,.05) for i in range(17)],mat('#05070c',.6))               # the hood in front of the glass, air slots, wipers
+    for s in (-1,1): beam((s*.6+1.2,4.0,2.45),(s*.6-2.6+1.2,3.55,2.95),.09,.09,dk,.01)
     a=set(sc.objects);n=16
     for k in range(n): t=2*PI*k/n;o=box(-2.5+.78*math.cos(t),2.55,2.72+.72*math.sin(t),.32,.14,.16,dk,.03);o.rotation_euler=(0,-t+PI/2,0)
     box(-2.5,2.6,2.7,1.5,.1,.16,dk,.02);box(-2.5,2.55,2.7,.4,.18,.36,cr,.04)
@@ -446,8 +469,10 @@ def cabin(belts=True,blast=0.,rail_=True):
         for s in (-1,1):
             many([(s*13,-14-i*4,.6,.3,.3,3.6) for i in range(24)]+[(s*13,-60,2.3,.3,100,.3),(s*13,-60,1.2,.2,100,.16)],mat('#8b98b4',.4,.06));many([(s*14.5,-16-i*9,12,.25,.25,26) for i in range(11)],mat('#c4543e',.4,.12))
             LAMP.append(grp(lambda:[(box(s*12.6,-12-i*16,6,.3,.3,15,mat('#3a4864',.35),0),box(s*10.9,-12-i*16,13,1.4,1.,.4,emit('#ffdf9c',14.),0)) for i in range(7)]))
-        for s in (-1,1): box(s*12,-96,20,4.5,4,70,mat('#a8402f',.45,.12),.1)
-        box(0,-96,26,24,3,4,mat('#a8402f',.45,.12),.1);box(0,-96,44,24,3,4,mat('#a8402f',.45,.12),.1)
+        tw=steel('#b04a36',3,3)
+        for s in (-1,1): box(s*12,-96,20,5.4,4,70,tw,.1);[box(s*12,-94.8,z,6.6,5,1.4,tw,.1) for z in (18,36,54)]
+        for z in (26,44): box(0,-96,z,24,3,4.4,tw,.1);box(0,-95.6,z+2.3,24,4,.6,tw,.05);box(0,-95.6,z-2.3,24,4,.6,tw,.05)
+        bars([((-11,-96,29),(11,-96,41),1.5),((11,-96,29),(-11,-96,41),1.5)],tw);bars([((s*12,-94,53),(s*30,-10,30),.9) for s in (-1,1)],tw);area((0,-60,20),(0,-96,35),16000,'#ffb07a',20)
 LAMP=[]
 def belt(w,s=1):
     """seat belt across the chest"""
@@ -456,11 +481,15 @@ def belt(w,s=1):
         o=box(0,.54,.05,.3,.05,2.5,m,.0);o.rotation_euler=(0,s*q(38),0);box(0,.54,-.88,2.02,.05,.28,m,0);box(-s*.78,.58,-.86,.42,.1,.4,mat('#cfd6de',.15),.03);box(-s*.78,.64,-.86,.24,.04,.2,mat('#e5484d',.4,.3),.02)
     g=grp(mk);w.hold(g,'Torso',(0,0,0));g.scale=(1,1,1);return g
 def dash():
-    """the dashboard seen from the seats: glowing clock, radio, vents, photo of Dad and Milo, party horn"""
-    dk=mat('#1a2133',.5);pn=mat('#2a344c',.45);ch=mat('#cfd6de',.1);wd=mat('#7a4a2c',.35,0,'wood')
-    box(0,-.6,0,16,1.,5.,dk,.1);box(0,-.05,1.9,16,.5,.7,mat('#232c42',.5),.1);box(0,-.06,-.1,7.4,.2,2.9,wd,.06);box(0,.06,.55,4.2,.14,1.35,mat('#05080f',.15),.05);say('11:52',0,.15,.52,1.05,emit('#5fffd0',5.))
+    """the dashboard seen from the seats: glowing clock, radio, vents, heater, a note, photo of Dad and Milo, party horn"""
+    dk=mat('#1a2133',.5);pn=mat('#2a344c',.45);ch=mat('#cfd6de',.1);wd=mat('#7a4a2c',.35,0,'wood');lt=mat('#4a3226',.7,0,'cloth')
+    box(0,-.8,-4.7,16,1.3,14.4,dk,.1);box(0,-.05,1.9,16,.5,.7,mat('#232c42',.5),.1);box(0,-.06,-.1,7.4,.2,2.9,wd,.06);box(0,.06,.55,4.2,.14,1.35,mat('#05080f',.15),.05);say('11:52',0,.15,.52,1.05,emit('#5fffd0',5.))
     box(-.2,.08,-.95,3.4,.12,.6,pn,.04);many([(-1.1+i*.3,.16,-.95,.03,.03,.34) for i in range(8)],emit('#ffb35a',2.5));[cyl(s*2.5,.1,-.95,.32,.26,ch,.04,(PI/2,0,0)) for s in (-1,1)]
     for s in (-1,1): box(s*5.2,-.04,.5,2.3,.2,1.7,pn,.06);many([(s*5.2,.1,.5-.55+i*.28,1.9,.1,.1) for i in range(5)],mat('#0c111c',.5))
+    box(0,.0,-2.75,7.4,.4,1.9,pn,.1)                                                              # heater: three dials and glowing marks
+    for x in (-2.4,0,2.4): cyl(x,.26,-2.75,.56,.2,dk,.04,(PI/2,0,0));cyl(x,.4,-2.75,.4,.24,ch,.05,(PI/2,0,0));box(x,.54,-2.58,.06,.03,.3,emit('#ff7a4a',3.),0);many([(x+.74*math.sin(a),.23,-2.75+.74*math.cos(a),.07,.03,.07) for a in [(-2+k*.5) for k in range(9)]],emit('#9fd8ff',2.))
+    box(0,.5,-5.2,5.2,2.4,2.4,dk,.15);box(0,1.1,-4.0,4.4,1.5,.14,lt,.05);[cyl(x,1.1,-3.9,.62,.1,mat('#0a0e18',.4),.02) for x in (-1.2,1.2)];cyl(1.2,1.1,-3.55,.5,1.0,mat('#e5484d',.35),.06);cyl(1.2,1.1,-3.0,.54,.12,mat('#ffffff',.4,.1),.03);box(1.35,1.1,-2.5,.07,.07,1.1,mat('#ffffff',.4,.2),.02)
+    g=grp(lambda:(box(0,0,0,1.5,.04,1.4,mat('#ffe27a',.8,.1),.01),say('Party!',0,.04,.25,.42,mat('#3a3550',.6)),say('12:00',0,.04,-.28,.42,mat('#d8384a',.6))));g.location=(-4.9,.2,-1.55);g.rotation_euler=(0,q(7),0)
     def ph(): box(0,0,0,1.5,.06,1.9,mat('#fff8e6',.7),.01);box(0,.04,.18,1.24,.03,1.3,mat('#7ec3f0',.6),0);box(.26,.06,.0,.46,.03,.5,mat('#ff7a1f',.6),0);box(.26,.07,.38,.3,.03,.3,mat('#f5cd30',.6),0);box(.26,.08,.56,.34,.03,.1,mat('#5a3a22',.6),0);box(-.26,.06,-.12,.38,.03,.4,mat('#e5352b',.6),0);box(-.26,.07,.18,.25,.03,.25,mat('#f5cd30',.6),0);box(-.26,.08,.33,.28,.03,.08,mat('#3f78c4',.6),0)
     g=grp(ph);g.location=(-3.0,.45,3.1);g.rotation_euler=(q(-12),0,q(8))
     h=grp(lambda:(cyl(0,0,0,.16,1.3,mat('#ff5d8f',.35,.1),.02,(0,PI/2,0)),box(-.95,0,0,.7,.7,.7,mat('#ffd24a',.35,.1),.05),box(.8,0,0,.35,.18,.18,mat('#ffffff',.4),.03)));h.location=(2.9,.3,2.65);h.rotation_euler=(0,q(8),q(20))

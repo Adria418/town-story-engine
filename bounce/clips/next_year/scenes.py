@@ -19,7 +19,7 @@ def n1a():
     night_sky();city(-120,-150,150,0,7);yard();car(3.6,0,open_=('R',),lights=False);a,b=dad(),mi();lit((-2,2,4),1.9);area((5,13,7),(2.3,2.5,5),520,'#ffdcae',1.5)
     def go(t):
         a.walk(t,1.9,52,x=-9.9+1.3*t,y=2.2,yaw=-38,lean=12,la=(-50*math.sin(t*12),6),ra=(50*math.sin(t*12),6),head=(4,0,-6));a.face(smile=.55,mouth=.35,gx=.4);b.pose(t,2.35,3.0,2.55,yaw=18,lean=12,la=(40,16),ra=(62,26),head=(16,0,4));b.face(smile=-.2,mouth=.55,gx=-.8)
-        u=t/3;shoot((-2.2-.3*u,25,5.2),(-3.0,1,5.0),30+3*u,fstop=2.5,focus=(1,3,5))
+        u=t/3;shoot((-2.2-.3*u,25,5.2),(-3.0,1,6.0),31+3*u,fstop=2.5,focus=(1,3,5))
     return go,dict(milo=b,dad=a)
 def n1b():
     night_sky();city(-120,-150,150,0,7);yard();car(4.6,0,open_=('R',));a,b=dad(),mi();lit((0,4,5),1.5)
@@ -30,7 +30,7 @@ def n1b():
 # 2 ------------------------------------------------ in the car
 def inside(k=1.35,blast=0):
     night_sky();city(-330,-260,260,-45,7,1.2);cabin();a,b=dad(),mi();belt(a,-1);belt(b,1)
-    area((0,11,8.5),(0,0,4),430*k,'#ffdcae',3.);area((0,4.6,2.9),(0,0,4.4),60*k,'#5fffd0',3.);[setattr(o,'visible_glossy',False) for o in sc.objects if o.type=='LIGHT'];area((7.5,2,6),(1.5,0,4.3),190*k,'#8fb0ff',2.5);area((-7.5,2,6),(-1.5,0,4.3),190*k,'#ffb866',2.5);area((0,-4,6.8),(0,-1,4),120*k,'#86aaff',3.)
+    area((0,15,13),(0,0,4),1150*k,'#ffdcae',4.);area((0,4.6,2.9),(0,0,4.4),60*k,'#5fffd0',3.);[setattr(o,'visible_glossy',False) for o in sc.objects if o.type=='LIGHT'];area((7.5,2,6),(1.5,0,4.3),190*k,'#8fb0ff',2.5);area((-7.5,2,6),(-1.5,0,4.3),190*k,'#ffb866',2.5);area((0,-4,6.8),(0,-1,4),120*k,'#86aaff',3.)
     return a,b
 def n2a():
     a,b=inside()
@@ -39,8 +39,8 @@ def n2a():
         u=t/3;shoot((.5-.5*u,15,5.0),(0,0,5.0),36+3*u,roll=1.5,fstop=1.2,focus=(0,0,4.6))
     return go,dict(milo=b,dad=a)
 def n2b():
-    world('#16306a',.5);dash();area((-4,8,6),(0,0,0),420,'#ffdcae',2.);area((5,6,3),(0,0,.5),160,'#8fb0ff',3.);box(0,-9,4,40,.1,16,mat('#16306a',.8,.5),0);many([(x*3.7-14,-8.5,3.6+(x*7%5)*.8,.5,.1,.5) for x in range(9)],emit('#ffc76a',8.))
-    def go(t): u=t/2;shoot((.8-.4*u,13.,3.0),(0,0,1.0),32+4*u,fstop=1.2)
+    night_sky();city(-190,-150,150,-6,7);dash();area((-4,8,6),(0,0,0),420,'#ffdcae',2.);area((5,6,3),(0,0,.5),160,'#8fb0ff',3.);many([(s_*(7+i*5),-24-i*17,5+i*1.5,.34,.34,16) for s_ in (-1,1) for i in range(5)],mat('#3a4864',.35));many([(s_*(6+i*5),-24-i*17,13+i*1.5,1.3,1.,.5) for s_ in (-1,1) for i in range(5)],emit('#ffdf9c',9.))
+    def go(t): u=t/2;shoot((.8-.4*u,14.,2.6),(0,0,.2),31+4*u,fstop=1.2)
     return go,{}
 def n2c():
     a,b=inside();h=phat(1.);wear(a,h,-7,.6)
@@ -76,11 +76,11 @@ def far(y=-95,z=36,hurt=(-9,13),people=False,light=True):
 def n4():
     night_sky();moon(-66,-250,70,15);city(-260,-240,240,0);water(0,see=.75,rip=((0,0,8.5,4.2,.55,-24),));far();g,w=car(0,0,-4.6,yaw=-24,pitch=-9,roll=-4);lit((0,0,2),5.);foam(0,0,17,11,.95,.35);splash(0,0,10.5,4.6);fizz(0,1.5,11,7,190);splash(-7,2,3,3,.9,70,7.,seed=8);pool(-9,9,15,9,'#2fbfc8',.9);pool(-7,7,6,4,'#b8fff4',.9,.09)
     R=random.Random(9);db=[box(R.uniform(-12,12),R.uniform(6,10),.1,R.uniform(.5,1.1),R.uniform(.4,.8),.12,mat(c,.6),.02,R.uniform(0,3)) for c in ('#f4f0e6','#ff5d8f','#f4f0e6','#3f78c4','#ffd24a')]
-    def go(t): g.location.z=-3.9-.45*t;g.rotation_euler=(q(-4),q(-7-2.2*t),q(-24));u=t/3;shoot((-15+3*u,36,6.5),(-1.5,0,5.2),30+3*u,fstop=5)
+    def go(t): g.location.z=-3.9-.45*t;g.rotation_euler=(q(-4),q(-7-2.2*t),q(-24));u=t/3;shoot((-15+3*u,36,6.5),(-1.5,0,8.6),31+3*u,fstop=5)
     return go,{}
 # 5 ------------------------------------------------ save Milo
 def sunk():
-    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((.3,0,9,3.7,.16,0),(4.3,5,1.9,1.1,.16,0)));far(-120);g,w=car(0,0,-4.05,yaw=180,pitch=4,roll=3,open_=('L',));foam(1,3.6,11,3.2,.8,.2,sc_=1.3);fizz(-.8,4.2,7,1.4,110,size=.17);return g
+    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((.3,0,9,3.7,.16,0),(4.3,5,1.9,1.1,.16,0)));far(-120);g,w=car(0,0,-4.05,yaw=180,pitch=4,roll=3,open_=('L',));foam(1,3.6,11,3.2,.8,.2,sc_=1.3);fizz(-.8,4.2,7,1.4,90,size=.09);return g
 def n5a():
     sunk();a,b=dad(2,.98),mi();belt(a,1);lit((2.5,4,2),1.5)
     def go(t):
@@ -96,13 +96,29 @@ def n5b():
 def sink(x,y,k=1.):
     """the car's two lamps still shining, deep under the water"""
     [pool(x+s*2.6,y,7,4.4,'#2fbfc8',1.1*k,.06+.01*s) for s in (-1,1)];[pool(x+s*2.6,y,2.6,1.7,'#b8fff4',1.3*k,.09) for s in (-1,1)]
+BYAW=-40
+def bpos(t): u=min(t,3.6);return (19-2.9*u+.30*u*u,-33+4.2*u-.44*u*u)                                # the boat comes in and slows down
+def chop(gx,gy,t,np):
+    """waves rolling off the boat towards Milo, a V of white water at its bow, and foam round him"""
+    bx,by=bpos(t);a=q(BYAW);c,s=math.cos(a),math.sin(a);dx,dy=gx-bx,gy-by;lx,ly=(dx*c+dy*s)/1.7,(-dx*s+dy*c)/1.7                        # boat's own frame, bow at -9
+    w=np.where(lx>-2.5,3.,np.maximum(.2,3.*(1-np.clip((-2.5-lx)/7.2,0,1)**2.3)));gap=np.abs(ly)-w;inside=(lx>-9.3)&(lx<8.4);near=np.exp(-np.clip(np.where(inside,gap,np.hypot(np.maximum(-9.3-lx,lx-8.4),np.maximum(gap,0))),0,None)*1.1)
+    d=np.hypot(gx-(bx-9*1.7*c),gy-(by-9*1.7*s));k=.82;ph=k*d-3.3*t;cr=(.5+.5*np.sin(ph+.5*np.sin(gx*.21+gy*.1)));amp=.95*np.exp(-np.clip(d-4,0,None)/30)*np.clip(d/3,0,1);h=amp*(cr**1.7*1.6-.55)
+    vee=np.exp(-((np.abs(ly)-np.clip((lx+9.3)*.46,0,None))/.55)**2)*np.clip((lx+10)/2,0,1)*np.exp(-np.clip(lx+9,0,None)/16);h=h+vee*.55+near*.28;m=np.hypot(gx,gy*1.35);h=h-.20*np.exp(-(m/1.5)**2)+.07*np.sin(3.1*m-5*t)*np.exp(-m/4)
+    wh=np.clip((cr-.70)*3.,0,1)*np.clip(amp*1.6,0,1)*.80+near*1.1+vee*.95+np.exp(-((m-1.9)/.8)**2)*.45+np.where((lx>8)&(np.abs(ly)<3),np.exp(-(lx-8)/7),0);return h,np.clip(wh,0,1.1)
+def lift(x,y,t):
+    import numpy as np
+    return float(chop(np.array([x]),np.array([y]),t,np)[0][0])
 def n6a():
-    night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((0,0,2.,1.2,.2,0),));far(-120);b=mi();B_=boat();B_.location=(16,-30,0);B_.rotation_euler=(0,0,q(-28));ray((3.3,-23.5,7.1),(-.2,1,1.2),.8,3.4,.6,'#fff6dd');foam(0,.6,3.6,2.6,.75,.3,sc_=1.6);fizz(0,.9,2.6,1.6,45,size=.12);pool(0,.5,5,3.4,'#fff0cc',.5,.08);area((3,-9,9),(0,0,.8),2600,'#fff3dc',1.5);lit((0,0,1),.75);dull()
+    night_sky();city(-260,-240,240,0);water(0,see=.35,scale=.3,bump=.24,sheet=(-34,40,-62,14,chop));far(-120);b=mi();B_=boat();beam_=ray((0,0,0),(0,0,-22),.8,3.6,.55,'#fff6dd');area((3,-9,9),(0,0,.8),2600,'#fff3dc',1.5);lit((0,0,1),.75);dull()
+    spray(lambda u,s_,t:hull(u,s_,bpos(t),BYAW),420,v=6.5,out=4.,size=.15);spray(lambda u,s_,t:((math.cos(u*6.28)*1.5,math.sin(u*6.28)*1.0),(math.cos(u*6.28),math.sin(u*6.28))),40,21,2.2,1.2,.06)
+    bl=[point((0,0,0),e,c,.5) for e,c in ((1500,'#ff4040'),(1700,'#4080ff'))]
     def go(t):
-        b.pose(t,0,0,-2.1+.1*math.sin(t*2.6),yaw=-8,roll=3*math.sin(t*1.9),la=(62,38),ra=(62,38),head=(19,0,4));b.face(smile=-.5,sad=1,gx=.6,tear=.5);u=t/3;shoot((-1.5,16,2.2),(.6,0,2.3),34+4*u,roll=-2,fstop=2.,focus=(0,0,1.2))
+        x,y=bpos(t);B_.location=(x,y,.25*math.sin(t*2.2)-.1);B_.rotation_euler=(q(1.4*math.sin(t*1.9)),q(1.6*math.sin(t*2.2+.6)),q(BYAW));a=q(BYAW);p=Vector((x-13.2*math.cos(a),y-13.2*math.sin(a),7.1));to=Vector((0,.5,.9));beam_.location=p;beam_.rotation_euler=(to-p).to_track_quat('Z','Y').to_euler();beam_.scale=(1,1,(to-p).length/22)
+        for o,s_,f in zip(bl,(-1,1),(0,1)): o.location=(x+6*math.cos(a),y+6*math.sin(a),13);o.data.energy=1700 if int(t*3.2)%2==f else 60
+        h=lift(0,0,t);b.pose(t,0,0,-2.1+h*.9,yaw=-8,lean=3*math.cos(t*3.6),roll=4*math.sin(t*2.4),la=(62+14*math.sin(t*5),38),ra=(62-14*math.sin(t*5),38),head=(19,0,4));b.face(smile=-.5,sad=1,gx=.6,tear=.5);u=t/3;shoot((-2.2,17,6.2),(1.6,-3,2.6),30+4*u,roll=-2,fstop=3.,focus=(0,0,1.2))
     return go,dict(milo=b)
 def deck(people=False,fire=()):
-    night_sky();city(-260,-240,240,0);water(0,see=.35,rip=((-.5,0,15.5,5.6,.45,0),));B_=boat();far(-130,people=people)
+    night_sky();city(-260,-240,240,0);water(0,see=.35,rip=((-.5,0,15.5,5.6,.45,0),));B_=boat();foam(-.5,0,22,9.5,.85,.52,sc_=.7);spray(lambda u,s_,t:hull(u,s_,(0,0),0),150,13,1.7,1.2,.07);far(-130,people=people)
     for f in fire: burst(*f[:5],**f[5])
 def n6b():
     deck();sink(-7.5,-24,1.3);o,b=cop(),mi();blanket(b);lit((0,1,7),1.6)
@@ -112,10 +128,10 @@ def n6b():
     return go,dict(officer=o,milo=b)
 def n6c():
     night_sky();city(-260,-240,240,0);water(0,see=.8,rip=((0,0,3,2,.4,0),));far(-95);sink(0,0,1.);foam(0,0,11,7,.6,.3);fizz(0,0,6,3.6,60,size=.26)
-    def go(t): u=t/2;shoot((0,40,15),(0,-4,1.5),32+5*u,fstop=8)
+    def go(t): u=t/2;shoot((0,40,15),(0,-4,4.5),32+5*u,fstop=8)
     return go,{}
 # 7 ------------------------------------------------ midnight
-SHOW=[(-46,-170,84,30,'#ff5d8f',dict(seed=1,drop=4)),(30,-180,104,36,'#ffd24a',dict(seed=2,drop=5)),(-4,-175,66,21,'#5fd0ff',dict(seed=3,drop=2)),(66,-170,68,24,'#7ddc6f',dict(seed=4,drop=3)),(-82,-175,58,20,'#b98aff',dict(seed=5,drop=2))]
+SHOW=[(-34,-182,128,25,'#ff9a5a',dict(seed=8,drop=4)),(40,-186,146,29,'#8fb6ff',dict(seed=9,drop=4)),(2,-184,163,21,'#ff8fd0',dict(seed=10,drop=3)),(-46,-170,84,30,'#ff5d8f',dict(seed=1,drop=4)),(30,-180,104,36,'#ffd24a',dict(seed=2,drop=5)),(-4,-175,66,21,'#5fd0ff',dict(seed=3,drop=2)),(66,-170,68,24,'#7ddc6f',dict(seed=4,drop=3)),(-82,-175,58,20,'#b98aff',dict(seed=5,drop=2))]
 def n7a():
     deck(True,SHOW);o,b=cop(),mi();blanket(b);area((0,40,30),(0,0,5),9000,'#ffb0c8',10);area((-30,-60,60),(0,0,4),60000,'#ffc98a',14)
     def go(t):
@@ -126,12 +142,12 @@ def near(fire):
 def n7b():
     b=near([(-20,-200,66,22,'#ffd24a',dict(seed=2,drop=4)),(36,-205,62,24,'#ff5d8f',dict(seed=1,drop=4))]);lit((-.5,1.5,7),1.15);area((-5,-9,16),(-.5,1,7),2600,'#ff9fc0',3.)
     def go(t):
-        b.pose(t,-.5,3.3,DECK,yaw=-4,lean=9,la=(46,6),ra=(46,6),head=(17,0,-3));b.face(smile=-.45,sad=.9,gy=.8,open_=eye(t,1.2));u=t/3;shoot((-2.0,20,7.4),(-.5,2,8.2),45+6*u,fstop=1.8,focus=(-.5,4,7.4))
+        b.pose(t,-.5,3.3,DECK,yaw=-4,lean=9,la=(30,6),ra=(30,6),head=(17,0,-3));b.face(smile=-.45,sad=.9,gy=.8,open_=eye(t,1.2));u=t/3;shoot((-2.0,20,7.4),(-.5,2,8.2),45+6*u,fstop=1.8,focus=(-.5,4,7.4))
     return go,dict(milo=b)
 def n7c():
     b=near([(-26,-200,60,21,'#5fd0ff',dict(seed=3,drop=4))]);lit((-.5,1.5,7),1.05);area((6,-9,16),(-.5,1,7),2200,'#7fd0ff',3.)
     def go(t):
-        b.pose(t,-.5,3.3,DECK,yaw=4,lean=9,la=(46,6),ra=(46,6),head=(16,0,3));b.face(smile=-.7,sad=1,gy=.3,tear=.9,tear2=.6);u=t/3;shoot((-1.6,15,7.5),(-.5,3,7.95),48+7*u,roll=2,fstop=1.3,focus=(-.5,4.4,7.6))
+        b.pose(t,-.5,3.3,DECK,yaw=4,lean=9,la=(30,6),ra=(30,6),head=(16,0,3));b.face(smile=-.7,sad=1,gy=.3,tear=.9,tear2=.6);u=t/3;shoot((-1.6,15,7.5),(-.5,3,7.95),48+7*u,roll=2,fstop=1.3,focus=(-.5,4.4,7.6))
     return go,dict(milo=b)
 # 8 ------------------------------------------------ the hat
 def n8a():

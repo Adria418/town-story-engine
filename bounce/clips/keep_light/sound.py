@@ -18,14 +18,12 @@ whis=bp(r.randn(N,2),560,640,1)*slow(3.1,3,0,1)[:,None]**3*.25
 sea=lp(r.randn(N,2),260)*(.25+.75*np.sin(np.pi*tt/4.6+.6)**2)[:,None]*1.4+bp(r.randn(N,2),900,3800)*(np.clip(np.sin(np.pi*tt/4.6+.1),0,1)**4)[:,None]*.35
 x=load('amb_rain');rain=np.tile(x,(N//len(x)+1,1))[:N]
 nz=lambda x:x/(np.sqrt((x**2).mean())+1e-9)
-wind,sea,rain=nz(wind+whis),nz(sea),nz(rain);glass=nz(lp(rain,3200)+.35*lp(rain,500));inside=lp(wind*.8+rain*.5+sea*.35,620)
+wind,sea,rain=nz(wind+whis),nz(sea),nz(rain);inside=lp(wind*.8+rain*.5+sea*.35,620)
 #        1    2    3    4    5    6    7    8    9    10   11   12   13   14   15   16
 OUTD=env([1.,  0,   0,   0,   0,   0,   1.,  0,   0,   0,   0,  .10,  0,   0,   0,   0])
 IND= env([.0, .62, .50, .46, .62, .58, .0,  .50, .0,  .0,  .0,  .0,  .58, .50, .36, .40])
 AIR= env([.0,  0,   0,   0,   0,   0,   0,   0,  .20, .14, .17, .30,  0,   0,   0,   0])
-#         1   2    3    4    5    6    7   8    9    10   11   12   13   14   15   16
-RAIN=env([1.,.62,.50,.50,.60,.52,1.,.50,.42,.42,.46,.40,.62,.52,.44,.44])
-mix=glass*RAIN[:,None]*.062+(wind*.42+rain*.34+sea*.52)*OUTD[:,None]*.060+inside*IND[:,None]*.050+lp(wind,420)*AIR[:,None]*.075
+mix=(wind*.42+rain*.34+sea*.52)*OUTD[:,None]*.060+inside*IND[:,None]*.050+lp(wind,420)*AIR[:,None]*.075
 def put(x,t,g,pan=0.):
     i=int(t*SR);x=x[:max(0,N-i)];mix[i:i+len(x)]+=x*g*np.array([1-max(0,pan),1+min(0,pan)])
 def fade(x,a=.02,b=.08):

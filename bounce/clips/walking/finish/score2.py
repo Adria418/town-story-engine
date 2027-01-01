@@ -60,11 +60,11 @@ hit(39.58,.95,.14,.7,.4,.05); put2(39.6,breath(2.2,200,1600),.22,0,.6)
 for i in range(150):                                                             # everybody claps
     t=43.6+1.2*r.rand()**1.3; c=T(.05); put2(t,band(r.randn(len(c)),900,3600)*np.exp(-c*95),.10*r.uniform(.4,1),r.uniform(-.8,.8),.4)
 # the road stops: brakes, last clank, and the hum is simply gone
-q=T(.72); put2(49.32,np.sin(2*np.pi*np.cumsum(900-620*(q/.72)**.7+30*np.sin(2*np.pi*31*q))/SR)*np.sin(np.pi*q/.72)**.8*(.6+.4*band(r.randn(len(q)),20,90)),.09,0,.4)
-hit(49.29,.55,.04,0,show=.35); hit(50.04,.55,.05,0,show=.4)
+q=T(.72); put2(49.32,np.sin(2*np.pi*np.cumsum(900-620*(q/.72)**.7+30*np.sin(2*np.pi*31*q))/SR)*np.sin(np.pi*q/.72)**.8*(.6+.4*band(r.randn(len(q)),20,90)),.05,0,.4)
+hit(49.29,.55,.04,0,show=.35); hit(50.52,.5,.03,0,show=.4)
 put2(52.62,breath(1.1,90,900),.5,-.2,.5); put2(52.62,creak(.8,70),.25,0,.6); H.append([52.7,.25,0])
 muff=np.maximum(muff,np.clip(np.minimum((tt-54.2)/.25,(56.1-tt)/.02),0,1)*.75); put2(54.3,breath(1.1,120,620),.26,0,.7)
-hit(56.21,1.,.20,.85,1.1,.1,1.08)                                                # the book
+hit(56.21,1.,.12,.42,1.1,.1,1.08)                                                # the book
 put2(57.55,breath(.75,55,480),.95,0,.6); H.append([57.6,.45,0])
 hit(59.84,.85,.10,.5,.25,.06); put2(59.84,clunk(),.6,0,.4); put2(59.95,motor(2.85,45,128),.17,0,.2)
 hit(61.5,.5,show=.35)

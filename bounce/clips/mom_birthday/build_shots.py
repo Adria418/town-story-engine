@@ -159,8 +159,8 @@ def curves(o):
 def s8b():
     g,wh=street();k=CAR;area((6*k,9*k,7*k),(10*k,0,k),1800,'#a9c2ff',5);area((9*k,5*k,2.2*k),(9*k,0,.9*k),330,'#ffdcae',2.2);world('#6f8cd8',.25);n=S.NF['8b']
     keyed(g,'location',16*k,9.5*k,n,0);g.location.y=.4;keyed(CO,'location',12.6*k,6.4*k,n,0)
-    for w in wh: keyed(w,'rotation_euler',0,-26,n,1)
-    def go(t): x=CO.location.x;shoot((x,5.2*k,1.0*k),(x+1.15*k,.74*k,.95*k),46,roll=5,fstop=3.)
+    for w in wh: keyed(w,'rotation_euler',0,-4.6,n,1)
+    def go(t): x=CO.location.x;shoot((x,5.2*k,1.0*k),(x+1.3*k,.74*k,1.05*k),38,roll=5,fstop=3.)
     return go,{}
 def s8c():
     g,wh=street();k=CAR;area((-2*k,3*k,6*k),(8*k,0,k),940,'#a9c2ff',5);world('#6f8cd8',.22);n=S.NF['8c'];keyed(g,'location',19*k,9.5*k,n,0);g.location.y=.4;[keyed(w,'rotation_euler',0,-20,n,1) for w in wh];h=[area((0,.4+s*k,1.3*k),(-12,.4+s*k,0),2500,'#fff6e0',1.) for s in (-1,1)]

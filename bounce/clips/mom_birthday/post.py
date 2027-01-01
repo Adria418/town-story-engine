@@ -20,10 +20,33 @@ def near(d,s,k):
 def _j(d,s,k): return json.load(open(f'{d}/{s}_{k:03d}.json'))
 def heads(d,s,k):
     a,b=near(d,s,k);A,B=_j(d,s,a),_j(d,s,b);u=0 if a==b else (k-a)/(b-a);return {w:[[p+(q-p)*u for p,q in zip(m,n)] for m,n in zip(A[w],B[w])] for w in A}
+def smooth(x,a,b): u=np.clip((x-a)/(b-a),0,1);return u*u*(3-2*u)
 def grade(a,s):
-    hi=cv2.resize(np.clip(a-.72,0,1),(Q//4,Q//4),interpolation=cv2.INTER_AREA);g=cv2.resize(cv2.GaussianBlur(hi,(0,0),9)*.9+cv2.GaussianBlur(hi,(0,0),30)*(.5 if s in S.OUTSIDE else .25),(Q,Q));a=np.clip(a+g,0,1)
-    h=cv2.cvtColor(a,cv2.COLOR_BGR2HSV);h[...,1]=np.clip(h[...,1]*(1+.16*(1-h[...,1])),0,1);a=np.clip(cv2.cvtColor(h,cv2.COLOR_HSV2BGR),0,1)**(.97 if s in S.OUTSIDE else .92)
-    D=S.DARK[s];v=np.clip(1.04-(np.abs(X-D)/max(D,1-D))**3*.72,0,1)*np.clip(1.03-np.abs(Y*2-1)**4*.55,0,1);return a*v[...,None]
+    """film look: deeper corners (occlusion), glow with a warm halo, soft contrast curve, teal shadows, golden lights, rich Milo colours"""
+    out=s in S.OUTSIDE;L=a.mean(2);sm=cv2.resize(L,(Q//4,Q//4),interpolation=cv2.INTER_AREA)
+    ao=sum(np.clip(cv2.GaussianBlur(sm,(0,0),r)-sm,0,.25)*w for r,w in ((4,.9),(11,.7)));a=a*(1-.9*cv2.resize(ao,(Q,Q)))[...,None]          # creases and contact points a little darker
+    hi=cv2.resize(np.clip(a-.72,0,1),(Q//4,Q//4),interpolation=cv2.INTER_AREA);g=cv2.GaussianBlur(hi,(0,0),9)*.8+cv2.GaussianBlur(hi,(0,0),30)*(.5 if out else .25);h=cv2.GaussianBlur(hi.max(2),(0,0),14)[...,None]*np.array([.10,.28,.75],np.float32)*.55
+    a=np.clip(a+cv2.resize(g+h,(Q,Q)),0,1.2);a=a/(1+np.clip(a-.8,0,1)*.45)                                               # highlights roll off softly like film
+    h=cv2.cvtColor(np.clip(a,0,1).astype(np.float32),cv2.COLOR_BGR2HSV);h[...,1]=np.clip(h[...,1]*(1+.15*(1-h[...,1])),0,.97);a=cv2.cvtColor(h,cv2.COLOR_HSV2BGR)**(.93 if out else .87)
+    a=a*.72+smooth(a,-.02,1.02)*.28                                                                                        # gentle S curve
+    L=a.mean(2,keepdims=True);sh=(1-np.clip(L*2.4,0,1))**1.3;hl=smooth(L,.35,.95);a=a+sh*np.array([.034,.020,-.004],np.float32)+hl*np.array([-.055,.0,.022],np.float32);a=a*.965+.012
+    D=S.DARK[s];v=np.clip(1.04-(np.abs(X-D)/max(D,1-D))**3*.72,0,1)*np.clip(1.03-np.abs(Y*2-1)**4*.55,0,1);return np.clip(a,0,1)*v[...,None]
+GLOW=np.array([.80,.94,1.],np.float32)
+def beams(im,s,t,P):
+    """headlights shining through the wet air: halo, long film streak, and beams fanning towards us"""
+    A=np.zeros((Q,Q),np.float32)
+    if '_lamps' in P:
+        (x1,y1),(x2,y2),(u,_)=P['_lamps'];u=max(u*Q,6)
+        for x,y in ((x1,y1),(x2,y2)):
+            x,y=x*Q,(1-y)*Q
+            if not(-40<x<Q+40 and 0<y<Q): continue
+            X0,X1,Y0,Y1=[int(min(max(v,0),Q-1)) for v in (x-u*.3,x+u*.3+1,y-u*.25,y+u*.25+1)];vis=float(np.clip((im[Y0:Y1+1,X0:X1+1].mean(2).max()-.55)*3,0,1)) if 0<=x<Q else .6
+            dx,dy=xx-x,yy-y;r=np.hypot(dx,dy);w=u*.55+np.abs(dy)*.62;fan=np.exp(-(dx/w)**2*1.6)*np.exp(-np.abs(dy)/(u*7))*(dy>-u*.2)*np.clip(dy/u+.2,0,1)
+            n=.8+.2*np.sin(dx/u*1.1+t*3)*np.sin(dy/u*.9-t*5)
+            A+=vis*(.55*np.exp(-(r/(u*1.5))**1.2)+.20*np.exp(-r/(u*5.5))+.34*np.exp(-np.abs(dy)/(u*.17))*np.exp(-np.abs(dx)/(u*8))+.30*fan*n)
+    if s=='8d':                                              # the beam comes in from the right, over her face
+        k=min(1,.06+max(0,(t-.3)/1.8))**1.5;dx=(1.12-X);y0=.52+.0*X;w=.07+.42*dx;A+=k*.55*np.exp(-((Y-y0)/w)**2)*np.exp(-dx*1.25)*(.86+.14*np.sin(Y*60+X*9+t*4)*np.sin(Y*23-t*2))
+    return 1-(1-np.clip(im,0,1))*(1-np.clip(A,0,.93)[...,None]*GLOW)
 def rain(im,n,dens,a,fl):
     L=np.zeros((Q,Q),np.uint8)
     for lay,(k,l,sp,w) in enumerate(((110,40,46,1),(52,80,78,2),(12,150,125,3))):
@@ -61,15 +84,15 @@ def finish(im,n,d):
         u=n/24;e=math.exp(-u/.11)*(1 if n<13 else 0);M=cv2.getRotationMatrix2D((Q/2,Q/2),-8*e*math.cos(u*26),1+.30*e+.02*(1 if e>.02 else 0));M[0,2]+=60*e*math.cos(u*31);im=cv2.warpAffine(im,M,(Q,Q),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).clip(0,1)
     if s=='8e' and t<.42:                                    # dizzy colours as the box lands
         e=(1-t/.42)**1.3;z=lambda q:cv2.warpAffine(im,np.float32([[1+q*.05,0,-q*.05*Q/2+q*26],[0,1+q*.05,-q*.05*Q/2]]),(Q,Q),borderMode=cv2.BORDER_REFLECT);im=np.dstack([z(e)[...,0],im[...,1],z(-e)[...,2]])
-    im=grade(im,s)
+    P=heads(d,s,k);im=grade(im,s);im=beams(im,s,t,P)
     if s in S.OUTSIDE: im=rain(im,n,.55 if s[0]=='3' else 1.,.5 if s[0]=='3' else .75,fl)
-    im=im+(im-cv2.GaussianBlur(im,(0,0),1.5))*.3;im=im+cv2.resize(np.random.RandomState(n).randn(Q//2,Q//2).astype(np.float32),(Q,Q))[...,None]*.006
+    im=im+(im-cv2.GaussianBlur(im,(0,0),1.5))*.3;im=im+cv2.resize(np.random.RandomState(n).randn(Q//2,Q//2).astype(np.float32),(Q,Q))[...,None]*.014
     w=0
     if s=='8d': w=max(0,(t-(S.LEN[s]-.34))/.27);w=min(1,w)**1.6;im=im*(1-w)+w
     if s=='8e': im=im+(1-im)*max(0,1-t/.12)*.7
     D=1.
     if s=='10b': D=min(1,max(0,(S.LEN[s]-t-.08)/.75))
-    sq=text(im*D,s,t,heads(d,s,k),(1-w)*D);o=Image.new('RGB',(1080,1920));o.paste(sq,(0,420));return o
+    sq=text(im*D,s,t,{a:b for a,b in P.items() if a[0]!='_'},(1-w)*D);o=Image.new('RGB',(1080,1920));o.paste(sq,(0,420));return o
 if __name__=='__main__':
     d,o=sys.argv[1:3];os.makedirs(o,exist_ok=True)
     for q in sys.argv[3].split(','):

@@ -221,7 +221,22 @@ def houses_row(y,n=5,seed=2,lit=.3,em=1.2):
             l=R.random()<lit;box(x+wx,y+1.02,wz,1.15,.14,1.25,mat('#fff3df',.5),.02);box(x+wx,y+1.1,wz,.95,.05,1.05,mat('#ffcf80' if l else '#6f93ad',.2,em if l else 0),0);box(x+wx,y+1.14,wz,.07,.05,1.05,mat('#fff3df',.5),0);box(x+wx,y+1.2,wz-.72,1.3,.3,.16,mat('#8a4a2c',.5),.02)
             for q in (-.35,0,.35): box(x+wx+q,y+1.22,wz-.56,.26,.24,.2,mat(('#57a860','#e5606a','#57a860')[int(q*3+1)%3],.6),.03)
 def tree(x,y,h=3.,s=1.): box(x,y,h/2,.4*s,.4*s,h,mat('#6e4630',.7,0,'woodv'),.04);[box(x+dx*s,y+dy*s,h+dz*s,w*s,w*s,w*.8*s,mat(c,.6),.06,r) for dx,dy,dz,w,c,r in ((0,0,.3,2.1,'#3f9a55',.1),(.5,.3,1.2,1.5,'#4fb065',.5),(-.5,.1,1.5,1.3,'#3a8c50',.3),(0,0,2.2,1.1,'#62bf74',.2))]
-def lamp(x,y,h=6.5,en=300,side=1): m=mat('#2a3446',.35);box(x,y,h/2,.2,.2,h,m,.02);box(x,y,.25,.5,.5,.5,m,.04);box(x+side*.45,y,h,1.1,.16,.16,m,.02);box(x+side*.9,y,h-.25,.55,.45,.4,mat('#ffdf9c',.4,9.),.04);box(x+side*.9,y,h+.0,.7,.6,.14,m,.03);return point((x+side*.9,y,h-.75),en,'#ffc98a',.25)
+def lamp(x,y,h=6.5,en=300,side=1): m=mat('#2a3446',.35);box(x,y,h/2,.2,.2,h,m,.02);box(x,y,.25,.5,.5,.5,m,.04);box(x+side*.45,y,h,1.1,.16,.16,m,.02);box(x+side*.9,y,h-.25,.55,.45,.4,mat('#ffdf9c',.4,9.),.04);box(x+side*.9,y,h+.0,.7,.6,.14,m,.03);ray((x+side*.9,y,h-.4),(x+side*.9,y,.1),.22,.3*h,.22);return point((x+side*.9,y,h-.75),en,'#ffc98a',.25)
+def ray(p,q,r0,r1,s=.3,c='#ffe3b0'):
+    """a visible beam of light in the wet air from p to q: bright at the lamp, soft at its sides, fading out"""
+    p,q=Vector(p),Vector(q);L=(q-p).length;n=40;k=12;vs=[(math.cos(2*PI*i/n)*(r0+(r1-r0)*j/k),math.sin(2*PI*i/n)*(r0+(r1-r0)*j/k),L*j/k) for j in range(k+1) for i in range(n)];fs=[(j*n+i,j*n+(i+1)%n,(j+1)*n+(i+1)%n,(j+1)*n+i) for j in range(k) for i in range(n)]
+    me=bpy.data.meshes.new('ray');me.from_pydata(vs,[],fs);[setattr(f,'use_smooth',True) for f in me.polygons];o=bpy.data.objects.new('ray',me);sc.collection.objects.link(o);o.location=p;o.rotation_euler=(q-p).to_track_quat('Z','Y').to_euler()
+    m=bpy.data.materials.new('ray');m.use_nodes=True;nt=m.node_tree;N=nt.nodes;N.clear();lk=nt.links.new;tc=N.new('ShaderNodeTexCoord');se=N.new('ShaderNodeSeparateXYZ');lk(tc.outputs['Object'],se.inputs[0])
+    def mth(op,a,b=None):
+        d=N.new('ShaderNodeMath');d.operation=op;d.use_clamp=op in('SUBTRACT','DIVIDE')
+        for i,v in enumerate((a,b)):
+            if v is None: continue
+            if isinstance(v,(int,float)): d.inputs[i].default_value=v
+            else: lk(v,d.inputs[i])
+        return d.outputs[0]
+    lw=N.new('ShaderNodeLayerWeight');fade=mth('POWER',mth('SUBTRACT',1.,mth('DIVIDE',se.outputs[2],L)),1.6);side=mth('POWER',mth('SUBTRACT',1.,lw.outputs['Facing']),2.2);st=mth('MULTIPLY',mth('MULTIPLY',fade,side),s)
+    e=N.new('ShaderNodeEmission');e.inputs[0].default_value=rgb(c);lk(st,e.inputs[1]);t=N.new('ShaderNodeBsdfTransparent');a=N.new('ShaderNodeAddShader');lk(e.outputs[0],a.inputs[0]);lk(t.outputs[0],a.inputs[1]);u=N.new('ShaderNodeOutputMaterial');lk(a.outputs[0],u.inputs[0]);me.materials.append(m)
+    o.visible_shadow=False;o.visible_diffuse=False;o.visible_glossy=False;return o
 def puddle(*a): pass
 def bus_stop():
     box(0,-4,-.06,40,7,.1,mat('#566275',.16,0,'stone'),0);box(0,-.1,.02,40,2.2,.24,mat('#c9ccd2',.35,0,'stone'),.04);box(0,4.5,.0,40,7.2,.28,mat('#c9ccd2',.35,0,'stone'),.02)
@@ -353,7 +368,7 @@ def glass():
     if k not in M:
         m=bpy.data.materials.new('glass');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=rgb('#31456f');b.inputs['Roughness'].default_value=.03;b.inputs['Alpha'].default_value=.45;GL.append(m)
         return m
-GL=[]
+GL=[];LAMPS=[]
 def car(paint='#d23a42',lights=True):
     """the user's square red saloon, smooth version: one clean body with soft edges, V grille, double square headlights, navy bumpers, see-through cabin. Faces -x"""
     W_=[];WX=(-2.25,2.3)
@@ -398,7 +413,10 @@ def car(paint='#d23a42',lights=True):
         for s in (-1,1): beam((-3.69,s*.27,1.57),(-3.69,s*.015,.9),.06,.12,wh,.015)
         # bumpers with soft corners and plates
         box(-3.74,0,.68,.44,3.3,.34,nv,.08);box(-3.64,0,.44,.3,2.9,.22,nv,.05);box(3.72,0,.76,.4,3.3,.34,nv,.08);box(-3.975,0,.68,.03,.74,.2,wh,.01);box(3.64,0,1.3,.04,.8,.24,wh,.01)
-    g=grp(mk)
+    def mk2():
+        mk()
+        if lights: [ray((-3.72,s*1.02,1.24),(-14.5,s*1.25,.55),.3,1.75,.5,'#fff3d8') for s in (-1,1)]
+    g=grp(mk2)
     for x in WX:
         for s in (-1,1):
             def wl():
@@ -407,6 +425,7 @@ def car(paint='#d23a42',lights=True):
                 for k in range(6): a=k*PI/3;cyl(math.cos(a)*.125,s*.305,math.sin(a)*.125,.035,.05,mat('#3a4048',.3),0,(PI/2,0,0))
                 cyl(0,s*.305,0,.05,.05,mat('#c3cace',.3),0,(PI/2,0,0))
             w=grp(wl);w.parent=g;w.location=(x,s*1.24,.69);W_.append(w)
+    if lights: LAMPS[:]=[(g,Vector((-3.72,s*1.02,1.24))) for s in (-1,1)]
     return g,W_
 def front_row(y,x0,n,face,seed,w=5.):
     """a row of lit shops and flats along the street. face=1 looks to +y, -1 to -y"""

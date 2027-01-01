@@ -99,7 +99,7 @@ def c5c():
     night_sky();city(-260,-240,240,0);water(0,see=.45,scale=.3,bump=.26,rip=((0,0,2.,1.4,.35,0),));far(-120);a=dad(2,.98);belt(a,1);lit((1.,2,3),1.25);gm,st=mat(GREEN,.16),mat('#8a5a3c',.7,0,'cloth')
     box(0,-1.35,2.3,3.9,.8,4.6,st,.12);box(0,-1.25,5.3,1.9,.6,1.3,st,.1);box(0,-.6,7.1,11,4.6,.5,gm,.12);[box(x,-2.2,3.6,.5,.5,7.2,gm,.05) for x in (-4.3,4.3)];box(0,-2.5,1.4,11,.5,2.8,gm,.08);fizz(0,1.4,2.6,1.2,60,size=.06)
     def f(t,u):
-        on=t<1.0;j=(math.sin(t*25)+.6*math.sin(t*41))*(.35+.65*max(0,math.sin(t*6)))*on;e=ez(min(1,max(0,(u-.60)/.30)));a.pose(t,0,0,-1.55,yaw=2,lean=4+2.5*j*.4,la=(40+6*j,-9-27*e),ra=(30,6),head=(20-18*e,-5,6-8*e));upd();c=part(a,'Torso',(-.78,.64,-.86));h=head(a,.5)
+        on=t<1.0;j=(math.sin(t*25)+.6*math.sin(t*41))*(.35+.65*max(0,math.sin(t*6)))*on;e=ez(min(1,max(0,(u-.52)/.24)));a.pose(t,0,0,-1.55,yaw=2,lean=4+2.5*j*.4,la=(40+6*j,-9-27*e),ra=(30,6),head=(20-18*e,-5,6-8*e));upd();c=part(a,'Torso',(-.78,.64,-.86));h=head(a,.5)
         aim=mix(c+Vector((.12,0,.30)),h,e);a.face(smile=-.55+.95*e,sad=1,gx=-.1,gy=.7*(1-e),open_=1);shoot((aim[0]+1.2-.9*e,aim[1]+8.,aim[2]+1.9-1.7*e),aim,98-44*e+4*u,roll=5-5*e,fstop=.4,focus=mix(c,h+Vector((0,.5,0)),e))           # the belt that won't open, then up to his smile
     return f,dict(dad=a)
 def c5d():
@@ -126,12 +126,46 @@ def c6d():
         e=ez(min(1,max(0,(u-.1)/.35)));b.pose(t,2.2,2.0,DECK,yaw=150,head=(2,0,14));b.face();shoot((5.5-.5*u,25,25),(-3.0,-9,2.0),31+2.5*u,fstop=.9,focus=mix((2.2,2,7),(-7.5,-24,0),e))                # the focus leaves Milo and finds the lights, and they go out
     return f,dict(milo=b)
 # 7
+def teardrop(b,ang,z0):
+    """a real drop of water: swells at the eye, runs down the cheek leaving a wet line, hangs at the chin, then falls"""
+    h=b.r['parts']['Head'];dg=bpy.context.evaluated_depsgraph_get();hh=h.evaluated_get(dg);d=Vector((math.sin(q(ang)),math.cos(q(ang)),0));P=[]
+    for k in range(25):
+        z=z0+(-.575-z0)*k/24;w=q(ang+3.2*math.sin(k*.5)*(k/24));d=Vector((math.sin(w),math.cos(w),0));ok,p,n,_=hh.ray_cast(Vector((0,0,z))+d*5,-d);P.append((p.copy(),n.copy()) if ok else P[-1])
+    g=mat('#e4f3ff',.03);n=g.node_tree.nodes['Principled BSDF'];n.inputs['Transmission Weight'].default_value=.62;n.inputs['IOR'].default_value=1.33;n.inputs['Emission Color'].default_value=rgb('#bfe4ff');n.inputs['Emission Strength'].default_value=.22
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=20,radius=1);o=bpy.context.object;o.data.materials.clear();o.data.materials.append(g)
+    for v in o.data.vertices:
+        if v.co.z>0: f=1-.78*v.co.z**1.5;v.co.x*=f;v.co.y*=f;v.co.z*=1.65                                       # round below, pointed on top
+    for f in o.data.polygons: f.use_smooth=True
+    o.name='drop_tear';o.visible_shadow=False;M=len(P);V=[];F=[]
+    t_=bpy.data.meshes.new('strand_wet');t_.from_pydata([(0,0,0)]*(M*5),[],[(a*5+c,a*5+c+1,a*5+c+6,a*5+c+5) for a in range(M-1) for c in range(4)]);w_=bpy.data.objects.new('strand_wet',t_);sc.collection.objects.link(w_);t_.materials.append(g);w_.visible_shadow=False
+    for f in t_.polygons: f.use_smooth=True
+    def go(t,t0,t1,t2,r=.062):
+        """t0 it starts to run, t1 it reaches the chin, t2 it lets go"""
+        upd();m=h.matrix_world;k=m.to_scale().x;s_=K(t,(0,.0),(t0,.07),(t0+.35*(t1-t0),.30),(t0+.55*(t1-t0),.38),(t1,1.));x=s_*(M-1);a=min(M-2,int(x));u=x-a;p=P[a][0].lerp(P[a+1][0],u);n=P[a][1].lerp(P[a+1][1],u);grow=K(t,(0,.25),(t0,1.),(t1,1.12),(t2,1.35));R=r*k*grow
+        rest=m@(p+n*r*.25);c=rest-Vector((0,0,R*.55*(s_>.97)))
+        if t>=t2: e=t-t2;c=m@(P[-1][0]+P[-1][1]*r*.3)+Vector((0,min(.16,.5*e),-(R*.55+.10*e+1.15*e*e)))                                # falling in slow motion
+        o.location=c;st=1+.25*max(0,min(1,(t-t1)/max(.01,t2-t1)))*(t<t2);o.scale=(R/st**.5,R*(.72 if t<t1 else 1)/st**.5,R*st)
+        C=[]
+        for a_ in range(M):
+            on=max(0.,min(1.,(x-a_)/1.5));pp,nn=P[a_];side=nn.cross(Vector((0,0,1))).normalized();wd=.017*on*(.8+.2*math.sin(a_*1.7))
+            for c_ in (-2,-1,0,1,2): v=m@(pp+side*wd*c_/2+nn*(.002+.010*on*(1-(c_/2)**2)));C+=[*v]
+        t_.vertices.foreach_set('co',C);t_.update();return c
+    return go
 def c7a():
-    deck(True,SHOW);o,b=cop(),mi();blanket(b);a0=set(sc.objects);city(262,-230,230,0,11);T=set(sc.objects)-a0;bpy.context.view_layer.update();lit((-.5,1.5,7),1.0);area((0,40,30),(0,0,5),7000,'#ffb0c8',10);area((-30,-60,60),(0,0,4),60000,'#ffc98a',14)
-    for f_ in SHOW[3:6]: burst(-f_[0]*1.3,205,f_[2]+8,f_[3],f_[4],seed=f_[5]['seed']+20,drop=4)
+    deck(False,SHOW[:4]);b=mi();blanket(b,neck=True);area((-.2,-10,18),(-.5,1,7),2200,'#ffb48f',3.);b.pose(0,-.5,3.3,DECK,yaw=0);upd();h=b.r['parts']['Head'];tear=teardrop(b,TA,TZ);c0=head(b,0);FL=[area(tuple(c0+Vector(v)),tuple(c0),1,c,1.6) for v,c in (((-4,5,4),'#ffd9a0'),((4,5,3),'#ff8fb4'),((-3,5,5),'#8fd8ff'))]
+    for l in FL: l.visible_glossy=False
+    L0=set(sc.objects);lit((-.5,1.5,7),.8)
+    for l in set(sc.objects)-L0: l.visible_glossy=False
     def f(t,u):
-        o.pose(t,3.1,-.6,DECK,yaw=150,head=(14,0,0));o.face(sad=.8,smile=0);b.pose(t,-.5,3.3,DECK,yaw=-4,lean=9,la=(30,6),ra=(30,6),head=(17,0,-3));b.face(smile=-.45,sad=.9,gy=.8,open_=eye(t,4.9))
-        e=K(t,(0,0.),(4.5,1.));e=min(1,t/4.5);e=1-(1-e)**1.9;th=2*PI*(1-e);r=58-37*ez(min(1,t/4.4))-1.6*max(0,t-4.4);z=15-7.4*ez(min(1,t/4.4));k=ez(min(1,t/4.2));aim=mix((0,0,8.5),(-.5,2.2,8.1),k);shoot((aim[0]+r*math.sin(th),aim[1]+r*math.cos(th),z),aim,29+16*k,fstop=16-13.5*k,focus=(-.5*k,3.3*k,7.5))      # once all the way round the boat, ending on Milo
+        for i,(l,T) in enumerate(zip(FL,((0.,2.4),(.9,3.2),(1.7,)))): l.data.energy=260*sum((min(1,(t-a)/.06)*math.exp(-(t-a)/.55)) if t>=a else 0 for a in T)+1           # fireworks lighting up his face
+        b.pose(t,-.5,3.3,DECK,yaw=-6,lean=12,la=(30,6),ra=(30,6),head=(4-3*u,0,-3));b.face(smile=-.55,sad=1,gy=.5,open_=K(t,(.25,1.),(.42,.15),(.6,.15),(.85,.9)))
+        c=tear(t,.75,2.45,2.95);hd=head(b,-.12);e=K(t,(2.9,0.),(3.7,1.));aim=hd+Vector((.0,0,-.10-.20*ez(e)));shoot(aim+Vector((1.5-.6*u,6.6-.7*u,.15-.35*u)),aim,92+12*u,roll=-2.5+2.5*u,fstop=.55,focus=c)          # close-up: his tear runs down and falls
+    return f,dict(milo=b)
+TA,TZ=-31,.06
+def c7d():
+    deck(True,SHOW);o,b=cop(),mi();blanket(b);lit((-.5,1.5,7),1.0);area((0,40,30),(0,0,5),7000,'#ffb0c8',10);area((-30,-60,60),(0,0,4),60000,'#ffc98a',14)
+    def f(t,u):
+        o.pose(t,-4.0,.2,DECK,yaw=18,head=(4,0,-6));o.face(sad=.9,smile=-.1,gx=.6,gy=-.5);b.pose(t,-.2,3.3,DECK,yaw=-4,lean=9,la=(30,6),ra=(30,6),head=(17,0,-3));b.face(smile=-.45,sad=.9,gy=.8,open_=eye(t,1.9));shoot((-.9,24-3*u,7.7),(-.9,2.2,8.5),43+4*u,fstop=2.6,focus=(-.5,3.3,7.5))        # midnight: he talks to Dad under the fireworks
     return f,dict(milo=b)
 def c7b():
     go,P=n7c()
@@ -167,7 +201,7 @@ CUT=[('1a',72,M("Dad! We're gonna miss midnight!",.45,2.75),'shake',12),('1b',72
 ('4a',60,None,'',24),('4b',36,None,'',8),
 ('5a',54,None,'',12),('5b',44,M('Now you!',.25,1.8),'',8),('5c',40,None,'',12),('5d',96,Dd('See you next year, buddy.',.6,3.4),'',8),
 ('6a',38,None,'dark',8),('6b',84,None,'',12),('6c',48,None,'',8),('6d',40,None,'',12),
-('7a',150,M("Dad, it's next year.",4.35,6.1),'light',12),('7b',32,None,'',8),('7c',54,M('You can stop joking now.',.25,2.1),'',8),
+('7a',90,None,'light',24),('7d',60,M("Dad, it's next year.",.3,2.3),'',12),('7b',32,None,'',8),('7c',54,M('You can stop joking now.',.25,2.1),'',8),
 ('8a',36,None,'',8),('8b',44,None,'',12),('8c',54,None,'',12)]
 ORDER=[c[0] for c in CUT];NF={c[0]:c[1] for c in CUT};BUB={c[0]:c[2] for c in CUT};INTO={c[0]:c[3] for c in CUT};RATE={c[0]:c[4] for c in CUT};START={};_n=0
 for c in CUT: START[c[0]]=_n;_n+=c[1]

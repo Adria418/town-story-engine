@@ -425,11 +425,11 @@ def crowd(x0,x1,y,z=0,seed=5,step=1.5,hole=None):
             c=R.choice(('#c8485a','#3f8fb0','#d8a53a','#4f9a62','#8a5aa8','#e0dccb'));s=R.uniform(.85,1.1);k=R.choice(('#f2c9a0','#8a5a3a','#f5cd30','#c98f62'));P.setdefault(c,[]).append((x,y,z+2.9*s,1.9*s,.9,1.9*s));P[c]+=[(x-1.25*s,y,z+2.9*s,.6*s,.8,1.8*s),(x+1.25*s,y,z+2.9*s,.6*s,.8,1.8*s)];P.setdefault('#26314f',[]).append((x,y,z+1.,1.6*s,.8,2.));P.setdefault(k,[]).append((x,y,z+4.45*s,1.1*s,1.,1.1*s));P.setdefault(R.choice(('#2a1c18','#5a3a22','#1c1c26')),[]).append((x,y-.05,z+5.05*s,1.25*s,1.15,.4))
         x+=step*R.uniform(1.35,1.9)
     for c,b in P.items(): many(b,mat(c,.5,.22))
-def blanket(w,c='#c9543f'):
+def blanket(w,c='#c9543f',neck=False):
     """a thick square blanket around the shoulders"""
     m,k=mat(c,.9,0,'cloth'),mat('#f0dcb8',.9,0,'cloth')
     def mk():
-        box(0,-.66,-.25,4.3,.3,2.7,m,.08);[box(s*1.98,0,-.25,.36,1.5,2.7,m,.08) for s in (-1,1)];[box(s*1.32,.66,-.25,1.6,.3,2.7,m,.08) for s in (-1,1)];box(0,.02,1.07,4.34,1.85,.34,m,.1)
+        box(0,-.66,-.25,4.3,.3,2.7,m,.08);[box(s*1.98,0,-.25,.36,1.5,2.7,m,.08) for s in (-1,1)];[box(s*1.32,.66,-.25,1.6,.3,2.7,m,.08) for s in (-1,1)];[box(s*1.395,.02,1.07,1.55,1.85,.34,m,.1) for s in (-1,1)] if neck else box(0,.02,1.07,4.34,1.85,.34,m,.1)
         for z in (-1.1,-1.35): [box(s*1.32,.82,z,1.62,.02,.1,k,0) for s in (-1,1)]
     g=grp(mk);w.hold(g,'Torso',(0,0,0));g.scale=(1,1,1);return g
 

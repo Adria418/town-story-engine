@@ -37,5 +37,5 @@ c('5c',.18,'cloth_3',.06);n=int(4*SR);e=np.arange(n)/SR;put(fade(nz(lp(rn(30,n),
 c('6c',.2,'cloth_5',.10);c('6d',.95,'hum_0',.05,300)
 def bang(t,g,p,k): put(fade(lp(load('boom_0',R.uniform(.9,1.25)),420)),t,g,p);n=int(.9*SR);e=np.arange(n)/SR;put(fade(nz(bp(rn(k,n)*(R.rand(n,1)>.985),900,5200))*np.exp(-e/.35)[:,None],.05,.2),t+.18,.018,p)
 for i,(t,g) in enumerate(((.1,.13),(.8,.10),(1.3,.12),(2.2,.10),(2.9,.09),(3.8,.07),(5.2,.05))): bang(at('7a',t),g,(-1)**i*.5,40+i)
-bang(at('7c',1.8),.04,.4,50);bang(at('8b',.1),.035,-.3,51);bang(at('8c',.05),.11,0,52);c('8b',.5,'cloth_1',.05,1800);blub(at('8a',.15),330,.05,.16)
+blub(at('7a',3.72),520,.03,.10);bang(at('7c',1.8),.04,.4,50);bang(at('8b',.1),.035,-.3,51);bang(at('8c',.05),.11,0,52);c('8b',.5,'cloth_1',.05,1800);blub(at('8a',.15),330,.05,.16)
 mix*=np.minimum(1,np.minimum(tt/.1,(60-tt)/1.3))[:,None].clip(0,1);mix=sosfiltfilt(butter(2,38,'high',fs=SR,output='sos'),mix,axis=0);mix=np.tanh(mix*min(.75/np.abs(mix).max(),3.));sf.write(OUT,mix.astype(np.float32),SR,subtype='PCM_16');print('loudness each second',[round(float(np.sqrt((mix[k*SR:(k+1)*SR]**2).mean())),3) for k in range(60)])

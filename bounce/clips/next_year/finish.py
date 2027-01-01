@@ -47,7 +47,7 @@ def one(n):
     dark=1-np.clip((n-(TOTAL-30))/26,0,1)**1.4;b=BUB[s];return np.asarray(SP.text(im*dark,s,t,heads(s,k),dark,b))[:,:,:3].tobytes()
 if __name__=='__main__':
     O=sys.argv[2];crf=sys.argv[3] if len(sys.argv)>3 else '17';w='/dev/shm/kl/bed.wav';miss=[(s,k) for s in ORDER for k in (0,NF[s]-1) if not os.path.exists(f'{D}/{s}_{k:03d}.jpg')];assert not miss,miss;U.run([sys.executable,HERE+'/quiet.py',w],check=True)
-    ff=U.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',w,'-c:v','libx264','-preset','medium','-crf',crf,'-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf',('scale=720:1280,' if int(crf)>20 else '')+'scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-movflags','+faststart','-t','60',O],stdin=U.PIPE)
+    ff=U.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',w,'-c:v','libx264','-profile:v','high','-level:v','4.1','-preset','medium','-crf',crf,'-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf',('scale=720:1280,' if int(crf)>20 else '')+'scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-movflags','+faststart','-t','60',O],stdin=U.PIPE)
     with Pool(4) as p:
         for b in p.imap(one,range(TOTAL),chunksize=6): ff.stdin.write(b)
     ff.stdin.close();print('done',ff.wait(),O)

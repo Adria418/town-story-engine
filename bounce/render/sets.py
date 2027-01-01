@@ -795,7 +795,7 @@ def sun(energy=2.75, elev=52, az=-38, color="#fff1dc", angle=2.0, shadow=True):
     s.rotation_mode = "QUATERNION"
     s.rotation_quaternion = d.to_track_quat("Z", "Y")
     try:
-        s.data.shadow_maximum_resolution = 0.02
+        s.data.shadow_maximum_resolution = float(os.environ.get("TSE_SHRES", 0.02))
     except Exception:
         pass
     _link(s)

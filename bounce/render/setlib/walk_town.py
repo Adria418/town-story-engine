@@ -333,22 +333,25 @@ def tree_parts(k):
     limb(Vector((0, 0, -.6)), Vector((r.uniform(-.06, .06), r.uniform(-.06, .06), 1)).normalized(), 8.2, .85, 0)
     c = sum(tips, Vector()) / len(tips); it = []
     for p in tips:
-        for _ in range(34):
-            q = p + Vector((r.gauss(0, 1.35), r.gauss(0, 1.35), r.gauss(.3, 1.0))); n = (q - c) * Vector((1, 1, 1.25)) if 0 else Vector(((q - c).x, (q - c).y, (q - c).z * 1.2 + 1.2)); e = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .5)))
-            it.append((q, r.uniform(1.9, 3.1), n, r.uniform(-1.2, 1.2), e))
+        for h_ in range(13):
+            q = p + Vector((r.gauss(0, 1.3), r.gauss(0, 1.3), r.gauss(.3, .95))); n = (q - c) * Vector((1, 1, 1.25)) if 0 else Vector(((q - c).x, (q - c).y, (q - c).z * 1.2 + 1.2)); e = Vector((r.gauss(0, 1), r.gauss(0, 1), r.gauss(0, .5)))
+            it.append((q, r.uniform(2.5, 3.7), n, r.uniform(-1.2, 1.2), e))
     core = _T.get("core") or mat("wk_core", "#26381a", 1.0, 0.0, 0.0); _T["core"] = core; C = Batch("c")          # dark middle of the crown: no bright holes
     for p in tips:
-        C.sphere(tuple(p + Vector((0, 0, .2))), 1.35, core, seg=8, rings=6, scale=(1, 1, .8), jitter=r)
+        C.sphere(tuple(p + Vector((0, 0, .2))), 1.6, core, seg=8, rings=6, scale=(1, 1, .8), jitter=r)
     cv, cf = C.parts[core]
-    me = cards("wk_crown", it, lm); tr = bpy.data.meshes.new("wk_trunk"); o = len(vs); nf = len(fs); tr.from_pydata(vs + cv, [], fs + [tuple(o + i for i in q) for q in cf]); tr.materials.append(bark); tr.materials.append(core); tr.polygons.foreach_set("material_index", [0] * nf + [1] * len(cf))
+    far = cards("wk_far", [(q, z_ * 1.5, n, a, e) for q, z_, n, a, e in it[::4]], lm); me = cards("wk_crown", it, lm); tr = bpy.data.meshes.new("wk_trunk"); o = len(vs); nf = len(fs); tr.from_pydata(vs + cv, [], fs + [tuple(o + i for i in q) for q in cf]); tr.materials.append(bark); tr.materials.append(core); tr.polygons.foreach_set("material_index", [0] * nf + [1] * len(cf))
     for p in tr.polygons:
         p.use_smooth = True
-    _T[k] = (tr, me); return _T[k]
+    _T[k] = (tr, me, far); return _T[k]
 
 
 def put_tree(x, y, z, s, k=0, yaw=0.0):
-    for me in tree_parts(k % 3):
-        ob = S._link(bpy.data.objects.new("wk_tree", me)); ob.location = (x, y, z); ob.scale = (s, s, s); ob.rotation_euler[2] = yaw or k * 1.3
+    if "tree" in OFF:
+        return
+    tr, near, far = tree_parts(k % 3); dist = z < -20 or x < -200                  # the trunk with its dark crown casts the shadow; the leaf cards do not
+    for me in (tr, far if dist else near):
+        ob = S._link(bpy.data.objects.new("wk_tree", me)); ob.visible_shadow = me is tr and not dist; ob.location = (x, y, z); ob.scale = (s, s, s); ob.rotation_euler[2] = yaw or k * 1.3
 
 
 def ptree(B, K, rng, x, y, s=1.0):
@@ -360,11 +363,11 @@ def pbush(B, K, rng, x, y, s=1.0):
     tree_parts(0)
     if "bush" not in _T:
         r = random.Random(8); it = []
-        for i in range(150):
+        for i in range(75):
             a, e = r.uniform(0, 6.28), math.asin(r.uniform(-.05, 1)); n = Vector((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); q = Vector((n.x * 2.5, n.y * 1.7, n.z * 1.9 + .1)) * r.uniform(.55, 1)
-            it.append((q, r.uniform(1.2, 1.9), n + Vector((0, 0, .5)), r.uniform(-.7, .7), n + Vector((r.gauss(0, .7), r.gauss(0, .7), r.gauss(0, .4)))))
+            it.append((q, r.uniform(1.6, 2.3), n + Vector((0, 0, .5)), r.uniform(-.7, .7), n + Vector((r.gauss(0, .7), r.gauss(0, .7), r.gauss(0, .4)))))
         _T["bush"] = cards("wk_bush", it, _T["leaf"])
-    ob = S._link(bpy.data.objects.new("wk_bush", _T["bush"])); ob.location = (x, y, -1.0); ob.scale = (s, s, s * rng.uniform(.85, 1.1)); ob.rotation_euler[2] = rng.choice((0, 3.14)) + rng.uniform(-.3, .3)
+    ob = S._link(bpy.data.objects.new("wk_bush", _T["bush"])); ob.visible_shadow = False; ob.location = (x, y, -1.0); ob.scale = (s, s, s * rng.uniform(.85, 1.1)); ob.rotation_euler[2] = rng.choice((0, 3.14)) + rng.uniform(-.3, .3)
 
 
 def lawn(rng):
@@ -393,10 +396,13 @@ def lawn(rng):
     B.build(shadows=False)
 
 
+OFF = os.environ.get("WKOFF", "").split(",")          # for speed tests
+
+
 def build(rng, lk):
     nm = str(lk.get("name", "")); night = bool(lk.get("night")); dusk = "dusk" in nm
     lit = night or dusk; creatures_wk.NIGHT = lit; creatures_wk.GLOW = .55 if dusk else 1.0
-    belt(); cliff(rng); ocean(rng, night, dusk); wall(rng, night)
+    belt(); "cliff" in OFF or cliff(rng); "ocean" in OFF or ocean(rng, night, dusk); wall(rng, night)
     K = {}
     X = creatures_wk.texture; leaf = [X(mat("wk_leaf%d" % i, a, .8), "leaf", 2.6, .30, .55) for i, a in enumerate(("#4fbf34", "#86df48", "#2fa03c"))]
     K = dict(bark=X(mat("wk_bark", "#7a5236", .95), "grain_z", 1.3, .42, 1.0), leaf0=leaf[0], leaf1=leaf[1], leaf2=leaf[2], fl_w=mat("wk_flw", "#ffffff"), fl_p=mat("wk_flp", "#ff6fa5"), fl_y=mat("wk_fly", "#ffd23e"),
@@ -425,7 +431,8 @@ def build(rng, lk):
         B["deck"].box((x, -28.6, .8), (5, 1.4, .3), K["deck"]); B["deck"].box((x, -29.4, 1.8), (5, .25, 1.4), K["deck"])
         for s in (-1, 1):
             B["iron"].box((x + s * 2, -28.8, 0), (.3, 1.2, 1.7), K["iron"])
-    lawn(rng)
+    if "lawn" not in OFF:
+        lawn(rng)
     # keep-walking road sign beside the kerb
     # land behind the wall: hills and pines, so the giant's side is a place too
     H = Batch("wk_hills"); hill = X(mat("wk_hill", "#5f8540", .95), "photo:grass_col.jpg", 22.0, .6, .8)

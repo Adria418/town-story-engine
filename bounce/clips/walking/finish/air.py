@@ -1,5 +1,5 @@
-"""atmosphere laid over the finished pictures: soft glow, slanted sun rays, drifting low mist, floating dust by day,
-   fireflies at night, warm motes at sunset. Moves with time only, so nothing flickers."""
+"""atmosphere laid over the finished pictures: soft glow, slanted sun rays, drifting low mist, and at night
+   only, a few tiny fireflies (user 2027-01-01: no dots of light by day or at sunset, very small at night). Moves with time only, so nothing flickers."""
 import numpy as np, cv2
 W,H=720,1280
 _r=np.random.RandomState(3)
@@ -12,9 +12,9 @@ FOG=np.clip((_fog()-.36)/.34,0,1)
 yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
 LOW=np.clip((yy/H-.56)/.34,0,1); VIG=np.clip(np.hypot((xx/W-.5)*.9,(yy/H-.5)*1.05)-.38,0,1)**1.4
 #            glow  rays  mist  vignette  mist colour (b,g,r)      light colour           bits   colour of the bits
-LOOK={'day':  (.18,.24,.14,.07,(1.00,.96,.92),(.80,.95,1.0),34,(.82,.97,1.0)),
-      'night':(.32,.0,.40,.22,(1.00,.74,.60),(1.,.8,.7),18,(.35,1.0,.85)),
-      'dusk': (.24,.26,.34,.10,(.80,.62,1.00),(.45,.72,1.0),40,(.45,.82,1.0))}
+LOOK={'day':  (.18,.24,.14,.07,(1.00,.96,.92),(.80,.95,1.0),0,(.82,.97,1.0)),
+      'night':(.32,.0,.40,.22,(1.00,.74,.60),(1.,.8,.7),6,(.35,1.0,.85)),
+      'dusk': (.24,.26,.34,.10,(.80,.62,1.00),(.45,.72,1.0),0,(.45,.82,1.0))}
 def _dot(im,x,y,s,c,a):
     k=int(s*3)+2; x0,y0=int(x)-k,int(y)-k; x1,y1=x0+2*k+1,y0+2*k+1
     if x0<0 or y0<0 or x1>W or y1>H or a<=.01: return
@@ -34,7 +34,7 @@ def air(bgr,t,look,beat,tb,calm=1.):
     for i in range(n):
         x,y,z,p,vx,vy=r.rand()*W,r.rand()*H,r.rand(),r.rand()*6.28,r.uniform(-1,1),r.uniform(-1,1)
         if k=='night':
-            y=H*(.34+.6*y/H); x+=34*np.sin(.9*t+p)+vx*16*tb; y+=22*np.sin(1.3*t+p*2)+vy*9*tb; b=.25+.75*np.clip(np.sin(1.9*t+p*3),0,1); _dot(im,x%W,y,10+9*z,bc,.42*b); _dot(im,x%W,y,2.4+1.6*z,(.7,1,.95),b)
+            y=H*(.34+.6*y/H); x+=34*np.sin(.9*t+p)+vx*16*tb; y+=22*np.sin(1.3*t+p*2)+vy*9*tb; b=.25+.75*np.clip(np.sin(1.9*t+p*3),0,1); _dot(im,x%W,y,3.2,bc,.22*b); _dot(im,x%W,y,1.0+.4*z,(.7,1,.95),.85*b)
         else:
             x+=(16+26*z)*tb*(1 if k=='day' else -.8)+12*np.sin(t*.8+p); y+=vy*10*tb-(14*tb if k=='dusk' else -4*tb)+9*np.sin(t*1.1+p); s=1.7+2.6*z*z+(5 if z>.88 else 0); _dot(im,x%W,y%H,s,bc,(.85 if z<.88 else .32)*(.65+.35*np.sin(t*1.4+p*2)))
     return np.clip(im*255,0,255).astype(np.uint8)

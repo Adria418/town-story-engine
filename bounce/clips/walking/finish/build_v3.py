@@ -30,7 +30,7 @@ if __name__=='__main__':
     with Pool(4) as p:
         p.map(g,[(s,N+'g/%04d.png'%i,'vivid_soft') for i,s in enumerate(src)],16);print('graded',round(time.time()-t0),flush=True)
         n=int(D*F);tail=.1;tot=D+tail
-        ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r',str(F),'-i','-','-i',N+'audio/final_audio.wav','-filter_complex',f'[0:v]tpad=stop_mode=clone:stop_duration={tail},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:a]apad=whole_dur={tot}[a]','-map','[v]','-map','[a]','-t',str(tot),'-c:v','libx264','-crf','18','-preset','veryfast','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',N+'NEVER_STOP_WALKING_V3.mp4'],stdin=subprocess.PIPE)
+        ff=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r',str(F),'-i','-','-i',N+'audio/final_audio.wav','-filter_complex',f'[0:v]tpad=stop_mode=clone:stop_duration={tail},scale=out_color_matrix=bt709:out_range=tv,format=yuv420p[v];[1:a]apad=whole_dur={tot}[a]','-map','[v]','-map','[a]','-t',str(tot),'-c:v','libx264','-crf','18','-preset','veryfast','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-c:a','aac','-b:a','192k','-movflags','+faststart',N+'NEVER_STOP_WALKING_V4.mp4'],stdin=subprocess.PIPE)
         for k,b in enumerate(p.imap(fr,range(n),8)):
             ff.stdin.write(b)
             if k%600==0:print(k,n,round(time.time()-t0),flush=True)

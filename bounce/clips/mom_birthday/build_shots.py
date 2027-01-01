@@ -214,8 +214,8 @@ def note(s=1.):
     def mk(): box(0,0,0,1.5*s,.03,1.15*s,mat('#fff8e6',.8),0);m=mat('#33507a',.7);txt('Save me a seat.',0,.022,.2*s,.185*s,m);txt('Love, Mom',-.0,.022,-.14*s,.17*s,m);heart(0,.022,-.4*s,.045*s)
     return grp(mk)
 def s10a():
-    kitchen();table();chair(MX,1.15);chair(-1.55,1.15);warm((.2,1.6,2.8),.95,rim=.5);fill((1.5,8,3),(1.5,0,3.4),110);openbox(CX+.1,CY-.35,TZ+.1);c_=cake(CX+.1,CY-.4,TZ+.22);c_.scale=(.66,)*3;n=note(1.05);n.location=(CX-1.15,CY+.9,TZ+.72);n.rotation_euler=(q(14),0,q(-6));b=mi()
-    def go(t): sit(b,t,yaw=10,la=(62,2),ra=(62,2),head=(-14,0,16));b.face(smile=-.5,sad=1,gx=-.7,gy=.8,open_=eye(t,1.2),tear=.5);u=t/2.3;shoot((-.4,9.8,4.7),(.1,1.3,3.2),43+4*u,focus=(CX-.9,CY+.2,2.7),fstop=2.)
+    kitchen();table();chair(MX+.5,1.15);chair(-1.55,1.15);warm((.2,1.6,2.8),.95,rim=.5);fill((1.5,8,3),(1.5,0,3.4),110);openbox(CX+.1,CY-.35,TZ+.1);c_=cake(CX+.1,CY-.4,TZ+.22);c_.scale=(.66,)*3;n=note(1.05);n.location=(CX-1.15,CY+.9,TZ+.72);n.rotation_euler=(q(14),0,q(-6));b=mi()
+    def go(t): b.pose(t,MX+.5,-.05,seated(b,1.15),ll=88,rl=88,yaw=14,la=(62,2),ra=(62,2),head=(-5,0,18));b.face(smile=-.5,sad=1,gx=-.7,gy=.8,open_=eye(t,1.2),tear=.5);u=t/2.3;shoot((-.2,10.3,4.6),(.3,1.3,3.25),43+4*u,focus=(CX-.9,CY+.2,2.7),fstop=2.)
     return go,dict(milo=b)
 def s10b():
     kitchen();table();chair(.95,1.15);chair(-1.2,1.15);g=cake(-1.5,CY-.1,CZ+.05);g.scale=(.72,)*3;_,f,l=candle(-1.5,CY-.1,CZ+.05+1.16*.72);warm((0,.5,3.1),.8,rim=.35);fill((0,8,2.9),(.6,0,3.4),70);n=note(.62);n.location=(-.1,CY+.45,TZ+.46);n.rotation_euler=(q(16),0,0);b=mi()

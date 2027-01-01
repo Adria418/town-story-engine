@@ -16,7 +16,7 @@ LK=[b['look'] for b in json.load(open(E+'bounce/clips/walking_v5/plan.json'))['b
 dis=None
 def between(a,b,u):
     """the picture a part (u) of the way from drawing a to drawing b; where the movement can't be followed the nearer drawing is used"""
-    global dis
+    global dis;u=float(u)
     if dis is None: dis=cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     A,Z=(cv2.cvtColor(x,cv2.COLOR_BGR2GRAY) for x in (a,b))
     if np.abs(A[::4,::4].astype(float)-Z[::4,::4]).mean()>30: return a if u<.5 else b                          # a cut

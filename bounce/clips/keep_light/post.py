@@ -65,8 +65,27 @@ def spray(im,n,P,boat):
             if age<2. and pw>.2:
                 for q in range(4): puff(L,X+(r.rand()-.5)*7*u+age*u*1.4,Y-(1.1+2.3*pw*min(1,age*1.6)-.7*age*age*.3)*u*(1.2 if not boat else .5),u*(2.4+2.6*age)*(1 if not boat else .45),(.26 if not boat else .22)*pw*min(1,age/.15)*max(0,1-age/2.),q+j+int(k)%9,age)
     v=np.clip(L+cv2.GaussianBlur(S,(0,0),.8).astype(np.float32)/255,0,.9)[...,None];return im*(1-v)+np.array([.96,.90,.78],np.float32)*v
-def pts(d,n): 
-    p=f'{d}/pts/{n:04d}.json';return json.load(open(p)) if os.path.exists(p) else {}
+_P={}
+def _load(d,n):
+    k=(d,n)
+    if k not in _P: p=f'{d}/pts/{n:04d}.json';_P[k]=json.load(open(p)) if os.path.exists(p) else None
+    return _P[k]
+def _mix(a,b,u):
+    if isinstance(a,dict): return {k:_mix(a[k],b[k],u) for k in a if k in b}
+    if isinstance(a,list): return [_mix(p,q,u) for p,q in zip(a,b)]
+    return a+(b-a)*u
+def near(d,n,ok):
+    """the drawn pictures just before and after this moment, in the same scene"""
+    i=next(k for k in range(len(ST.SC)) if ST.STARTS[k]<=n<ST.STARTS[k+1] or k==len(ST.SC)-1);a=int(math.floor(n+1e-6));b=a
+    while a>=ST.STARTS[i] and not ok(a): a-=1
+    b=max(a,ST.STARTS[i]) if a>=ST.STARTS[i] and abs(a-n)<1e-3 else int(math.floor(n+1e-6))+1
+    while b<ST.STARTS[i+1] and not ok(b): b+=1
+    a=a if a>=ST.STARTS[i] else None;b=b if b<ST.STARTS[i+1] else None;return (a if a is not None else b),(b if b is not None else a)
+def pts(d,n):
+    """where every head, mouth and window corner is, at any moment"""
+    a,b=near(d,n,lambda k:_load(d,k) is not None)
+    if a is None: return {}
+    return _load(d,a) if a==b else _mix(_load(d,a),_load(d,b),min(1,max(0,(n-a)/(b-a))))
 def grade(im,s):
     g=im.mean(2,keepdims=True);day=s.get('day');im=np.clip(im,0,1)
     if not day:                                            # cold shadows, warm lights
@@ -110,7 +129,7 @@ def text(im,n,s,d):
     return Image.alpha_composite(I,ov).convert('RGB')
 def finish(im,n,d):
     """im: float BGR 0..1 at 1080x1920"""
-    s=ST.state(n);t,i=s['t'],s['scene'];st=START[i-1]
+    s=ST.state_at(n);t,i=s['t'],s['scene'];st=START[i-1]
     if i==12:
         y=((yy*.35).astype(int)+int(t*14))%512;x=((xx*.35).astype(int)+int(t*22))%512;im=np.array([.93,.90,.87],np.float32)*(1-.16*MIST[y,x,0][...,None])
     else:
@@ -132,7 +151,7 @@ def finish(im,n,d):
                     for q in range(7):
                         e=t0+q*.11;age=t-e
                         if 0<age<1.7 and e>-.9:
-                            p=pts(d,max(st,st+int(max(0,e)*24))).get(k) or pts(d,n).get(k)
+                            p=pts(d,min(n,max(st,st+max(0,e)*24))).get(k) or pts(d,n).get(k)
                             if not p: continue
                             m=p['mouth'];sz=abs(p['top'][1]-p['c'][1])*H;side=(-1 if a['x']>0 else 1)*.62;r=sz*(.13+.27*age);puff(L,m[0]*W+side*sz*age+6*ST.vn(age*2,q+j),(1-m[1])*H-sz*(-.06+.10*age),r,.60*min(1,age/.18)*(1-age/1.7)**1.2,q+j*7+len(k),age)
                     t0+=a['per'];j+=1
@@ -145,7 +164,7 @@ def finish(im,n,d):
                     r=np.random.RandomState(j+50).rand(4);life=(t*(.10+.10*r[0])+r[1])%1;x=gx+(r[2]-.5)*330+16*ST.vn(t*.5+j,j);y=gy+330-life*560;cv2.circle(S,(int(x*8),int(y*8)),int(8*(1.2+1.3*r[3])),tuple(float(c)*math.sin(math.pi*life) for c in (.45,.78,1.)),-1,cv2.LINE_AA,3)
                 S=S+cv2.GaussianBlur(S,(0,0),4)*1.6;im=np.clip(im+cv2.resize(S,(W,H))*s['ghost'],0,1)
         if s.get('grey'): g=(im*np.array([.25,.55,.2],np.float32)).sum(2,keepdims=True)*np.array([1.03,1.,.97],np.float32)*.94;im=im*(1-s['grey'])+g*s['grey']
-    gr=np.random.RandomState(n).randn(H//2,W//2).astype(np.float32);im=im+cv2.resize(gr,(W,H))[...,None]*.008
+    gr=np.random.RandomState(int(n*10)).randn(H//2,W//2).astype(np.float32);im=im+cv2.resize(gr,(W,H))[...,None]*.008
     w=s.get('white',0) if i!=12 else 0
     if i==16: im=im*(1-w)
     elif w: im=im*(1-w)+np.array([.93,.90,.87],np.float32)*w
@@ -154,4 +173,4 @@ def finish(im,n,d):
 if __name__=='__main__':
     d,o=sys.argv[1:3];os.makedirs(o,exist_ok=True)
     for n in map(int,sys.argv[3].split(',')):
-        f=f'{d}/{n:04d}.png';im=cv2.resize(cv2.imread(f),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255 if os.path.exists(f) else np.ones((H,W,3),np.float32);finish(im,n,d).save(f'{o}/{n:04d}.png')
+        f=next((q for q in (f'{d}/{n:04d}.png',f'{d}/{n:04d}.jpg') if os.path.exists(q)),'');im=cv2.resize(cv2.imread(f),(W,H),interpolation=cv2.INTER_LANCZOS4).astype(np.float32)/255 if os.path.exists(f) else np.ones((H,W,3),np.float32);finish(im,n,d).save(f'{o}/{n:04d}.png')

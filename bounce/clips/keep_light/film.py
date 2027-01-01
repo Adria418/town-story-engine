@@ -8,7 +8,7 @@ import rbx_import as RI,faces,story as ST
 OUT,RES,SPP,WHICH=sys.argv[1],[int(x) for x in sys.argv[2].split('x')],int(sys.argv[3]),sys.argv[4]
 TMP=f'/dev/shm/kl/faces/';os.makedirs(OUT+'/pts',exist_ok=True);os.makedirs(TMP,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);sc=bpy.context.scene;sc.render.engine='BLENDER_EEVEE';sc.render.resolution_x,sc.render.resolution_y=RES;ee=sc.eevee;ee.taa_render_samples=SPP
-for a,v in (('use_shadows',True),('use_raytracing',False),('shadow_ray_count',2),('shadow_step_count',6),('use_fast_gi',True),('fast_gi_distance',5.),('shadow_resolution_scale',1.)):
+for a,v in (('use_shadows',True),('use_raytracing',False),('shadow_ray_count',1),('shadow_step_count',5),('use_fast_gi',True),('fast_gi_distance',5.),('shadow_resolution_scale',1.)):
     try:setattr(ee,a,v)
     except Exception:pass
 sc.view_settings.view_transform='Standard';sc.render.image_settings.file_format='PNG';sc.render.image_settings.color_mode='RGB';sc.render.image_settings.compression=15
@@ -110,12 +110,13 @@ def bolt(x,y,z,m,r=.085,d='y'):
         a=prism([(math.cos(i*math.pi/3),math.sin(i*math.pi/3)) for i in range(6)],.8,m,(0,0,0),.12);V=[v.co.copy() for v in a.data.vertices];w=24;n=len(V)
         vs=[tuple(v+Vector((0,0,.5))) for v in V]+[(1.5*math.cos(2*math.pi*i/w),1.5*math.sin(2*math.pi*i/w),zz) for zz in (0.,.22) for i in range(w)];fs=[tuple(p.vertices) for p in a.data.polygons]+[tuple(range(n+w,n+2*w))]+[(n+i,n+(i+1)%w,n+w+(i+1)%w,n+w+i) for i in range(w)]
         b=meshob('bolt',vs,fs,m,(0,0,-900),.08);BOLT[k]=b;bpy.data.objects.remove(a)
-    o=BOLT[k].copy();o.location=(x,y,z);o.scale=(r,)*3;o.rotation_euler={'y':(-math.pi/2,0,0),'z':(0,0,0),'x':(0,math.pi/2,0)}[d];CUR.objects.link(o);return o
+    o=BOLT[k].copy();o.location=(x,y,z);o.scale=(r,)*3;o.visible_shadow=False;o.rotation_euler={'y':(-math.pi/2,0,0),'z':(0,0,0),'x':(0,math.pi/2,0)}[d];CUR.objects.link(o);return o
 def light(kind,loc,e,c,size=1.,to=None,**k):
     d=bpy.data.lights.new('l',kind);d.energy=e;d.color=rgb(c)[:3]
     if kind=='AREA': d.size=size
     elif kind=='SUN': d.angle=size
     else: d.shadow_soft_size=size
+    if kind=='AREA' and size>=6: d.use_shadow=False      # the soft fill light needs no shadow of its own
     for a,v in k.items(): setattr(d,a,v)
     o=bpy.data.objects.new('l',d);o.location=loc;CUR.objects.link(o)
     if to is not None: o.rotation_euler=(Vector(loc)-Vector(to)).to_track_quat('Z','Y').to_euler()
@@ -291,7 +292,7 @@ def foam_to(w,f,clear,cx,cy,size):
 def ripple(w,t):
     for k,(mp,v) in enumerate(zip(w['rip'],((.05,.03),(-.07,.06)))): mp.inputs['Location'].default_value=(v[0]*t,v[1]*t,0)
 def ocean(x,y,z,size,t,seed,ws,m_,tiles=3,choppy=1.1,wind=14):
-    me=bpy.data.meshes.new('sea');o=bpy.data.objects.new('sea',me);CUR.objects.link(o);o.location=(x,y,z);m=o.modifiers.new('o','OCEAN');m.geometry_mode='GENERATE';m.repeat_x=m.repeat_y=tiles;m.resolution=m.viewport_resolution=12;m.spatial_size=int(size);m.size=1.;m.wave_scale=ws;m.choppiness=choppy;m.wave_scale_min=.3;m.wind_velocity=wind;m.random_seed=seed;m.use_normals=True;me.materials.append(m_);return m
+    me=bpy.data.meshes.new('sea');o=bpy.data.objects.new('sea',me);CUR.objects.link(o);o.location=(x,y,z);m=o.modifiers.new('o','OCEAN');m.geometry_mode='GENERATE';m.repeat_x=m.repeat_y=tiles;m.resolution=m.viewport_resolution=12;m.spatial_size=int(size);m.size=1.;m.wave_scale=ws;m.choppiness=choppy;m.wave_scale_min=.3;m.wind_velocity=wind;m.random_seed=seed;m.use_normals=True;me.materials.append(m_);o.visible_shadow=False;return m
 W1=watermat('sea1',('#1d3c68',60,260,.95),-3.,5.5,.55);W2=watermat('sea2',('#1d3c68',45,150,1.),.3,4.2,.45)
 OC1=ocean(-170,-210,-3.5,110,0,3,4.4,W1['m'],tiles=3,choppy=1.35,wind=19)
 w_=tmat('xw','stone','#ffffff',scale=.55,fog=NF);rd=tmat('xr','stone','#e0524a',scale=.55,fog=NF);dk=wf('dark','#223040',r=.5);rk=tmat('xk','rock',scale=.3,nrm=1.4,fog=NF);gl=mat('x_glow','#ffcf85',.3,e=9.,ec='#ffc46a');ww=mat('x_win','#ffce85',.4,e=3.,ec='#ffb455')
@@ -438,17 +439,31 @@ def points(s,n):
     if s['set']=='room': o['_glass']=[f((x,0,z)) for x,z in ((GX[0],GZ[0]),(GX[1],GZ[0]),(GX[1],GZ[1]),(GX[0],GZ[1]))]
     if s['set']=='ext': o['_spray']=[f(p)+[round(abs(f((p[0],p[1],p[2]+1))[1]-f(p)[1]),5)] for p in SPRAY]
     if s['set']=='sea': o['_spray']=[f(BOAT.matrix_world@Vector(p))+[round(abs(f((0,BOAT.location.y,1))[1]-f((0,BOAT.location.y,0))[1]),5)] for p in ((-1.5,1.5,.1),(1.5,1.5,.1),(-4.3,0,0),(4.3,0,0))]
-    return o
+    o['_n']=n;return o
 def want():
     o=[]
     for p in WHICH.split(','):
         a,_,st=p.partition(':');x,_,y=a.partition('-');o+=range(int(x),int(y or x)+1,int(st or 1))
     return o
+def draw(n,f):
+    import time;t0=time.time();s=ST.state(n);setup(s,n);json.dump(points(s,n),open(f'{OUT}/pts/{n:04d}.json','w'));tp=f'/dev/shm/kl/t_{os.getpid()}.png';sc.render.filepath=tp;bpy.ops.render.render(write_still=True)
+    g=f+'.part.'+f[-3:];cv2.imwrite(g,cv2.imread(tp),[cv2.IMWRITE_JPEG_QUALITY,97,cv2.IMWRITE_JPEG_SAMPLING_FACTOR,cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444]);os.remove(tp);os.replace(g,f);print('PIC',n,s['scene'],round(time.time()-t0,1),flush=True)
 if __name__=='__main__':
-    import time
-    for n in want():
-        f=f'{OUT}/{n:04d}.png'
+    import signal
+    EXTN=sys.argv[5] if len(sys.argv)>5 else 'png';W=want();W0={ST.state(n)['set'] for n in W}
+    if 'ext' in W0:                                        # work these out once, before the copies are made
+        foam_ext(0)
+    # Every picture is drawn by a fresh copy of this program: Blender's shadows get 3x slower from the second picture on, and the result is identical.
+    for n in W:
+        f=f'{OUT}/{n:04d}.{EXTN}';s=ST.state(n)
         if os.path.exists(f) and os.path.getsize(f)>1000: continue
-        s=ST.state(n)
-        if s['set']=='none': Image.new('RGB',RES,(226,232,240)).save(f);json.dump({},open(f'{OUT}/pts/{n:04d}.json','w'));continue
-        t0=time.time();setup(s,n);json.dump(points(s,n),open(f'{OUT}/pts/{n:04d}.json','w'));sc.render.filepath=f[:-4]+'_t.png';bpy.ops.render.render(write_still=True);os.replace(f[:-4]+'_t.png',f);print('PIC',n,s['scene'],round(time.time()-t0,1),flush=True)
+        if s['set']=='none': continue
+        for k in range(3):
+            p=os.fork()
+            if p==0:
+                signal.alarm(240)
+                try: draw(n,f)
+                except BaseException as e: print('Error',n,repr(e),flush=True);os._exit(1)
+                os._exit(0)
+            if os.waitpid(p,0)[1]==0: break
+            print('again',n,flush=True)

@@ -1,2 +1,2 @@
-# d.sh OUT RES SPP "list" ["list" ...]  one helper per list
-O=$1 R=$2 S=$3; shift 3; i=0; for l in "$@"; do xvfb-run -a -s "-screen 0 1280x720x24" /opt/tse/bin/python /home/user/cocajolaoffical/town-story-engine/bounce/clips/keep_light/film.py $O $R $S $l > /dev/shm/kl/w$i.log 2>&1 & i=$((i+1)); done; wait; grep -hE "Error|error:|line [0-9]+" /dev/shm/kl/w[0-9].log | head -12; grep -h "^PIC" /dev/shm/kl/w*.log | tail -8
+# d.sh OUT RES SPP KIND "list" ["list" ...]  one helper per list
+O=$1 R=$2 S=$3 K=$4; shift 4; mkdir -p /dev/shm/kl; i=0; for l in "$@"; do xvfb-run -a -s "-screen 0 1280x720x24" /opt/tse/bin/python -u /home/user/cocajolaoffical/town-story-engine/bounce/clips/keep_light/film.py $O $R $S $l $K > /dev/shm/kl/w$i.log 2>&1 & i=$((i+1)); done; wait; grep -hE "Error|again" /dev/shm/kl/w[0-9].log | head -12; grep -h "^PIC" /dev/shm/kl/w*.log | wc -l

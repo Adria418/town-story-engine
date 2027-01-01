@@ -81,7 +81,7 @@ def s16(t,T):                                             # he was there all alo
     g=K(t,(.5,0),(2.6,1));return dict(set='room',old=1,ghost=g,cam=cam(t,T,.02,4.95,9.1,zoom=.1),white=K(t,(6.3,0),(7.4,1)),actors={
       'son':body(t,1.62,-1.2,KZ,per=2.4,ph=.3,turn=K(t,(0,-6),(2.6,-20)),tilt=-4,nod=-4,smile=.8,open_=blink(t,1.7,4.4),gx=.7,la=(20,3),ra=(20,3)),
       'adult':body(t,-1.0,-1.9,0,per=3.8,ph=.1,amp=1.3,turn=K(t,(2.2,6),(3.6,16)),tilt=K(t,(2.2,0),(3.8,-7)),nod=K(t,(2.2,3),(3.6,0)),smile=K(t,(.5,.4),(3.,.85)),sad=.9,open_=min(blink(t,1.2),K(t,(3.2,1),(4.1,.0))),gx=K(t,(1.8,0),(2.6,-.6)),tear=.95,tear2=K(t,(2.5,0),(4.6,1)) if t>2.5 else None),
-      'ghost':body(t,.42,-3.1,1.0,per=3.4,ph=.35,turn=K(t,(2.6,0),(4.,-9),(6.,8)),nod=7,tilt=4,smile=.95,open_=blink(t,2.3,4.9),gx=K(t,(2.6,0),(4.,.6),(6.,-.6)),gy=.5,la=(42,24),ra=(42,24))},fog=.85,heart=1)
+      'ghost':body(t,.22,-3.1,1.0,per=3.4,ph=.35,turn=K(t,(2.6,0),(4.,-9),(6.,8)),nod=7,tilt=4,smile=.95,open_=blink(t,2.3,4.9),gx=K(t,(2.6,0),(4.,.6),(6.,-.6)),gy=.5,la=(42,24),ra=(42,24))},fog=.85,heart=1)
 # scene function, seconds, age text
 SC=[(s1,3.0,'age 6'),(s2,4.3,'age 6'),(s3,7.3,'age 6'),(s4,2.3,'age 6'),(s5,3.7,'age 6'),(s6,4.8,'age 6'),(s7,4.0,'age 6'),(s8,4.3,'age 6'),(s9,2.9,'age 6'),(s10,4.0,'age 6'),(s11,5.3,'age 6'),(s12,2.2,''),(s13,4.5,'age 31'),(s14,4.5,'age 31'),(s15,5.3,'age 31'),(s16,7.6,'age 31')]
 # scene number: who, words, from, to
@@ -97,4 +97,8 @@ def frames():
     return o
 def state(n): i,t,T=frames_[n];s=SC[i-1][0](t,T);s.update(scene=i,t=t,T=T,age=SC[i-1][2]);return s
 frames_=frames()
+STARTS=[n for n,(i,t,T) in enumerate(frames_) if t==0]+[len(frames_)]
+def state_at(x):                                          # any moment in between, x counted in 24ths of a second
+    i=next(k for k in range(len(SC)) if STARTS[k]<=x<STARTS[k+1] or k==len(SC)-1);f,T,age=SC[i];t=(x-STARTS[i])/24;s=f(t,T);s.update(scene=i+1,t=t,T=T,age=age);return s
+
 if __name__=='__main__': print(len(frames_),'pictures',len(frames_)/FPS,'s');[state(n) for n in range(len(frames_))]

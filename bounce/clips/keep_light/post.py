@@ -25,6 +25,43 @@ def rain(im,n,dens,a,size=1.):
         for i in range(int(k*dens)):
             r=np.random.RandomState(lay*1000+i);p=r.rand(3);c=(n*sp*size+p[1]*9000)%(H+400);cyc=int((n*sp*size+p[1]*9000)//(H+400));x=(p[0]*1400+cyc*377)%(W+260)-60;y=c-200;ln=l*size*(.7+.6*p[2]);cv2.line(L,(int(x),int(y)),(int(x-ln*.13),int(y+ln)),int((70,95,60)[lay]*(.6+.4*p[2])),w,cv2.LINE_AA)
     v=cv2.GaussianBlur(L,(0,0),.9).astype(np.float32)[...,None]/255*a;return im*(1-v)+np.array([1.,.93,.82],np.float32)*v
+# ---- raindrops on the window: each one is a tiny lens that bends (refracts) the picture behind it
+GN=900;_r=np.random.RandomState(12);DH=np.zeros((GN,GN),np.float32)
+def dome(a,x,y,r,k=1.3,h=1.):
+    X0,X1,Y0,Y1=max(0,int(x-r*2)),min(GN,int(x+r*2)+1),max(0,int(y-r*2.4)),min(GN,int(y+r*2.4)+1)
+    if X1<=X0 or Y1<=Y0: return
+    gy,gx=np.mgrid[Y0:Y1,X0:X1];q=1-((gx-x)/r)**2-((gy-y)/(r*k))**2;a[Y0:Y1,X0:X1]=np.maximum(a[Y0:Y1,X0:X1],np.sqrt(np.clip(q,0,1))*r*h)
+def mid(x,y): return abs(x/GN-.5)<.20 and .30<y/GN<.82               # faces live here: keep the glass almost clear
+for _ in range(520):
+    x,y=_r.rand(2)*GN;r=_r.choice([1.6,2.,2.6,3.4,4.6,6.])*_r.uniform(.8,1.2)
+    if mid(x,y) and (_r.rand()<.93 or r>2.2): continue
+    dome(DH,x,y,r)
+RUNS=[(_r.rand(),_r.uniform(28,75),_r.rand()*3000,_r.uniform(4.,7.)) for _ in range(15)]
+def lens(im,n,g,day):
+    a=DH.copy()*(.8 if day else 1)
+    if not day:
+        for x,v,p,r in RUNS:
+            if abs(x-.5)<.17: r*=.6
+            y=(n/24*v*(1+.5*math.sin(n/24*1.3+p))+p)%(GN+500)-60;X=x*GN+9*math.sin(y*.02+p);dome(a,X,y,r,1.5)
+            for j in range(1,9): dome(a,x*GN+9*math.sin((y-j*19)*.02+p),y-j*19-4*math.sin(j*5+p),r*(.42-.03*j),1.2)
+    M=cv2.getPerspectiveTransform(np.float32([[0,GN],[GN,GN],[GN,0],[0,0]]),np.float32([[p[0]*W,(1-p[1])*H] for p in g]));h=cv2.warpPerspective(a,M,(W,H),flags=cv2.INTER_LINEAR);h=cv2.GaussianBlur(h,(0,0),1.1);k=abs(M[0,0]);gx=cv2.Sobel(h,cv2.CV_32F,1,0,ksize=3)/8;gy=cv2.Sobel(h,cv2.CV_32F,0,1,ksize=3)/8
+    m=np.clip(h*1.4,0,1)[...,None];b=cv2.remap(im,xx-gx*46,yy-gy*46-h*3,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REFLECT);sp=np.clip((-gx*.5-gy*.9)*1.5-.35,0,1)[...,None];rim=np.clip((gy)*.9,0,.5)[...,None];o=im*(1-m)+b*m;o=o*(1-rim*m*.55)+sp*m*np.array([1.,.95,.88],np.float32)*(.5 if day else .62);return o
+def spray(im,n,P,boat):
+    """sea spray: drops thrown up where the water hits, plus soft mist (noise)"""
+    L=np.zeros((H,W),np.float32);S=np.zeros((H,W),np.uint8);t=n/24
+    for j,(x,y,z,u) in enumerate(P):
+        u=u*H;X,Y=x*W,(1-y)*H;per=(1.05 if boat else 2.3)
+        for c in (0,1):
+            k=math.floor(t/per+j*.37)-c;age=t-(k-j*.37)*per;r=np.random.RandomState(abs(int(k*31+j*7))%99991)
+            if age<0: continue
+            pw=r.uniform(.35,1.)*(.38 if boat else 1.)
+            for q in range(22 if boat else 46):
+                a=r.normal(0,.5);v=r.uniform(3.,9.5)*pw;px=X+math.sin(a)*v*.55*age*u;py=Y-(math.cos(a)*v*age-5.6*age*age)*u
+                if py>Y+u or age>1.6: continue
+                cv2.circle(S,(int(px*8),int(py*8)),int(8*max(.7,u*.055*r.uniform(.5,1.5))),int(210*max(0,1-age/1.5)),-1,cv2.LINE_AA,3)
+            if age<2. and pw>.2:
+                for q in range(4): puff(L,X+(r.rand()-.5)*7*u+age*u*1.4,Y-(1.1+2.3*pw*min(1,age*1.6)-.7*age*age*.3)*u*(1.2 if not boat else .5),u*(2.4+2.6*age)*(1 if not boat else .45),(.26 if not boat else .22)*pw*min(1,age/.15)*max(0,1-age/2.),q+j+int(k)%9,age)
+    v=np.clip(L+cv2.GaussianBlur(S,(0,0),.8).astype(np.float32)/255,0,.9)[...,None];return im*(1-v)+np.array([.96,.90,.78],np.float32)*v
 def pts(d,n): 
     p=f'{d}/pts/{n:04d}.json';return json.load(open(p)) if os.path.exists(p) else {}
 def grade(im,s):
@@ -45,6 +82,7 @@ def wrap(t,mw):
 def text(im,n,s,d):
     t=s['t'];i=s['scene'];P=pts(d,n);I=Image.fromarray((np.clip(im,0,1)[...,::-1]*255).astype(np.uint8)).convert('RGBA');ov=Image.new('RGBA',(W,H),(0,0,0,0));D=ImageDraw.Draw(ov);tops={}
     for k,p in P.items():
+        if k[0]=='_': continue
         if k=='ghost' and s.get('ghost',0)<.6: continue
         if not .1<p['c'][0]<.9: continue
         x,y=p['top'][0]*W,(1-p['top'][1])*H;tops[k]=(min(max(x,70),W-70),y)
@@ -73,6 +111,9 @@ def finish(im,n,d):
     if i==12:
         y=((yy*.35).astype(int)+int(t*14))%512;x=((xx*.35).astype(int)+int(t*22))%512;im=np.array([.93,.90,.87],np.float32)*(1-.16*MIST[y,x,0][...,None])
     else:
+        G=pts(d,n)
+        if '_spray' in G: im=spray(im,n,G['_spray'],i==7)
+        if '_glass' in G: im=lens(im,n,G['_glass'],s.get('day'))
         im=grade(im,s);night=not s.get('day')
         if i==1: im=rain(im,n,2.4,.55,.55)
         elif i==7: im=rain(im,n,2.,.6,.8)

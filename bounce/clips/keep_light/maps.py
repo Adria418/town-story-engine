@@ -36,6 +36,7 @@ def run():
     a,b2=np.mgrid[0:N,0:N];tw=.5+.5*np.sin(2*np.pi*(a+b2)/32);save('rope',mix(hx('#7d6038'),hx('#c8a36a'),tw),tw,.85+0*tw,3)
     cl=norm(fbm(5,5,210,5));we=.5+.25*np.sin(2*np.pi*a/8)+.25*np.sin(2*np.pi*b2/8);save('cloth',mix(hx('#dddddd'),hx('#ffffff'),cl),.6*cl+.4*norm(fbm(9,6,215,4)),.30+.34*norm(fbm(7,4,220,5)),3.)
     save('skin',np.ones((N,N,3)),norm(fbm(22,22,230,4)),.42+.16*norm(fbm(6,6,240,4)),.7)
+    cv2.imwrite(D+'ripple_h.png',(norm(.6*fbm(7,11,300,6)+.4*ridge(9,13,310,o=5))*255).astype(np.uint8))
     m=np.dstack([norm(fbm(3,2,s,6)) for s in (250,270)]);np.save(D+'mist.npy',(m*255).astype(np.uint8))
 if __name__=='__main__':
     run();L=sorted(f[:-6] for f in os.listdir(D) if f.endswith('_c.png'));cv2.imwrite('/dev/shm/kl/maps.jpg',np.hstack([np.vstack([cv2.resize(cv2.imread(D+n+k),(190,190)) for k in ('_c.png','_n.png','_r.png')]) for n in L]));print(L)

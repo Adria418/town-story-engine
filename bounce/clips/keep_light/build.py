@@ -2,8 +2,8 @@
 import sys,os,subprocess as S,numpy as np,cv2
 from multiprocessing import Pool
 cv2.setNumThreads(1)
-import story as ST,post as P,between as B
-D,OUT=sys.argv[1:3];FPS=float(sys.argv[3]) if len(sys.argv)>3 else 30;WH=sys.argv[4] if len(sys.argv)>4 else '1080x1920';w,h=map(int,WH.split('x'));TOT=int(len(ST.frames_)/24*FPS);_c={};_f={}
+import story as ST,post as P,between as B,cut as C
+D,OUT=sys.argv[1:3];FPS=float(sys.argv[3]) if len(sys.argv)>3 else 30;WH=sys.argv[4] if len(sys.argv)>4 else '1080x1920';w,h=map(int,WH.split('x'));TOT=len(C.MAP);_c={};_f={}
 ok=lambda k:os.path.exists(f'{D}/{k:04d}.jpg')
 def load(k):
     if k not in _c:
@@ -11,7 +11,7 @@ def load(k):
         a=cv2.imread(f'{D}/{k:04d}.jpg');_c[k]=cv2.fastNlMeansDenoisingColored(a,None,2.2,2.2,3,9) if a.shape[0]>1000 else a   # takes the last grain off
     return _c[k]
 def one(j):
-    n=j/FPS*24
+    n=C.MAP[j]
     if ST.state_at(n)['set']=='none': im=np.ones((1920,1080,3),np.float32)
     else:
         a,b=P.near(D,n,ok);x=load(a)

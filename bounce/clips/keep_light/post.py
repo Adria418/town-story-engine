@@ -24,7 +24,7 @@ def rain(im,n,dens,a,size=1.):
     for lay,(k,l,sp,w) in enumerate(((70,46,54,1),(34,90,95,2),(9,170,150,3))):
         for i in range(int(k*dens)):
             r=np.random.RandomState(lay*1000+i);p=r.rand(3);c=(n*sp*size+p[1]*9000)%(H+400);cyc=int((n*sp*size+p[1]*9000)//(H+400));x=(p[0]*1400+cyc*377)%(W+260)-60;y=c-200;ln=l*size*(.7+.6*p[2]);cv2.line(L,(int(x),int(y)),(int(x-ln*.13),int(y+ln)),int((70,95,60)[lay]*(.6+.4*p[2])),w,cv2.LINE_AA)
-    v=cv2.GaussianBlur(L,(0,0),.9).astype(np.float32)[...,None]/255*a;return im*(1-v)+np.array([1.,.93,.82],np.float32)*v
+    v=cv2.GaussianBlur(L,(0,0),.9).astype(np.float32)[...,None]/255*a;b=np.clip((im.mean(2,keepdims=True)-.62)/.2,0,1);return im*(1-v)+(np.array([1.,.93,.82],np.float32)*(1-b)+np.array([.60,.55,.50],np.float32)*b)*v      # grey streaks in front of a bright sky, pale ones in the dark
 # ---- raindrops on the window: each one is a tiny lens that bends (refracts) the picture behind it
 GN=900;_r=np.random.RandomState(12);DH=np.zeros((GN,GN),np.float32)
 def dome(a,x,y,r,k=1.3,h=1.):
@@ -139,9 +139,10 @@ def finish(im,n,d):
         if '_spray' in G: im=spray(im,n,G['_spray'],i==7)
         if '_glass' in G: im=lens(im,n,G['_glass'],s.get('day'))
         im=grade(im,s);night=not s.get('day')
-        if i==1: im=rain(im,n,2.4,.55,.55)
-        elif i==7: im=rain(im,n,2.,.6,.8)
-        elif night: im=rain(im,n,.9,.38,1.)
+        if i==1: im=rain(im,n,7.,.80,.6)
+        elif i==7: im=rain(im,n,5.5,.85,.85)
+        elif night: im=rain(im,n,3.2,.58,1.)
+        else: im=rain(im,n,2.6,.55,1.)
         if s['actors']:                                    # breath in the cold air
             L=np.zeros((H,W),np.float32)
             for k,a in s['actors'].items():

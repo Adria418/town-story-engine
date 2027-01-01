@@ -30,7 +30,7 @@ def n1b():
 # 2 ------------------------------------------------ in the car
 def inside(k=1.35,blast=0):
     night_sky();city(-330,-260,260,-45,7,1.2);cabin();a,b=dad(),mi();belt(a,-1);belt(b,1)
-    area((0,15,13),(0,0,4),1150*k,'#ffdcae',4.);area((0,4.6,2.9),(0,0,4.4),60*k,'#5fffd0',3.);[setattr(o,'visible_glossy',False) for o in sc.objects if o.type=='LIGHT'];area((7.5,2,6),(1.5,0,4.3),190*k,'#8fb0ff',2.5);area((-7.5,2,6),(-1.5,0,4.3),190*k,'#ffb866',2.5);area((0,-4,6.8),(0,-1,4),120*k,'#86aaff',3.)
+    area((0,15,13),(0,0,4),1150*k,'#ffdcae',4.);area((0,4.6,2.9),(0,0,4.4),60*k,'#5fffd0',3.);[setattr(o,'visible_glossy',False) for o in sc.objects if o.type=='LIGHT'];area((7.5,2,6),(1.5,0,4.3),190*k,'#8fb0ff',2.5);area((-7.5,2,6),(-1.5,0,4.3),190*k,'#ffb866',2.5);area((0,-4,6.8),(0,-1,4),120*k,'#86aaff',3.);dull()
     return a,b
 def n2a():
     a,b=inside()
@@ -59,13 +59,22 @@ def n3b():
         a.pose(t,-2.3,0,seated(a,1.7),yaw=-14,ll=80,rl=80,la=(70,-6),ra=(66,42),head=(0,4,-30));a.face(smile=-.7,sad=.9,mouth=.6,gx=.5);b.pose(t,2.4,-.1,seated(b,2.2),yaw=14,ll=80,rl=80,la=(30,10),ra=(30,10),head=(9,0,6));b.face(smile=-.5,sad=1,mouth=.5,gx=-.9)
         u=t/1.5;shoot((.6,14,4.9),(0,0,4.5),38+5*u,roll=5,fstop=1.2,focus=(0,0,4.6))
     return go,dict(dad=a,milo=b)
-def n3c():
+def n3d():
     night_sky();moon(-120,-250,70,17);city(-300,-260,260,-45);water(-45);bridge(hurt=(-9,13));g,w=car(2,15.5,-1.2,yaw=-90,pitch=-34,roll=0);m=mat('#8b98b4',.35);R=random.Random(4)
     for i in range(14): o=box(R.uniform(-10,14),R.uniform(13,22),R.uniform(-9,4),R.uniform(.3,2.8),.28,.28,m,.02);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3))
     def sh(i,t,R): u=t+.15;return (2+R.uniform(-11,11),12+R.uniform(-1,6)+R.uniform(0,7)*u,-1+R.uniform(0,7)+R.uniform(-2,8)*u-9*u*u,R.uniform(.05,.2))
     Bits(170,sh,'shard',4);Bits(60,lambda i,t,R:(2+R.uniform(-11,11)+R.uniform(-4,4)*t,11+R.uniform(0,6)*t,.5+R.uniform(0,9)*t-8*t*t,R.uniform(.05,.1)),'spark',6)
     area((26,44,22),(2,14,0),26000,'#9fb8ff',10);area((-24,34,10),(2,14,0),12000,'#ffdcae',8);area((2,4,16),(2,14,2),5000,'#ffc98a',4)
     def go(t): u=t/1.5;shoot((33-2*u,42,1.5),(1,13,1.),32+4*u,roll=-6,fstop=8)
+    return go,{}
+def n3c():
+    """how it happens: a truck slides over the middle line and shoves the car sideways through the railing"""
+    night_sky();moon(-62,-250,88,17);city(-300,-260,260,-45);water(-45);bridge(hurt=(-9,13));g,w=car(1.5,9.6,.25,yaw=-7,roll=7);T=ST.truck('#d5dbe6');T=T[0] if isinstance(T,tuple) else T;T.scale=(3.1,)*3;T.location=(-3.4,-5.6,0);T.rotation_euler=(0,0,q(-114))
+    R=random.Random(4);m=mat('#8b98b4',.35)
+    for i in range(12): o=box(R.uniform(-10,13),R.uniform(12.5,19),R.uniform(-1,6),R.uniform(.4,3.),.28,.28,m,.02);o.rotation_euler=(R.uniform(0,3),R.uniform(0,3),R.uniform(0,3))
+    Bits(130,lambda i,t,R:(1.5+R.uniform(-8,8)+R.uniform(-5,5)*t,11+R.uniform(0,2)+R.uniform(1,10)*t,3+R.uniform(0,2)+R.uniform(0,10)*t-9*t*t,R.uniform(.05,.18)),'shard',4);Bits(90,lambda i,t,R:(1.5+R.uniform(-8,8)+R.uniform(-5,5)*t,10.5+R.uniform(0,8)*t,1+R.uniform(0,10)*t-8*t*t,R.uniform(.05,.1)),'spark',6)
+    area((-14,40,24),(2,8,3),30000,'#ffdcae',8);area((26,34,22),(2,8,3),14000,'#9fb8ff',10)
+    def go(t): g.location.y=9.3+1.1*t;T.location.y=-6.7+1.1*t;g.rotation_euler=(q(4+6*t),0,q(-7-5*t));u=t/1.2;shoot((-17+2*u,42,17),(1.5,4,4.5),31+3*u,roll=3,fstop=8)
     return go,{}
 # 4 ------------------------------------------------ the water
 def far(y=-95,z=36,hurt=(-9,13),people=False,light=True):

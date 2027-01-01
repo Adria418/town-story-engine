@@ -459,7 +459,7 @@ def cabin(belts=True,blast=0.,rail_=True):
     for s in (-1,1): box(s*2.6,2.35,6.85,3.4,.25,.55,hd,.06)
     box(0,2.3,6.62,1.9,.16,.55,dk,.06);beam((0,2.35,6.95),(0,2.3,6.7),.1,.1,dk,0);many([(0,2.2,5.95-i*.13,.7-abs(i-1)*.2,.06,.14) for i in range(3)],mat('#4fbf6a',.6,.1));box(0,2.2,6.2,.03,.03,.4,dk,0)
     box(0,3.6,1.55,10.6,1.5,1.7,dk,.12);box(0,3.0,2.42,10.4,.7,.14,mat('#232c42',.5),.05)
-    hg=mat(GREEN,.16);box(0,9.2,1.3,11.2,10.6,1.6,hg,.35);box(0,9.2,2.14,4.4,10.2,.14,hg,.06);box(0,4.15,2.16,9.6,.5,.12,dk,.03);many([(-4+i*.5,4.15,2.24,.22,.34,.05) for i in range(17)],mat('#05070c',.6))               # the hood in front of the glass, air slots, wipers
+    hg=mat(GREEN,.17);hg['tex']=1;box(0,9.2,1.3,11.2,10.6,1.6,hg,.35);box(0,9.2,2.14,4.4,10.2,.14,hg,.06);box(0,4.15,2.16,9.6,.5,.12,dk,.03);many([(-4+i*.5,4.15,2.24,.22,.34,.05) for i in range(17)],mat('#05070c',.6))               # the hood in front of the glass, air slots, wipers
     for s in (-1,1): beam((s*.6+1.2,4.0,2.45),(s*.6-2.6+1.2,3.55,2.95),.09,.09,dk,.01)
     a=set(sc.objects);n=16
     for k in range(n): t=2*PI*k/n;o=box(-2.5+.78*math.cos(t),2.55,2.72+.72*math.sin(t),.32,.14,.16,dk,.03);o.rotation_euler=(0,-t+PI/2,0)
@@ -467,12 +467,17 @@ def cabin(belts=True,blast=0.,rail_=True):
     if rail_:                                                       # behind the car: road, railings, lamps and cables of the bridge
         box(0,-60,-1.6,26,110,.2,mat('#2a3550',.3,0,'stone'),0);many([(0,-16-i*9,-1.48,.3,4.,.03) for i in range(11)],mat('#e8ca6a',.4,.1))
         for s in (-1,1):
-            many([(s*13,-14-i*4,.6,.3,.3,3.6) for i in range(24)]+[(s*13,-60,2.3,.3,100,.3),(s*13,-60,1.2,.2,100,.16)],mat('#8b98b4',.4,.06));many([(s*14.5,-16-i*9,12,.25,.25,26) for i in range(11)],mat('#c4543e',.4,.12))
+            many([(s*13,-14-i*4,.6,.3,.3,3.6) for i in range(24)]+[(s*13,-60,2.3,.3,100,.3),(s*13,-60,1.2,.2,100,.16)],mat('#8b98b4',.4,.06));pass
             LAMP.append(grp(lambda:[(box(s*12.6,-12-i*16,6,.3,.3,15,mat('#3a4864',.35),0),box(s*10.9,-12-i*16,13,1.4,1.,.4,emit('#ffdf9c',14.),0)) for i in range(7)]))
         tw=steel('#b04a36',3,3)
         for s in (-1,1): box(s*12,-96,20,5.4,4,70,tw,.1);[box(s*12,-94.8,z,6.6,5,1.4,tw,.1) for z in (18,36,54)]
         for z in (26,44): box(0,-96,z,24,3,4.4,tw,.1);box(0,-95.6,z+2.3,24,4,.6,tw,.05);box(0,-95.6,z-2.3,24,4,.6,tw,.05)
-        bars([((-11,-96,29),(11,-96,41),1.5),((11,-96,29),(-11,-96,41),1.5)],tw);bars([((s*12,-94,53),(s*30,-10,30),.9) for s in (-1,1)],tw);area((0,-60,20),(0,-96,35),16000,'#ffb07a',20)
+        bars([((-11,-96,29),(11,-96,41),1.5),((11,-96,29),(-11,-96,41),1.5)],tw);cz=lambda y:13+42*(y/96)**2;cx=lambda y:12+2.6*min(1,(y+96)/14)                                    # main cable: from the tower top, sagging along the road and past the car
+        ys=[-96+i*6 for i in range(21)]
+        for s in (-1,1):
+            bars([((s*cx(a),a,cz(a)),(s*cx(b),b,cz(b)),1.15) for a,b in zip(ys,ys[1:])]+[((s*12,-96,55),(s*13,-170,10),1.15)],tw);hy=[y for y in ys if y>-92];box(s*12,-96,55.4,3.4,5.4,1.8,tw,.1)
+            many([(s*cx(y),y+d,(cz(y)-1.9)/2,.16,.16,cz(y)+1.9) for y in hy for d in (-.3,.3)],mat('#c4634c',.4,.08,'paint'));many([(s*cx(y),y,cz(y)-.1,1.7,1.3,1.7) for y in hy]+[(s*cx(y),y,-1.5,1.9,1.7,1.1) for y in hy],tw)
+            box(s*14.6,-44,-2.2,1.6,110,2.2,tw,.05);box(s*13.6,-44,-1.55,2.6,110,.25,concrete('#7a869e'),.02);many([(s*cx(y),y,cz(y)-1.15,.34,.34,.34) for y in hy],emit('#ffe3a0',5.));area((0,-60,20),(0,-96,35),16000,'#ffb07a',20)
 LAMP=[]
 def belt(w,s=1):
     """seat belt across the chest"""

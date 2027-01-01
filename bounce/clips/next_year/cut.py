@@ -74,12 +74,17 @@ def c4a():
         d=np.hypot(lx/1.9,ly);jag=.80+.13*np.sin(th*5+1)+.10*np.sin(th*13.3+d*1.4)+.09*np.sin(th*29-d*2.3)+.07*np.sin(th*47+a*9);rr=3.6+6.*a**.8;env=min(1,a/.10)*math.exp(-max(0,a-.10)/.30)
         h=5.6*env*jag*np.exp(-((d-rr)/(.55+.9*a))**2);h=h-2.2*math.exp(-a/.28)*np.exp(-(d/3.4)**2);D=np.hypot(gx,gy);fr=6+15*a
         h=h+.55*math.exp(-a/1.6)*np.sin(1.15*(D-fr))*np.exp(-((D-fr+3)/5.5)**2);wh=(.42+.34*np.sin(th*17+d*3.1)*np.sin(th*31-d*2.)+.25*jag)*np.exp(-((d-rr)/(.9+1.2*a))**2)*min(1,a/.05)*math.exp(-a/1.5)+.95*np.exp(-np.clip(d-3.2,0,None)/2.2)*min(1,a/.1)*(.65+.35*jag)+.35*np.exp(-((D-fr)/1.4)**2);return h,np.clip(wh,0,1.1)
-    water(0,see=.10,scale=.3,bump=.34,sheet=(-34,34,-30,24,plunge));far();g,w=car(0,0,30,yaw=-24);lit((0,0,3),4.6);splash(0,0,7.5,3.9,HITW-.02,2300,25.,25.);splash(0,0,5.5,2.8,HITW+.04,1500,19.,23.,seed=9);splash(0,0,9.,5.,HITW+.02,1200,13.,21.,seed=12);L0=set(sc.objects);pool(-9,9,15,9,'#2fbfc8',.9);pool(-7,7,6,4,'#b8fff4',.9,.09);gl=[o for o in sc.objects if o not in L0];beams=[o for o in g.children_recursive if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('ray')]
+    water(0,see=.10,scale=.3,bump=.34,sheet=(-34,34,-30,24,plunge));far();g,w=car(0,0,30,yaw=-24);A0=set(sc.objects);lit((0,0,3),4.6);KL=[(l,l.data.energy) for l in set(sc.objects)-A0 if l.type=='LIGHT'];splash(0,0,7.5,3.9,HITW-.02,2300,25.,25.);splash(0,0,5.5,2.8,HITW+.04,1500,19.,23.,seed=9);splash(0,0,9.,5.,HITW+.02,1200,13.,21.,seed=12);L0=set(sc.objects);pool(-9,9,15,9,'#2fbfc8',.9);pool(-7,7,6,4,'#b8fff4',.9,.09);gl=[o for o in sc.objects if o not in L0];beams=[o for o in g.children_recursive if o.type=='MESH' and o.data.materials and o.data.materials[0].name.startswith('ray')]
+    lamps=[o for o in g.children_recursive if o.type=='MESH' and abs(o.location.x+3.9)<.15 and not o.name.startswith('ray') and any(m and m.use_nodes and m.node_tree.nodes.get('Principled BSDF') and m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value>.3 for m in o.data.materials)];assert len(lamps) in (2,4),len(lamps)
+    for l in sc.objects:
+        if l.type=='LIGHT' and l.data.energy>50000: l.visible_glossy=False          # the big sky light mirrored in the paint made the car look pale
     def f(t,u):
-        a=t-HITW;k=1 if a<=0 else math.exp(-a/.42);z=-1.2-46*a+4*a*a if a<=0 else -4.1-4.6*math.exp(-a/.5)*math.sin(min(PI,7.2*a+.0))*1.1+2.9*math.exp(-a/.16);g.location=(0,0,z);p=-30 if a<=0 else -7-23*math.exp(-a/.45)*math.cos(4.2*a)
+        a=t-HITW
+        for l,e_ in KL: l.data.energy=e_*(.10+.90*ez(min(1,max(0,(t-.06)/.34))))             # the car falls in past these lights: keep them low until it is under them
+        k=1 if a<=0 else math.exp(-a/.42);z=-1.2-46*a+4*a*a if a<=0 else -4.1-4.6*math.exp(-a/.5)*math.sin(min(PI,7.2*a+.0))*1.1+2.9*math.exp(-a/.16);g.location=(0,0,z);p=-30 if a<=0 else -7-23*math.exp(-a/.45)*math.cos(4.2*a)
         g.rotation_euler=(q(-4+10*min(1,max(0,-a*2))),q(p),yw)
         for o in gl: o.hide_render=a<.15
-        for o in beams: o.hide_render=a>-.02
+        for o in beams+lamps: o.hide_render=a>-.02
         j=.75*math.exp(-5*a) if a>0 else 0;zz=max(3.5,z*.8+2);shoot((-15+2.5*u,41,5.2+j*math.sin(83*t)),(-1.3+j*.6*math.cos(71*t),0,zz+2.2+j*math.cos(64*t)),29+3*ez(u),roll=2+1.5*j*math.sin(50*t),fstop=7)
     return f,{}
 def c4b():

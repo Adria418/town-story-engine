@@ -369,6 +369,33 @@ def glass():
         m=bpy.data.materials.new('glass');m.use_nodes=True;b=m.node_tree.nodes['Principled BSDF'];b.inputs['Base Color'].default_value=rgb('#31456f');b.inputs['Roughness'].default_value=.03;b.inputs['Alpha'].default_value=.45;GL.append(m)
         return m
 GL=[];LAMPS=[]
+PBR={  # real surface for each colour used on the cars: metal, clear coat, roughness, tiny surface grain (size, strength)
+ '#d23a42':(.35,1.,.30,(260,.05)),'#c63a36':(.3,1.,.34,(260,.05)),
+ '#cfd6de':(1.,0,.10,None),'#aab4c4':(.9,0,.2,None),'#d6dde6':(1.,0,.14,None),'#e6eaee':(1.,0,.14,None),'#767b8c':(.75,.3,.3,None),
+ '#10121a':(0,0,.78,(38,.35)),'#1d2c46':(0,.25,.42,(90,.12))}
+def pbr(g):
+    """gives the car its own paint, chrome, rubber and plastic"""
+    done={}
+    for o in g.children_recursive:
+        if o.type!='MESH': continue
+        for i,m in enumerate(o.data.materials):
+            c=next((k[0] for k,v in M.items() if v is m),None)
+            if c not in PBR: continue
+            if c not in done:
+                met,coat,ro,gr=PBR[c];q=m.copy();nt=q.node_tree;b=nt.nodes['Principled BSDF'];b.inputs['Metallic'].default_value=met;b.inputs['Roughness'].default_value=ro;b.inputs['Coat Weight'].default_value=coat;b.inputs['Coat Roughness'].default_value=.04
+                if gr:
+                    tc=nt.nodes.new('ShaderNodeTexCoord');n=nt.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=gr[0];n.inputs['Detail'].default_value=3;nt.links.new(tc.outputs['Object'],n.inputs['Vector']);u=nt.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=gr[1];u.inputs['Distance'].default_value=.02;nt.links.new(n.outputs[0],u.inputs['Height']);nt.links.new(u.outputs[0],b.inputs['Normal'])
+                done[c]=q
+            o.data.materials[i]=done[c]
+def subd(g,lv=2):
+    """subdivision surfaces: the soft-edged parts of g get finer, truly smooth curves while keeping their shape"""
+    for o in g.children_recursive:
+        if o.type!='MESH' or not o.modifiers or o.data.materials[0].name.startswith('ray'): continue
+        if max(len(p.vertices) for p in o.data.polygons)>40: continue        # big panels with wheel holes stay exact: splitting them makes streaks
+        b=o.modifiers[0];b.segments=max(2,b.segments);b.limit_method='ANGLE'
+        u=o.modifiers.new('sub','SUBSURF');u.levels=u.render_levels=lv;u.boundary_smooth='PRESERVE_CORNERS'
+        for p in o.data.polygons: p.use_smooth=True
+        w=o.modifiers.new('wn','WEIGHTED_NORMAL');w.keep_sharp=False
 def car(paint='#d23a42',lights=True):
     """the user's square red saloon, smooth version: one clean body with soft edges, V grille, double square headlights, navy bumpers, see-through cabin. Faces -x"""
     W_=[];WX=(-2.25,2.3)
@@ -425,6 +452,7 @@ def car(paint='#d23a42',lights=True):
                 for k in range(6): a=k*PI/3;cyl(math.cos(a)*.125,s*.305,math.sin(a)*.125,.035,.05,mat('#3a4048',.3),0,(PI/2,0,0))
                 cyl(0,s*.305,0,.05,.05,mat('#c3cace',.3),0,(PI/2,0,0))
             w=grp(wl);w.parent=g;w.location=(x,s*1.24,.69);W_.append(w)
+    subd(g);pbr(g)
     if lights: LAMPS[:]=[(g,Vector((-3.72,s*1.02,1.24))) for s in (-1,1)]
     return g,W_
 def front_row(y,x0,n,face,seed,w=5.):
@@ -451,13 +479,14 @@ def truck(paint='#c63a36'):
         n=len(P);_new([(x,a,z) for x,z in P]+[(x,b,z) for x,z in P],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],(0,0,0),(0,0,0),m,0)
     def mk():
         r=mat(paint,.24);rd=mat('#8f2a2c',.3);gy=mat('#767b8c',.35);wh=mat('#eef1f4',.25);dk=mat('#1c2538',.4);gl=GL[0] if GL else glass();F=-3.7;R=3.8
-        arch=lambda c:[(c+.86*math.cos(a),.72+.86*math.sin(a)) for a in [PI*i/14 for i in range(15)]]
+        arch=lambda c:[(c+.86*math.cos(a),.72+.86*math.sin(a)) for a in [PI*i/36 for i in range(37)]]
         P=[(F,.72),(F,1.95),(F+.25,2.12),(-1.5,2.36),(1.2,2.36),(1.2,2.3),(R,2.3),(R,.8),(WX[1]+.86,.66)]+arch(WX[1])+[(WX[1]-.86,.6),(WX[0]+.86,.6)]+arch(WX[0])+[(WX[0]-.86,.66)]
         for s in (-1,1):
             prism(P,s*1.6,s*1.38,r);box(.05,s*1.605,.82,2.9,.03,.4,rd,0);box(-.1,s*1.61,1.86,7.3,.04,.05,rd,0);box(-.1,s*1.61,1.76,7.3,.04,.03,rd,0);box(1.2,s*1.61,1.5,.03,.03,1.65,rd,0);box(-1.35,s*1.61,1.5,.03,.03,1.3,rd,0);box(.9,s*1.64,2.1,.28,.06,.07,wh,.02)
             for c in WX:
-                q=[(c+.9*math.cos(a),.72+.9*math.sin(a)) for a in [PI*i/12 for i in range(13)]]
-                for (x0,z0),(x1,z1) in zip(q,q[1:]): beam((x0,s*1.62,z0),(x1,s*1.62,z1),.1,.1,r,0)
+                n=36;v=[(c+R_*math.cos(PI*i/n),y_,.72+R_*math.sin(PI*i/n)) for i in range(n+1) for R_,y_ in ((.85,s*1.57),(.96,s*1.57),(.96,s*1.67),(.85,s*1.67))]   # one smooth rim over the wheel
+                f=[(4*i+j,4*i+(j+1)%4,4*i+4+(j+1)%4,4*i+4+j) for i in range(n) for j in range(4)]+[(3,2,1,0),(4*n,4*n+1,4*n+2,4*n+3)]
+                o=_new(v,f if s>0 else [tuple(reversed(x)) for x in f],(0,0,0),(0,0,0),r,.02);o.modifiers[0].limit_method='ANGLE';o.modifiers[0].angle_limit=.6
             # cabin bars, side glass, mirror
             b,t=s*1.48,s*1.28;beam((-1.45,b,2.34),(-.6,t,3.75),.17,.17,r);beam((-.85,b,2.34),(-.5,t,3.7),.1,.1,r);beam((1.15,b,2.34),(1.0,t,3.75),.2,.17,r);beam((-.65,t,3.75),(1.05,t,3.75),.17,.17,r);_new([(-1.4,b,2.35),(1.15,b,2.35),(1.,t,3.72),(-.6,t,3.72)],[(0,1,2,3)],(0,0,0),(0,0,0),gl,0)
             box(-.6,s*1.85,2.62,.2,.5,.34,r,.02);beam((-.6,s*1.55,2.36),(-.6,s*1.75,2.55),.1,.1,r)
@@ -478,6 +507,7 @@ def truck(paint='#c63a36'):
             def wl():
                 cyl(0,0,0,.74,.6,mat('#10121a',.55),.03,(PI/2,0,0));cyl(0,s*.28,0,.46,.08,mat('#aab4c4',.12),.02,(PI/2,0,0));cyl(0,s*.3,0,.34,.08,mat('#5d6a80',.15),.02,(PI/2,0,0));cyl(0,s*.33,0,.15,.08,mat('#d6dde6',.12),.02,(PI/2,0,0))
             w=grp(wl);w.parent=g;w.location=(x,s*1.3,.74)
+    subd(g);pbr(g)
     return g,[]
 def shopfront(k,x,f,d,c,lit,R):
     """street-level detail for one building: sign, goods in the window, door, steps, lamps, brick, pipe"""

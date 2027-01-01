@@ -355,38 +355,49 @@ def glass():
         return m
 GL=[]
 def car(paint='#d23a42',lights=True):
-    """the user's square red saloon: flat bonnet, V grille, double square headlights, big navy bumpers, see-through cabin. Faces -x"""
+    """the user's square red saloon, smooth version: one clean body with soft edges, V grille, double square headlights, navy bumpers, see-through cabin. Faces -x"""
     W_=[];WX=(-2.25,2.3)
+    def prism(P,a,b,m,bev):
+        n=len(P);o=_new([(x,a,z) for x,z in P]+[(x,b,z) for x,z in P],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],(0,0,0),(0,0,0),m,bev)
+        for p in o.data.polygons: p.use_smooth=True
+        o.data.normals_split_custom_set_from_vertices if 0 else None;q=o.modifiers[0] if bev else None
+        if q: q.segments=4;q.limit_method='ANGLE';q.angle_limit=.6;q.harden_normals=True
+        return o
     def mk():
-        r=mat(paint,.22);nv=mat('#1d2c46',.35);wh=mat('#eef1f4',.25);dk=mat('#10141f',.4);gl=GL[0] if GL else glass()
-        # the body: one flat side shape with round wheel holes, pulled across the car
-        arch=lambda c:[(c+.83*math.cos(a),.66+.83*math.sin(a)) for a in [PI*i/14 for i in range(15)]]
-        P=[(-3.6,.55),(-3.6,1.62),(-1.4,1.95),(3.62,1.95),(3.62,.62),(WX[1]+.83,.5)]+arch(WX[1])+[(WX[1]-.83,.42),(WX[0]+.83,.42)]+arch(WX[0])+[(WX[0]-.83,.5)]
-        n=len(P)
-        for s in (-1,1): a,b=s*1.5,s*1.0;_new([(x,a,z) for x,z in P]+[(x,b,z) for x,z in P],[tuple(range(n)),tuple(range(2*n-1,n-1,-1))]+[(i,(i+1)%n,n+(i+1)%n,n+i) for i in range(n)],(0,0,0),(0,0,0),r,0)
-        T=[(-3.6,.55),(-3.6,1.62),(-1.4,1.95),(3.62,1.95),(3.62,.62)];n2=len(T);_new([(x,-1.,z) for x,z in T]+[(x,1.,z) for x,z in T],[tuple(range(n2)),tuple(range(2*n2-1,n2-1,-1))]+[(i,(i+1)%n2,n2+(i+1)%n2,n2+i) for i in range(n2)],(0,0,0),(0,0,0),r,0)
-        # raised middle of the bonnet, widening to the windscreen
-        _new([(-3.64,-.56,1.5),(-3.64,.56,1.5),(-1.42,1.05,1.8),(-1.42,-1.05,1.8),(-3.64,-.56,1.74),(-3.64,.56,1.74),(-1.42,1.05,2.0),(-1.42,-1.05,2.0)],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],(0,0,0),(0,0,0),r,.01)
-        # cabin: bars and glass
+        r=mat(paint,.16);nv=mat('#1d2c46',.3);wh=mat('#eef1f4',.2);ch=mat('#cfd6de',.1);dk=mat('#10141f',.4);sm=mat('#7d1f2a',.35);gl=GL[0] if GL else glass()
+        arch=lambda c:[(c+.82*math.cos(a),.69+.82*math.sin(a)) for a in [PI*i/36 for i in range(37)]]
+        # one body, wheel holes cut right through it; the bonnet slopes gently and the boot drops a touch
+        P=[(-3.6,.56),(-3.62,1.58),(-3.5,1.68),(-2.5,1.82),(-1.35,1.95),(2.55,1.95),(3.5,1.9),(3.62,1.8),(3.6,.6),(WX[1]+.82,.5)]+arch(WX[1])+[(WX[1]-.82,.44),(WX[0]+.82,.44)]+arch(WX[0])+[(WX[0]-.82,.5)]
+        prism(P,1.5,-1.5,r,.07)
+        for x in WX: box(x,0,.95,1.62,2.1,1.1,dk,0)
+        # raised middle of the bonnet, soft edges, melts into the windscreen
+        o=_new([(-3.6,-.56,1.5),(-3.6,.56,1.5),(-1.3,1.05,1.8),(-1.3,-1.05,1.8),(-3.6,-.56,1.75),(-3.6,.56,1.75),(-1.3,1.05,1.99),(-1.3,-1.05,1.99)],[(0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7)],(0,0,0),(0,0,0),r,.045)
+        # cabin: slim posts sunk into body and roof, clean roof with soft edges
         for s in (-1,1):
-            b,t=s*1.4,s*1.16;beam((-1.42,b,1.93),(-.5,t,3.08),.17,.17,r);beam((2.5,b,1.93),(1.85,t,3.08),.17,.17,r)
-            for x in (.42,1.45): beam((x,b,1.93),(x,t,3.08),.17,.14,r)
-            beam((-.55,t,3.08),(1.9,t,3.08),.17,.17,r);_new([(-1.36,b,1.95),(2.45,b,1.95),(1.82,t,3.05),(-.5,t,3.05)],[(0,1,2,3)],(0,0,0),(0,0,0),gl,0);beam((-1.45,b,1.96),(2.55,b,1.96),.1,.16,r)
-        box(.66,0,3.1,2.6,2.46,.12,r,.02)
-        for x0,x1 in ((-1.4,-.5),(2.48,1.84)): _new([(x0,-1.35,1.96),(x0,1.35,1.96),(x1,1.13,3.05),(x1,-1.13,3.05)],[(0,1,2,3)],(0,0,0),(0,0,0),gl,0);box(x0,0,1.97,.17,2.8,.1,r,.01)
-        box(.5,0,1.97,3.7,2.5,.04,mat('#2a2230',.7),0);[box(x,y,2.25,.18,.85,.75,mat('#4a3038',.7),.03) for x in (.3,1.5) for y in (-.6,.6)]
-        # square double headlights, grille with its V
+            b,t=s*1.38,s*1.14;beam((-1.36,b,1.88),(-.48,t,3.06),.13,.15,r,.03);beam((2.5,b,1.88),(1.84,t,3.06),.15,.15,r,.03)
+            for x in (.46,1.5): beam((x,b,1.88),(x-.02,t,3.06),.12,.1,r,.02)
+            _new([(-1.3,b,1.94),(2.45,b,1.94),(1.82,t,3.05),(-.46,t,3.05)],[(0,1,2,3)],(0,0,0),(0,0,0),gl,0);box(.57,s*1.42,1.965,3.85,.07,.05,ch,.015)
+            # doors, handles, mirror, trim
+            for x in (-.95,.46,1.56): box(x,s*1.5,1.22,.022,.016,1.36 if x<1.5 else 1.0,sm,0)
+            box(-.1,s*1.5,.56,2.0,.016,.02,sm,0)
+            for x in (.22,1.3): box(x,s*1.54,1.66,.3,.07,.07,ch,.025)
+            box(-1.0,s*1.66,2.1,.2,.34,.26,r,.06);box(-.89,s*1.66,2.1,.02,.26,.18,ch,.0);box(-1.0,s*1.48,2.02,.1,.2,.08,r,.02)
+            box(.02,s*1.505,1.02,2.7,.03,.07,nv,.012);box(3.4,s*1.505,1.02,.4,.03,.07,nv,.012)
+        prism([(-.55,3.02),(-.46,3.13),(1.8,3.13),(1.92,3.02)],1.215,-1.215,r,.045)
+        for x0,x1 in ((-1.36,-.5),(2.5,1.86)): _new([(x0,-1.36,1.95),(x0,1.36,1.95),(x1,1.13,3.05),(x1,-1.13,3.05)],[(0,1,2,3)],(0,0,0),(0,0,0),gl,0)
+        for y in (-.55,.35): beam((-1.42,y,2.01),(-1.05,y+.5,2.45),.03,.03,dk,0)
+        box(.5,0,1.96,3.6,2.4,.03,mat('#2a2230',.7),0);[(box(x,y,2.2,.18,.82,.66,mat('#4a3038',.7),.07),box(x+.02,y,2.64,.13,.42,.24,mat('#4a3038',.7),.05)) for x in (.35,1.55) for y in (-.58,.58)];cyl(-.55,-.58,2.3,.26,.05,dk,.01,(0,1.1,0))
+        # front: lamps in chrome frames, grille with its V
         for s in (-1,1):
-            box(-3.62,s*1.01,1.24,.06,.82,.52,wh,0)
-            for q in (.81,1.21): box(-3.66,s*q,1.24,.05,.34,.42,mat('#fffbe8',.3,15. if lights else .25),.01)
-            box(3.64,s*1.18,1.6,.06,.5,.42,mat('#ff7a7a',.3,1.3 if lights else .2),.01)
-        box(-3.64,0,1.2,.08,1.02,.72,dk,0);many([(-3.69,-.42+i*.12+.06*(j%2),.93+j*.09,.02,.05,.03) for i in range(8) for j in range(7)],mat('#3a4760',.3))
-        for y in (-.53,.53): box(-3.68,y,1.2,.14,.1,.84,wh,.01)
-        for z in (.82,1.58): box(-3.685,0,z,.16,1.18,.1,wh,.01)
-        for s in (-1,1): beam((-3.7,s*.27,1.55),(-3.7,0,.86),.08,.14,wh,0)
-        # big navy bumpers
-        box(-3.78,0,.7,.5,3.5,.34,nv,.015);box(-3.66,0,.42,.44,3.1,.24,nv,.015);box(3.78,0,.82,.36,3.4,.36,nv,.015)
-        for x in WX: box(x,0,.8,1.5,1.9,.9,dk,0)
+            box(-3.62,s*1.02,1.24,.08,.86,.5,ch,.03)
+            for q in (.815,1.225): box(-3.66,s*q,1.24,.06,.36,.4,mat('#fffbe8',.25,15. if lights else .25),.03)
+            box(-3.56,s*1.47,1.24,.16,.08,.36,mat('#ffb84a',.3,.5),.02);box(3.62,s*1.12,1.5,.06,.6,.36,mat('#ff5a5a',.25,1.3 if lights else .2),.03);box(3.63,s*.76,1.5,.05,.12,.36,mat('#f4f0ea',.3,.2),.02)
+        box(-3.63,0,1.24,.06,1.0,.72,dk,0);many([(-3.665,-.43+i*.12+.06*(j%2),.97+j*.09,.015,.055,.03) for i in range(8) for j in range(7)],mat('#46546e',.25))
+        box(-3.67,0,1.6,.1,1.12,.08,ch,.025);box(-3.67,0,.88,.1,1.12,.08,ch,.025)
+        for y in (-.52,.52): box(-3.67,y,1.24,.095,.08,.72,ch,.02)
+        for s in (-1,1): beam((-3.69,s*.27,1.57),(-3.69,s*.015,.9),.06,.12,wh,.015)
+        # bumpers with soft corners and plates
+        box(-3.74,0,.68,.44,3.3,.34,nv,.08);box(-3.64,0,.44,.3,2.9,.22,nv,.05);box(3.72,0,.76,.4,3.3,.34,nv,.08);box(-3.975,0,.68,.03,.74,.2,wh,.01);box(3.64,0,1.3,.04,.8,.24,wh,.01)
     g=grp(mk)
     for x in WX:
         for s in (-1,1):

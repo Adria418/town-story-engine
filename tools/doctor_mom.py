@@ -78,7 +78,7 @@ def badge():
     return m, cols
 
 
-def face(path, smile=.62, open_=1., N=512, Z=3):
+def face(path, smile=.62, open_=1., N=512, Z=3, sad=0., gx=0., gy=0., mouth=0.):
     """classic Roblox oval eyes, soft lashes, fine brows, a warm closed smile"""
     S = N * Z; k = S / 256; im = Image.new("RGBA", (S, S), (22, 20, 24, 0)); ink = (26, 20, 24, 255); br = (92, 58, 40, 255)
     from PIL import ImageFilter
@@ -89,15 +89,20 @@ def face(path, smile=.62, open_=1., N=512, Z=3):
         q = [(a * k, b * k) for a, b in p]; d.line(q, fill=c, width=int(w * k), joint="curve")
         for a, b in (q[0], q[-1]): r = w * k / 2; d.ellipse((a - r, b - r, a + r, b + r), fill=c)
     for s, ex in ((-1, 98), (1, 158)):
-        ey = 92
+        ey = 92 + gy * 4; ex0 = ex; ex = ex + gx * 4
         if open_ > .2:
             d.ellipse([(ex - 8.5) * k, (ey - 14.5 * open_) * k, (ex + 8.5) * k, (ey + 14.5 * open_) * k], fill=ink)
             d.ellipse([(ex - 5.6) * k, (ey - 9.5) * k, (ex + .4) * k, (ey - 2.5) * k], fill=(255, 255, 255, 240)); d.ellipse([(ex + 1.5) * k, (ey + 4) * k, (ex + 4.5) * k, (ey + 7) * k], fill=(255, 255, 255, 150))
             line([(ex + s * 5, ey - 11), (ex + s * 10, ey - 14), (ex + s * 14.5, ey - 18)], 3.1); line([(ex + s * 7.5, ey - 6), (ex + s * 12, ey - 7.5), (ex + s * 16.5, ey - 10)], 2.7)
         else: line([(ex - 11 + i * 2.2, ey + 4 * math.sin(math.pi * i / 10)) for i in range(11)], 3.6)
-        line([(ex + s * (-10 + 22 * u), ey - 27 - 5.5 * math.sin(math.pi * min(1, u * .8 + .1)) + 3 * u) for u in np.linspace(0, 1, 12)], 3.4, br)
-    line([(97 + 62 * u, 140 + 38 * smile * (1 - (2 * u - 1) ** 2)) for u in np.linspace(0, 1, 30)], 5.2)
-    for ex, s in ((97, -1), (159, 1)): line([(ex + s * 2.5, 137.5), (ex - s * 1, 141)], 4)
+        line([(ex0 + s * (-10 + 22 * u), 92 - 27 - 5.5 * math.sin(math.pi * min(1, u * .8 + .1)) + 3 * u + sad * (13 * u - 7)) for u in np.linspace(0, 1, 12)], 3.4, br)
+    if mouth > .05:
+        w, h = 13 + 6 * max(0, smile), 4 + 14 * mouth; d.ellipse([(128 - w) * k, (150 - h) * k, (128 + w) * k, (150 + h) * k], fill=ink)
+        if mouth > .4: d.ellipse([(128 - w * .55) * k, (150 + h * .25) * k, (128 + w * .55) * k, (150 + h * .9) * k], fill=(226, 92, 96, 255))
+    else:
+        line([(97 + 62 * u, (140 if smile > 0 else 154) + 38 * smile * (1 - (2 * u - 1) ** 2)) for u in np.linspace(0, 1, 30)], 5.2)
+        if smile > .2:
+            for ex, s in ((97, -1), (159, 1)): line([(ex + s * 2.5, 137.5), (ex - s * 1, 141)], 4)
     im.resize((N, N), Image.LANCZOS).save(path)
 
 

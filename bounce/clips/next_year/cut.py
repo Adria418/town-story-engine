@@ -34,8 +34,8 @@ def c2c():
 def c2d():
     go,P=n2c()
     def f(t,u):
-        go(t+2.);P['milo'].pose(t,2.2,.1,seated(P['milo'],2.2),yaw=-4,ll=80,rl=80,la=(118,-22),ra=(30,10),head=(4+5*math.sin(t*15),-7,2));P['milo'].face(smile=1.1,open_=.1);upd();m=head(P['milo'],.5);d=head(P['dad'],1.5)
-        shoot((.9-.3*u,8.2,5.9),mix(d+Vector((.5,0,0)),m,ez(min(1,max(0,(u-.18)/.5)))),62+4*u,roll=-3,fstop=.28,focus=mix(d,m+Vector((0,.5,0)),ez(min(1,max(0,(u-.18)/.5)))))           # the focus slides from Dad's party hat to Milo laughing
+        go(t+2.);P['milo'].pose(t,2.2,.1,seated(P['milo'],2.2),yaw=-4,ll=80,rl=80,la=(118,-22),ra=(30,10),head=(4+5*math.sin(t*15),-7,2));P['milo'].face(smile=1.1,open_=.1);upd();m=head(P['milo'],.5);d=head(P['dad'],1.0)
+        shoot((.9-.3*u,8.2,5.9),mix(d+Vector((.5,0,0)),m,ez(min(1,max(0,(u-.18)/.5)))),52+14*ez(u),roll=-3,fstop=.28,focus=mix(d,m+Vector((0,.5,0)),ez(min(1,max(0,(u-.18)/.5)))))           # the focus slides from Dad's party hat to Milo laughing
     return f,P
 # 3
 def c3a():
@@ -55,10 +55,12 @@ def c3d():
     go,P=n3b()
     def f(t,u):
         go(.9+t);a=P['dad'];e=ez(min(1,t/.22));a.pose(t,-2.0+.5*e,0,seated(a,1.7),yaw=-14-10*e,ll=80,rl=80,la=(40+52*e,-6),ra=(66,42),head=(0,4,-30));upd();h=part(a,'Left Arm',(0,0,-1.1));m=part(P['milo'],'Torso',(0,.5,.3))
-        shoot((1.3,10.5,5.6),(mix(h,m,.62)[0]+.35,mix(h,m,.62)[1],mix(h,m,.62)[2]+.45),45+6*u,roll=-7,fstop=.9,focus=h)                                                    # extreme close-up: his arm across Milo
+        shoot((1.3,10.5,5.6),(mix(h,m,.62)[0]+.35,mix(h,m,.62)[1],mix(h,m,.62)[2]+.45),39+5*u,roll=-7,fstop=.9,focus=h)                                                    # extreme close-up: his arm across Milo
     return f,P
 def c3e():
-    go,P=n3c();return (lambda t,u:go(t)),P                                                                # the crash, exactly as the user approved it
+    go,P=n3c()
+    def f(t,u): go(t);sc.camera.data.shift_y=-.36*ez(min(1,max(0,(t-1.0)/1.0)))
+    return f,P                                                                # the crash, exactly as the user approved it
 def c3f():
     go,P=n3d();return (lambda t,u:go(t)),P
 # 4
@@ -100,7 +102,7 @@ def c5c():
     box(0,-1.35,2.3,3.9,.8,4.6,st,.12);box(0,-1.25,5.3,1.9,.6,1.3,st,.1);box(0,-.6,7.1,11,4.6,.5,gm,.12);[box(x,-2.2,3.6,.5,.5,7.2,gm,.05) for x in (-4.3,4.3)];box(0,-2.5,1.4,11,.5,2.8,gm,.08);fizz(0,1.4,2.6,1.2,60,size=.06)
     def f(t,u):
         on=t<1.0;j=(math.sin(t*25)+.6*math.sin(t*41))*(.35+.65*max(0,math.sin(t*6)))*on;e=ez(min(1,max(0,(u-.52)/.24)));a.pose(t,0,0,-1.55,yaw=2,lean=4+2.5*j*.4,la=(40+6*j,-9-27*e),ra=(30,6),head=(20-18*e,-5,6-8*e));upd();c=part(a,'Torso',(-.78,.64,-.86));h=head(a,.5)
-        aim=mix(c+Vector((.12,0,.30)),h,e);a.face(smile=-.55+.95*e,sad=1,gx=-.1,gy=.7*(1-e),open_=1);shoot((aim[0]+1.2-.9*e,aim[1]+8.,aim[2]+1.9-1.7*e),aim,98-44*e+4*u,roll=5-5*e,fstop=.4,focus=mix(c,h+Vector((0,.5,0)),e))           # the belt that won't open, then up to his smile
+        aim=mix(c+Vector((.12,0,.30)),h-Vector((0,0,.55)),e);a.face(smile=-.55+.95*e,sad=1,gx=-.1,gy=.7*(1-e),open_=1);shoot((aim[0]+1.2-.9*e,aim[1]+8.,aim[2]+1.9-1.7*e),aim,98-34*e+4*u,roll=5-5*e,fstop=.4,focus=mix(c,h+Vector((0,.5,0)),e))           # the belt that won't open, then up to his smile
     return f,dict(dad=a)
 def c5d():
     go,P=n5b()
@@ -143,7 +145,7 @@ def teardrop(b,ang,z0):
         """t0 it starts to run, t1 it reaches the chin, t2 it lets go"""
         upd();m=h.matrix_world;k=m.to_scale().x;s_=K(t,(0,.0),(t0,.07),(t0+.35*(t1-t0),.30),(t0+.55*(t1-t0),.38),(t1,1.));x=s_*(M-1);a=min(M-2,int(x));u=x-a;p=P[a][0].lerp(P[a+1][0],u);n=P[a][1].lerp(P[a+1][1],u);grow=K(t,(0,.25),(t0,1.),(t1,1.12),(t2,1.35));R=r*k*grow
         rest=m@(p+n*r*.25);c=rest-Vector((0,0,R*.55*(s_>.97)))
-        if t>=t2: e=t-t2;c=m@(P[-1][0]+P[-1][1]*r*.3)+Vector((0,min(.16,.5*e),-(R*.55+.10*e+1.15*e*e)))                                # falling in slow motion
+        if t>=t2: e=t-t2;c=m@(P[-1][0]+P[-1][1]*r*.3)+Vector((0,min(.18,.05+1.6*e),-(R*.55+.10*e+1.15*e*e)))                                # falling in slow motion
         o.location=c;st=1+.25*max(0,min(1,(t-t1)/max(.01,t2-t1)))*(t<t2);o.scale=(R/st**.5,R*(.72 if t<t1 else 1)/st**.5,R*st)
         C=[]
         for a_ in range(M):

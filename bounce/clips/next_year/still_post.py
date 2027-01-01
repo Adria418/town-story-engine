@@ -1,7 +1,7 @@
 """finish the pictures full screen (1080x1920) with the film look, name tags and speech bubbles.  python still_post.py DRAWN OUT"""
 import sys,types,json,glob,os,cv2,math,numpy as np
 from PIL import Image,ImageDraw
-HERE=os.path.dirname(os.path.abspath(__file__));W,H=1080,1920
+HERE=os.path.dirname(os.path.abspath(__file__));W,H=1080,int(os.environ.get('PIC_H','1920'))
 src=open(HERE+'/scenes.py').read();SAY=eval(src[src.index('SAY=')+4:])
 S=types.ModuleType('shots');sys.modules['shots']=S;S.OUTSIDE=();S.ORDER=[];S.START={};S.DARK={};S.SAY={}
 sys.path.append(HERE+'/../mom_birthday');import post as P

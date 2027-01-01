@@ -54,7 +54,7 @@ def n3a():
     def go(t): g.location.x=10-7*t;[setattr(o,'rotation_euler',(0,(g.location.x)/C/.69*-1,0)) for o in w];u=t/2.5;shoot((18-6*u,66,15),(-3-2*u,0,13),31+2*u,fstop=16)
     return go,{}
 def n3b():
-    a,b=inside(.9);h=phat(1.);wear(a,h,-9,.6);box(-14,-2,5,.1,16,10,emit('#fff6e0',14.),0);area((-11,3.5,6),(0,0,4.4),14000,'#fff3dc',3.);ray((-16,1,5.6),(-1,1.5,4.6),1.6,5.5,.5,'#fff6e0')
+    a,b=inside(.9);h=phat(1.);wear(a,h,-9,.6);box(-14,-2,5,.1,16,10,emit('#fff6e0',14.),0);area((-11,3.5,6),(0,0,4.4),6200,'#fff3dc',3.);ray((-16,1,5.6),(-1,1.5,4.6),1.6,5.5,.16,'#fff6e0')
     def go(t):
         a.pose(t,-2.3,0,seated(a,1.7),yaw=-14,ll=80,rl=80,la=(70,-6),ra=(66,42),head=(0,4,-30));a.face(smile=-.7,sad=.9,mouth=.6,gx=.5);b.pose(t,2.4,-.1,seated(b,2.2),yaw=14,ll=80,rl=80,la=(30,10),ra=(30,10),head=(9,0,6));b.face(smile=-.5,sad=1,mouth=.5,gx=-.9)
         u=t/1.5;shoot((.6,14,4.9),(0,0,4.5),38+5*u,roll=5,fstop=1.2,focus=(0,0,4.6))

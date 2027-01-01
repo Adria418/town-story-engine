@@ -22,7 +22,7 @@ def between(a,b,u):
     if np.abs(A[::4,::4].astype(float)-Z[::4,::4]).mean()>30: return a if u<.5 else b                          # a cut
     f,r=dis.calc(A,Z,None),dis.calc(Z,A,None);h,w=A.shape;x,y=np.meshgrid(np.arange(w,dtype=np.float32),np.arange(h,dtype=np.float32));m=lambda im,fl,k:cv2.remap(im,x+fl[...,0]*k,y+fl[...,1]*k,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
     p,q=m(a,f,-u),m(b,r,-(1-u));bad=np.abs(p.astype(np.float32)-q).max(2)
-    if (bad>38).mean()>.03: return a if u<.5 else b                                    # too fast to follow: no half-made arms or feet
+    if (bad>38).mean()>.012: return a if u<.5 else b                                    # too fast to follow: no half-made arms or feet
     bad=cv2.GaussianBlur((bad>38).astype(np.float32),(0,0),4)[...,None]
     mix=p*(1-u)+q*u;near=(p if u<.5 else q).astype(np.float32);return np.clip(mix*(1-bad)+near*bad,0,255).astype(np.uint8)
 def g(a):

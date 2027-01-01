@@ -14,7 +14,9 @@ ORDER=[a[0] for a in L];NF={a[0]:a[1] for a in L};LEN={a[0]:a[1]/24 for a in L};
 MBLUR={'8b','8c'};OUTSIDE={'3a','3b','7a','7b','8a','8b','8c','8d','8e','8f'}
 for a in ORDER: START[a]=b;b+=NF[a]
 TOTAL=b
-def frames(s): n=NF[s];return sorted(set(range(0,n,24//FPS[s]))|{n-1}|{min(n-1,max(0,round(t*24)+k)) for t in FLASH[s] for k in (0,1,2,3,4,6,9)})
+import json,os
+_x=os.path.join(os.path.dirname(os.path.abspath(__file__)),'extra.json');EXTRA=json.load(open(_x)) if os.path.exists(_x) else {}
+def frames(s): n=NF[s];return sorted(set(EXTRA.get(s,[]))|set(range(0,n,24//FPS[s]))|{n-1}|{min(n-1,max(0,round(t*24)+k)) for t in FLASH[s] for k in (0,1,2,3,4,6,9)})
 def flash(s,t):
     """a double flicker of lightning that fades softly"""
     return min(1.,sum(0 if t<a-1e-6 else (.75*2.718**(-(t-a)/.05)+(0 if t<a+.11 else 1.*2.718**(-(t-a-.11)/.16))) for a in FLASH[s]))

@@ -46,6 +46,7 @@ def text(im,n,s,d):
     t=s['t'];i=s['scene'];P=pts(d,n);I=Image.fromarray((np.clip(im,0,1)[...,::-1]*255).astype(np.uint8)).convert('RGBA');ov=Image.new('RGBA',(W,H),(0,0,0,0));D=ImageDraw.Draw(ov);tops={}
     for k,p in P.items():
         if k=='ghost' and s.get('ghost',0)<.6: continue
+        if not .1<p['c'][0]<.9: continue
         x,y=p['top'][0]*W,(1-p['top'][1])*H;tops[k]=(min(max(x,70),W-70),y)
     say=[q for q in ST.SAY.get(i,()) if q[2]<=t<=q[3]];bub=say[0] if say else None
     for k,(x,y) in tops.items():
@@ -55,7 +56,7 @@ def text(im,n,s,d):
         cx=min(max(x,bw/2+50),W-bw/2-50);bot=y-96
         for k,(x2,y2) in tops.items():
             if k!=who and abs(x2-cx)<bw/2+130: bot=min(bot,y2-88)
-        bot=max(bot,bh+150);top=bot-bh;B=Image.new('RGBA',(W,H),(0,0,0,0));q=ImageDraw.Draw(B);tipx=x+(cx-x)*.1;bx=min(max(x,cx-bw/2+70),cx+bw/2-70);tip=(tipx,min(y-70,bot+90));tri=[(bx-24,bot-8),(bx+24,bot-8),tip]
+        bot=max(bot,bh+150);top=bot-bh;B=Image.new('RGBA',(W,H),(0,0,0,0));q=ImageDraw.Draw(B);tipx=x+(cx-x)*.1;bx=min(max(x,cx-bw/2+70),cx+bw/2-70);tip=(tipx,min(y-70,bot+165));tri=[(bx-24,bot-8),(bx+24,bot-8),tip]
         q.rounded_rectangle((cx-bw/2,top,cx+bw/2,bot),38,fill=(244,249,255,255),outline=(14,16,24,255),width=9);q.polygon(tri,fill=(244,249,255,255));q.line([tri[0],tip,tri[1]],fill=(14,16,24,255),width=9,joint='curve');q.polygon([(bx-20,bot-14),(bx+20,bot-14),(bx+20,bot-5),(bx-20,bot-5)],fill=(244,249,255,255))
         for j,l in enumerate(L): q.text((cx,top+24+36+72*j),l,font=BF,fill=(14,16,24,255),anchor='mm')
         if sc!=1: nb=B.resize((int(W*sc),int(H*sc)),Image.LANCZOS);B=Image.new('RGBA',(W,H),(0,0,0,0));B.paste(nb,(int(tip[0]*(1-sc)),int(tip[1]*(1-sc))))
@@ -89,9 +90,9 @@ def finish(im,n,d):
                         if 0<age<1.7 and e>-.9:
                             p=pts(d,max(st,st+int(max(0,e)*24))).get(k) or pts(d,n).get(k)
                             if not p: continue
-                            m=p['mouth'];sz=abs(p['top'][1]-p['c'][1])*H;side=(-1 if a['x']>0 else 1)*.25;r=sz*(.16+.34*age);puff(L,m[0]*W+side*sz*age+6*ST.vn(age*2,q+j),(1-m[1])*H-sz*(.05+.30*age),r,.34*min(1,age/.18)*(1-age/1.7)**1.2,q+j*7+len(k),age)
+                            m=p['mouth'];sz=abs(p['top'][1]-p['c'][1])*H;side=(-1 if a['x']>0 else 1)*.62;r=sz*(.13+.27*age);puff(L,m[0]*W+side*sz*age+6*ST.vn(age*2,q+j),(1-m[1])*H-sz*(-.06+.10*age),r,.60*min(1,age/.18)*(1-age/1.7)**1.2,q+j*7+len(k),age)
                     t0+=a['per'];j+=1
-            v=np.clip(L,0,.62)[...,None];im=im*(1-v)+np.array([1.,.97,.93],np.float32)*v
+            v=np.clip(L,0,.75)[...,None];im=im*(1-v)+np.array([1.,.97,.93],np.float32)*v
         if s.get('ghost',0)>.05:                           # a few tiny gold sparks, only here
             P=pts(d,n).get('ghost')
             if P:

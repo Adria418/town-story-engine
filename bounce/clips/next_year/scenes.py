@@ -107,7 +107,9 @@ def wreck(g):
     while x<.36:                                                                           # small jagged glass left along the bottom of the window
         w_=R.uniform(.05,.13);h_=R.uniform(.03,.12);L.append(ST._new([(x,-1.44,2.0),(x+w_,-1.44,2.0),(x+w_*R.uniform(.1,.9),-1.43,2.0+h_)],[(0,1,2)],(0,0,0),(0,0,0),gl_,0));x+=w_*R.uniform(.9,1.7)
     for o in L: o.parent=g
-    H=[((.05,-1.55,1.66),(.02,.24,-.03),(.42,.5,.24)),((1.0,-1.55,1.62),(0,.20,0),(.38,.5,.26)),((-1.05,-1.33,2.62),(.07,.09,-.02),(.3,.35,.3)),((-1.12,-1.74,2.18),(.08,.10,-.07),(.25,.35,.25))]
+    M_=[o for o in g.children_recursive if abs(o.location.y+1.74)<.01 and abs(o.location.z-2.18)<.01];assert len(M_)==2,len(M_)
+    for o in M_: bpy.data.objects.remove(o)                                                # the mirror was knocked off
+    H=[((.05,-1.55,1.66),(.02,.24,-.03),(.42,.5,.24)),((1.0,-1.55,1.62),(0,.20,0),(.38,.5,.26)),((-1.05,-1.33,2.62),(.07,.09,-.02),(.3,.35,.3))]
     for k in X.crumple(g,H,seed=9): k.value=1.
 def hurt(a):
     """bruises and small cuts on a face (no blood), drawn under the eyes and mouth"""

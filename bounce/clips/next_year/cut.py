@@ -95,7 +95,7 @@ def c4b():
 def c5a():
     sunk();a,b=dad(2,.98),mi();hurt(a);belt(a,1);lit((2.5,4,2),1.5)
     def f(t,u):
-        k=K(t,(.25,0.),(1.7,1.));a.pose(t,.55,1.75+.25*k,-2.5,yaw=-8-24*k,lean=8+5*k,la=(66+14*k,10),ra=(64+14*k,-6),head=(4,0,-10));a.face(smile=-.4,sad=1,gx=.8);b.pose(t,2.0+2.3*k,2.9+2.1*k,-1.6+.9*math.sin(PI*k)-.15*k,yaw=10+14*k,lean=-4,roll=-9*math.sin(PI*k),la=(112-60*k,26),ra=(104-40*k,18),head=(9,0,4),ll=14*math.sin(t*6),rl=-14*math.sin(t*6));b.face(smile=-.7,sad=1,mouth=.5,gx=-.8)
+        k=K(t,(.25,0.),(1.7,1.));a.pose(t,.55,1.75+.10*k,-2.5,yaw=-8-16*k,lean=8+3*k,la=(122+4*k,-14-6*k),ra=(112,-2),head=(4,0,-10));a.face(smile=-.4,sad=1,gx=.8);b.pose(t,2.0+2.3*k,2.9+2.1*k,-1.6+1.35*math.sin(PI*k)-.15*k,yaw=10+14*k,lean=-4,roll=-9*math.sin(PI*k),la=(112-60*k,26),ra=(104-40*k,18),head=(9,0,4),ll=14*math.sin(t*6),rl=-14*math.sin(t*6));b.face(smile=-.7,sad=1,mouth=.5,gx=-.8)
         shoot((3.2-1.2*u,17.5,2.6),(1.9+.3*u,3,1.9),36+4*u,roll=-2.5+2*u,fstop=2.2,focus=(2.5,4,1.6))
     return f,dict(milo=b,dad=a)
 def c5b():

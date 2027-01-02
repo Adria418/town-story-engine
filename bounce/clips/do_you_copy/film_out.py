@@ -47,9 +47,9 @@ def drunk(im,t,A,S,lid,k=1.):
         e=.60*lid*(1-.55*(XX*1.6)**2*(1.2-lid*.6));m=np.clip((e-np.abs(YY+.03))/.055+.5,0,1);m=cv2.GaussianBlur(m,(0,0),9);im=im*m[...,None]+np.array([.012,.014,.035],np.float32)*(1-m[...,None])
     v=np.clip(1.12-1.5*(XX**2+YY**2)*k,0,1);return im*v[...,None]
 LID=[(0,0.),(.22,0.),(.55,.52),(.72,.38),(1.0,.9),(1.27,.85),(1.40,0.),(1.50,0.),(1.72,.95),(2.15,.7),(2.35,.95),(2.74,.9),(2.88,0.),(3.0,0.),(3.22,1.05)]
-def grade(a):
+def grade(a,calm=1.):
     """night-race film look: bright things keep their colour (nothing goes white), strong reds/yellows/blues, a small glow only round real lights"""
-    L=a.mean(2);b=cv2.GaussianBlur(cv2.resize(L,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),24);b=cv2.resize(b,(W,H));m=np.clip((b-.42)/.40,0,1);y=np.clip((a[...,1]-a[...,0]-.06)/.16,0,1)*np.clip((a[...,2]-.75)/.15,0,1)*np.clip((a[...,1]-.70)/.12,0,1);a=a*(1-.30*m*(1-.55*y))[...,None];y=cv2.GaussianBlur(y.astype(np.float32),(0,0),2);a=a*(1-y[...,None]*np.array([.52,.135,.0],np.float32))      # calm the parts that are too bright
+    L=a.mean(2);b=cv2.GaussianBlur(cv2.resize(L,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),24);b=cv2.resize(b,(W,H));m=np.clip((b-.42)/.40,0,1)*calm;y=np.clip((a[...,1]-a[...,0]-.06)/.16,0,1)*np.clip((a[...,2]-.75)/.15,0,1)*np.clip((a[...,1]-.70)/.12,0,1);a=a*(1-.30*m*(1-.55*y))[...,None];y=cv2.GaussianBlur(y.astype(np.float32),(0,0),2);a=a*(1-y[...,None]*np.array([.52,.135,.0],np.float32))      # calm the parts that are too bright
     q=(W//4,H//4);lo=a.min(2,keepdims=True);hi=cv2.resize(a*np.clip((lo-.80)/.16,0,1)+a*np.clip((a[...,2:]-.9)/.1,0,1)*np.clip((a[...,2:]-a[...,:1]-.62)/.2,0,1)*.25,q,interpolation=cv2.INTER_AREA);a=a+cv2.resize(cv2.GaussianBlur(hi,(0,0),4)*.16+cv2.GaussianBlur(hi,(0,0),22)*.20,(W,H))
     a=np.where(a>.78,.78+.22*(1-np.exp(-(a-.78)/.22)),a).clip(0,1).astype(np.float32);a=a*.55+(a*a*(3-2*a))*.45;l=a.mean(2,keepdims=True);st=a.max(2,keepdims=True)-a.min(2,keepdims=True);a=l+(a-l)*(1.10+.16*(1-st));sh=(1-np.clip(l*2.6,0,1))**1.4;a=a+sh*np.array([.022,.010,-.004],np.float32)
     return np.clip(a,0,1)*np.clip(1.06-.42*(XX**2+YY**2),0,1)[...,None]
@@ -68,7 +68,7 @@ def one(n):
     s,k=where(n);t=k/24;im=cv2.resize(raw(s,k),(W,H),interpolation=cv2.INTER_CUBIC).clip(0,1)
     if n<14:                                                 # opening shake: starts close and crooked, snaps straight
         u=n/24;e=math.exp(-u/.11)*(1 if n<13 else 0);M=cv2.getRotationMatrix2D((W/2,H/2),-8*e*math.cos(u*26),1+.30*e+.02*(1 if e>.02 else 0));M[0,2]+=60*e*math.cos(u*31);im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).clip(0,1)
-    im=grade(im);i=ORDER.index(s);nx=INTO[ORDER[i+1]] if i+1<len(ORDER) else '';end=NF[s]-1-k
+    im=grade(im,0. if s=='D' else 1.);i=ORDER.index(s);nx=INTO[ORDER[i+1]] if i+1<len(ORDER) else '';end=NF[s]-1-k
     l=im.mean(2,keepdims=True);im=l+(im-l)*1.05
     if s=='5b': im=drunk(im,t,kf(t,(0,.085),(1.4,.060),(1.6,.055),(2.9,.030),(3.1,.030),(4.5,.018)),kf(t,(0,15),(1.,8.5),(1.45,11),(2.3,5.),(2.95,9),(3.6,3.2),(4.5,3.)),kf(t,*LID))
     elif s=='5a': im=im*(1-.35*math.exp(-t/.5))

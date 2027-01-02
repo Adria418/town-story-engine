@@ -141,7 +141,7 @@ def racer(look='dad',lights=True,beams=True,net=True,glass_=True):
         box(-.1,0,.16,7.4,2.9,.08,dk,0)
     def mk2():
         mk()
-        if beams: [ray((-4.02,s*1.30,.95),(-14.5,s*1.4,.3),.22,1.5,.30,'#fff3d8') for s in (-1,1)]
+        if beams: [ray((-4.02,s*1.30,.95),(-14.5,s*1.4,.3),.16,1.2,.09,"#fff3d8") for s in (-1,1)]
     g=grp(mk2)
     for x in WHEEL:
         for s in (-1,1):

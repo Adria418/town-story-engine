@@ -28,10 +28,20 @@ NOTES
 - HOW TO DRAW IT (user, 2027-01-02): lofted car bodies; clear coat on the paint; Dad's body rigged (loose joints and the belt) so he is
   thrown around as the car flips; displacement on the track surface and in the dents; motion blur in the racing and crash shots;
   crowd by instancing; ray marching (real light beams, smoke and fire you can see into); real soft shadows.
+- THE USER'S EFFECTS LIST (2027-01-02). The world keeps the cartoony Roblox look and the characters stay exactly the same.
+  Movement: rigged bodies, IK (hands hold the wheel, feet plant), procedural and blended moves, real run/jump/hug, cloth (flags, Mom's clothes), physics.
+  Particles: rain, smoke, dust, sparks, mist, splashes that hit the track, bend in the wind and are lit properly; thousands at once.
+  Drawing: ray marched smoke/fog/fire, instancing, reflections and refraction, displacement, bounced light, smooth edges, depth of field, motion blur, bloom.
+  Light: global light, occlusion, soft and contact shadows, light beams in fog, moon and floodlights.
+  Weather: it has been raining. Light rain, a wet track that gets shinier, puddles, drips from the car, moving clouds, wind in the flags.
+- CRASH MUST HAVE (user, 2027-01-02): tumbling animation for the flips, cinematic motion blur, explosion with fire and smoke, thick smoke that
+  keeps growing, debris flying off, camera shake that reacts to every hit, and the explosion lighting up everything around it.
 - Car: after the user's picture of a stock car. Dad's is white, blue and red, number 08. Five rivals: 31, 66, 52, 70, 13. All brands made up.
 - Other race cars are in it (user, 2027-01-02): a full pack of different colours, numbers and made-up sponsors, each with a driver. They race
   beside and behind Dad in 1-3, one spins out in 3, they dodge and brake in the crash (the wheel in front in the slow flip is one of theirs),
   and they stand stopped on the track with their lights on in 5-8. One car model reused (instancing).
+- Dad keeps his first face (classic smile, two forehead lines) and his bald head: the user tried another look and asked to go back (2027-01-02).
+  Race suit and a lofted helmet on top. Mom is a new person.
 - Made-up race and made-up car sponsors, no real racing logos.
 - Dad's face: soot, smoke and a cracked visor. No burns or blood, so it can stay up for young viewers.
 - Crash built with real physics like the New Year's bridge crash: flips, dents, glass, sparks, fire.

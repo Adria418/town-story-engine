@@ -35,7 +35,7 @@ def sC():
     return f
 def sD():
     """outside: it slides to a stop on its roof, and the engine goes up. Fire you can see into, thick smoke that keeps growing, pieces raining down, everything lit orange"""
-    go=circuit(sad=True,dim=.8);X=Flip();common(X);rn=Drizzle(-24,24,-12,16,800);B=BOOM;sl=area((0,0,0),(0,0,-1),90000,'#d5defa',12);sl.visible_glossy=False;F=[Smoke(c='#3a3438',seed=1,scale=.30),Smoke(c='#3a3438',seed=5,scale=.42)];SM=[Smoke(c=c,seed=i,scale=s_) for i,(c,s_) in enumerate((('#70707c',.24),('#5a5a66',.20),('#8a8a96',.27)))];db=Debris([(2.68,12,14,10,1.1),(B,64,34,34,1.3)],7);sp=Bits(420,lambda i,t,R:(0,0,-90,0),'spark',5);kl=area((0,0,0),(0,0,-1),22000,'#dfe8ff',8);kl.visible_glossy=False;L3=[point((0,0,0),1,c,s_) for c,s_ in (('#ff8a2e',2.5),('#ff6a1c',4.),('#ffc06a',1.5))]
+    go=circuit(sad=True,dim=.8);X=Flip();common(X);rn=Drizzle(-24,24,-12,16,800);B=BOOM;sl=area((0,0,0),(0,0,-1),90000,'#d5defa',12);sl.visible_glossy=False;F=[Smoke(c='#3a3438',seed=1,scale=.22,rag=1.9),Smoke(c='#3a3438',seed=5,scale=.36,rag=1.7)];SM=[Smoke(c=c,seed=i,scale=s_*.7,rag=1.7) for i,(c,s_) in enumerate((('#70707c',.24),('#5a5a66',.20),('#8a8a96',.27)))];db=Debris([(2.68,12,14,10,1.1),(B,64,34,34,1.3)],7);sp=Bits(420,lambda i,t,R:(0,0,-90,0),'spark',5);kl=area((0,0,0),(0,0,-1),22000,'#dfe8ff',8);kl.visible_glossy=False;L3=[point((0,0,0),1,c,s_) for c,s_ in (('#ff8a2e',2.5),('#ff6a1c',4.),('#ffc06a',1.5))]
     for l in L3: l.visible_glossy=True
     p0=lerp(D['L'],B);e0=Vector(p0.tolist())+frame(B)[1]@Vector((-2.4*C,0,0))
     def f(T,u):

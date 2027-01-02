@@ -1,6 +1,6 @@
 """The crash on screen. Car, Dad's loose body and everything flying about follow the physics in crash.npz; the cabin gets more wrecked with every hit."""
 from track import *
-D=np.load(HD+'/crash.npz');FP=float(D['fps']);C=float(D['S']);ZC_=float(D['ZC']);NL=len(D['L']);SZ=.41;HIP=(.80,-.66,.80)
+D=dict(np.load(HD+'/crash.npz'));TM=dict(h1=.80,h2=1.17,h3=1.60,h4=2.68,new=False);FP=float(D['fps']);C=float(D['S']);ZC_=float(D['ZC']);NL=len(D['L']);SZ=.41;HIP=(.80,-.66,.80)
 ez=lambda u:u*u*(3-2*u);cl=lambda v:max(0.,min(1.,v))
 def lerp(a,t):
     f=min(max(t*FP,0),NL-1.001);k=int(f);u=f-k;return a[k]*(1-u)+a[k+1]*u
@@ -37,6 +37,15 @@ HITS=[(.80,[((3.7,-1.55,1.5),(-.10,.42,-.10),(1.0,.8,.7)),((4.06,-.9,1.95),(.05,
 (1.17,[((-3.3,-1.5,1.1),(.34,.38,-.06),(1.0,.8,.7)),((-.3,-1.72,1.1),(0,.14,.02),(.9,.5,.6)),((.3,-1.1,2.3),(.05,.16,-.12),(.8,.5,.5))]),
 (1.60,[((2.9,1.6,1.3),(-.05,-.42,0),(1.2,.8,.7)),((.6,1.7,1.0),(0,-.20,0),(1.0,.5,.6)),((1.4,1.2,2.3),(0,-.22,-.16),(.9,.6,.5))]),
 (2.68,[((.35,.42,2.46),(.02,0,-.40),(.95,.72,.7)),((-.7,.5,2.0),(.16,0,-.26),(.7,.8,.5)),((-.85,.75,1.36),(.20,-.05,-.16),(.5,.6,.35)),((1.7,-.2,2.45),(0,0,-.20),(.7,.9,.5)),((-2.2,.3,1.6),(.10,0,-.20),(1.1,1.0,.5))])]
+def use2(off=(30.31,-1.917,0)):
+    """switches to the harder crash (crash2.npz): one unbroken movement that starts where the hit between the two cars (hit.npz) ends"""
+    global NL
+    N=dict(np.load(HD+'/crash2.npz'));N['L']=N['L']+np.array(off,'f4');N['scrape'][:,1:3]+=np.array(off[:2],'f4');D.clear();D.update(N);NL=len(D['L']);h=[float(v) for v in D['hits']];TM.update(h1=h[0],h2=h[1],h3=h[2],h4=h[3],new=True);old=[c for _,c in HITS]
+    nose=[((-4.05,-1.35,.95),(.62,.34,-.10),(1.0,.9,.75)),((-3.5,-.9,1.35),(.10,.06,.16),(.7,.8,.4))];tail=[((2.3,-1.75,1.0),(.02,.34,.0),(1.3,.6,.7))]                  # the two places the orange car hit him
+    HITS[:]=[(-.60,nose),(-.40,tail)]+list(zip(h,old))
+def hurt(g):
+    """the orange car after the hit: back wing smashed in by Dad's nose, its own front corner crushed by the second slap"""
+    return dents(g,[[((2.1,-1.7,1.05),(-.05,.72,-.05),(1.25,.8,.75)),((2.9,-1.3,1.7),(-.10,.20,-.26),(1.0,.8,.45))],[((-4.0,-1.45,1.0),(.60,.34,-.08),(1.0,.9,.75)),((-3.4,-.8,1.35),(.06,.04,.20),(.8,.9,.4))]],seed=11)
 def rig(w,g):
     """straps Dad into the seat: hips fixed, chest, head, arms and legs each on their own joint"""
     w.r['root'].parent=g;w.r['root'].scale=(SZ,)*3;w.r['root'].location=Vector(HIP)-Vector((0,0,2*SZ));w.r['root'].rotation_mode='QUATERNION';w.r['root'].rotation_quaternion=Quaternion((0,0,1),PI/2)
@@ -82,27 +91,35 @@ class Flip:
         R=random.Random(9);s.spin=[(Vector([R.uniform(-1,1) for _ in range(3)]).normalized(),R.uniform(1,7) if i>11 else R.uniform(.8,2.2),R.uniform(0,6)) for i in range(s.N)]
         s.K=dents(g,[h for _,h in HITS]);s.cab=[area((0,0,0),(0,0,-1),230*light,'#ffdcae',.5*C),area((0,0,0),(0,0,-1),120*light,'#a9c8ff',.6*C)]
         for l,p,a in zip(s.cab,((-.55,.35,2.2),(-.5,-1.2,1.5)),((.8,-.66,1.7),)*2): l.parent=g;l.location=p;l.rotation_euler=(Vector(a)-Vector(p)).to_track_quat('-Z','Y').to_euler();l.visible_glossy=False
-        s.wheels=s.w
+        s.wheels=s.w;s.w0=[w_.location.copy() for w_ in s.w];s.st0=wh.rotation_euler.copy();s.flap=s.own(box(0,0,0,.05,1.5,.42,mat('#1f49c8',.3),.01));s.flap.data.transform(Matrix.Translation((0,0,-.21)));s.flap.hide_render=True
     def own(s,o): o.parent=s.g;return o
     def at(s,t):
-        p,q_=frame(t);z=.95;crush=ez(cl((t-2.68)/.10));s.g.rotation_quaternion=q_;s.g.location=p-q_@Vector((0,0,ZC_*C))-Vector((0,0,.30*ez(cl((t-2.75)/.6))));s.pose(t);s.face(t)
+        p,q_=frame(t);z=.95;crush=ez(cl((t-TM['h4'])/.10));s.g.rotation_quaternion=q_;s.g.location=p-q_@Vector((0,0,ZC_*C))-Vector((0,0,.30*ez(cl((t-TM['h4']-.07)/.6))));s.pose(t);s.face(t)
         for (h,_),K_ in zip(HITS,s.K):
             for k in K_: k.value=ez(cl((t-h)/.06))
-        s.c1[0].hide_render=not .8<=t<2.70;s.c1[1].hide_render=not 1.17<=t<2.70;s.p['screen'].hide_render=t>=2.70
-        for o in s.side: o.hide_render=t>=1.2
-        for c in s.dad.helm[2].children: c.hide_render=t<1.62
+        s.c1[0].hide_render=not TM['h1']<=t<TM['h4']+.02;s.c1[1].hide_render=not TM['h2']<=t<TM['h4']+.02;s.p['screen'].hide_render=t>=TM['h4']+.02
+        for o in s.side: o.hide_render=t>=TM['h2']+.03
+        for c in s.dad.helm[2].children: c.hide_render=t<TM['h3']+.02
         for i,o in enumerate(s.sh):
             b=float(D['born'][i]);o.hide_render=(t<b and i>11) or 5<i<12;o.location=Vector(lerp(D['bits'],max(t,b))[i].tolist());o.rotation_mode='QUATERNION';ax,sp,ph=s.spin[i]
             if i==0 and t<b: o.rotation_quaternion=Quaternion((0,0,1),-PI/2)
             else: o.rotation_quaternion=Quaternion((0,0,1),-PI/2)@Quaternion(ax,min(2.6,max(0,t-b))*sp+(ph if i else 0))
         for w_,v in zip(s.w,(1,1,1,1)): w_.rotation_euler=(w_.rotation_euler[0],-(34*t-5.*t*t if t<3.2 else 57.6),0)
+        if TM['new']: s.extra(t)
         dn=q_.inverted()@Vector((0,0,-1));L_=Vector((0,0,-1))
-        for i,o in enumerate(s.wires): o.hide_render=t<1.2;o.location=(-.62,.12+i*.19,1.50);o.rotation_mode='QUATERNION';o.rotation_quaternion=L_.rotation_difference((dn+.35*Vector((math.sin(t*9+i),math.cos(t*7+i*2),0))).normalized())
-        for c in s.w[0].children_recursive: c.hide_render=t>=1.17
+        if TM['new']: dn=Vector(lerp(D['down'],t).tolist())
+        for i,o in enumerate(s.wires): o.hide_render=t<TM['h2']+.03;o.location=(-.62,.12+i*.19,1.50);o.rotation_mode='QUATERNION';o.rotation_quaternion=L_.rotation_difference((dn+.35*Vector((math.sin(t*9+i),math.cos(t*7+i*2),0))).normalized())
+        for c in s.w[0].children_recursive: c.hide_render=t>=TM['h2']
+    def extra(s,t):
+        """weight and loose parts: every wheel rides on its own spring, the steering wheel is wrenched about, a torn bumper flaps until it rips off"""
+        x=float(lerp(D['susp'],t))
+        for i,(w_,l) in enumerate(zip(s.w,s.w0)): b=sum(.05*math.exp(-3*(t-h))*math.sin(38*(t-h)+i*2) for h in (TM['h1'],TM['h2'],TM['h3']) if t>h);w_.location=l+Vector((0,0,x+b))
+        a=sum(k*math.exp(-2.6*(t-h))*math.sin(13*(t-h)) for h,k in ((-.6,1.3),(0,1.),(TM['h1'],1.9),(TM['h2'],-1.6),(TM['h3'],1.5),(TM['h4'],-1.4)) if t>h);s.p['wheel'].rotation_euler=(s.st0[0]+a,s.st0[1],s.st0[2])
+        s.flap.hide_render=not -.58<t<TM['h2'];s.flap.location=(-4.12,-.75,1.0);s.flap.rotation_mode='QUATERNION';d=Vector(lerp(D['down'],t).tolist())+Vector((.25*math.sin(t*23),.2*math.sin(t*17+1),0));s.flap.rotation_quaternion=Vector((0,0,-1)).rotation_difference(d.normalized())
     def cam(s,t,loc,aim,lens,roll=0,fstop=4,focus=None,jolt=1.):
         """camera bolted to the car"""
         a=0.
-        for h,_ in HITS: u=t-h;a+=math.exp(-9*u)*math.sin(75*u) if u>0 else 0
+        for h in ([h for h,_ in HITS] if not TM['new'] else D['all'][:,0].tolist()): u=t-h;a+=math.exp(-9*u)*math.sin((52 if TM['new'] else 75)*u) if u>0 else 0
         k=.035*a*jolt
         for i,o in enumerate(s.sh):
             v=o.location-Vector(loc);h=Vector((.72,-.66,1.80))-Vector(loc);a_=v.dot(h)/h.length_squared

@@ -1,5 +1,5 @@
-# all.sh   draws every picture of the film (4 at once). Safe to start again: it skips what is already drawn
-D=/dev/shm/kl/film; mkdir -p $D drawn; cp -n drawn/*.j* $D/ 2>/dev/null
+# all.sh   draws every picture of the film (4 at once). Safe to start again: it skips what is already drawn2
+D=/dev/shm/kl/film2; mkdir -p $D drawn2; cp -n drawn2/*.j* $D/ 2>/dev/null
 /opt/tse/bin/python - > /dev/shm/kl/jobs.film 2>/dev/null <<'P'
 import reel as X
 J=[]
@@ -8,5 +8,5 @@ for s in X.ORDER:
     for k in range(n): J.append((len(F)//n,f"{s}:{','.join(map(str,F[k::n]))}"))
 for _,j in sorted(J,reverse=True): print(j)
 P
-TH=1 xargs -P4 -I{} sh -c '/opt/tse/bin/python roll.py /dev/shm/kl/film 720x720 6 {} 2>&1 | grep -A4 "Trace\|Error\|TIME" | tail -4' < /dev/shm/kl/jobs.film
+TH=1 xargs -P4 -I{} sh -c '/opt/tse/bin/python roll.py /dev/shm/kl/film2 720x720 6 {} 2>&1 | grep -A4 "Trace\|Error\|TIME" | tail -4' < /dev/shm/kl/jobs.film
 echo ALLDONE

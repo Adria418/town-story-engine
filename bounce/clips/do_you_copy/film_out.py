@@ -1,4 +1,4 @@
-"""python film_out.py DRAWN OUT.mp4 [crf]   in-between pictures, film look, Dad's blurry eyes, bubbles, changes between shots and quiet sound -> the 60-second video"""
+"""python film_out.py DRAWN OUT.mp4 [crf [first last]]   (first last = only these shots, for a clip)   in-between pictures, film look, Dad's blurry eyes, bubbles, changes between shots and quiet sound -> the 60-second video"""
 import sys,os,json,math,subprocess as U,numpy as np,cv2
 from functools import lru_cache
 from multiprocessing import Pool
@@ -10,7 +10,8 @@ G=plan();ORDER,NF,BUB,INTO,RATE,START,TOTAL=(G[k] for k in 'ORDER NF BUB INTO RA
 os.environ.setdefault('PIC_H','1080')
 D=sys.argv[1] if len(sys.argv)>1 else ''
 if __name__=='__main__' or 'film_sound' not in sys.argv[0]:
-    import still_post as SP,between as B
+    import still_post as SP,between as B,inspect
+    exec(inspect.getsource(SP.text).replace('bh+150','bh+24'),SP.__dict__)                                # square picture: bubbles may go nearer the top edge
     W,H=SP.W,SP.H;from PIL import Image,ImageDraw,ImageFilter
 def where(n):
     for s in reversed(ORDER):
@@ -46,6 +47,18 @@ def drunk(im,t,A,S,lid,k=1.):
         e=.60*lid*(1-.55*(XX*1.6)**2*(1.2-lid*.6));m=np.clip((e-np.abs(YY+.03))/.055+.5,0,1);m=cv2.GaussianBlur(m,(0,0),9);im=im*m[...,None]+np.array([.012,.014,.035],np.float32)*(1-m[...,None])
     v=np.clip(1.12-1.5*(XX**2+YY**2)*k,0,1);return im*v[...,None]
 LID=[(0,0.),(.22,0.),(.55,.52),(.72,.38),(1.0,.9),(1.27,.85),(1.40,0.),(1.50,0.),(1.72,.95),(2.15,.7),(2.35,.95),(2.74,.9),(2.88,0.),(3.0,0.),(3.22,1.05)]
+def grade(a):
+    """night-race film look: bright things keep their colour (nothing goes white), strong reds/yellows/blues, a small glow only round real lights"""
+    L=a.mean(2);b=cv2.GaussianBlur(cv2.resize(L,(W//4,H//4),interpolation=cv2.INTER_AREA),(0,0),24);b=cv2.resize(b,(W,H));m=np.clip((b-.42)/.40,0,1);y=np.clip((a[...,1]-a[...,0]-.06)/.16,0,1)*np.clip((a[...,2]-.75)/.15,0,1)*np.clip((a[...,1]-.70)/.12,0,1);a=a*(1-.30*m*(1-.55*y))[...,None];y=cv2.GaussianBlur(y.astype(np.float32),(0,0),2);a=a*(1-y[...,None]*np.array([.52,.135,.0],np.float32))      # calm the parts that are too bright
+    q=(W//4,H//4);lo=a.min(2,keepdims=True);hi=cv2.resize(a*np.clip((lo-.80)/.16,0,1)+a*np.clip((a[...,2:]-.9)/.1,0,1)*np.clip((a[...,2:]-a[...,:1]-.62)/.2,0,1)*.25,q,interpolation=cv2.INTER_AREA);a=a+cv2.resize(cv2.GaussianBlur(hi,(0,0),4)*.16+cv2.GaussianBlur(hi,(0,0),22)*.20,(W,H))
+    a=np.where(a>.78,.78+.22*(1-np.exp(-(a-.78)/.22)),a).clip(0,1).astype(np.float32);a=a*.55+(a*a*(3-2*a))*.45;l=a.mean(2,keepdims=True);st=a.max(2,keepdims=True)-a.min(2,keepdims=True);a=l+(a-l)*(1.10+.16*(1-st));sh=(1-np.clip(l*2.6,0,1))**1.4;a=a+sh*np.array([.022,.010,-.004],np.float32)
+    return np.clip(a,0,1)*np.clip(1.06-.42*(XX**2+YY**2),0,1)[...,None]
+NOTAG=('A','E','B','C','D','5a','5b','3c')
+def heads2(s,k):
+    """where the heads are; Dad's helmet is bigger than his head, so his tag sits higher"""
+    if s in NOTAG: return {}
+    h=heads(s,k);return {w:([[v[0][0],min(v[0][1],.71)],v[1]] if w=='dad' else v) for w,v in _up(h).items()}
+def _up(h): return {w:([[v[0][0],v[0][1]+.42*abs(v[0][1]-v[1][1])],v[1]] if w=='dad' else v) for w,v in h.items()}
 def static(im,t):
     """a speech bubble with nothing in it but radio static"""
     a=min(1,max(0,(t-.12)/.18))*min(1,max(0,(1.50-t)/.10));a*=(.45 if t>.8 and int(t*12)%2 else 1)
@@ -55,7 +68,7 @@ def one(n):
     s,k=where(n);t=k/24;im=cv2.resize(raw(s,k),(W,H),interpolation=cv2.INTER_CUBIC).clip(0,1)
     if n<14:                                                 # opening shake: starts close and crooked, snaps straight
         u=n/24;e=math.exp(-u/.11)*(1 if n<13 else 0);M=cv2.getRotationMatrix2D((W/2,H/2),-8*e*math.cos(u*26),1+.30*e+.02*(1 if e>.02 else 0));M[0,2]+=60*e*math.cos(u*31);im=cv2.warpAffine(im,M,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT).clip(0,1)
-    im=SP.grade(im);i=ORDER.index(s);nx=INTO[ORDER[i+1]] if i+1<len(ORDER) else '';end=NF[s]-1-k
+    im=grade(im);i=ORDER.index(s);nx=INTO[ORDER[i+1]] if i+1<len(ORDER) else '';end=NF[s]-1-k
     l=im.mean(2,keepdims=True);im=l+(im-l)*1.05
     if s=='5b': im=drunk(im,t,kf(t,(0,.085),(1.4,.060),(1.6,.055),(2.9,.030),(3.1,.030),(4.5,.018)),kf(t,(0,15),(1.,8.5),(1.45,11),(2.3,5.),(2.95,9),(3.6,3.2),(4.5,3.)),kf(t,*LID))
     elif s=='5a': im=im*(1-.35*math.exp(-t/.5))
@@ -71,10 +84,10 @@ def one(n):
     if s=='5a' and k<12: im=im*(k/12)**1.3
     if s=='5a' and end<7: im=im*(end/7)
     if s=='8c': im=static(im,t)
-    dark=1-np.clip((n-(TOTAL-26))/22,0,1)**1.3;hd={} if s in('8c',) else heads(s,k);return np.asarray(SP.text(im*dark,s,t,hd,dark if s!='5a' else min(1,k/12,end/7),BUB[s]))[:,:,:3].tobytes()
+    dark=1-np.clip((n-(TOTAL-26))/22,0,1)**1.3;hd={} if s in('8c',) else heads2(s,k);return np.asarray(SP.text(im*dark,s,t,hd,dark if s!='5a' else min(1,k/12,end/7),BUB[s]))[:,:,:3].tobytes()
 if __name__=='__main__':
-    O=sys.argv[2];crf=sys.argv[3] if len(sys.argv)>3 else '17';w='/dev/shm/kl/bed.wav';miss=[(s,k) for s in ORDER for k in (0,NF[s]-1) if not os.path.exists(f'{D}/{s}_{k:03d}.jpg')];assert not miss,miss;U.run([sys.executable,HERE+'/film_sound.py',w],check=True)
-    ff=U.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-i',w,'-c:v','libx264','-profile:v','high','-level:v','4.1','-preset','medium','-crf',crf,'-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-movflags','+faststart','-t','60',O],stdin=U.PIPE)
+    O=sys.argv[2];crf=sys.argv[3] if len(sys.argv)>3 else '17';w='/dev/shm/kl/bed.wav';A_,Z_=sys.argv[4:6] if len(sys.argv)>5 else (ORDER[0],ORDER[-1]);N0,N1=START[A_],START[Z_]+NF[Z_];miss=[(s,k) for s in ORDER[ORDER.index(A_):ORDER.index(Z_)+1] for k in (0,NF[s]-1) if not os.path.exists(f'{D}/{s}_{k:03d}.jpg')];assert not miss,miss;U.run([sys.executable,HERE+'/film_sound.py',w],check=True)
+    ff=U.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r','24','-i','-','-ss',str(N0/24),'-i',w,'-c:v','libx264','-profile:v','high','-level:v','4.1','-preset','medium','-crf',crf,'-g','48','-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709','-vf','scale=out_color_matrix=bt709','-c:a','aac','-b:a','192k','-ar','48000','-ac','2','-movflags','+faststart','-t',str((N1-N0)/24),O],stdin=U.PIPE)
     with Pool(4) as p:
-        for b in p.imap(one,range(TOTAL),chunksize=6): ff.stdin.write(b)
+        for b in p.imap(one,range(N0,N1),chunksize=6): ff.stdin.write(b)
     ff.stdin.close();print('done',ff.wait(),O)

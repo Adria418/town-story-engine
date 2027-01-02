@@ -16,7 +16,7 @@ def light(to,frm,k=1.,warm='#ffe2bd',cool='#9db8ff',rim='#8fb0ff'):
 # ------------------------------------------------ racing
 class Drive:
     """Dad at the wheel, racing. Same car and body as in the crash, before anything has happened"""
-    def __init__(s,y=0.,beams=True,smile=.55): s.X=Flip(1.35,beams=beams);common(s.X);s.y=y;s.g=s.X.g;s.dad=s.X.dad;s.sm=smile;s.kl=glow(area((0,0,0),(0,0,-1),30000,'#e6ecff',8));s.fl=glow(area((0,0,0),(0,0,-1),15000,'#ffdcae',8))
+    def __init__(s,y=0.,beams=True,smile=.55): s.X=Flip(1.35,beams=beams);common(s.X);s.y=y;[setattr(m.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'],'default_value',.10) for k_,m in F.M.items() if k_[:3]==('#f2f4f8',.4,1.2)];s.g=s.X.g;s.dad=s.X.dad;s.sm=smile;s.kl=glow(area((0,0,0),(0,0,-1),30000,'#e6ecff',8));s.fl=glow(area((0,0,0),(0,0,-1),15000,'#ffdcae',8))
     def at(s,T,x,yaw=0.,roll=0.,y=None,steer=0.):
         X=s.X;X.at(.01);y=s.y if y is None else y;b=.03*math.sin(T*23)+.02*math.sin(T*37+1);s.g.rotation_quaternion=Euler((q(roll+.25*math.sin(T*17)),q(.25*math.sin(T*21)),q(yaw))).to_quaternion();s.g.location=(x,y,b+.02)
         for w_ in X.w: w_.rotation_euler=(w_.rotation_euler[0],x/(C*WR),0)
@@ -43,7 +43,7 @@ def c1a():
     go=circuit();D_=Drive(0);rv=rivals(('green',19,7),('orange',27,-7.5),('purple',44,1),('red',52,8) if 'red' in LV.LOOKS else ('black',52,8));rn=Drizzle(-30,20,-12,12,1500);sp=Spray(2)
     def f(T,u):
         x=20-V*T;go(T);D_.at(T,x);rv(T,x);sp.at(T,((x,0),(x+19,7)));e=ez(cl(u));s=Vector((0,.10*math.sin(T*70),.08*math.sin(T*83)))*(.4+1.6*u*u)
-        look_(Vector((x-46+27*e,13.5-3.2*e,2.7-.5*e))+s,Vector((x+1.5-3*e,.3,2.5+.3*(1-e)))+s*.6,27-3*e,roll=-5+6*u,fstop=8,focus=(x-8,0,2));rn.at(T,x-25,2)
+        look_(Vector((x-38+19*e,12.6-2.3*e,2.5-.3*e))+s,Vector((x+.5-2*e,.3,2.4+.2*(1-e)))+s*.6,28-4*e,roll=-5+6*u,fstop=8,focus=(x-8,0,2));rn.at(T,x-25,2)
     return f,{}
 def c2a(smile=.55):
     go=circuit();D_=Drive(0,smile=.6);rv=rivals(('green',15,7.5),)
@@ -69,7 +69,7 @@ def c2d():
 def c2e():
     """side by side at full speed along the packed stand, Dad's nose in front"""
     go=circuit();D_=Drive(0);rv=rivals(('green',8.5,-7.6),('orange',33,1));rn=Drizzle(-26,26,-10,10,1300);sp=Spray(2)
-    def f(T,u): x=-90-V*T;go(T);D_.at(T,x);rv(T,x);sp.at(T,((x,0),(x+8.5,-7.6)));look_((x-15+5*u,25-2*u,3.4),(x+2,-2,4.3),24+2*u,roll=3-4*u,fstop=9,focus=(x,0,2));rn.at(T,x-4,12)
+    def f(T,u): x=-90-V*T;go(T);D_.at(T,x);rv(T,x);sp.at(T,((x,0),(x+8.5,-7.6)));look_((x-15+5*u,25-2*u,3.4),(x+.3,-2,4.1),23+2*u,roll=3-4*u,fstop=9,focus=(x,0,2));rn.at(T,x-4,12)
     return f,{}
 def c3a():
     """the car in front loses it: it spins round and round in its own tyre smoke, right in Dad's way"""
@@ -85,7 +85,7 @@ def c3b():
     go=circuit();D_=Drive(0);al=glow(area((0,0,0),(0,0,-1),0,'#ffb27a',3))
     def f(T,u):
         x=-95-V*T;go(T);D_.at(T,x,roll=-1.5*u);e=ez(cl(u*1.25));D_.dad.face(smile=.65-1.3*cl(u*3.2),sad=cl(u*3),mouth=.0 if u<.38 else .55,gy=.1);D_.X.p['net'].hide_render=True;D_.X.dad.hang(la=(-.89,.42,.10),ra=(-.89,-.42,.10),chest=(.05-.10*e,0,1),turn=2,nod=-2)
-        d=1.;D_.cam(T,(-1.02+.52*e,-.40-.10*e,1.86),(.74,-.65,1.80),31-12.5*e,roll=5*e,fstop=2.8);al.location=CO.location+Vector((0,1,.5));al.data.energy=700*e;al.rotation_euler=(D_.dad.r['parts']['Head'].matrix_world.translation-al.location).to_track_quat('-Z','Y').to_euler()
+        d=1.;D_.cam(T,(-.80+.30*e,-.46-.04*e,1.86),(.74,-.65,1.80),25.5-7*e,roll=5*e,fstop=2.8);al.location=CO.location+Vector((0,1,.5));al.data.energy=700*e;al.rotation_euler=(D_.dad.r['parts']['Head'].matrix_world.translation-al.location).to_track_quat('-Z','Y').to_euler()
     return f,{}
 def c3c():
     """he throws the car sideways. Tyres smoke, sparks, the two cars clip, and it starts to lift"""
@@ -107,7 +107,7 @@ def c1b():
     go=circuit(gate=XM,dim=.5);b,m=fans_front();rn=Drizzle(-16,16,-6,6,350)
     def f(T,u):
         go(T+.3);b.pose(T,XM+1.8,-39.4,6.1,yaw=-6,lean=6,la=(40,14),ra=(150,-34),head=(-2,3,-10));b.face(smile=.5,mouth=.0,gx=.3);m.pose(T,XM-1.55,-39.9,5.2,yaw=12,la=(18,2),ra=(150+8*math.sin(T*7),16),head=(0,-3,8));m.face(smile=.9,gx=-.4,open_=blinky(T,1.))
-        look_((XM+2.6-.8*u,-25.5,9.1),(XM+.55,-39.3,9.15),45+6*u,roll=0,fstop=1.1,focus=(XM+1.,-39,9));rn.at(T,XM,-32)
+        look_((XM+2.6-.8*u,-25.5,8.3),(XM+.55,-39.3,9.15),45+6*u,roll=0,fstop=1.1,focus=(XM+1.,-39,9));rn.at(T,XM,-32)
     return f,dict(milo=b)
 def c2c():
     go=circuit(gate=XM,dim=.5);b,m=fans_front();mark(*joints(b),*joints(m));rn=Drizzle(-16,16,-6,6,350)
@@ -160,7 +160,7 @@ def jet():
     return at
 def c5b():
     """Dad's own eyes, upside down: only fire. Blink: a man comes running out of the smoke. Blink: he is right there, spraying"""
-    S=Wreck();c=crew(0);mark(*joints(c));e=extinguisher();c.hold(e,'Right Arm',(-.1,.2,-1.05),(-62,0,0));J=jet();F2=Smoke(c='#3a3438',seed=12,scale=.55);SM2=Smoke(c='#8a8a96',seed=3,scale=.22);l2=point((0,0,0),1,'#ff8a2e',1.5);light(S.P(6,0,3),S.P(0,0,2),.9,warm='#ffc890');W3=Smoke(c='#f6f8ff',seed=41,scale=.5)
+    S=Wreck();c=crew(0);mark(*joints(c));e=extinguisher();c.hold(e,'Right Arm',(-.1,.2,-1.05),(-62,0,0));J=jet();F2=Smoke(c='#3a3438',seed=12,scale=.55);SM2=Smoke(c='#8a8a96',seed=3,scale=.22);l2=point((0,0,0),1,'#ff8a2e',1.5);light(S.P(6,0,3),S.P(0,0,2),.9,warm='#ffc890');W3=Smoke(c='#f6f8ff',seed=41,scale=.5);glow(area(tuple(S.P(.6,2.2,3.)),tuple(S.P(4.5,-2,1.4)),900,'#eef3ff',2.))
     for o in S.X.dad.r['collection'].objects:
         o.hide_render=True
     for g_ in S.X.dad.helm: [setattr(o,'hide_render',True) for o in g_.children_recursive]
@@ -172,7 +172,7 @@ def c5b():
         elif T<2.95:
             r=(T-1.45)/1.5;p=S.P(25-13*r,2.6-1.6*r);c.walk(T,2.3,54,x=p.x,y=p.y,yaw=yaw_to(-S.o)+8,lean=13,la=(66+18*math.sin(T*14),-14),ra=(58,-16),head=(6,0,0));c.face(smile=-.3,sad=.8,mouth=.5);J(T,Vector((0,0,-50)),Vector((0,0,-52)),0);W3.at((0,0,-50),(.01,)*3,0)
         else:
-            r=T-2.95;p=S.P(6.6-.4*r,.7);c.pose(T,p.x,p.y,0,yaw=yaw_to(-S.o)+10*math.sin(T*3),lean=10+1.5*math.sin(T*11),la=(70,-22),ra=(66,-20),head=(0,0,0));c.face(smile=-.3,sad=.9,mouth=.35);upd();k=cl(r/.2);J(T,nozzle(c)+Vector((0,0,.5)),S.P(1.5+.5*math.sin(T*5),-3.4+1.5*math.sin(T*4),1.0),k,1+.4*r);z=cl((r-.55)/.8);W3.at(S.P(1.8,-.5,1.6),(max(.01,9*z),max(.01,9*z),max(.01,6.5*z)),1.5*z,0,(0,0,-T*2))
+            r=T-2.95;p=S.P(6.6-.4*r,.7);c.pose(T,p.x,p.y,0,yaw=yaw_to(-S.o)+10*math.sin(T*3),lean=10+1.5*math.sin(T*11),la=(70,-22),ra=(66,-20),head=(0,0,0));c.face(smile=-.3,sad=.9,mouth=.35);upd();k=cl(r/.2);J(T,nozzle(c)+Vector((0,0,.5)),S.P(1.5+.5*math.sin(T*5),-3.4+1.5*math.sin(T*4),1.0),k,1+.4*r);z=cl((r-.55)/.8);W3.at(S.P(3.6,-.5,1.7),(max(.01,8*z),max(.01,8*z),max(.01,6.5*z)),1.5*z,0,(0,0,-T*2))
         m=Vector((.05*math.sin(T*1.9),.05*math.sin(T*1.3+1),.04*math.sin(T*2.3)));look_(eye_+m,S.P(8,.2+.6*math.sin(T*1.1),1.9+.25*math.sin(T*.9)),22,roll=180+6*math.sin(T*1.25),fstop=2.8,focus=S.P(7.5,.5,2.5))
     return f,{}
 def c6a():
@@ -180,7 +180,7 @@ def c6a():
     go=circuit(sad=True,gate=XM);b,m=fans_front();mark(*joints(b),*joints(m),CO);fl=glow(area((XM-4,-14,7),(XM,-38,8),3000,'#ff8a3a',5));rn=Drizzle(-16,16,-8,8,500)
     def f(T,u):
         go(0);a=cl((T-.22)/.98);x=XM+1.8-.6*a;y=-39.4+12.5*a;z=6.1*(1-a)+7.2*a*(1-a);s=K(T,(0,0.),(.16,1.),(.3,0.));air=math.sin(PI*a);b.pose(T,x,y,z-.35*s,yaw=0,lean=8+14*s+10*air,la=(60+95*air,20-46*air),ra=(40+115*air,20-46*air),head=(2,0,0),ll=48*air-20*s,rl=-34*air+18*s);b.face(smile=-.8,sad=1,mouth=.7,tear=.3)
-        r=ez(cl((T-.35)/.35));m.pose(T,XM-2.0,-39.3+.5*r,5.2,yaw=-12*r,lean=6+15*r,la=(20+72*r,-8),ra=(20+84*r,-20),head=(4,0,-10));m.face(smile=-.5,sad=1,mouth=.6,gx=.5);fl.data.energy=3000*(1+.18*math.sin(T*27));upd();h=head(b,0);look_((XM+3.5-2*u,-13.5+1.5*u,2.6),Vector((h.x-.25,h.y,h.z-.75)),50-3*u,roll=-4+5*u,fstop=1.3,focus=h);rn.at(T,XM,-24)
+        r=ez(cl((T-.35)/.35));m.pose(T,XM-2.0,-39.3+.5*r,5.2,yaw=-12*r,lean=6+15*r,la=(20+72*r,-8),ra=(20+84*r,-20),head=(4,0,-10));m.face(smile=-.5,sad=1,mouth=.6,gx=.5);fl.data.energy=3000*(1+.18*math.sin(T*27));upd();h=head(b,0);look_((XM+3.5-2*u,-13.5+1.5*u,2.6),Vector((h.x+.1,h.y,h.z-.75)),56-9*u,roll=-4+5*u,fstop=1.3,focus=h);rn.at(T,XM,-24)
     return f,dict(milo=b)
 def c6b():
     """he runs and runs across the wet track, the fire lighting up his face"""
@@ -205,10 +205,10 @@ def crewmen(S,*A):
     at.L=L;return at
 def c6c():
     """he drops down on the road and lies back, so he can look Dad in the face"""
-    S=Wreck(fire=.75);b=milo();mark(*joints(b));J=jet();cr=crewmen(S,(0,4.5,15,yaw_to(-S.f)+20));light(S.P(2,0,1.5),S.P(10,-8),.7,warm='#ffc890');rn=Drizzle(-12,12,-8,8,400)
+    S=Wreck(fire=.75);b=milo();mark(*joints(b));J=jet();light(S.P(2,0,1.5),S.P(10,-8),.7,warm='#ffc890');rn=Drizzle(-12,12,-8,8,400)
     def f(T,u):
-        S.at(T);cr(T);upd();J(T,nozzle(cr.L[0][0])+Vector((0,0,.4)),S.P(-1,10.5,1.6),1.);k=K(T,(.12,.0),(1.0,1.));lie(S,b,T,k,head_=(10+54*k,0,0),la=(55*math.sin(PI*k)+4,16),ra=(70*math.sin(PI*k)+4,16),smile=-.6,sad=1,tear=.7);b.r['joints']['Left Leg'].rotation_euler.x=q(75*math.sin(PI*k));b.r['joints']['Right Leg'].rotation_euler.x=q(60*math.sin(PI*k))
-        S.hang(turn=70,nod=-4);S.face_light(T,1.3,a=7);S.dad.face(smile=-.1,sad=1,open_=.6,gx=.2);look_(S.P(2.8-1.0*u,-8.8+.8*u,7.4-.8*u),S.P(1.9,.1,1.0),33+4*u,roll=-3+3*u,fstop=4,focus=S.P(2,0,1.5));rn.at(T,S.P(5,-3).x,S.P(5,-3).y)
+        S.at(T);J(T,S.P(7,17,3.2),S.P(-1,10.5,1.6),1.);k=K(T,(.12,.0),(1.0,1.));lie(S,b,T,k,head_=(10+54*k,0,0),la=(55*math.sin(PI*k)+4,16),ra=(70*math.sin(PI*k)+4,16),smile=-.6,sad=1,tear=.7);b.r['joints']['Left Leg'].rotation_euler.x=q(75*math.sin(PI*k));b.r['joints']['Right Leg'].rotation_euler.x=q(60*math.sin(PI*k))
+        S.hang(turn=70,nod=-4);S.face_light(T,1.3,a=7);S.dad.face(smile=-.1,sad=1,open_=.6,gx=.2);upd();look_(S.P(2.8-1.0*u,-8.8+.8*u,7.4-.8*u),S.P(1.2,0,.9).lerp(head(b,0),.72-.25*k),32+4*u,roll=-3+3*u,fstop=4,focus=S.P(2,0,1.5));rn.at(T,S.P(5,-3).x,S.P(5,-3).y)
     return f,dict()
 def c6d():
     """Dad's eyes again: the whole world is upside down, and Milo's face is the only thing the right way up"""
@@ -249,7 +249,7 @@ def c7a():
     """Mom comes running out of the lights and throws her arms round him"""
     S=Wreck(fire=.6);b,m=milo(),team_mom();mark(*joints(m),*joints(b));light(S.P(8,0,2.8),S.P(1,2),1.0,warm='#ffc08a');rn=Drizzle(-12,12,-8,8,500)
     def f(T,u):
-        S.at(T);r=cl(T/1.15);p=S.P(9.2+14*(1-r)**1.15,-.62-.9*(1-r));g=ez(cl((T-1.0)/.3));y=yaw_to(-S.o);j=.18*math.exp(-7*(T-1.2))*math.sin(30*(T-1.2)) if T>1.2 else 0
+        S.at(T);r=cl(T/1.15);p=S.P(9.2+14*(1-r)**1.15,-.62+6.5*(1-r));g=ez(cl((T-1.0)/.3));y=yaw_to(-S.o);j=.18*math.exp(-7*(T-1.2))*math.sin(30*(T-1.2)) if T>1.2 else 0
         if r<1: m.walk(T,2.5,56,x=p.x,y=p.y,yaw=y,lean=14,la=(70+20*math.sin(T*16),-6),ra=(70-20*math.sin(T*16),-6),head=(6,0,0))
         else: m.pose(T,p.x,p.y,0,yaw=y,lean=14-5*g,la=(72,-34),ra=(72,-34),head=(2-6*g,-9*g,0))
         m.face(smile=-.7,sad=1,mouth=.6,tear=.8,tear2=.6);h=S.P(7.5-j,0);b.pose(T,h.x,h.y,0,yaw=y,lean=4-8*j*3,la=(46+40*g,10),ra=(40+46*g,10),head=(6+10*g,0,0));b.face(smile=-.8,sad=1,mouth=.25+.3*g,tear=.9,tear2=.8);q_=Vector((0,0,.10*math.sin(T*40)*math.exp(-6*(T-1.15)))) if T>1.15 else Vector();look_(S.P(.9+.5*u,1.9-.7*u,3.0)+q_,S.P(8,.15,3.05),25+3*u,roll=-4+4*u,fstop=3.2,focus=S.P(7.6,0,3));rn.at(T,S.P(8,0).x,S.P(8,0).y)
@@ -269,7 +269,7 @@ def c7c():
     """walking away from us: GO DAD! on her back, and Milo reaching out over her shoulder"""
     S=Wreck(fire=.6);b,m=milo(),team_mom();mark(*joints(m),*joints(b));L_=light(S.P(12,0,4.5),S.P(0,0),1.05,warm='#ffb878');rn=Drizzle(-12,12,-8,8,500)
     def f(T,u):
-        S.at(T);a=9+2.0*T;r=K(T,(.1,0.),(.7,1.));carry(S,T,a,0,b,m,la=(40+68*r,6+4*math.sin(T*3)),ra=(30+40*r,20),head=(4,-4,4));b.face(smile=-.9,sad=1,mouth=.25+.35*abs(math.sin(T*6)) if .4<T<2.3 else .2,tear=1.,tear2=.9);upd();h=head(b,.0);look_(S.P(a-9.3+.9*u,.9-.5*u,4.7),h.lerp(head(m,-.4),.40)+Vector((0,0,-.25)),33+4*u,roll=-2+2*u,fstop=2.4,focus=head(b));rn.at(T,S.P(a-4,0).x,S.P(a-4,0).y)
+        S.at(T);a=11.6+2.0*T;r=K(T,(.1,0.),(.7,1.));carry(S,T,a,0,b,m,la=(40+68*r,6+4*math.sin(T*3)),ra=(30+40*r,20),head=(4,-4,4));b.face(smile=-.9,sad=1,mouth=.25+.35*abs(math.sin(T*6)) if .4<T<2.3 else .2,tear=1.,tear2=.9);upd();h=head(b,.0);look_(S.P(a-9.3+.9*u,.9-.5*u,4.7),h.lerp(head(m,-.4),.40)+Vector((0,0,-.25)),33+4*u,roll=-2+2*u,fstop=2.4,focus=head(b));rn.at(T,S.P(a-4,0).x,S.P(a-4,0).y)
     return f,dict(milo=b)
 def c8a():
     """the whole crowd is standing. Nobody makes a sound"""

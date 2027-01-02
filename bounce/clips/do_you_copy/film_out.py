@@ -56,8 +56,8 @@ def grade(a,calm=1.):
 NOTAG=('A','E','B','C','D','5a','5b','3c')
 def heads2(s,k):
     """where the heads are; Dad's helmet is bigger than his head, so his tag sits higher"""
-    if s in NOTAG: return {}
-    h=heads(s,k);return {w:([[v[0][0],min(v[0][1],.71)],v[1]] if w=='dad' else v) for w,v in _up(h).items()}
+    if s in NOTAG or (s=='6d' and k<8): return {}
+    h=heads(s,k);return {w:([[v[0][0],.84 if s=='6e' else min(v[0][1],.71)],v[1]] if w=='dad' else v) for w,v in _up(h).items()}
 def _up(h): return {w:([[v[0][0],v[0][1]+.42*abs(v[0][1]-v[1][1])],v[1]] if w=='dad' else v) for w,v in h.items()}
 def static(im,t):
     """a speech bubble with nothing in it but radio static"""

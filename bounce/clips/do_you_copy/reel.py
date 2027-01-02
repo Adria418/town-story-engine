@@ -287,9 +287,9 @@ def carry(S,T,a,b_,b,m,step=1.,reach=1.,rate=1.5,**hd):
     b.pose(T,h.x,h.y,2.3+bob,yaw=y+180+sw,lean=4,la=hd.get('la',(40,4)),ra=hd.get('ra',(40,4)),head=hd.get('head',(4,0,0)),ll=34,rl=34)
 def c7c():
     """walking away from us: GO DAD! on her back, and Milo reaching out over her shoulder"""
-    S=Wreck(fire=.9);sg=glow(area(tuple(S.P(3,0,6)),tuple(S.P(13,0,4)),0,'#ff8a35',7));FB=Bits(160,lambda i,t,R:(lambda a,p:(p.x,p.y,p.z,.06*R.uniform(.5,1.3)*cl((t-.75)*4)*(1-a)))((t*.9+R.random())%1,S.P(2+20*((t*.9+R.random()*0+i/160)%1),R.uniform(-7,7),R.uniform(.5,6)+3*math.sin(t*2+i)*.3)),'spark',19);b,m=milo(),team_mom();mark(*joints(m),*joints(b));L_=light(S.P(12,0,4.5),S.P(0,0),1.05,warm='#ffb878');rn=Drizzle(-12,12,-8,8,500)
+    S=Wreck(fire=.9);sg=glow(area(tuple(S.P(3,0,6)),tuple(S.P(13,0,4)),0,'#ff8a35',7));b,m=milo(),team_mom();mark(*joints(m),*joints(b));L_=light(S.P(12,0,4.5),S.P(0,0),1.05,warm='#ffb878');rn=Drizzle(-12,12,-8,8,500)
     def f(T,u):
-        S.at(T);h_=T-.75;sg.data.energy=(5200*(1-math.exp(-7*h_))*(1+.18*math.sin(T*27)+.12*math.sin(T*43)))*(1+1.2*math.exp(-5*h_)) if h_>0 else 0;FB.at(T);sh=(.22*math.exp(-5*h_) if h_>0 else 0);a=11.6+2.0*T;r=K(T,(.1,0.),(.7,1.));carry(S,T,a,0,b,m,la=(40+68*r,6+4*math.sin(T*3)),ra=(30+40*r,20),head=(4,-4,4));b.face(smile=-.9,sad=1,mouth=.25+.35*abs(math.sin(T*6)) if .4<T<2.3 else .2,tear=1.,tear2=.9);upd();h=head(b,.0);look_(S.P(a-9.3+.9*u,.9-.5*u,4.7)+Vector((sh*math.sin(T*49),0,sh*math.sin(T*57))),h.lerp(head(m,-.4),.40)+Vector((0,0,-.25)),33+4*u,roll=-2+2*u,fstop=2.4,focus=head(b));rn.at(T,S.P(a-4,0).x,S.P(a-4,0).y)
+        S.at(T);h_=T-.75;sg.data.energy=(3300*(1-math.exp(-7*h_))*(1+.18*math.sin(T*27)+.12*math.sin(T*43)))*(1+1.2*math.exp(-5*h_)) if h_>0 else 0;sh=(.22*math.exp(-5*h_) if h_>0 else 0);a=11.6+2.0*T;r=K(T,(.1,0.),(.7,1.));carry(S,T,a,0,b,m,la=(40+68*r,6+4*math.sin(T*3)),ra=(30+40*r,20),head=(4,-4,4));b.face(smile=-.9,sad=1,mouth=.25+.35*abs(math.sin(T*6)) if .4<T<2.3 else .2,tear=1.,tear2=.9);upd();h=head(b,.0);look_(S.P(a-9.3+.9*u,.9-.5*u,4.7)+Vector((sh*math.sin(T*49),0,sh*math.sin(T*57))),h.lerp(head(m,-.4),.40)+Vector((0,0,-.25)),33+4*u,roll=-2+2*u,fstop=2.4,focus=head(b));q=S.P(a+7,0);rn.at(T,q.x,q.y)
     return f,dict(milo=b)
 def c8a():
     """the whole car is on fire. The crew spray and spray and it does nothing. They have to step back. Mom carries him away, his hand still reaching for the car"""
@@ -309,9 +309,9 @@ def c8a():
     return f,{}
 def c8b():
     """over her shoulder he pulls the microphone close, one last time"""
-    S=Wreck(fire=.5);b,m=milo(),team_mom();light(S.P(22,0,4.8),S.P(10,0),.95,warm='#ffc08a');sg=glow(area(tuple(S.P(13,4,6.5)),tuple(S.P(22,0,4.6)),0,'#ff8a35',3));FB=Bits(110,lambda i,t,R:(lambda a,p:(p.x,p.y,p.z,.035*R.uniform(.5,1.3)*math.sin(PI*a)))((t*.42+i/110)%1,S.P(15.5+13*((t*.42+i/110)%1),R.uniform(-4.5,4.5),R.uniform(2.,7.5)+.5*math.sin(t*2+i))),'spark',19);rn=Drizzle(-7,7,-4,4,180)
+    S=Wreck(fire=.5);b,m=milo(),team_mom();light(S.P(22,0,4.8),S.P(10,0),.95,warm='#ffc08a');sg=glow(area(tuple(S.P(13,4,6.5)),tuple(S.P(22,0,4.6)),0,'#ff8a35',3));rn=Drizzle(-7,7,-4,4,180)
     def f(T,u):
-        sg.data.energy=1100*(1+.2*math.sin(T*23)+.14*math.sin(T*37+1)+.1*math.sin(T*9));FB.at(T);S.at(T);r=K(T,(.15,0.),(.85,1.));carry(S,T,22,0,b,m,step=0,ra=(34+112*r,4-16*r),la=(34,4),head=(6-3*r,-3,4));o=blinky(T,.35,2.9);b.face(smile=-.5,sad=1,mouth=.0 if T<.95 else .22*abs(math.sin(T*6.5)) if T<2.2 else 0,tear=1.,tear2=.8,open_=o);b.led.default_value=14;upd();h=head(b,.38);look_(S.P(14.2+1.2*u,1.0-.3*u,4.95),h.lerp(head(m,0),.10)+Vector((0,0,-.22)),45+10*u,roll=2-2*u,fstop=1.7,focus=head(b,.5));rn.at(T,S.P(18,0).x,S.P(18,0).y)
+        sg.data.energy=1100*(1+.2*math.sin(T*23)+.14*math.sin(T*37+1)+.1*math.sin(T*9));S.at(T);r=K(T,(.15,0.),(.85,1.));carry(S,T,22,0,b,m,step=0,ra=(34+112*r,4-16*r),la=(34,4),head=(6-3*r,-3,4));o=blinky(T,.35,2.9);b.face(smile=-.5,sad=1,mouth=.0 if T<.95 else .22*abs(math.sin(T*6.5)) if T<2.2 else 0,tear=1.,tear2=.8,open_=o);b.led.default_value=14;upd();h=head(b,.38);look_(S.P(14.2+1.2*u,1.0-.3*u,4.95),h.lerp(head(m,0),.10)+Vector((0,0,-.22)),45+10*u,roll=2-2*u,fstop=1.7,focus=head(b,.5));q=S.P(25,0);rn.at(T,q.x,q.y)
     return f,dict(milo=b)
 def c8c():
     """only static. The little green light flickers, and goes out"""

@@ -77,7 +77,7 @@ def one(n):
     im=im+cv2.resize(np.random.RandomState(n).randn(H//2,W//2).astype(np.float32),(W,H))[...,None]*.011
     q_=(1-k/5)**2 if INTO[s]=='whip' and k<5 else (1-end/4)**2 if nx=='whip' and end<4 else 0
     if q_>.02: z=max(3,int(260*q_));im=cv2.blur(cv2.resize(im,(W//2,H//2)),(z,1));im=cv2.resize(im,(W,H))
-    if s=='D' and k>=9: f=.97*math.exp(-(k-9)/2.6);im=im+(np.array([.74,.91,1.],np.float32)-im)*f                      # one flash as the engine goes up, fading softly
+    if s=='D' and k>=9: f=.62*math.exp(-(k-9)/2.0);im=im+(np.array([.74,.91,1.],np.float32)-im)*f                      # one flash as the engine goes up, fading softly
     if INTO[s]=='light' and k<10: im=im+(np.array([1.,.98,.96],np.float32)-im)*(.9*(1-k/10)**2)
     if s=='5b' and end<22: im=im+(np.array([1.,.98,.96],np.float32)-im)*(.94*((22-end)/22)**1.5)                          # white smoke covers everything
     if s=='D' and end<5: im=im*((end)/5)

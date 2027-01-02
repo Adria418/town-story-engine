@@ -5,14 +5,7 @@ from infield import rich
 upd=upd_
 def common(X): mark(X.g,CO,*X.w,*X.dad.r['joints'].values(),*X.sh,*X.wires)
 def glw(l): l.visible_glossy=False;return l
-X0=150.;HT=dict(np.load(HD+'/hit.npz'));TE,TH=float(HT['te']),float(HT['th']);LEN={'3c':36,'A':28,'E':46,'B':50,'C':36,'D':72};BOOM2=5.775;DIP=(2.85,.35,1.737,.76)
-def clock(s,T):
-    """film time -> crash time. Real speed everywhere, easing down into slow motion for shot B and back up again, never jumping"""
-    o='3c A E B C D'.split();tau=sum(LEN[k] for k in o[1:o.index(s)])/24+T if s!='3c' else T-1.5
-    a,r,fl,k=DIP
-    def area_(x):                                                                 # how much time the slow motion has eaten so far
-        u=max(0,min(r,x-a));A=u*u/(2*r)+max(0,min(fl,x-a-r));v=max(0,min(r,x-a-r-fl));return A+v-v*v/(2*r)
-    return 1.5-TE+tau-k*area_(tau)
+from crash_clock import *
 def car(k,t): f=min(max(t*240,0),len(HT[k])-1.001);i=int(f);return HT[k][i]*(1-f+i)+HT[k][i+1]*(f-i)
 def soft(fn,t,w=.16): K=[(-1,.06),(-.66,.14),(-.33,.2),(0,.2),(.33,.2),(.66,.14),(1,.06)];return Vector([sum(k*float(fn(t+a*w)[i]) for a,k in K) for i in range(3)])
 def L_(t): return lerp(D['L'],t)

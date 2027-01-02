@@ -35,7 +35,7 @@ def c2d():
     go,P=n2c()
     def f(t,u):
         go(t+2.);P['milo'].pose(t,2.2,.1,seated(P['milo'],2.2),yaw=-4,ll=80,rl=80,la=(118,-22),ra=(30,10),head=(4+5*math.sin(t*15),-7,2));P['milo'].face(smile=1.1,open_=.1);upd();m=head(P['milo'],.5);d=head(P['dad'],1.0)
-        shoot((.9-.3*u,8.2,5.9),mix(d+Vector((.5,0,0)),m,ez(min(1,max(0,(u-.18)/.5)))),52+14*ez(u),roll=-3,fstop=.28,focus=mix(d,m+Vector((0,.5,0)),ez(min(1,max(0,(u-.18)/.5)))))           # the focus slides from Dad's party hat to Milo laughing
+        shoot((.9-.3*u,8.2,5.9),(m if u>.44 else d+Vector((.15,0,0))),52+14*ez(u),roll=-3,fstop=.28,focus=mix(d,m+Vector((0,.5,0)),ez(min(1,max(0,(u-.44)/.24)))))           # Dad's party hat, a quick cut, then Milo laughing slides into focus
     return f,P
 # 3
 def c3a():
@@ -203,10 +203,10 @@ def c8c():
 M,Dd=lambda w,a,b:('milo',w,a,b),lambda w,a,b:('dad',w,a,b)
 #  shot, pictures, bubble, how we cut into it, drawn pictures a second
 CUT=[('1a',72,M("Dad! We're gonna miss midnight!",.45,2.75),'shake',12),('1b',72,Dd('Then see you next year!',.35,2.7),'',8),
-('2a',72,M('You make that joke every year.',.5,2.75),'whip',8),('2b',30,None,'',8),('2c',60,Dd('And you laugh every year.',.25,2.3),'',8),('2d',30,None,'',12),
+('2a',72,M('You make that joke every year.',.5,2.75),'whip',8),('2b',30,None,'',8),('2c',60,Dd('And you laugh every year.',.25,2.3),'',8),('2d',30,None,'',24),
 ('3a',32,None,'light',12),('3b',24,None,'',12),('3c',32,Dd('Hold on!',.35,1.3),'',24),('3d',12,None,'',24),('3e',53,None,'flash',24),('3f',41,None,'',24),
 ('4a',60,None,'',24),('4b',36,None,'',8),
-('5a',54,None,'',12),('5b',44,M('Now you!',.25,1.8),'',8),('5c',40,None,'',12),('5d',96,Dd('See you next year, buddy.',.6,3.4),'',8),
+('5a',54,None,'',12),('5b',44,M('Now you!',.25,1.8),'',8),('5c',40,None,'',24),('5d',96,Dd('See you next year, buddy.',.6,3.4),'',8),
 ('6a',38,None,'dark',8),('6b',84,None,'',12),('6c',48,None,'',8),('6d',40,None,'',12),
 ('7a',90,None,'light',24),('7d',60,M("Dad, it's next year.",.3,2.3),'',12),('7b',32,None,'',8),('7c',54,M('You can stop joking now.',.25,2.1),'',8),
 ('8a',36,None,'',8),('8b',44,None,'',12),('8c',54,None,'',12)]

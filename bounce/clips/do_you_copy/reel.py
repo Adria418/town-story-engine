@@ -75,7 +75,7 @@ def c3a():
     """the car in front loses it: it spins round and round in its own tyre smoke, right in Dad's way"""
     go=circuit();Z.rich(-240,90,40,20);D_=Drive(0);g,w,_=racer('orange',beams=True);g.scale=(C,)*3;mark(g,*w);rv=rivals(('green',30,7.5),);S_=[Smoke(c='#e9edf8',seed=i) for i in range(3)];rn=Drizzle(-26,26,-10,10,1000)
     def f(T,u):
-        x=-60-V*T;gap=33-13*u;ox=x-gap;go(T);D_.at(T,x);rv(T,x);g.location=(ox,1.4*math.sin(u*5),.02);g.rotation_euler=(q(4*math.sin(u*6)),0,q(300*u**1.25+12))
+        x=-60-V*T;gap=33-13*u;ox=x-gap;go(T);D_.at(T,x);rv(T,x);g.location=(ox,1.4*math.sin(u*5),.02);g.rotation_euler=(q(4*math.sin(u*6)),0,q(300*max(0,u)**1.25+12))
         for w_ in w: w_.rotation_euler=(w_.rotation_euler[0],-7*T,0)
         for i,m in enumerate(S_): m.at((ox+4+i*6,1.5-i,2.2+i*.7),((9+7*i)*cl(u*3+.2),(8+2*i)*cl(u*3+.2),(4.5+1.6*i)*cl(u*3+.2)),(.42-.10*i),0,(-T*5,i,-T*3))
         s=Vector((0,.08*math.sin(T*67),.08*math.sin(T*79)));look_(Vector((ox-15+2*u,20.5,7.5))+s,Vector((ox+gap*.30,-.5,1.9)),19.5+3*u,roll=-4+6*u,fstop=10,focus=(ox,0,2));rn.at(T,ox-10,6)
@@ -293,7 +293,13 @@ def c7c():
     return f,dict(milo=b)
 def c8a():
     """the whole car is on fire. The crew spray and spray and it does nothing. They have to step back. Mom carries him away, his hand still reaching for the car"""
-    from infield import infield;infield(-360,-80);S=Wreck(fire=1.1,ins=(1.,1.,1.),big=(-1.,.9));b,m=milo(),team_mom();mark(*joints(m),*joints(b));rn=Drizzle(-20,20,-12,12,900);W_=[crew(i) for i in (0,2,0,2)];JT=[jet(),jet()];fl=glow(area(tuple(S.P(30,4,9)),tuple(S.P(18,0,4)),5200,'#d5e0ff',5))
+    from infield import infield;infield(-360,-80);S=Wreck(fire=1.1,ins=(1.,1.,1.),big=(-1.,.9));b,m=milo(),team_mom();mark(*joints(m),*joints(b));rn=Drizzle(-20,20,-12,12,900);W_=[crew(i) for i in (0,2,0,2)];JT=[jet(),jet()];fl=glow(area(tuple(S.P(30,4,9)),tuple(S.P(18,0,4)),5200,'#d5e0ff',5));fl.visible_glossy=False
+    for M in {x.material for y in b.r['parts'].values() for x in [*y.material_slots] if x.material and x.material.name.startswith('noob_body')}:      # no white shine on his back: his shirt stays red
+        for n in M.node_tree.nodes:
+            if n.type=='BSDF_PRINCIPLED':
+                for k in ('Specular IOR Level','Coat Weight','Sheen Weight'):
+                    for l in list(n.inputs[k].links): M.node_tree.links.remove(l)
+                    n.inputs[k].default_value=0
     for c in W_: e=extinguisher();c.hold(e,'Right Arm',(-.1,.2,-1.05),(-62,0,0));mark(*joints(c))
     def f(T,u):
         S.at(T);a=15.4+1.7*T;carry(S,T,a,.2,b,m,rate=1.25,la=(108,6+4*math.sin(T*3)),ra=(64,20),head=(4,-4,4));b.face(smile=-.9,sad=1,mouth=.4,tear=1.);m.face(smile=-.9,sad=1,mouth=.2,tear=1.,tear2=.8,open_=.35);bk=ez(cl((T-.95)/1.0))

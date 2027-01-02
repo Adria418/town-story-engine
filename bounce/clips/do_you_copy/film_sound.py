@@ -38,7 +38,7 @@ for i,(h,f) in enumerate(np.load(K.HD+'/crash2.npz')['all'].tolist()):          
     if h<.02 or h>K.BOOM2-.05 or f<3: continue
     s_,t_=fx(h);smash(t_,min(.55,.030*f),dict(A=1500,E=3200,B=800,C=1700).get(s_,1800),i%4)
 _=fx(4.0)[1];n=int(1.6*SR);e=np.arange(n)/SR;put(nz(bp(rn(4,n),400,3000))*(np.exp(-e/.9)*np.minimum(1,e/.05))[:,None],_+.1,.045)
-n=int(3*SR);e=np.arange(n)/SR;put(nz(lp(rn(7,n),150))*np.exp(-e/.55)[:,None],boom,.26);put(nz(bp(rn(8,n),80,1400))*(np.exp(-e/.35)+.16*np.exp(-e/2.0))[:,None],boom,.13);put(lp(load('boom_0'),900),boom,.62);put(lp(load('boom_0'),500),boom+.22,.34)
+n=int(3*SR);e=np.arange(n)/SR;put(nz(lp(rn(7,n),150))*np.exp(-e/.55)[:,None],boom,.26);put(nz(bp(rn(8,n),80,1400))*(np.exp(-e/.35)+.16*np.exp(-e/2.0))[:,None],boom,.13);put(lp(load('boom_0'),900),boom,.62);put(lp(load('boom_0'),500),boom+.22,.34);put(lp(load('boom_0'),700),boom+1.25,.36)
 for i in range(8): put(lp(load(f'plate_{i%5}'),3000),boom+.7+i*.19,.045,(-1)**i*.6)
 # then: almost nothing. Ringing ears, fire, rain
 ring=np.repeat((np.sin(2*np.pi*3150*tt)+.5*np.sin(2*np.pi*3162*tt))[:,None],2,1);bed(ring,[(0,0),(at('5a')-.3,0),(at('5a'),1.),(at('5b',2.),.55),(at('6a')-.05,.2),(at('6a'),0),(60,0)],.0035)

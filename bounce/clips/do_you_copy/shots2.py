@@ -86,7 +86,7 @@ def s3c():
     c=HT['c'];R=random.Random(3);ex=[]
     for t0,x,y,f,_ in [c[i].tolist() for i in range(0,len(c),max(1,len(c)//420))]: a=R.uniform(0,6.28);v=R.uniform(8,52);ex.append((t0-TE,X0+x+R.uniform(-.8,.8),y+R.uniform(-.8,.8),R.uniform(1.,2.6),-62+math.cos(a)*v,math.sin(a)*v,0,4.+f/500))
     sp=Scrape(-1.5,.35,2000,7,ex);hx,hy=[float(v) for v in c[0][1:3]];db=Bits2([(TH-TE,X0+hx,hy,1.6,-66,70,30,15,1.),(TH-TE+.20,X0+hx-14,hy-2,1.6,-60,22,16,10,.8)],9);kl=glw(area((0,0,0),(0,0,-1),42000,'#e6ecff',9))
-    PF=[Smoke(c='#e9edf8',seed=i+4,scale=.45,rag=1.5) for i in range(4)];pf=[]
+    PF=[Smoke(c='#f2f5fc',seed=i+4,scale=.45,rag=1.5) for i in range(4)];pf=[]
     for i in range(4): t0=TH+.03+i*.17;a=car('A',t0+.10);pf.append((t0,X0+float(a[0])+3,float(a[1])))
     def fount(i,t,R):
         a=t-(TH-TE)-R.uniform(0,.05)-(.20 if i%4==0 else 0);li=R.uniform(.25,.85)
@@ -101,7 +101,7 @@ def s3c():
             k=ez(cl((T-TH-.05)/(TE-TH-.05)));jr=sum(v*math.exp(-6.5*(T-h))*math.sin(21*(T-h)) for h,v in ((TH,3.2),(TH+.20,-3.4)) if T>h)*(1-k);br=ez(cl((T-.1)/.2))*(1-k);Q_=Euler((0,0,a)).to_quaternion()@Euler((q(-6*k*(1 if math.sin(a)<0 else -1) if 0 else 0),q(-1.5*br+.8*jr),0)).to_quaternion()
             s_=-1 if math.sin(a)>0 else 1;Q_=Q_@Quaternion((1,0,0),q(s_*6*k+jr));M=np.array(Q_.to_matrix());z=-float((P_@M.T)[:,2].min())+.02;X.g.rotation_quaternion=Q_;X.g.location=Vector((X0+x,y,z))-Q_@Vector((0,0,ZC_*C))
         O.at(t);[s.at(T) for s in SK];tr.at(t);sp.at(t);db.at(t);FT.at(t);h=T-TH;g=1-math.exp(-9*max(0,h));p_=(X0+hx-60*max(0,h)*math.exp(-h),hy,2.4+2*g);HF.at(p_,(7*g+.01,7*g+.01,5.5*g+.01),1.2*math.exp(-4*h)*(h>0),26*math.exp(-11*h)*(h>0),(0,0,-T*6));HL_.location=(p_[0]-3,p_[1],5);HL_.data.energy=30000*math.exp(-9*h)*(h>0)+(9000*math.exp(-14*(h-.2)) if h>.2 else 0)
-        for m,(t0,px,py) in zip(PF,pf): b=max(0,T-t0);g=1-math.exp(-5*b);m.at((px-30*(1-math.exp(-1.6*b))/1.6*.5,py,1.4+1.8*g),((9*g+3*b)+.01,(8*g+2*b)+.01,(5*g+2*b)+.01),.42*min(1,b*9)*math.exp(-.8*b),0,(-T*3,0,-T))
+        for m,(t0,px,py) in zip(PF,pf): b=max(0,T-t0);g=1-math.exp(-5*b);m.at((px-30*(1-math.exp(-1.6*b))/1.6*.5,py,1.4+1.8*g),((9*g+3*b)+.01,(8*g+2*b)+.01,(5*g+2*b)+.01),.75*min(1,b*9)*math.exp(-.8*b),0,(-T*3,0,-T))
         b_=car('B',T)
         for i,m in enumerate(OS): e=car('B',max(0,T-.12-.22*i));g=cl(T*3+.4)*(1+.4*i);m.at((X0+float(e[0])+3,float(e[1]),1.9+.7*i),(10*g,8.5*g,4.6*g),.30-.10*i,0,(-T*4,i,-T))
         A_=soft(lambda v:(*car('A',v)[:2],0),T,.10);B_=soft(lambda v:(*car('B',v)[:2],0),T,.10);w=.42*(1-ez(cl((T-TH-.12)/.75)));m=A_.lerp(B_,w);zz=max(0,t);lz=soft(L_,t,.06).z if t>-.1 else 2.2
@@ -159,8 +159,8 @@ def sD():
     """the blast, in layers: white core, three fireballs one after another, a ring of dust racing out along the road, burning pieces with tails of fire, sparks, slow glowing embers, and smoke that keeps climbing.
     The wreck is thrown up by it, comes down heavy, rocks and settles. All the light comes from the fire itself"""
     go,X=mk('D',-400,-90);B=BOOM2;rn=Drizzle(-24,24,-12,16,800);sl=glw(area((0,0,0),(0,0,-1),52000,'#d5defa',12));kl=glw(area((0,0,0),(0,0,-1),15000,'#dfe8ff',8));E0=lambda t:frame(t)[0]+frame(t)[1]@Vector((-2.4*C,0,0));e0=E0(B);ex,ey=e0.x,e0.y
-    F=[Smoke(c='#3a3438',seed=1,scale=.22,rag=1.9),Smoke(c='#3a3438',seed=9,scale=.26,rag=1.9),Smoke(c='#3a3438',seed=5,scale=.36,rag=1.7)];FK=((0.,(0,0,0),(18,15,17),74,1.9),(.22,(6.5,-1.5,1.5),(15,13,14),60,2.0));SM=[Smoke(c=c,seed=i,scale=s_*.7,rag=1.7) for i,(c,s_) in enumerate((('#70707c',.24),('#4d4d58',.20)))];RG=Smoke(c='#d9c3a4',seed=21,scale=.35,rag=1.6)
-    L3=[point((0,0,0),1,c,s_) for c,s_ in (('#ff8a2e',2.5),('#ff6a1c',4.),('#ffc06a',1.5))];db=Bits2([(B,ex,ey,1.8,-4,58,36,34,1.35),(B+.22,ex+5,ey-1,2.2,-3,26,30,30,1.1)]+bursts(3.9,5.,.8),7);sc_=Scrape(5.0,B,400);R0=random.Random(12)
+    F=[Smoke(c='#3a3438',seed=1,scale=.22,rag=1.9),Smoke(c='#3a3438',seed=9,scale=.26,rag=1.9),Smoke(c='#3a3438',seed=5,scale=.36,rag=1.7)];FK=((0.,(0,0,0),(18,15,17),74,1.9),(.22,(6.5,-1.5,1.5),(15,13,14),60,2.0),(1.25,(3.5,-.5,-1.),(12,11,13),66,2.1));F.insert(2,Smoke(c='#3a3438',seed=27,scale=.34,rag=1.9));SM=[Smoke(c=c,seed=i,scale=s_*.9,rag=1.7) for i,(c,s_) in enumerate((('#4a4a55',.24),('#33333c',.20)))];RG=Smoke(c='#d9c3a4',seed=21,scale=.35,rag=1.6)
+    L3=[point((0,0,0),1,c,s_) for c,s_ in (('#ff8a2e',2.5),('#ff6a1c',4.),('#ffc06a',1.5))];db=Bits2([(B,ex,ey,1.8,-4,58,36,34,1.35),(B+.22,ex+5,ey-1,2.2,-3,26,30,30,1.1),(B+1.25,ex+3.5,ey,3.,-2,20,26,26,.9)]+bursts(3.9,5.,.8),7);sc_=Scrape(5.0,B,400);R0=random.Random(12)
     FL=[(R0.uniform(0,6.28),R0.uniform(9,26),R0.uniform(17,33),B+(0 if i<9 else .22),R0.uniform(.9,1.7)) for i in range(15)]                # burning pieces
     def fly(k,t):
         th,v,up,t0,li=FL[k];a=t-t0;d=(1-math.exp(-.7*a))/.7;return ex+math.cos(th)*v*d,ey+math.sin(th)*v*d*.75,2.2+up*a-19*a*a
@@ -169,7 +169,7 @@ def sD():
         if a<0 or t-t0>li+.35: return 0,0,-90,0
         x,y,z=fly(k,t-lag);j=lag*3.2;z=max(z,.15);return x+R.uniform(-j,j),y+R.uniform(-j,j),z+R.uniform(-.2,1.)*j,.15*R.uniform(.5,1.2)*max(0,1-lag/.42)**.8*cl((li+.35-(t-t0))*4)
     def spray(i,t,R):
-        b=t-B-R.uniform(0,.05)-(.22 if i%3==0 else 0)
+        b=t-B-R.uniform(0,.05)-(.22 if i%3==0 else 1.25 if i%3==1 else 0)
         if b<0 or b>R.uniform(.4,1.5): return 0,0,-90,0
         th=R.uniform(0,6.28);v=R.uniform(10,46);d=(1-math.exp(-1.5*b))/1.5;z=1.5+R.uniform(6,36)*b-16*b*b;return ex+math.cos(th)*v*d,ey+math.sin(th)*v*d*.7,abs(z)*(.35 if z<0 else 1),.075*R.uniform(.5,1.4)
     def ember(i,t,R):
@@ -179,13 +179,13 @@ def sD():
     TB=[Bits(15*34,tail,'spark',5),Bits(560,spray,'spark',6),Bits(300,ember,'spark',7)];S0=0
     def f(T,u):
         t=clock('D',T);X.at(t);go(0);r=max(0,t-B);on=t>B;e=E0(t) if on else e0;z=lambda v,a:tuple(max(.01,x*a) for x in v);sc_.at(t);db.at(t);[b.at(t) for b in TB]
-        for m,(d,o,sz,k,dc) in zip(F,FK): a=max(0,r-d);g=(1-math.exp(-8*a))*(1+.28*a);m.at((ex+o[0],ey+o[1],2.+5.2*g+3.4*a+o[2]),z(sz,g),2.4*cl(.4+a*2),k*math.exp(-a*dc)*(a>0),(0,0,-t*1.9))
-        g=1-math.exp(-5*r);F[2].at((e.x+1.5,e.y+.5,1.9+1.5*g),z((13,11,8.5),g),1.0,50*(.5+.5*math.exp(-r))*(.92+.1*math.sin(t*31))*on,(2,0,-t*3.3))
-        g=1-math.exp(-1.7*r);SM[0].at((ex+2,ey-1,6+10*g+3.*r),z((22,19,20),g*(r>.05)),2.4*cl(r*4),9*math.exp(-r*3.),(1,2,-t*.9));SM[1].at((ex+7,ey-3,10+13*g+3.4*r),z((26,21,24),g*cl(r*2)),1.9,0,(5,1,-t*.7))
+        for m,(d,o,sz,k,dc) in zip(F,FK): a=max(0,r-d);g=(1-math.exp(-8*a))*(1+.28*a);m.at((ex+o[0],ey+o[1],2.+5.2*g+2.6*a+o[2]),z(sz,g),2.4*cl(.4+a*2)*math.exp(-1.5*max(0,a-.55)),k*math.exp(-a*dc)*(a>0),(0,0,-t*1.9))
+        g=1-math.exp(-5*r);F[3].at((e.x+1.5,e.y+.5,2.1+2.9*g),z((14,12,12.5),g),1.1,46*(.72+.28*math.exp(-r))*(.92+.1*math.sin(t*31))*on,(2,0,-t*3.3))
+        g=1-math.exp(-1.7*r);SM[0].at((ex+2,ey-1,8+8*g+2.6*r),z((22,19,22),g*(r>.05)),2.4*cl(r*4),9*math.exp(-r*3.),(1,2,-t*.9));SM[1].at((ex+7,ey-3,14+12*g+3.0*r),z((27,23,26),g*cl(r*2)),1.9,0,(5,1,-t*.7))
         g=1-math.exp(-3.4*r);RG.at((ex,ey,1.1+.5*g),z((74,46,3.4),g),.30*math.exp(-2.1*r)*on,0,(t*.8,0,-t*.3))
-        fk=1+.15*math.sin(t*57)+.10*math.sin(t*91+1)+.06*math.sin(t*23);en=(150000*math.exp(-r*3.4)+(60000*math.exp(-(r-.22)*3) if r>.22 else 0)+21000)*fk if on else 160
+        fk=1+.15*math.sin(t*57)+.10*math.sin(t*91+1)+.06*math.sin(t*23);en=(150000*math.exp(-r*3.4)+(60000*math.exp(-(r-.22)*3) if r>.22 else 0)+(52000*math.exp(-(r-1.25)*3.4) if r>1.25 else 0)+23000)*fk if on else 160
         for l,v,a in zip(L3,((0,3.5,5),(0,-1,13),(-5,5,3)),(1.,.9,.35)): l.location=Vector((ex,ey,0))+Vector(v)+Vector((.4*math.sin(t*33),.4*math.sin(t*27),.5*math.sin(t*41)));l.data.energy=en*a
-        p=soft(L_,t,.18);p2=soft(L_,min(t,B+.2),.3);s,ro=rumble(t,1.,B);sl.location=(p2.x-38,10,24);sl.rotation_euler=(Vector((ex+3,ey-2,12))-sl.location).to_track_quat('-Z','Y').to_euler();kl.location=(p2.x-24,12,16);kl.rotation_euler=(p-kl.location).to_track_quat('-Z','Y').to_euler()
+        p=soft(L_,t,.18);p2=soft(L_,min(t,B+.2),.3);s,ro=rumble(t,1.,B);j2=.55*math.exp(-4*(r-1.25)) if r>1.25 else 0;s=s+Vector((j2*math.sin(47*t),0,j2*math.sin(53*t)));sl.location=(p2.x-38,10,24);sl.rotation_euler=(Vector((ex+3,ey-2,12))-sl.location).to_track_quat('-Z','Y').to_euler();kl.location=(p2.x-24,12,16);kl.rotation_euler=(p-kl.location).to_track_quat('-Z','Y').to_euler()
         k=ez(cl(r/.55));push=1-math.exp(-5*r);look_(Vector((p2.x-32-5*push+5*u,11.0,3.6+1.0*push))+s,Vector((p2.x-1.,p2.y+.5,3.0+3.9*k))+s*.7,24.5+4*u,roll=-3+5*u+ro,fstop=9,focus=p);rn.at(t,p2.x-16,p2.y+5)
     return f
 SHOT=dict(A=sA,E=sE,B=sB,C=sC,D=sD)

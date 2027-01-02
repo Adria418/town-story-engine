@@ -25,6 +25,10 @@ Title: He always answered his son. 🥹 #roblox #sad #dad #robloxstory
            Milo: "Dad, do you copy?"      Nothing. Only static. The little radio light goes out. Fade to black.
 
 NOTES
+- HOW TO DRAW IT (user, 2027-01-02): lofted car bodies; clear coat on the paint; Dad's body rigged (loose joints and the belt) so he is
+  thrown around as the car flips; displacement on the track surface and in the dents; motion blur in the racing and crash shots;
+  crowd by instancing; ray marching (real light beams, smoke and fire you can see into); real soft shadows.
+- Car: after the user's picture of a stock car. Dad's is white, blue and red, number 08. Five rivals: 31, 66, 52, 70, 13. All brands made up.
 - Other race cars are in it (user, 2027-01-02): a full pack of different colours, numbers and made-up sponsors, each with a driver. They race
   beside and behind Dad in 1-3, one spins out in 3, they dodge and brake in the crash (the wheel in front in the slow flip is one of theirs),
   and they stand stopped on the track with their lights on in 5-8. One car model reused (instancing).

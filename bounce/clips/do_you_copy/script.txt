@@ -25,6 +25,9 @@ Title: He always answered his son. 🥹 #roblox #sad #dad #robloxstory
            Milo: "Dad, do you copy?"      Nothing. Only static. The little radio light goes out. Fade to black.
 
 NOTES
+- Other race cars are in it (user, 2027-01-02): a full pack of different colours, numbers and made-up sponsors, each with a driver. They race
+  beside and behind Dad in 1-3, one spins out in 3, they dodge and brake in the crash (the wheel in front in the slow flip is one of theirs),
+  and they stand stopped on the track with their lights on in 5-8. One car model reused (instancing).
 - Made-up race and made-up car sponsors, no real racing logos.
 - Dad's face: soot, smoke and a cracked visor. No burns or blood, so it can stay up for young viewers.
 - Crash built with real physics like the New Year's bridge crash: flips, dents, glass, sparks, fire.

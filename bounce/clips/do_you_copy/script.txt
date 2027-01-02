@@ -14,7 +14,8 @@ Title: He always answered his son. 🥹 #roblox #sad #dad #robloxstory
            Back inside: glass, sparks and the photo of Milo float past. It lands upside down and slides.
            The engine blows up in a ball of fire. Then silence.
 5 (25-33)  Through the broken window: Dad hanging upside down by his belt, face black with soot, visor cracked.
-           Dad's eyes: everything is upside down. Fire. A man runs at him with a fire extinguisher. White smoke covers the window.
+           Dad's eyes (user, 2027-01-02): blurry and tipsy, seeing double, upside down. Blink: only fire. Blink: a man comes running out of the
+           smoke with a fire extinguisher. Blink: he is right there, spraying. White smoke covers the window.
 6 (33-46)  Milo jumps the fence and runs across the track. He lies down on the road so his face is the same way up as Dad's.
            Milo: "Dad... do you copy?"      Dad, very quiet, smiling: "Always copy, buddy."
            Dad puts the photo in Milo's hand.      Dad: "You were my finish line."
@@ -36,6 +37,8 @@ NOTES
   Weather: it has been raining. Light rain, a wet track that gets shinier, puddles, drips from the car, moving clouds, wind in the flags.
 - CRASH MUST HAVE (user, 2027-01-02): tumbling animation for the flips, cinematic motion blur, explosion with fire and smoke, thick smoke that
   keeps growing, debris flying off, camera shake that reacts to every hit, and the explosion lighting up everything around it.
+- Track after the user's photo (2027-01-02): stand set back, grass, white wall with giant letters, tall steel fence, packed crowd. The finish line is
+  just past the place where Dad's car stops.
 - Car: after the user's picture of a stock car. Dad's is white, blue and red, number 08. Five rivals: 31, 66, 52, 70, 13. All brands made up.
 - Other race cars are in it (user, 2027-01-02): a full pack of different colours, numbers and made-up sponsors, each with a driver. They race
   beside and behind Dad in 1-3, one spins out in 3, they dodge and brake in the crash (the wheel in front in the slow flip is one of theirs),

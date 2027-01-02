@@ -21,16 +21,17 @@ def proto(B,name):
         n=len(vs);vs+=[(x+a*w/2,y+b*d/2,z+k*h/2) for a,b,k in ((-1,-1,-1),(1,-1,-1),(1,1,-1),(-1,1,-1),(-1,-1,1),(1,-1,1),(1,1,1),(-1,1,1))];fs+=[tuple(n+i for i in f) for f in ((0,3,2,1),(4,5,6,7),(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7))];mi_+=[ms.index(m)]*6
     me=bpy.data.meshes.new(name);me.from_pydata(vs,[],fs);[me.materials.append(m) for m in ms];me.polygons.foreach_set('material_index',mi_);return me
 def put(me,x,y,z,yaw=0,s=1.,par=None): o=bpy.data.objects.new(me.name,me);o.location=(x,y,z);o.rotation_euler=(0,0,yaw);o.scale=(s,)*3;o.parent=par;sc.collection.objects.link(o);return o
-def fans(n=26,seed=3):
+def fans(n=26,seed=3,sad=False):
     """26 different little fans; the whole crowd is made of copies of these"""
     R=random.Random(seed);M_=[]
     for i in range(n):
-        sh=R.choice(('#e0322e','#1f49c8','#f4f6fa','#ffd23a','#2f8f5b','#8a5aa8','#ff8a2a','#39a9ee','#e86aa0','#39435c'));sk=R.choice(('#f2c9a0','#8a5a3a','#f5cd30','#c98f62','#f5cd30','#5c3b28'));hr=R.choice(('#2a1c18','#5a3a22','#1c1c26','#c9973f','#e0322e','#1f49c8'));up=i%3
+        sh=R.choice(('#c3262e','#274a9e','#dfe3ea','#d9a92c','#3a7a52','#6d4f8a','#d9752a','#4a8fc0','#b8567f','#39435c','#1c2233','#7a8396','#8c3b34','#2b3550','#cfd4dd','#55606f'));sk=R.choice(('#f2c9a0','#8a5a3a','#f5cd30','#c98f62','#f5cd30','#5c3b28'));hr=R.choice(('#2a1c18','#5a3a22','#1c1c26','#c9973f','#e0322e','#1f49c8'));up=2 if sad else i%3
         B=[(0,0,2.1,1.9,.95,1.9,sh),(-.48,0,.55,.9,.9,1.3,'#26314f'),(.48,0,.55,.9,.9,1.3,'#26314f'),(0,0,3.65,1.15,1.1,1.15,sk),(0,-.06,4.28,1.25,1.2,.35,hr),(0,-.5,3.9,1.25,.25,.8,hr),(-.25,.56,3.75,.12,.04,.2,'#14171f'),(.25,.56,3.75,.12,.04,.2,'#14171f'),(0,.56,3.42,.45,.04,.08,'#14171f')]
         for s in (-1,1):
             if up==0 or (up==1 and s>0): B+=[(s*1.42,.1,3.5,.85,.85,1.7,sh),(s*1.42,.1,4.5,.84,.84,.4,sk)]
             else: B+=[(s*1.42,.1,2.1,.85,.85,1.7,sh),(s*1.42,.1,1.1,.84,.84,.4,sk)]
-        if i%5==0: B+=[(1.42,.2,5.9,.10,.10,2.6,'#e9edf4'),(2.3,.2,6.6,1.8,.06,1.1,R.choice(('#1f49c8','#e0322e','#ffd23a','#f4f6fa')))]
+        if sad: B[8:9]=[(0,.56,3.42,.34,.04,.07,'#14171f')]
+        if i%5==0 and not sad: B+=[(1.42,.2,5.9,.10,.10,2.6,'#e9edf4'),(2.3,.2,6.6,1.8,.06,1.1,R.choice(('#1f49c8','#e0322e','#ffd23a','#f4f6fa')))]
         if i%6==1: B+=[(1.42,.62,4.75,.42,.10,.62,'#cfe2ff',2.2)]
         M_.append(proto(B,f'fan{i}'))
     return M_
@@ -104,12 +105,64 @@ class Drizzle:
         s.o.location=(x,y,-((t*26.)%s.h))
         for i,o in enumerate(s.pl):
             u=(t*3.2+i/90*7.3);k=int(u);R=random.Random(k*97+i*13+s.seed);a=u-k;o.location=(x+R.uniform(s.b[0],s.b[1]),y+R.uniform(s.b[2],s.b[3]),.0);o.scale=(.5+2.*a,.5+2.*a,max(.02,1.4*math.sin(PI*a)))
-def circuit(x0=-330,x1=90,near=True,far=True,lights=((-60,),(-150,),(-240,)),ys=(-17,15)):
-    sponsors();night_sky('#3c4674',.9);g=ground(x0,x1,ys[0]-1,ys[1]+1);many([(x0+i*9,0,.03,4.2,.28,.02) for i in range(int((x1-x0)/9))]+[((x0+x1)/2,y,.03,x1-x0,.35,.02) for y in (ys[0]+1.8,ys[1]-1.8)],mat('#e9edf4',.4,.05));S=[]
-    walls(x0,x1,ys[0]-1,-1);walls(x0,x1,ys[1]+1,1)
-    if far: S.append(Stand(x0,x1,ys[0]-8,-1,9,1))
-    if near: S.append(Stand(x0,x1,ys[1]+8,1,7,2))
-    for (x,) in lights: tower(x-20,ys[0]-36,(x-8,0,0));tower(x+25,ys[1]+30,(x+12,0,0),70000,"#ffe9cc")
-    fl=Flags([(x,ys[0]-6) for x in range(int(x0)+20,int(x1),26)]);box((x0+x1)/2,-60,-.5,(x1-x0)*1.5,160,.8,mat('#1c2a26',.9),0) if 0 else box((x0+x1)/2,0,-.9,(x1-x0)*1.6,260,.8,mat('#1b2430',.8),0)
-    def at(t): [s.at(t) for s in S];fl.at(t)
+def lawn():
+    """mown grass: two greens in wide stripes, dark and wet, lit by the floodlights"""
+    m=bpy.data.materials.new('grass');m.use_nodes=True;m['tex']=1;w=Nodes(m);b=w.N['Principled BSDF'];P=w.N.new('ShaderNodeNewGeometry').outputs['Position'];se=w.N.new('ShaderNodeSeparateXYZ');w.L(P,se.inputs[0]);st=w.m('GREATER_THAN',w.m('FRACT',w.m('DIVIDE',w.m('ADD',se.outputs[0],w.m('MULTIPLY',se.outputs[1],.35)),18)),.5);bl=w.noise(P,.25,5,a=.7,b=1.2);fi=w.noise(P,9,3,(1,1,1),.3,.7,.7,1.25)
+    c=w.mix(st,'#2f6b34','#3d8140');w.L(w.tint(w.tint(c,bl),fi),b.inputs['Base Color']);b.inputs['Roughness'].default_value=.6;w.L(w.bump(w.m('ADD',fi,bl),.8,.12),b.inputs['Normal']);return m
+def tuft(seed,n=70,r=2.2):
+    """a patch of grass blades, copied hundreds of times along the edges"""
+    R=random.Random(seed);V,F_,I_=[],[],[]
+    for k in range(n):
+        x,y=R.uniform(-r,r),R.uniform(-r,r);a=R.uniform(0,PI);h=R.uniform(.22,.62);w_=.045;dx,dy=math.cos(a)*w_,math.sin(a)*w_;lx,ly=R.uniform(-.16,.16),R.uniform(-.16,.16);b=len(V);V+=[(x-dx,y-dy,0),(x+dx,y+dy,0),(x+lx,y+ly,h)];F_.append((b,b+1,b+2));I_.append(k%3)
+    me=bpy.data.meshes.new('tuft');me.from_pydata(V,[],F_);[me.materials.append(mat(c,.7)) for c in ('#3d8140','#4f9a4a','#2c6632')];me.polygons.foreach_set('material_index',I_);return me
+def letters(t,c='#c3262e',edge='#1a2c6b'):
+    """the long white wall with giant stretched letters"""
+    f='/dev/shm/kl/skin/wall_'+t.replace(' ','_')+'.png'
+    if not os.path.exists(f):
+        im=Image.new('RGB',(4096,300),'#f1f3f6');g=LV.word(t,300,c,edge,16);g=g.crop(g.getbbox()).resize((3600,226),Image.LANCZOS);im.paste(g,(248,37),g);d=ImageDraw.Draw(im);d.rectangle((0,0,4096,10),fill=edge);d.rectangle((0,290,4096,300),fill='#8c939f');r=np.random.RandomState(4);a=np.asarray(im).astype(float)
+        for _ in range(60): x=r.randint(0,4000);w=r.randint(4,40);a[r.randint(0,160):,x:x+w]*=r.uniform(.93,.985)                                     # dirt and tyre rubber on the paint
+        Image.fromarray(a.clip(0,255).astype('uint8')).save(f)
+    return skin(f,.25,.45,.03)
+def fence():
+    """one piece of the tall safety fence: a steel lattice mast, a long brace, cables and wire mesh leaning in over the track"""
+    st=mat('#8d97ab',.32);H_=17;S=[]
+    for dy in (0,-1.1): S.append(((0,dy,0),(0,dy,H_),.24))
+    for k in range(11): z=k*1.55;S+=[((0,0,z),(0,-1.1,z+1.55),.11),((0,-1.1,z),(0,0,z),.11)]
+    S+=[((0,0,H_),(0,2.6,H_+2.4),.2),((.1,-.5,3),(13.9,-.5,13.5),.24)]+[((0,0,z),(14,0,z),.05) for z in [4.8+i*.9 for i in range(14)]]+[((0,.45*i+.2,H_+.4*i),(14,.45*i+.2,H_+.4*i),.05) for i in range(6)];a=bars(S,st);a.hide_render=True
+    w=bars([((x,0,4.8),(x,0,H_),.022) for x in [i*.7 for i in range(20)]],mat('#77819a',.4));w.hide_render=True;return a.data,w.data
+def circuit(x0=-330,x1=90,near=True,far=True,finish=-234,sad=False,gate=None,dim=None):
+    """wide night track after the user's photo: grass, white wall with giant letters, steel fence, and a big packed stand set well back"""
+    dim=(.42 if sad else 1.) if dim is None else dim;sponsors();night_sky('#3c4674',.9);Y0,Y1=-24,21;L=x1-x0;cx=(x0+x1)/2;ground(x0,x1,Y0,Y1);wh=mat('#e9edf4',.4,.05);many([(x0+i*9,0,.05,4.2,.28,.02) for i in range(int(L/9))]+[(cx,Y0+1.2,.05,L,.4,.02),(cx,Y1-1.2,.05,L,.4,.02)],wh)
+    ye=mat('#e9b92e',.5);many([(x0+i*2,Y0+.45,.06,1.9,.5,.03) for i in range(int(L/2)) if i%2],ye)
+    gr=lawn();box(cx,Y0-5.5,-.10,L*1.4,11.2,.12,gr,0);box(cx,Y1+60,-.10,L*1.6,120.2,.12,gr,0);T_=[tuft(i) for i in range(5)];R=random.Random(4);[put(R.choice(T_),x0+i*3.6+R.uniform(-.8,.8),y+R.uniform(-.5,.5),-.03,R.uniform(0,6),R.uniform(.8,1.2)) for i in range(int(L/3.6)) for y in (Y0-2.4,Y0-5.9,Y0-9.2,Y1+2.4,Y1+6,Y1+10)]
+    # finish line: yellow and black squares, then a white stripe
+    bk=mat('#14171f',.5);many([(finish+i*1.5,Y0+1+j*1.5,.07,1.5,1.5,.03) for i in range(4) for j in range(29) if (i+j)%2],ye);many([(finish+i*1.5,Y0+1+j*1.5,.07,1.5,1.5,.03) for i in range(4) for j in range(29) if (i+j)%2==0],bk);box(finish+6.6,-1.5,.07,1.6,44,.03,wh,0)
+    # white wall
+    W_=Y0-11.5;box(cx,W_-.6,2.5,L*1.2,1.2,5.,mat('#e6e9ee',.5),0);t=letters('MIDNIGHT CUP');n=int(L/68)+1
+    for i in range(n):
+        me=bpy.data.meshes.new('wall');a=x0+i*68;me.from_pydata([(a,W_+.03,0),(a+68,W_+.03,0),(a+68,W_+.03,5),(a,W_+.03,5)],[],[(1,0,3,2)]);u=me.uv_layers.new();[setattr(u.data[k],'uv',v) for k,v in enumerate(((0,0),(1,0),(1,1),(0,1)))];me.materials.append(t);o=bpy.data.objects.new('wall',me);sc.collection.objects.link(o)
+    A,M_=fence();[(put(A,x0+i*14,W_-1.4,0),put(M_,x0+i*14,W_-1.4,0)) for i in range(int(L/14)) if gate is None or abs(x0+i*14+7-gate)>15]
+    # walkway with railings, then the stand
+    bl=mat('#24407e',.55);rl=mat('#c9d0dc',.3);y=W_-4.6;box(cx,y,2.6,L,5.,5.2,mat('#39435c',.7),0);box(cx,y+2.55,4.6,L,.12,2.2,bl,0);many([(cx,y+2.5,z,L,.10,.10) for z in (6.2,6.9,7.6)]+[(x0+i*3.5,y+2.5,6.6,.10,.10,2.2) for i in range(int(L/3.5))],rl)
+    S=Big(x0,x1,y-4.2,sad=sad);y2=W_-.2;o=box(finish+3,y2-2.,9.2,8,3.4,.4,mat('#39435c',.5),0);many([(finish+3+s*3.8,y2-2,6.,.3,.3,12) for s in (-1,1)],rl);box(finish+3,y2-.3,10.2,8,.1,2.,bl,0);g=grp(lambda:box(0,0,0,7.4,.2,3.6,mat('#3f86d8',.4,.35),0));g.location=(finish+3,y2,15);say('BRICK',finish+3,y2+.15,15.8,1.4,mat('#ffffff',.4,.8));say('MART',finish+3,y2+.15,14.3,1.4,mat('#ffffff',.4,.8))
+    # lamps: tall masts behind the stand and out on the grass
+    for x in range(int(x0)+30,int(x1),75): tower(x,S.back-6,(x,-4,0),170000*dim)
+    for x in range(int(x0)+60,int(x1),105): tower(x,Y1+44,(x,-34,8),260000*dim*(.72 if dim<1 else 1),'#fff0dc')
+    # across the grass: low garages, trucks, trees and a scoreboard
+    R=random.Random(8);far_=Y1+88;many([(x0-40+i*22,far_,4,20,9,8) for i in range(int(L/22)+4)],mat('#8a93a8',.6));many([(x0-40+i*22+d,far_-4.6,3,5,.2,5.4) for i in range(int(L/22)+4) for d in (-6,0,6)],mat('#ffd9a0',.5,1.1));many([(x0-60+i*9+R.uniform(-2,2),far_+22,R.uniform(6,9),R.uniform(7,10),7,R.uniform(14,22)) for i in range(int(L/9)+14)],mat('#1d3a2a',.9));many([(x0+i*31,far_-16,2.6,12,4,4.4) for i in range(int(L/31))],mat('#e9edf4',.4));many([(x0+i*31,far_-13.9,2.8,12,.1,1.) for i in range(int(L/31))],mat('#c3262e',.4))
+    fl=Flags([(x,Y1+14) for x in range(int(x0)+20,int(x1),44)]);box(cx,0,-.9,L*2,420,.8,mat('#16221c',.9),0)
+    def at(t): S.at(0 if sad else t);fl.at(t)
     return at
+class Big:
+    """the main stand: sixteen steep rows, people packed shoulder to shoulder, aisles, and press boxes along the top. Everyone is a copy of one of 40 models"""
+    def __init__(s,x0,x1,y,rows=16,step=2.55,seed=1,sad=False):
+        R=random.Random(seed);P=fans(40,11,sad);s.g=[bpy.data.objects.new(f'jump{i}',None) for i in range(5)];[sc.collection.objects.link(g) for g in s.g];L=x1-x0;cx=(x0+x1)/2;B=[];dp,up=2.55,1.85;z0=5.4;ai=[x for x in range(int(x0)+20,int(x1),42)]
+        for r in range(rows):
+            yy=y-r*dp;z=z0+r*up;B.append((cx,yy,z/2,L,dp,z));x=x0+R.uniform(0,2)
+            while x<x1:
+                if all(abs(x-a)>2.4 for a in ai) and R.random()<.965: put(R.choice(P),x,yy+R.uniform(-.2,.2),z,R.uniform(-.35,.35),R.uniform(.84,1.02),R.choice(s.g))
+                x+=step*R.uniform(.92,1.08)
+        many(B,mat('#6f7a90',.75));many([(a,y-r*dp+.6,z0+r*up+.3,3.4,.9,.6) for a in ai for r in range(rows)],mat('#b9c2d2',.6));many([(a+d,y-rows*dp/2,z0+rows*up/2+2.4,.1,.1,.1) for a in ai for d in (-2,2)],mat('#c9d0dc',.3));s.back=y-rows*dp;top=z0+rows*up
+        box(cx,s.back-4,top/2+5,L,8,top+10,mat('#39435c',.7),0);box(cx,s.back+.1,top+5.6,L,.2,4.4,mat('#101a30',.1),0);many([(x0+6+i*12,s.back+.25,top+5.4,9.6,.1,3.4) for i in range(int(L/12))],mat('#ffe2ac',.4,1.3));many([(x0+i*12,s.back+.3,top+5.6,.5,.3,5) for i in range(int(L/12)+1)],mat('#c9d0dc',.4));box(cx,s.back-1.4,top+10.3,L,10,.7,mat('#e6e9ee',.5),0);many([(cx,s.back+.3,top+2.8,L,.3,1.)],mat('#c3262e',.5))
+    def at(s,t):
+        for i,g in enumerate(s.g): g.location.z=.42*max(0,math.sin(t*5.6+i*1.7))

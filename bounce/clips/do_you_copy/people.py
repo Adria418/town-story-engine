@@ -44,8 +44,8 @@ def paint_racer(f='/dev/shm/kl/skin/dad_suit.png',soot=False):
     T('Torso','B',"MILO'S DAD",.5,.20,46,BL);T('Torso','B','08',.5,.44,190,RD);T('Torso','B','BRICK MART',.5,.79,40,WH)
     for p in ('Left Arm','Right Arm'):
         o='L' if p[0]=='L' else 'R'
-        for s in 'FBLR': R(p,s,0,0,1,.60,WH);R(p,s,0,.05,1,.12,RD);R(p,s,0,.14,1,.17,BL);R(p,s,0,.52,1,.62,BL);R(p,s,0,.62,1,.66,RD);R(p,s,0,.66,1,1,DK);R(p,s,0,.70,1,.735,YL);[R(p,s,.05+i*.24,.86,.05+i*.24+.17,.98,'#262b37') for i in range(4)]
-        R(p,'T',0,0,1,1,BL);R(p,'D',0,0,1,1,DK);T(p,o,'08',.5,.33,86,RD);T(p,'F','GEAR UP',.5,.34,26,WH,'#2f8f5b',.45);T(p,'B','SPARKY',.5,.34,26,YL,DK,.45)
+        for s in 'FBLR': R(p,s,0,0,1,.60,WH);R(p,s,0,.05,1,.12,RD);R(p,s,0,.14,1,.17,BL);R(p,s,0,.52,1,.62,BL);R(p,s,0,.62,1,.66,RD);R(p,s,0,.66,1,1,'#c62f2a');R(p,s,0,.70,1,.735,YL);[R(p,s,.05+i*.24,.86,.05+i*.24+.17,.98,'#8f1c1a') for i in range(4)]
+        R(p,'T',0,0,1,1,BL);R(p,'D',0,0,1,1,'#c62f2a');T(p,o,'08',.5,.33,86,RD);T(p,'F','GEAR UP',.5,.34,26,WH,'#2f8f5b',.45);T(p,'B','SPARKY',.5,.34,26,YL,DK,.45)
     for p in ('Left Leg','Right Leg'):
         o='L' if p[0]=='L' else 'R'
         for s in 'FBLR': R(p,s,0,0,1,.78,BL);R(p,s,0,.76,1,.80,RD);R(p,s,0,.80,1,1,DK);R(p,s,0,.94,1,1,'#e9edf4');R(p,s,0,.55,1,.565,'#17389c')

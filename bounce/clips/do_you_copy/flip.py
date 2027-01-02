@@ -45,7 +45,11 @@ def rig(w,g):
     def at(t):
         J=w.r['joints'];T=Z.rotation_difference(b(lerp(D['d_chest'],t)));J['Torso'].rotation_quaternion=T;J['Torso'].location=Vector((0,0,2))+T@Vector((0,0,1));Ti=T.inverted();h=Z.rotation_difference(b(lerp(D['d_head'],t)));J['Head'].rotation_quaternion=Ti@h
         for n,k in (('Left Arm','la'),('Right Arm','ra'),('Left Leg','ll'),('Right Leg','rl')): J[n].rotation_quaternion=Ti@(-Z).rotation_difference(b(lerp(D['d_'+k],t)))
-    return at
+    def hang(chest=(0,0,1),turn=0,nod=0,tilt=0,la=(0,0,1),ra=(0,0,1),ll=(-1,0,.05),rl=(-1,0,.05)):
+        """posed by hand, in the car's own space: turn = head towards his window, nod, tilt"""
+        J=w.r['joints'];T=Z.rotation_difference(b(chest));J['Torso'].rotation_quaternion=T;J['Torso'].location=Vector((0,0,2))+T@Vector((0,0,1));Ti=T.inverted();J['Head'].rotation_quaternion=Euler((q(-nod),q(tilt),q(turn))).to_quaternion()
+        for n,d in (('Left Arm',la),('Right Arm',ra),('Left Leg',ll),('Right Leg',rl)): J[n].rotation_quaternion=Ti@(-Z).rotation_difference(b(d))
+    w.hang=hang;return at
 def harness(w):
     """five-point belt"""
     m=mat('#e0322e',.6,0,'cloth');st=mat('#c9d0dc',.2)
@@ -69,7 +73,7 @@ class Flip:
         s.side=[o for o in g.children if o.type=='MESH' and len(o.data.vertices)==55 and o.data.materials[0] in ST.GL]
         s.wires=[s.own(bars([((0,0,-k*.11),(.02*math.sin(k*2.+i),.02*math.cos(k*1.7),-(k+1)*.11),.022) for k in range(4)],mat(c,.5))) for i,c in enumerate(('#e0322e','#ffd23a','#39a9ee','#14171f'))]
         s.ph=photo();s.ph.parent=g;s.ph.scale=(.24,)*3;s.N=len(D['born']);s.sh=[]
-        R=random.Random(6);gl=mat('#cfe6ff',.05,.5)
+        R=random.Random(6);gl=mat('#cfe6ff',.05,.16)
         for i in range(s.N):
             if i==0: s.sh.append(s.ph);continue
             if i<12: o=box(0,0,0,.15,.005,.20,mat(('#f4f6fa','#ffd23a','#f4f6fa')[i%3],.8,.06),0) if i<9 else box(0,0,0,.08,.08,.11,mat('#e0322e',.4),.02)
@@ -131,7 +135,7 @@ class Debris:
                 if tt<T_: z=z+vz*tt-19*tt*tt;break
                 vz=.38*(38*T_-vz);z=r;tt-=T_
             else: z=r
-            y=q_[1]+off.y+v.y*dr;y=max(-15.5,min(13.5,y));w.location=(q_[0]+off.x+(u[0]+v.x)*dr,y,max(z,r));w.rotation_quaternion=Quaternion(ax,ph+sp*(1-math.exp(-1.1*a))/1.1)
+            y=q_[1]+off.y+v.y*dr;y=max(-23,min(20,y));w.location=(q_[0]+off.x+(u[0]+v.x)*dr,y,max(z,r));w.rotation_quaternion=Quaternion(ax,ph+sp*(1-math.exp(-1.1*a))/1.1)
 class Trail:
     """smoke and sparks thrown up every time the car hits the road"""
     def __init__(s,hits,dens=.16,size=(13,10,6)): s.h=hits;s.d=dens;s.z=size;s.sm=[Smoke(c='#e6ebf7',seed=i) for i in range(len(hits))];s.sp=Bits(190,s.fly,'spark',5)

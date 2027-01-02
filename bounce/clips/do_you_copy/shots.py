@@ -31,7 +31,7 @@ def sB():
 def sC():
     """back inside, from behind his shoulder side: the roof hits the road, the glass bursts, everything floats, and the car slides on its roof"""
     go=circuit(sad=True,dim=.8);X=Flip();common(X)
-    def f(T,u): t=TL['C'][1](u);X.at(t);go(t);X.p['net'].hide_render=True;X.cam(t,(-.60,.36,1.74),(.74,-.60,1.68),18+2*u,roll=-3+2*u,fstop=4.5)
+    def f(T,u): t=TL['C'][1](u);X.at(t);go(t);X.p['net'].hide_render=True;X.cam(t,(-.60,.36,1.74),(.74,-.60,1.68),18+2*u,roll=-3+2*u,fstop=4.5);[setattr(w,'hide_render',True) for w in X.wires]   # the loose wires would hang right in front of the lens
     return f
 def sD():
     """outside: it slides to a stop on its roof, and the engine goes up. Fire you can see into, thick smoke that keeps growing, pieces raining down, everything lit orange"""

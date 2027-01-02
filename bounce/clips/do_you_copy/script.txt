@@ -1,4 +1,4 @@
-DO YOU COPY?   (sad dad story, 60 seconds)          STATUS: SAVED FOR LATER. Do not start until the user says go.
+DO YOU COPY?   (sad dad story, 60 seconds)          STATUS: GO (user, 2027-01-02). Made.
 Title: He always answered his son. 🥹 #roblox #sad #dad #robloxstory
 
 1 (0-5)    Night race, huge crowd. Dad's race car roars right past the camera. Milo is in the stands with a headset on.
@@ -20,12 +20,16 @@ Title: He always answered his son. 🥹 #roblox #sad #dad #robloxstory
            Milo: "Dad... do you copy?"      Dad, very quiet, smiling: "Always copy, buddy."
            Dad puts the photo in Milo's hand.      Dad: "You were my finish line."
            His hand goes still.
+           While they talk, fire grows inside the car behind Dad, a little more in every shot (user, 2027-01-02).
 7 (46-53)  Mom runs in, grabs Milo and holds him tight. She bursts into tears and carries him away. He reaches back over her shoulder.
            Milo: "He didn't get his hug!"
+           The whole car catches fire behind them. The crew spray it and have to step back: nothing helps (user, 2027-01-02).
 8 (53-60)  The whole crowd is standing, silent. Over Mom's shoulder, Milo pulls the headset down one last time.
            Milo: "Dad, do you copy?"      Nothing. Only static. The little radio light goes out. Fade to black.
 
 NOTES
+- The cars really hit (user, 2027-01-02): they never fade into or overlap each other, and the orange car stays smashed in every later shot.
+- No empty background: pit buildings, score tower, curved stand, trees and city fill the grass side and the end of the track (user, 2027-01-02).
 - HOW TO DRAW IT (user, 2027-01-02): lofted car bodies; clear coat on the paint; Dad's body rigged (loose joints and the belt) so he is
   thrown around as the car flips; displacement on the track surface and in the dents; motion blur in the racing and crash shots;
   crowd by instancing; ray marching (real light beams, smoke and fire you can see into); real soft shadows.
